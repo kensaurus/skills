@@ -10,6 +10,13 @@ license: MIT
 
 # audit-auth-flows — Middleware is edge routing, not a security boundary
 
+**Degree of freedom: MIXED — declared per phase**
+
+- Phases 0–4 (discovery, judgment): **[HIGH freedom]** — reason about what
+  you find; checklists prompt investigation, they are not tick-scripts.
+- Phase 5 (live probes) and the getSession grep: **[LOW freedom — run
+  exactly]** — a skipped probe is an unproven claim, not a saved step.
+
 Read-only. Map the auth surface and prove, route by route, that identity is
 verified where it matters. Then stop. Hand fixes to a follow-up session.
 
@@ -19,6 +26,33 @@ to be the sole method of protecting routes in your application."* An
 audit that only reads `middleware.ts` and declares the app safe has
 missed the point. Defense in depth: edge + route handler / server action
 + data layer. Each layer covers a different part of the request path.
+
+## How to reason in this audit
+
+For every potential finding, reason in this order before recording it:
+
+1. **Observe** — what does the code/probe actually show? (quote the line or the response)
+2. **Interpret** — what does that mean for who can reach what? (don't assume intent)
+3. **Classify** — real exposure / defense-in-depth-gap / correct-as-is / needs-a-probe
+4. **Severity** — by blast radius: unauth data access & auth bypass = critical;
+   everything else justified against what an attacker actually gains.
+
+If you cannot complete Interpret from static code, it is a **needs-a-probe**
+item for Phase 5, not a conclusion.
+
+## Worked example
+
+> **Observe:** `middleware.ts` matcher is `['/dashboard/:path*']`. The route
+> `/api/orders/[id]` has no check in the handler.
+> **Interpret:** API routes are not under the matcher, so middleware never
+> runs on them; the order endpoint is reachable without auth. Layout-level
+> checks don't cover direct API calls.
+> **Classify:** real exposure (not merely a defense-in-depth gap — data is
+> actually reachable).
+> **Severity:** critical — unauthenticated data access.
+> **Finding row:** `/api/orders/[id]` | edge+route | critical | matcher
+> excludes /api; handler has no `getUser()` check | probe P5-a confirmed
+> 200 while logged out.
 
 ## This skill vs neighbors
 
@@ -35,7 +69,7 @@ missed the point. Defense in depth: edge + route handler / server action
 
 ---
 
-## Phase 0 — Detect the auth stack
+## Phase 0 — Detect the auth stack  [HIGH freedom]
 
 Identify: provider (Supabase Auth / NextAuth / Clerk / Auth0 / custom),
 framework protection (Next.js middleware + `matcher`, route guards,
@@ -46,9 +80,9 @@ the pinned framework version — auth CVEs are version-gated.
 
 ---
 
-## Phase 1 — Route × gate coverage matrix (the centerpiece)
+## Phase 1 — Route × gate coverage matrix  [HIGH freedom — the centerpiece]
 
-Every protected route / action, one row:
+Every protected route / action, one row. Apply the reasoning chain per row.
 
 | route/action | intended access | gate that protects it | verified server-side? | data-layer backstop? |
 
@@ -70,19 +104,18 @@ Hunt the gaps this exposes:
 
 ---
 
-## Phase 2 — Provider and framework traps
+## Phase 2 — Provider and framework traps  [HIGH freedom, except the grep = LOW]
 
 **Supabase (check first on this stack):**
 
-- `getSession()` used for a **server-side authorization** decision →
-  **critical**. Official JS docs: cookie/storage values *may not be
-  authentic*; `getSession()` is strongly advised against for
-  authorization. `getUser()` performs a network request to the Auth
-  server and *can* be used to base authorization rules. Grep
-  `getSession(` in server code; treat each hit as a finding until
-  proven client-side-only. Newer SSR guides also use `getClaims()` to
-  *refresh* cookies — that is not a substitute for verifying identity
-  at the handler.
+- **[LOW freedom — run exactly]** `grep -rn "getSession(" <server-code-paths>`.
+  Treat every server-side hit as a finding until proven client-side-only.
+  Official JS docs: cookie/storage values *may not be authentic*;
+  `getSession()` is strongly advised against for authorization.
+  `getUser()` performs a network request to the Auth server and *can* be
+  used to base authorization rules. Newer SSR guides also use
+  `getClaims()` to *refresh* cookies — that is not a substitute for
+  verifying identity at the handler.
 - Service-role key on any client-exposed path → `plan-secrets-audit`.
   RLS assumed but not enforcing → `plan-rls-audit` (data-layer
   backstop; this skill is the app layer above it).
@@ -108,7 +141,7 @@ actually run server-side per protected operation.
 
 ---
 
-## Phase 3 — Session lifecycle
+## Phase 3 — Session lifecycle  [HIGH freedom]
 
 **Cookies** — `HttpOnly`, `Secure`, `SameSite` (Lax min, Strict for
 sensitive); scoped path/domain; not readable by JS. Token in
@@ -136,7 +169,7 @@ recommended" — flag if widened or disabled.
 
 ---
 
-## Phase 4 — Credentials, OAuth, authorization
+## Phase 4 — Credentials, OAuth, authorization  [HIGH freedom]
 
 **OAuth / OIDC** — `state` (CSRF on the callback), PKCE for public
 clients, redirect-URI allowlist exact-match, provider `email_verified`
@@ -154,19 +187,21 @@ lives in. `plan-rls-audit` owns the data-layer half.
 
 ---
 
-## Phase 5 — Live probes (non-prod only)
+## Phase 5 — Live probes  [LOW freedom — run each, in order, non-prod]
 
-Force the failures rather than only reading code:
+Force the failures rather than only reading code. Log each as
+`P5-x | expected | actual | evidence`:
 
-- Hit each protected route / API / action **unauthenticated** → expect
-  deny (not a redirect that still returns data).
-- Replay a **logged-out** session token → expect reject.
-- Tamper the session cookie / swap another user's identifier → reject.
-- IDOR: as user A, request user B's object by id → deny.
-- If Next.js is version-vulnerable or self-hosted: send
+- **P5-a** Hit each protected route / API / action **unauthenticated** →
+  expect deny (not a redirect that still returns data).
+- **P5-b** Replay a **logged-out** session token → expect reject.
+- **P5-c** Tamper the session cookie / swap another user's identifier →
+  reject.
+- **P5-d** IDOR: as user A, request user B's object by id → deny.
+- **P5-e** If Next.js is version-vulnerable or self-hosted: send
   `x-middleware-subrequest` and confirm WAF/edge *and* a route-handler
   check still stop it.
-- User-enumeration: compare wrong-password vs nonexistent-user
+- **P5-f** User-enumeration: compare wrong-password vs nonexistent-user
   (text + timing).
 
 Do not run these against production. Do not write exploit PoCs into
@@ -174,26 +209,56 @@ the repo.
 
 ---
 
+## Self-critique before reporting  [LOW freedom — do not skip]
+
+Challenge every finding against this rubric; drop or downgrade any that fail:
+
+1. **Evidenced, not assumed** — quoted line or probe result? If it rests on
+   "the code probably…", mark unconfirmed or run the probe.
+2. **Reproducible** — did the probe succeed twice, or once? Flaky ≠ finding.
+3. **Severity justified** — "critical" requires actual unauth access or
+   bypass, not theoretical risk.
+4. **Right layer** — app-layer (yours) or data-layer (→ `plan-rls-audit`)?
+5. **No false safety** — did you confirm a gate *works*, or only that it
+   *exists*? A check a probe bypassed is critical, not a pass.
+
+---
+
 ## Definition of Done
 
 - [ ] Auth stack + framework version recorded
-- [ ] Route×gate matrix complete for every protected route / API / action
-- [ ] Matcher holes, layout-only, middleware-as-sole-gate, unprotected server actions surfaced
-- [ ] `getSession()`-for-authz grepped; `getUser()` confirmed on every server gate
+- [ ] Degree-of-freedom respected: Phase 5 probes and the getSession grep
+      run exactly, in order
+- [ ] Route×gate matrix complete; every row reasoned
+      Observe→Interpret→Classify→Severity
+- [ ] Matcher holes, layout-only, middleware-as-sole-gate, unprotected
+      server actions surfaced
+- [ ] `getSession()`-for-authz grepped; `getUser()` confirmed on every
+      server gate
 - [ ] CVE-2025-29927 (and later auth CVEs) checked against the pinned version
 - [ ] Cookie flags, localStorage exposure, CSRF pairing assessed
-- [ ] Server-side logout invalidation confirmed by probe; rotation + idle/absolute timeouts present
+- [ ] Server-side logout invalidation confirmed by probe; rotation +
+      idle/absolute timeouts present
 - [ ] Refresh reuse interval not widened; family revocation not disabled
 - [ ] OAuth state / PKCE / redirect-allowlist / email_verified checked
-- [ ] User-enumeration, reset tokens, auth-endpoint rate limits, MFA-skip checked
+- [ ] User-enumeration, reset tokens, auth-endpoint rate limits, MFA-skip
+      checked
 - [ ] App-layer authorization (roles, IDOR, admin) split from the RLS half
 - [ ] Live probes run non-prod; each logged pass/fail
+- [ ] Self-critique rubric applied; unevidenced/flaky findings dropped or
+      downgraded
 - [ ] Read-only — findings presented, not patched
 
 ## Output format
 
 1. **Route × gate matrix** — the table, gaps highlighted
-2. **Findings** — issue | layer (edge/route/data) | severity (critical = unauth access / auth bypass) | file:line or probe | fix shape
-3. **Provider-trap list** — exact call to change (`getSession` → `getUser`, etc.)
-4. **Probe log** — probe | expected | actual | evidence
-5. **Fix plan** — auth-bypass and getSession-authz first, then session lifecycle, then enumeration/OAuth. Handoffs: `plan-rls-audit`, `plan-secrets-audit`, `plan-security-audit`, `backend-patterns`. Present and stop.
+2. **Findings** — issue | layer (edge/route/data) | severity (critical =
+   unauth access / auth bypass) | file:line or probe | fix shape — each
+   finding in the worked-example shape
+3. **Provider-trap list** — exact call to change (`getSession` →
+   `getUser`, etc.)
+4. **Probe log** — P5-x | expected | actual | evidence
+5. **Fix plan** — auth-bypass and getSession-authz first, then session
+   lifecycle, then enumeration/OAuth. Handoffs: `plan-rls-audit`,
+   `plan-secrets-audit`, `plan-security-audit`, `backend-patterns`.
+   Present and stop.
