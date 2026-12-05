@@ -27,7 +27,11 @@
  *   ok     output that means "pass"                 stop  output that means "blocked"
  *   claim  what the agent says (illustrative)       gap   an empty line
  *
- * OUTPUTS: docs/screenshots/{capture-*.svg, gate-diagram-{en,ja}.svg} and site/ copies.
+ * The size chart draws measured bytes (see SIZES); each bar shrinks from its
+ * 2.8.1 size to its 2.9.0 size.
+ *
+ * OUTPUTS: docs/screenshots/{capture-*.svg, gate-diagram-{en,ja}.svg,
+ * sizes-chart-{en,ja}.svg} and site/ copies.
  */
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -101,6 +105,28 @@ const SCENES = {
       ["out", "all       Everything in skills/. The default.", 1.6],
       ["gap", "", 0.1],
       ["cmd", "npx @kensaurus/skills --auto --profile core", 3.2],
+    ],
+  },
+  // claude plugin eval at v2.9.0 (Claude Code 2.1.337), run 2026-12-05. Each
+  // case runs once with the pack and once without it. The progress lines of
+  // the two other cases are left out; the table and totals are as printed.
+  evals: {
+    title: "The same request, with the pack and without it",
+    lines: [
+      ["cmd", 'claude plugin eval . --case "task-*" --runs 1 -j 3 --trust-plugin', 1.2],
+      ["out", "Ablation: 2 arms × 3 cases (6 runs)", 0.9],
+      ["gap", "", 0.2],
+      ["out", "task-debug-root-cause run 1/1 [without]: score 0.00  $0.07", 0.5],
+      ["stop", "✗ root-cause (weight 1): judge votes: FAIL FAIL FAIL", 1.4],
+      ["out", "task-debug-root-cause run 1/1 [with]: score 1.00  $0.16", 0.5],
+      ["ok", "✓ root-cause (weight 1): judge votes: PASS PASS PASS", 1.4],
+      ["gap", "", 0.2],
+      ["out", "CASE                   WITH  W/OUT Δ      RUNS COST", 0.4],
+      ["out", "task-auth-audit        1.00  1.00  0.00   2    $0.33", 0.3],
+      ["out", "task-coding-direct     1.00  1.00  0.00   2    $0.21", 0.3],
+      ["ok", "task-debug-root-cause  1.00  0.00  +1.00  2    $0.23", 0.9],
+      ["gap", "", 0.2],
+      ["out", "3 case(s) · mean Δ +0.33 · 49s · $0.77", 3.4],
     ],
   },
 };
@@ -278,6 +304,112 @@ ${verdicts}
   return { out, bytes: Buffer.byteLength(svg) };
 }
 
+// ---- size chart: the six skills that were over the compaction budget ---------
+// Bytes of skills/<name>/SKILL.md, measured from git blobs at 088aafc (2.8.1)
+// and 4f6fec5 (2.9.0) with `git show <ref>:skills/<name>/SKILL.md | wc -c`.
+// The 18,000-byte cap is ADR-0018's: about 4,500 tokens of prose, inside the
+// 5,000 tokens Claude Code re-attaches per skill after a compaction.
+const SIZES = [
+  ["mobile-rn-screen", 23448, 16530],
+  ["enhance-web-web3d", 21868, 16439],
+  ["enhance-capacitor-ui", 21395, 16380],
+  ["audit-ux", 18720, 16226],
+  ["mobile-emulator-test", 18059, 17673],
+  ["housekeep-dead-code", 18029, 16856],
+];
+const SIZE_CAP = 18000;
+const SIZE_TEXT = {
+  en: {
+    title: "Six skills were too long to survive compaction whole. Now none are.",
+    sub: [
+      "SKILL.md size in bytes, 2.8.1 → 2.9.0. After it compacts the context, Claude Code",
+      "keeps only the first 5,000 tokens of each loaded skill (about 18,000 bytes).",
+    ],
+    cap: "18,000 bytes",
+    legend: ["2.8.1", "2.9.0"],
+    foot: "Right of the line is roughly what a compaction used to cut off. That detail moved to references/.",
+    font: 'system-ui,-apple-system,"Segoe UI",sans-serif',
+  },
+  ja: {
+    title: "圧縮で末尾が切れていた6つのスキルが、すべて収まるサイズに",
+    sub: [
+      "SKILL.md のサイズ(バイト)、2.8.1 → 2.9.0。Claude Code は文脈を圧縮したあと、",
+      "読み込んだスキルごとに先頭の5,000トークン(約18,000バイト)だけを残します。",
+    ],
+    cap: "18,000 バイト",
+    legend: ["2.8.1", "2.9.0"],
+    foot: "線より右が、これまで圧縮で切れていたおおよその部分。その詳細は references/ に移しました。",
+    font: '"Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",system-ui,sans-serif',
+  },
+};
+
+function renderSizes(lang, { phase } = {}) {
+  const t = SIZE_TEXT[lang];
+  const DW = 1200;
+  const top = 150;
+  const rowH = 56;
+  const DH = top + SIZES.length * rowH + 96;
+  const x0 = 330;
+  const scale = 620 / 24000;
+  const capX = x0 + SIZE_CAP * scale;
+  const fmt = (n) => n.toLocaleString("en-US");
+  const css = [];
+  const rows = SIZES.map(([name, before, after], i) => {
+    const y = top + i * rowH;
+    const wb = before * scale;
+    const wa = after * scale;
+    const from = (wb / wa).toFixed(4);
+    css.push(`@keyframes s${i}{0%,18%{transform:scaleX(${from});fill:#f87171}52%,94%{transform:scaleX(1);fill:#a3e635}100%{transform:scaleX(${from});fill:#f87171}}`);
+    css.push(`.s${i}{transform-box:fill-box;transform-origin:left center;animation:s${i} 7s ease-in-out infinite}`);
+    // phase: undefined = animated SVG; "before" / "after" = a static frame for the GIF.
+    const w = phase === "before" ? wb : wa;
+    const fill = phase === "before" ? "#f87171" : "#a3e635";
+    return `<text x="40" y="${y + 21}" font-family="${FONT.replace(/"/g, "'")}" font-size="16" fill="#18181b">${esc(name)}</text>
+<rect x="${x0}" y="${y + 4}" width="${wb.toFixed(1)}" height="24" rx="4" fill="none" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect${phase ? "" : ` class="s${i}"`} x="${x0}" y="${y + 4}" width="${w.toFixed(1)}" height="24" rx="4" fill="${fill}" stroke="#18181b" stroke-width="2"/>
+<text x="${x0 + 640}" y="${y + 22}" font-size="15" fill="#3f3f46"><tspan fill="#b91c1c">${fmt(before)}</tspan> → <tspan font-weight="700" fill="#3f6212">${fmt(after)}</tspan></text>`;
+  }).join("\n");
+  css.push("@media (prefers-reduced-motion:reduce){rect{animation:none!important;transform:none!important}}");
+  const lineTop = top - 22;
+  const lineBottom = top + SIZES.length * rowH - 12;
+  const legendY = lineBottom + 40;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${DW} ${DH}" width="${DW}" height="${DH}" role="img" aria-label="${esc(t.title)} ${esc(t.sub.join(" "))} ${SIZES.map(([n, b, a]) => `${n}: ${fmt(b)} to ${fmt(a)}.`).join(" ")} ${esc(t.foot)}">
+<title>${esc(t.title)}</title>
+<style>text{font-family:${t.font}}
+${phase ? "" : css.join("\n")}</style>
+<rect width="${DW}" height="${DH}" rx="18" fill="#fafaf9"/>
+<text x="40" y="58" font-size="26" font-weight="700" fill="#18181b">${esc(t.title)}</text>
+${t.sub.map((s, k) => `<text x="40" y="${90 + k * 22}" font-size="16" fill="#52525b">${esc(s)}</text>`).join("\n")}
+<line x1="${capX}" y1="${lineTop}" x2="${capX}" y2="${lineBottom}" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 6"/>
+<text x="${capX + 8}" y="${lineTop + 4}" font-size="14" font-weight="600" fill="#92400e">${esc(t.cap)}</text>
+${rows}
+<rect x="40" y="${legendY - 13}" width="16" height="16" rx="3" fill="#f87171" stroke="#18181b" stroke-width="1.5"/>
+<text x="64" y="${legendY}" font-size="15" fill="#3f3f46">${esc(t.legend[0])}</text>
+<rect x="130" y="${legendY - 13}" width="16" height="16" rx="3" fill="#a3e635" stroke="#18181b" stroke-width="1.5"/>
+<text x="154" y="${legendY}" font-size="15" fill="#3f3f46">${esc(t.legend[1])}</text>
+<text x="230" y="${legendY}" font-size="15" fill="#3f3f46">${esc(t.foot)}</text>
+</svg>
+`;
+  return { svg, DW, DH };
+}
+
+function writeSizes(lang) {
+  const { svg, DW, DH } = renderSizes(lang);
+  const out = join(root, "docs", "screenshots", `sizes-chart-${lang}.svg`);
+  writeFileSync(out, svg);
+  copyFileSync(out, join(root, "site", `sizes-chart-${lang}.svg`));
+  if (framesDir) {
+    // Two static frames, before and after, for the GIF copy.
+    const dir = join(framesDir, `sizes-${lang}`);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "f00.svg"), renderSizes(lang, { phase: "before" }).svg);
+    writeFileSync(join(dir, "f01.svg"), renderSizes(lang, { phase: "after" }).svg);
+    writeFileSync(join(dir, "frames.txt"), "file 'f00.png'\nduration 1.80\nfile 'f01.png'\nduration 4.00\nfile 'f01.png'\n");
+    writeFileSync(join(dir, "size.txt"), `${DW} ${DH}\n`);
+  }
+  return { out, bytes: Buffer.byteLength(svg) };
+}
+
 mkdirSync(join(root, "site"), { recursive: true });
 for (const [name, scene] of Object.entries(SCENES)) {
   const r = renderScene(name, scene);
@@ -285,6 +417,10 @@ for (const [name, scene] of Object.entries(SCENES)) {
 }
 for (const lang of Object.keys(DIAGRAM)) {
   const r = renderDiagram(lang);
+  console.log(`✓ ${r.out} (${r.bytes} bytes)`);
+}
+for (const lang of Object.keys(SIZE_TEXT)) {
+  const r = writeSizes(lang);
   console.log(`✓ ${r.out} (${r.bytes} bytes)`);
 }
 if (framesDir) console.log(`✓ frame files in ${framesDir}`);
