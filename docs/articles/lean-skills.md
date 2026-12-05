@@ -1,16 +1,16 @@
-# Six of my skills were too long to survive context compaction
+# My longest skills were too long to survive context compaction
 
 > Japanese version: [lean-skills.ja.md](lean-skills.ja.md).
 
 My skills pack, [kensaurus/skills](https://github.com/kensaurus/skills), has 162 playbooks for coding agents. In version 2.9.0 I made them shorter. This article says why, what I measured, what I cut, and what I tried and put back.
 
-![Six skills shrink below an 18,000-byte line: mobile-rn-screen from 23,448 to 16,530 bytes, and five more.](../screenshots/sizes-chart-en.png)
+![Six skills shrink below an 18,000-byte safety line: mobile-rn-screen from 23,448 to 16,530 bytes, and five more.](../screenshots/sizes-chart-en.png)
 
 ## The problem: a long session cuts the end off a skill
 
 When Claude Code loads a skill, the text stays in the conversation for the rest of the session. When the session gets long, Claude Code compacts it. After a compaction it attaches each loaded skill again, but only the first 5,000 tokens of each, and at most 25,000 tokens in total ([Claude Code skills docs](https://code.claude.com/docs/en/skills)).
 
-Six of my skills were longer than that. The largest, `mobile-rn-screen`, was 23,448 bytes. In a long session, its last steps could drop out while the agent was still using it. The last steps are often the ones that check the work.
+My three largest skills were longer than that. The largest, `mobile-rn-screen`, was 23,448 bytes, about 5,900 tokens at roughly four bytes per token. In a long session, its last steps could drop out while the agent was still using it. Three more sat just over 18,000 bytes, the safety line I now use. The last steps are often the ones that check the work.
 
 The workflow skills made it worse. A workflow runs other skills in order, and it told the agent to load each one. `workflow-gtm` chains 13 skills, an estimated 28,000 tokens if all of them load. That is more than the whole 25,000-token budget.
 
@@ -26,7 +26,7 @@ I counted before I cut anything. Over the 159 skills I wrote myself:
 ## What I changed
 
 1. **Each skill names its neighbors once.** The description names the important ones. One `Neighbors:` line lists any others by name. The 136 tables are gone.
-2. **Every `SKILL.md` is under 18,000 bytes.** That is about 4,500 tokens, inside the 5,000 that survive a compaction. Four skills moved detail into `references/` files, which the agent reads only when it needs them.
+2. **Every `SKILL.md` is under 18,000 bytes.** That is about 4,500 tokens, inside the 5,000 that survive a compaction with room to spare. Four skills moved detail into `references/` files, which the agent reads only when it needs them.
 3. **Workflows load one playbook per phase.** Each phase ends with a one-line result. If a compaction hides the plan, the agent loads the workflow again and resumes at the first open phase.
 4. **Plain list labels.** `- **Label** — text` became `- Label: text` in 2,306 lines.
 5. **The coding rules agree.** Act on the repo's existing pattern. Say the assumption in one line. Ask only when a wrong guess is costly: a public API, the data model, money, auth, or deleting things.
@@ -43,14 +43,14 @@ It was not. Most of those sections hold a real rule, such as how to rank a secur
 
 I also did not use Claude Code's `context: fork`, which runs a skill in a separate agent. It works only in Claude Code, and the pack installs into four tools. It would also cut a skill off from the work in front of it, such as the current diff or the open browser.
 
-## Did the shorter skills get worse?
+## Do the shorter skills still do the job?
 
 Shorter is only good if the agent still does the job. So I wrote three task evals. Each sends a real request twice, once with the pack and once without it, and a judge model votes three times on each reply.
 
 ![Real output: the debugging case fails without the pack and passes with it. The other two pass both ways.](../screenshots/capture-evals.gif)
 
 - **The debugging case** was a crash right after signup. Without the pack, the judge failed the diagnosis three times out of three. With it, the reply found the cause, a profile row that nothing creates, and fixed it at the source.
-- **The auth audit and the "just add caching" case** passed both ways. That is the point of these two: they show the cuts did not remove behavior.
+- **The auth audit and the "just add caching" case** passed both ways. They show that 2.9.0 handles these requests. They do not prove that the cuts removed nothing, because this run compared 2.9.0 against no pack, not against 2.8.1.
 
 That is one run of three cases, so it is a smoke test, not a benchmark. It cost $0.77.
 

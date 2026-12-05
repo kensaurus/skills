@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 582" width="1200" height="582" role="img" aria-label="圧縮で末尾が切れていた6つのスキルが、すべて収まるサイズに SKILL.md のサイズ(バイト)、2.8.1 → 2.9.0。Claude Code は文脈を圧縮したあと、 読み込んだスキルごとに先頭の5,000トークン(約18,000バイト)だけを残します。 mobile-rn-screen: 23,448 to 16,530. enhance-web-web3d: 21,868 to 16,439. enhance-capacitor-ui: 21,395 to 16,380. audit-ux: 18,720 to 16,226. mobile-emulator-test: 18,059 to 17,673. housekeep-dead-code: 18,029 to 16,856. 線より右が、これまで圧縮で切れていたおおよその部分。その詳細は references/ に移しました。">
-<title>圧縮で末尾が切れていた6つのスキルが、すべて収まるサイズに</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 582" width="1200" height="582" role="img" aria-label="圧縮の安全ラインを超えていた6つのスキルが、すべて内側に SKILL.md のサイズ(バイト)、2.8.1 → 2.9.0。Claude Code は文脈を圧縮したあと、 読み込んだスキルごとに先頭の5,000トークンだけを残します。18,000バイトは約4,500トークン。 mobile-rn-screen: 23,448 to 16,530. enhance-web-web3d: 21,868 to 16,439. enhance-capacitor-ui: 21,395 to 16,380. audit-ux: 18,720 to 16,226. mobile-emulator-test: 18,059 to 17,673. housekeep-dead-code: 18,029 to 16,856. 線は5,000トークンの上限に余裕を残した位置です。超えた分の詳細は references/ に移しました。">
+<title>圧縮の安全ラインを超えていた6つのスキルが、すべて内側に</title>
 <style>text{font-family:"Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",system-ui,sans-serif}
 @keyframes s0{0%,18%{transform:scaleX(1.4185);fill:#f87171}52%,94%{transform:scaleX(1);fill:#a3e635}100%{transform:scaleX(1.4185);fill:#f87171}}
 .s0{transform-box:fill-box;transform-origin:left center;animation:s0 7s ease-in-out infinite}
@@ -15,9 +15,9 @@
 .s5{transform-box:fill-box;transform-origin:left center;animation:s5 7s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){rect{animation:none!important;transform:none!important}}</style>
 <rect width="1200" height="582" rx="18" fill="#fafaf9"/>
-<text x="40" y="58" font-size="26" font-weight="700" fill="#18181b">圧縮で末尾が切れていた6つのスキルが、すべて収まるサイズに</text>
+<text x="40" y="58" font-size="26" font-weight="700" fill="#18181b">圧縮の安全ラインを超えていた6つのスキルが、すべて内側に</text>
 <text x="40" y="90" font-size="16" fill="#52525b">SKILL.md のサイズ(バイト)、2.8.1 → 2.9.0。Claude Code は文脈を圧縮したあと、</text>
-<text x="40" y="112" font-size="16" fill="#52525b">読み込んだスキルごとに先頭の5,000トークン(約18,000バイト)だけを残します。</text>
+<text x="40" y="112" font-size="16" fill="#52525b">読み込んだスキルごとに先頭の5,000トークンだけを残します。18,000バイトは約4,500トークン。</text>
 <line x1="795" y1="128" x2="795" y2="474" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 6"/>
 <text x="803" y="132" font-size="14" font-weight="600" fill="#92400e">18,000 バイト</text>
 <text x="40" y="171" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#18181b">mobile-rn-screen</text>
@@ -48,5 +48,5 @@
 <text x="64" y="514" font-size="15" fill="#3f3f46">2.8.1</text>
 <rect x="130" y="501" width="16" height="16" rx="3" fill="#a3e635" stroke="#18181b" stroke-width="1.5"/>
 <text x="154" y="514" font-size="15" fill="#3f3f46">2.9.0</text>
-<text x="230" y="514" font-size="15" fill="#3f3f46">線より右が、これまで圧縮で切れていたおおよその部分。その詳細は references/ に移しました。</text>
+<text x="230" y="514" font-size="15" fill="#3f3f46">線は5,000トークンの上限に余裕を残した位置です。超えた分の詳細は references/ に移しました。</text>
 </svg>

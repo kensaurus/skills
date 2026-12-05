@@ -111,7 +111,7 @@ const SCENES = {
   // case runs once with the pack and once without it. The progress lines of
   // the two other cases are left out; the table and totals are as printed.
   evals: {
-    title: "The same request, with the pack and without it",
+    title: "The same request, with the pack and without it (one run)",
     lines: [
       ["cmd", 'claude plugin eval . --case "task-*" --runs 1 -j 3 --trust-plugin', 1.2],
       ["out", "Ablation: 2 arms × 3 cases (6 runs)", 0.9],
@@ -320,25 +320,25 @@ const SIZES = [
 const SIZE_CAP = 18000;
 const SIZE_TEXT = {
   en: {
-    title: "Six skills were too long to survive compaction whole. Now none are.",
+    title: "Six skills were over the compaction safety line. Now none are.",
     sub: [
       "SKILL.md size in bytes, 2.8.1 → 2.9.0. After it compacts the context, Claude Code",
-      "keeps only the first 5,000 tokens of each loaded skill (about 18,000 bytes).",
+      "keeps only the first 5,000 tokens of each loaded skill. 18,000 bytes is about 4,500 tokens.",
     ],
     cap: "18,000 bytes",
     legend: ["2.8.1", "2.9.0"],
-    foot: "Right of the line is roughly what a compaction used to cut off. That detail moved to references/.",
+    foot: "The line leaves room below the 5,000-token cutoff. Detail past it moved to references/.",
     font: 'system-ui,-apple-system,"Segoe UI",sans-serif',
   },
   ja: {
-    title: "圧縮で末尾が切れていた6つのスキルが、すべて収まるサイズに",
+    title: "圧縮の安全ラインを超えていた6つのスキルが、すべて内側に",
     sub: [
       "SKILL.md のサイズ(バイト)、2.8.1 → 2.9.0。Claude Code は文脈を圧縮したあと、",
-      "読み込んだスキルごとに先頭の5,000トークン(約18,000バイト)だけを残します。",
+      "読み込んだスキルごとに先頭の5,000トークンだけを残します。18,000バイトは約4,500トークン。",
     ],
     cap: "18,000 バイト",
     legend: ["2.8.1", "2.9.0"],
-    foot: "線より右が、これまで圧縮で切れていたおおよその部分。その詳細は references/ に移しました。",
+    foot: "線は5,000トークンの上限に余裕を残した位置です。超えた分の詳細は references/ に移しました。",
     font: '"Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",system-ui,sans-serif',
   },
 };

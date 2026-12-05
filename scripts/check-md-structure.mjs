@@ -131,6 +131,7 @@ function selfTest() {
   if (checkReadmeAnchors("README.md", "[t](#-tour) [i](#whats-inside)", slugs).length) fail.push("flagged a correct README link");
   if (!checkReadmeAnchors("docs/A.md", "[r](../README.md#tour)", slugs).length) fail.push("missed a broken link from docs/");
   if (checkReadmeAnchors("docs/A.md", "[r](../README.md#-tour) [o](../skills/x/README.md#tour)", slugs).length) fail.push("flagged a correct link or another README");
+  if (checkReadmeAnchors("docs/A.md", "[s](README.md#tour)", slugs).length) fail.push("flagged a link to a sibling README in docs/");
   const nested = checkFences("t.md", "```markdown\n# T\n```json\n{}\n```\nafter\n```\n");
   if (!nested.some((e) => e.includes("lengthen the outer fence"))) fail.push("missed a nested fence");
   const longer = checkFences("t.md", "````markdown\n```json\n{}\n```\n````\n");

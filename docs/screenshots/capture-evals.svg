@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-label="The same request, with the pack and without it. Command: claude plugin eval . --case &quot;task-*&quot; --runs 1 -j 3 --trust-plugin. Ablation: 2 arms × 3 cases (6 runs) task-debug-root-cause run 1/1 [without]: score 0.00  $0.07 ✗ root-cause (weight 1): judge votes: FAIL FAIL FAIL task-debug-root-cause run 1/1 [with]: score 1.00  $0.16 ✓ root-cause (weight 1): judge votes: PASS PASS PASS CASE                   WITH  W/OUT Δ      RUNS COST task-auth-audit        1.00  1.00  0.00   2    $0.33 task-coding-direct     1.00  1.00  0.00   2    $0.21 task-debug-root-cause  1.00  0.00  +1.00  2    $0.23 3 case(s) · mean Δ +0.33 · 49s · $0.77">
-<title>The same request, with the pack and without it</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-label="The same request, with the pack and without it (one run). Command: claude plugin eval . --case &quot;task-*&quot; --runs 1 -j 3 --trust-plugin. Ablation: 2 arms × 3 cases (6 runs) task-debug-root-cause run 1/1 [without]: score 0.00  $0.07 ✗ root-cause (weight 1): judge votes: FAIL FAIL FAIL task-debug-root-cause run 1/1 [with]: score 1.00  $0.16 ✓ root-cause (weight 1): judge votes: PASS PASS PASS CASE                   WITH  W/OUT Δ      RUNS COST task-auth-audit        1.00  1.00  0.00   2    $0.33 task-coding-direct     1.00  1.00  0.00   2    $0.21 task-debug-root-cause  1.00  0.00  +1.00  2    $0.23 3 case(s) · mean Δ +0.33 · 49s · $0.77">
+<title>The same request, with the pack and without it (one run)</title>
 <style>
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:16px;white-space:pre}
 .t{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;font-weight:600;fill:#a1a1aa}
@@ -37,7 +37,7 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
 <rect width="920" height="44" rx="14" fill="#27272a"/>
 <rect y="30" width="920" height="14" fill="#27272a"/>
 <circle cx="24" cy="22" r="6" fill="#52525b"/><circle cx="44" cy="22" r="6" fill="#52525b"/><circle cx="64" cy="22" r="6" fill="#52525b"/>
-<text class="t" x="460" y="27" text-anchor="middle">The same request, with the pack and without it</text>
+<text class="t" x="460" y="27" text-anchor="middle">The same request, with the pack and without it (one run)</text>
 <text class="l0" x="28" y="76" font-weight="600"><tspan fill="#a3e635">$ </tspan><tspan fill="#f4f4f5">claude plugin eval . --case "task-*" --runs 1 -j 3 --trust-plugin</tspan></text>
 <text class="l1" x="28" y="103" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">Ablation: 2 arms × 3 cases (6 runs)</tspan></text>
 

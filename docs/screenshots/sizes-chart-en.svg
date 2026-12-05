@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 582" width="1200" height="582" role="img" aria-label="Six skills were too long to survive compaction whole. Now none are. SKILL.md size in bytes, 2.8.1 → 2.9.0. After it compacts the context, Claude Code keeps only the first 5,000 tokens of each loaded skill (about 18,000 bytes). mobile-rn-screen: 23,448 to 16,530. enhance-web-web3d: 21,868 to 16,439. enhance-capacitor-ui: 21,395 to 16,380. audit-ux: 18,720 to 16,226. mobile-emulator-test: 18,059 to 17,673. housekeep-dead-code: 18,029 to 16,856. Right of the line is roughly what a compaction used to cut off. That detail moved to references/.">
-<title>Six skills were too long to survive compaction whole. Now none are.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 582" width="1200" height="582" role="img" aria-label="Six skills were over the compaction safety line. Now none are. SKILL.md size in bytes, 2.8.1 → 2.9.0. After it compacts the context, Claude Code keeps only the first 5,000 tokens of each loaded skill. 18,000 bytes is about 4,500 tokens. mobile-rn-screen: 23,448 to 16,530. enhance-web-web3d: 21,868 to 16,439. enhance-capacitor-ui: 21,395 to 16,380. audit-ux: 18,720 to 16,226. mobile-emulator-test: 18,059 to 17,673. housekeep-dead-code: 18,029 to 16,856. The line leaves room below the 5,000-token cutoff. Detail past it moved to references/.">
+<title>Six skills were over the compaction safety line. Now none are.</title>
 <style>text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 @keyframes s0{0%,18%{transform:scaleX(1.4185);fill:#f87171}52%,94%{transform:scaleX(1);fill:#a3e635}100%{transform:scaleX(1.4185);fill:#f87171}}
 .s0{transform-box:fill-box;transform-origin:left center;animation:s0 7s ease-in-out infinite}
@@ -15,9 +15,9 @@
 .s5{transform-box:fill-box;transform-origin:left center;animation:s5 7s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){rect{animation:none!important;transform:none!important}}</style>
 <rect width="1200" height="582" rx="18" fill="#fafaf9"/>
-<text x="40" y="58" font-size="26" font-weight="700" fill="#18181b">Six skills were too long to survive compaction whole. Now none are.</text>
+<text x="40" y="58" font-size="26" font-weight="700" fill="#18181b">Six skills were over the compaction safety line. Now none are.</text>
 <text x="40" y="90" font-size="16" fill="#52525b">SKILL.md size in bytes, 2.8.1 → 2.9.0. After it compacts the context, Claude Code</text>
-<text x="40" y="112" font-size="16" fill="#52525b">keeps only the first 5,000 tokens of each loaded skill (about 18,000 bytes).</text>
+<text x="40" y="112" font-size="16" fill="#52525b">keeps only the first 5,000 tokens of each loaded skill. 18,000 bytes is about 4,500 tokens.</text>
 <line x1="795" y1="128" x2="795" y2="474" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 6"/>
 <text x="803" y="132" font-size="14" font-weight="600" fill="#92400e">18,000 bytes</text>
 <text x="40" y="171" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#18181b">mobile-rn-screen</text>
@@ -48,5 +48,5 @@
 <text x="64" y="514" font-size="15" fill="#3f3f46">2.8.1</text>
 <rect x="130" y="501" width="16" height="16" rx="3" fill="#a3e635" stroke="#18181b" stroke-width="1.5"/>
 <text x="154" y="514" font-size="15" fill="#3f3f46">2.9.0</text>
-<text x="230" y="514" font-size="15" fill="#3f3f46">Right of the line is roughly what a compaction used to cut off. That detail moved to references/.</text>
+<text x="230" y="514" font-size="15" fill="#3f3f46">The line leaves room below the 5,000-token cutoff. Detail past it moved to references/.</text>
 </svg>
