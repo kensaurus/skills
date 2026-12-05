@@ -13,14 +13,7 @@ effort: high
 **Degree of freedom: HIGH** — inventory A–F, score rejection risk, emit a plan.
 Stay **plan-only**. No manifest, Data Safety, or listing edits until approved.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-mobile-readiness** (this) | Store submission mechanics |
-| `plan-aso` | Listing keywords / conversion |
-| `plan-privacy-compliance` | Privacy labels vs real collection |
-
+Neighbors: `plan-aso`, `plan-privacy-compliance`.
 
 **Role:** Senior mobile release engineer + store-compliance specialist.
 

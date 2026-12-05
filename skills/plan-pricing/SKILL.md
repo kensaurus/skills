@@ -22,16 +22,7 @@ and gated today; the founder owns the number.
 tiers, propose a price corridor with the research that would confirm it, emit
 `plan-pricing.md`. **Change nothing until approved.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-pricing** (this) | Value metric, packaging, price points, research plan |
-| `plan-gtm` | Chose freemium / trial / open-core; hands the model here |
-| `enhance-web-conversion` | The pricing *page* — copy, anchor, toggle, prompts |
-| `audit-payment-system` | Whether checkout, webhooks, proration actually work |
-| `audit-monetization-iap` | Mobile store prices and entitlements |
-| `plan-llm-cost-guardrails` | Caps and breakers when the metric is tokens |
+Neighbors: `plan-gtm`, `enhance-web-conversion`, `audit-payment-system`, `audit-monetization-iap`, `plan-llm-cost-guardrails`.
 
 Do **not** fire for "fix the pricing page" → `enhance-web-conversion`.
 

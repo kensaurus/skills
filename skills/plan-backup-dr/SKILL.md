@@ -21,15 +21,7 @@ to prod until approved.**
 
 **Backup existence is not recovery capability.** An untested backup is a hope.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-backup-dr** (this) | Can you restore? RPO/RTO, drill evidence, SPOF |
-| `plan-data-integrity` | Stop destructive ops *going forward* (unguarded DELETE/DROP) |
-| `audit-env-parity` | Staging pointing at prod data (blast-radius setup) |
-| `audit-infra-cost` | Backup retention that silently explodes the bill |
-| `plan-secrets-audit` | Credential exposure — not "can I reconstruct secrets after loss" |
+Neighbors: `plan-data-integrity`, `audit-env-parity`, `audit-infra-cost`, `plan-secrets-audit`.
 
 Do **not** fire for "is this migration safe / agent might delete prod" →
 `plan-data-integrity`. That skill *prevents* wipe; this one *recovers* after one.

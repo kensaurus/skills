@@ -26,21 +26,7 @@ explicit — running `--fix` "before your configuration is fully settled is
 dangerous", and `ignore` patterns are "a last resort" because "hiding a
 result is not the same as resolving it."
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-dead-code** (this) | *Nothing reaches this* — unreachable files/exports/deps/assets/schema (plan only) |
-| `housekeep-dead-code` | Execute this plan — delete by category, install the ratchet |
-| `plan-stub-checker` | *This reaches nothing* — dead buttons, unwired handlers |
-| `plan-antislop` | *Looks machine-authored* — a taste judgment, not reachability |
-| `plan-dependency-provenance` | Package **existence**, integrity, licensing, slopsquatting |
-| `audit-code-quality` | Repo-wide smells and consistency drift |
-| `workflow-refactor` | Restructuring live code that stays |
-| `enhance-arch-boundaries` | Circular deps and layer direction (dependency-cruiser) |
-| `audit-db-schema` | Schema design, constraints, naming |
-| `housekeep-backlog` | The TODO/skipped-test register |
-| `workflow-housekeep` | README, build artifacts, dependency bumps |
+Neighbors: `housekeep-dead-code`, `plan-stub-checker`, `plan-antislop`, `plan-dependency-provenance`, `audit-code-quality`, `workflow-refactor`, `enhance-arch-boundaries`, `audit-db-schema`, `housekeep-backlog`, `workflow-housekeep`.
 
 Boundary with `plan-dependency-provenance`: it owns *manifest facts* (does
 this package exist, is it licensed). This owns the *graph fact* (nothing

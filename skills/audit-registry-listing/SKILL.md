@@ -20,17 +20,7 @@ registry and the README's first ten lines are the hero. This skill checks
 every surface a stranger sees before the repo, reports gaps with evidence,
 and hands fixes to the owning skills.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-registry-listing** (this) | Findings on README hero, registry metadata, GitHub surface, manifests, install path |
-| `enhance-readme` | Hero image, tour grid, screenshots — the fix |
-| `docs-writer` | README prose, quickstart wording |
-| `deploy-npm` | The publish itself; `files`/`publishConfig` changes ship through it |
-| `plan-aso` | App Store / Play listings |
-| `enhance-web-seo` | The website, not the registry |
-| `plan-dependency-provenance` | Whether *dependencies* are real — not this package's listing |
+Neighbors: `docs-writer`, `deploy-npm`, `plan-aso`, `enhance-web-seo`, `plan-dependency-provenance`.
 
 Do **not** fire for "make the README prettier" → `enhance-readme`.
 

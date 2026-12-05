@@ -13,14 +13,7 @@ effort: high
 **Degree of freedom: MIXED** — prefix scan is exact; rotate-vs-relocate
 is judgment. Stay **plan-only**. Never print secret values.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-secrets-audit** (this) | Rotate vs relocate leaked keys |
-| `plan-security-audit` | OWASP umbrella (not the first secrets match) |
-| `plan-rls-audit` | Table access control |
-| `audit-env-parity` | Env/config drift |
+Neighbors: `plan-security-audit`, `plan-rls-audit`, `audit-env-parity`.
 
 ## How to reason (every plan item)
 

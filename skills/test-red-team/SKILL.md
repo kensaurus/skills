@@ -28,17 +28,7 @@ Read `protocol-browser-anti-stall` before any browser action (Rule 0: manual
 > request, emulate) or **inspect** — never perform the click/type/submit
 > under test. The defect must be reachable the way a real attacker reaches it.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|:------|:-----|
-| **test-red-team** (this) | Adversarial feature×dimension matrix; report first |
-| `test-exploratory` | Naive **guest vs authed** wander (do not reclaim) |
-| `test-qa` | Story/CRUD smoke — not a hostile matrix |
-| `test-playwright` | This-diff PDCA + **fixes** |
-| `audit-llm-security` | Product LLM / prompt-injection depth |
-| `test-load` | Concurrency breaking point (not headed UI) |
-| `audit-security` | Static OWASP checklist |
+Neighbors: `test-qa`, `test-playwright`, `audit-llm-security`, `test-load`, `audit-security`.
 
 ## How to reason (every cell / finding)
 

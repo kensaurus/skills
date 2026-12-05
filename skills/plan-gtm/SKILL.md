@@ -24,24 +24,7 @@ this quarter. Neither alone is a strategy.
 how the product is marketed and how it should be, emit `plan-gtm.md` with a
 phased burndown mapped to execution skills. **Change nothing until approved.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-gtm** (this) | Strategy: who, why-us, how-paid, which channels, what to measure |
-| `workflow-gtm` | Executes the approved phases in order |
-| `plan-pricing` | Value metric, tiers, price points — after this skill picks the model |
-| `enhance-web-conversion` | Hero, pricing page, upgrade prompts (apply) |
-| `enhance-onboarding` | First-session activation (apply) |
-| `enhance-lifecycle-email` / `enhance-growth-loops` | Nudges and loops (apply) |
-| `docs-launch-kit` / `docs-comparison-pages` | Launch posts; "X vs Y" pages (apply) |
-| `audit-registry-listing` | README / npm / GitHub surface for repo-as-product |
-| `iterate-gtm-weekly` | The weekly loop after Phase 4 |
-| `enhance-web-seo` / `plan-aeo-readiness` | Classic search / AI-engine citation |
-| `audit-analytics` | Whether the funnel is instrumented at all |
-| `plan-aso` | App Store / Play listing (mobile) |
-| `design-prd` | What to build next — not how to sell what exists |
-| `workflow-grilling` | Generic interview; this skill uses its rules on GTM questions |
+Neighbors: `plan-pricing`, `enhance-web-conversion`, `enhance-onboarding`, `enhance-lifecycle-email`, `enhance-growth-loops`, `docs-launch-kit`, `docs-comparison-pages`, `audit-registry-listing`, `iterate-gtm-weekly`, `enhance-web-seo`, `plan-aeo-readiness`, `audit-analytics`, `plan-aso`, `design-prd`, `workflow-grilling`.
 
 Do **not** fire for "write the landing page" (→ `enhance-web-landing`) or
 "why is my SEO bad" alone (→ `enhance-web-seo`).

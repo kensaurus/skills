@@ -20,16 +20,7 @@ event, exits the moment the user does the thing, and reports its own
 open/click/conversion. Templates come from `design-email`; inbox placement
 from `enhance-email-deliverability`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-lifecycle-email** (this) | Which email fires on which event, exits, cadence, measurement |
-| `design-email` | Template design and copy craft for each message |
-| `enhance-email-deliverability` | SPF/DKIM/DMARC, bounces, list hygiene |
-| `enhance-onboarding` | The in-app path the emails point back to |
-| `data-pipeline` | Idempotent scheduling / cron correctness for sends |
-| `plan-privacy-compliance` | Consent basis and retention for marketing mail |
+Neighbors: `enhance-email-deliverability`, `enhance-onboarding`, `data-pipeline`, `plan-privacy-compliance`.
 
 Do **not** fire for "design the welcome email" alone → `design-email`.
 
@@ -56,7 +47,6 @@ Do **not** fire for "design the welcome email" alone → `design-email`.
 - **Two tracks at expiry** — activated and stalled users receive different messages
 - **Consent and unsubscribe** — transactional vs marketing classification stated; one-click unsubscribe on marketing; suppression list respected
 - **Idempotent** — a retried job cannot send twice (`data-pipeline` pattern)
-- **Right owner** — template craft → `design-email`; deliverability → `enhance-email-deliverability`
 
 ---
 

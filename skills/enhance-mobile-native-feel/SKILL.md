@@ -22,19 +22,7 @@ This skill runs **one coherent pass** over the whole app so it reads as native o
 The failure mode this prevents: fixing one screen's padding while the navigation
 model, list rendering, and feedback language stay web-shaped.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-mobile-native-feel** (this) | App-wide pass on an existing mobile app: chrome, IA, lists, motion, haptics, type/icon/color |
-| `workflow-mobile-native-uiux` | This pass plus accessibility, layout, device QA, and a PR, in order |
-| `mobile-capacitor-platform` | Capacitor shell plumbing this pass relies on: SystemBars, keyboard, splash, back |
-| `mobile-rn-screen` | One React Native screen, pixel-level polish after this pass |
-| `enhance-capacitor-ui` | Hybrid apps where the same code also ships a desktop web surface |
-| `design-mobile-first` | A new touch-first UI from scratch |
-| `mobile-rn-performance` | Jank, startup, bundle, memory when the UI is already native-shaped |
-| `enhance-motion` | Web motion pass (Framer/Motion, CSS, GSAP) |
-| `plan-mobile-readiness` | Store submission audit, plan-only |
+Neighbors: `workflow-mobile-native-uiux`, `mobile-capacitor-platform`, `mobile-rn-screen`, `enhance-capacitor-ui`, `design-mobile-first`, `mobile-rn-performance`, `enhance-motion`, `plan-mobile-readiness`.
 
 ## How to reason
 
@@ -64,7 +52,6 @@ model, list rendering, and feedback language stay web-shaped.
 - **Lists virtualize** — nothing over ~300 rows is a `ScrollView` or `FlatList` with blank cells on fling
 - **Feedback is consistent** — each haptic keeps its documented meaning; none on routine taps
 - **Reduced motion honored** — spatial motion drops, opacity feedback stays
-- **Right owner** — one screen's pixel polish → `mobile-rn-screen`; desktop surface regressions → `enhance-capacitor-ui`
 
 ---
 

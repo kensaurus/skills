@@ -17,13 +17,7 @@ trace-both-sides probes `[LOW freedom — run exactly]`.
 Systematic approach to debugging frontend-backend integration issues by analyzing backend
 logs, production errors, and source code to identify root causes and fix both sides.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **debug-fe-be-integration** (this) | Live FE and BE contract failures, traced on both sides |
-| `debug-error` | One bug in one layer, hypotheses and runtime evidence first |
-| `audit-fe-api` | Contract-alignment audit of frontend API calls against backend implementation |
+Neighbors: `audit-fe-api`.
 
 ## How to reason
 
@@ -44,7 +38,6 @@ logs, production errors, and source code to identify root causes and fix both si
 - **Both sides read** — FE call and BE schema/logs, not one side guessed
 - **Contract named** — status + payload field, not "they disagree"
 - **Fix matches class** — 404 is not patched as a Zod default
-- **Right owner** — single-layer crash → `debug-error`; proactive contract audit → `audit-fe-api`
 
 ---
 

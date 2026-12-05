@@ -29,15 +29,7 @@ greedy description that fires constantly and burns context.
 > first: description rewrites (routing) — they change which skill fires
 > without changing any skill's behavior.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-skill-conflicts** (this) | Cross-skill contradictions, routing, dangling refs, bloat |
-| `meta-skill-creator` | How to *write* a SKILL.md |
-| `validate:skills` (script) | Per-file spec lint — not semantic coherence |
-| `enhance-agent-guardrails` | Guardrails in an *app* repo, not this pack |
-| `plan-docs-sync` | Docs vs code drift — not skill vs skill |
+Neighbors: `enhance-agent-guardrails`, `plan-docs-sync`.
 
 Do **not** fire for "create a skill" → `meta-skill-creator`.
 Do **not** fire for "audit my app's UI" → `audit-ux` / `audit-responsive` /

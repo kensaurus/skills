@@ -23,16 +23,7 @@ Use **playwright-cli** (`npx --yes @playwright/cli@latest`) and the project's
 Playwright test runner — never Playwright MCP. Read
 `protocol-browser-anti-stall` before any headed session.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **test-visual-regression** (this) | Pixel baselines + CI diff artifacts |
-| `test-playwright` | Drive the app like a user; fix functional pain |
-| `audit-responsive` | Find linearized layout; this *locks* the fix |
-| `audit-ui-states` | Design empty/error states; this *locks* them |
-| `audit-uiux-design-system` | Token/component compliance (not screenshot CI) |
-| `test-qa` | Exploratory CRUD QA |
+Neighbors: `audit-responsive`, `audit-ui-states`, `audit-uiux-design-system`, `test-qa`.
 
 ## How to reason
 

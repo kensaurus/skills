@@ -22,18 +22,7 @@ Consolidation of the archaeology map → `housekeep-gates`. Rule-to-mechanical
 gaps → `enhance-agent-guardrails`. Whether the *rule content* is right
 (remedy, named token, Tier-D practice) → `audit-doctrine`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-gate-logic** (this) | Bypass, ratchet integrity, conflicts, required-vs-actual, archaeology map |
-| `housekeep-gates` | *Executes* the map — aggregator, delete losers, prove |
-| `audit-cicd` | Pipeline cost, speed, storage, runner safety |
-| `workflow-quality-gate` | *Runs* the pre-release sweep — does not audit its soundness |
-| `enhance-agent-guardrails` | *Installs* new gates; does not audit existing gate logic |
-| `burndown-full` / `workflow-green-repo` | Execute MATCH/DONE or green the repo — ratchet holes stay here |
-| `audit-codemod-safety` | Bulk-transform behavior; if CI waved a semantic bug through, that is also a finding here |
-| `test-mutation` | Assertion-strength gate this map should name if coverage is the only test metric |
+Neighbors: `housekeep-gates`, `workflow-quality-gate`, `enhance-agent-guardrails`, `burndown-full`, `workflow-green-repo`, `audit-codemod-safety`, `test-mutation`.
 
 **Degrade honestly.** Highest-value "is it actually required" checks need
 branch-protection / rulesets via the repo settings API (`gh api`), not just

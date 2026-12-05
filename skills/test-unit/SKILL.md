@@ -17,15 +17,7 @@ detect-then-match existing harness `[LOW freedom — run exactly]`. This skill
 Write effective, maintainable unit tests from the project's actual
 framework, production error data, and current best practices.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|:------|:-----|
-| **test-unit** (this) | **Write** the tests |
-| `test-mutation` | Survivors / assertion theater — hand off the score |
-| `plan-test-coverage` | What *should* be tested — plan only, no harness |
-| `test-playwright` | Live this-diff PDCA, not unit files |
-| `test-qa` | Story/CRUD QA in a headed browser |
+Neighbors: `test-qa`.
 
 ## How to reason (each test you add)
 

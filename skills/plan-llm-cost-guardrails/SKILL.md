@@ -14,14 +14,7 @@ effort: high
 **Degree of freedom: HIGH** — inventory call sites, score unbounded
 paths, plan. Stay **plan-only**. No limits or routing changes until approved.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-llm-cost-guardrails** (this) | Token / quota / runaway-loop plan |
-| `audit-langfuse-llm` | Quality and cost traces |
-| `audit-infra-cost` | Hosting / egress bill |
-| `audit-llm-security` | Unbounded consumption as an attack |
+Neighbors: `audit-langfuse-llm`, `audit-infra-cost`, `audit-llm-security`.
 
 ## How to reason (every plan item)
 

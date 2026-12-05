@@ -19,18 +19,7 @@ makes it **say the right thing to the right person and ask once**. It touches
 hero copy, CTA, pricing packaging, social proof, trust signals, and in-app
 upgrade moments — and measures each with an event.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-web-conversion** (this) | What the page claims, offers, proves, and asks |
-| `enhance-web-landing` | Layout, type, motion, visual system of the page |
-| `enhance-onboarding` | Getting the free user to first value (before any ask) |
-| `audit-payment-system` | Whether checkout, webhooks, and refunds actually work |
-| `audit-monetization-iap` | Mobile store purchases |
-| `plan-gtm` | Chose the model and the ICP this skill writes for |
-| `plan-antislop` | Voice audit when the copy reads generated |
-| `enhance-web-seo` | Titles, meta, schema for the same pages |
+Neighbors: `enhance-onboarding`, `audit-payment-system`, `audit-monetization-iap`, `plan-gtm`, `plan-antislop`, `enhance-web-seo`.
 
 Do **not** fire for "make the pricing page prettier" alone → `enhance-web-landing`.
 
@@ -62,7 +51,6 @@ Do **not** fire for "make the pricing page prettier" alone → `enhance-web-land
 - **Every proof is real** — names, logos, numbers, and quotes exist in the repo or were supplied
 - **No dark patterns** — cancel path visible; no fake timers, confirm-shaming, or pre-checked add-ons
 - **Events added** — pricing and upgrade events listed with where they fire
-- **Right owner** — visual system → `enhance-web-landing`; checkout bugs → `audit-payment-system`
 
 ---
 

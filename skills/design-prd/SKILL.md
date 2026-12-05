@@ -216,7 +216,6 @@ If similar functionality already exists, the PRD should extend it rather than du
 
 ### Example Format
 
-
 Numbered questions, lettered A–D options, closing with `Reply with selections (e.g., "1B, 2A, 3B")`: [references/research-and-questions.md](references/research-and-questions.md) §Clarifying questions.
 
 ---

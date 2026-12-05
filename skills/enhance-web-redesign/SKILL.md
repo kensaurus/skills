@@ -14,15 +14,6 @@ license: MIT
 
 **Degree of freedom: MIXED.** Taste and audit judgment `[HIGH freedom]`; keep-the-stack, no-break-functionality `[LOW freedom — run exactly]`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-web-redesign** (this) | Upgrade an existing site or app to premium quality |
-| `enhance-web-ui` | One-page polish: hierarchy, spacing, type, visual personality |
-| `design-frontend` | New production-grade UI from scratch, not a polish pass |
-| `plan-antislop` | Plan-only AI-slop audit across prose, UI, code, IA |
-
 ## How to reason
 
 1. **Scan** — framework, styling, current patterns
@@ -42,7 +33,6 @@ license: MIT
 - **Same stack** — no framework or styling-library migration
 - **Tells killed** — Phase 0 fingerprints actually gone, not restyled in place
 - **States exist** — hover/focus/loading/empty/error present
-- **Right owner** — one-page polish → `enhance-web-ui`; plan-only slop → `plan-antislop`; greenfield → `design-frontend`
 
 ## How This Works
 

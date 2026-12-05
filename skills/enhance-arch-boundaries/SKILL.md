@@ -21,15 +21,7 @@ reasonable, no single diff is wrong, and after forty sessions the
 layering is gone.** A rule in AGENTS.md is advisory. A dependency-cruiser
 rule in the aggregator gate is physics.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-arch-boundaries** (this) | Mechanical boundary rules + shrink-only baseline |
-| `audit-backend-architecture` | Advises which pattern to adopt — does not enforce |
-| `housekeep-gates` | Wires this check into the aggregator |
-| `docs-adr` | Records *why* the model was chosen |
-| `enhance-agent-guardrails` | Broader guard install; this owns the import graph |
+Neighbors: `housekeep-gates`, `docs-adr`, `enhance-agent-guardrails`.
 
 ## How to reason
 

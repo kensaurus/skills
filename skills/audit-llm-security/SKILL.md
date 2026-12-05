@@ -25,16 +25,7 @@ pasted instruction, dump the system prompt, or call a privileged tool.
 > **Present findings. Do not patch until the user approves.** Never paste secret
 > values, full system prompts, or live API keys into the report.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-llm-security** (this) | App-facing LLM attack surface (OWASP LLM Top 10) |
-| `audit-langfuse-llm` | Trace quality, evals, hallucination, cost observability |
-| `plan-llm-cost-guardrails` | Token budgets, circuit breakers, quota abuse |
-| `plan-input-validation` | Non-LLM trust boundaries (forms, XSS, webhooks) |
-| `enhance-agent-guardrails` | Repo guardrails for the *coding* agent, not the product LLM |
-| `test-red-team` | Full-app adversarial sweep; hand LLM-specific defects here |
+Neighbors: `audit-langfuse-llm`, `plan-llm-cost-guardrails`, `plan-input-validation`, `enhance-agent-guardrails`, `test-red-team`.
 
 Do **not** fire for "audit my prompts / Langfuse / AI quality" → `audit-langfuse-llm`.
 Do **not** fire for "cap my AI bill" → `plan-llm-cost-guardrails`.

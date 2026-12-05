@@ -19,16 +19,7 @@ coverage commands run exactly. Stay **plan-only**. No tests written in this pass
 Find untested, weakly tested, and fake-green tests. Build traceability matrix + burndown.
 **Audit & plan only — do not write tests in this pass.**
 
-## This skill vs neighbors
-
-| Skill | Does |
-|-------|------|
-| **plan-test-coverage** (this) | Story-driven coverage plan |
-| `test-unit` | Write unit/integration tests (execution) |
-| `test-qa` | Live QA crawl |
-| `test-playwright` | E2E verification after changes |
-| `workflow-spec-tdd` | Spec + TDD during feature build |
-| `plan-stub-checker` | Finds unwired UI — feed into critical-path tests here |
+Neighbors: `test-unit`, `test-qa`, `test-playwright`, `workflow-spec-tdd`, `plan-stub-checker`.
 
 **Loop position:** `plan-stub-checker` → wiring approval → **plan-test-coverage** → `plan-perf-audit` / `plan-security-audit` → `plan-docs-sync`
 

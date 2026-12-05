@@ -22,16 +22,7 @@ Your turn ends after Phase 5 with every discovered route crawled and every CRUD 
 Read `protocol-browser-anti-stall` before any browser step (Rule 0: manual &
 headed). Also `references/playwright-session-coordination.md` in that folder.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|:------|:-----|
-| **test-qa** (this) | Story-driven CRUD + smoke; persist after refresh (+ DB) |
-| `test-exploratory` | Unscripted wander + **guest vs authed diff** |
-| `test-playwright` | This-diff PDCA + fix-as-you-go |
-| `test-red-team` | Hostile feature×dimension matrix |
-| `test-visual-regression` | Pixel baselines |
-| `plan-stub-checker` | Dead buttons / fake components (plan) |
+Neighbors: `test-playwright`, `test-red-team`, `plan-stub-checker`.
 
 ## How to reason (every finding)
 

@@ -32,18 +32,6 @@ Copy this checklist and tick items as you go:
 - [ ] Step 7: Day-1 iteration loop scheduled; launch checklist with verdict
 ```
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-launch-ready** (this) | Pre-launch sweep: SEO, PWA, bundle, i18n, gate, deploy, day-1 loop |
-| `workflow-quality-gate` | Pre-release gate across red-team, security, bundle, performance, unit tests |
-| `workflow-release-prep` | Local working tree to a merge-ready PR against main; never merge |
-| `deploy-verify` | Post-deploy smoke test across browser, Sentry, Supabase, Langfuse, public web |
-| `iterate-post-launch` | Live app feedback loop: read signals, rank issues, fix, verify, repeat |
-| `enhance-web-seo` | Audit and fix SEO: meta tags, structured data, sitemap, canonicals |
-| `enhance-pwa` | Add or upgrade PWA features: manifest, service worker, offline, install prompt |
-
 ## How to reason
 
 1. **Scope** — new app / major release, not a dirty-tree PR

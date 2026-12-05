@@ -23,15 +23,7 @@ restore (refunds + 1-star reviews).**
 > **Present findings. Do not patch store/server code until approved.**
 > Never test against real billing.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-monetization-iap** (this) | App Store / Play IAP, restore, store notifications |
-| `audit-payment-system` | Web money-movement, Stripe, ledgers, PCI |
-| `plan-mobile-readiness` | Submission paperwork (IAP via official billing is a checkbox) |
-| `plan-aso` | Store listing conversion, not receipt validation |
-| `plan-privacy-compliance` | Purchase-data in privacy labels |
+Neighbors: `plan-mobile-readiness`, `plan-aso`, `plan-privacy-compliance`.
 
 Do **not** fire for "Stripe webhook / double charge on the website" →
 `audit-payment-system`.

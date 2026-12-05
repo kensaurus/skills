@@ -28,17 +28,7 @@ phone fails this skill.
 > Optional path scope: `$ARGUMENTS` or a path the user named
 > (e.g. `src/pages/dashboard`).
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-responsive** (this) | Layout reflow + page-level IA at 375 / 768 / 1440 |
-| `design-mobile-first` | Touch, safe areas, gestures — mobile-up, not "unstack desktop" |
-| `audit-ux-journeys` | Cross-page stories, nav findability |
-| `audit-ux` | Per-page heuristics and microcopy |
-| `audit-uiux-design-system` | Tokens, components, visual drift |
-| `plan-uiux-unification` | Full DS unification plan — no code |
-| `enhance-web-ui` / `enhance-web-ux` | Polish after the layout contract exists |
+Neighbors: `audit-ux-journeys`, `audit-ux`, `audit-uiux-design-system`, `plan-uiux-unification`, `enhance-web-ui`, `enhance-web-ux`.
 
 ## How to reason
 

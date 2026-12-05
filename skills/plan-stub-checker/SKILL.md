@@ -19,16 +19,7 @@ passes and MCP/live probes run exactly. Stay **plan-only**. No wiring until appr
 handler** across the repo. Trace whether each *should* connect to a real backend / data pipeline /
 Supabase / Sentry path. Produce a burndown + wiring plan. **Audit & plan only — do not implement.**
 
-## This skill vs neighbors
-
-| Skill | Does |
-|-------|------|
-| **plan-stub-checker** (this) | Plan only — inventory, burndown, wiring roadmap |
-| `debug-fe-be-integration` | Diagnose and fix FE-BE mismatches |
-| `audit-fe-api` | Audit API calls vs backend contracts |
-| `test-qa` | Live QA — may find dead buttons during crawl |
-| `debug-sentry-monitor` | Triage production Sentry errors |
-| `workflow-fix-and-ship` | Fix → verify → PR after you approve |
+Neighbors: `debug-fe-be-integration`, `audit-fe-api`, `test-qa`, `debug-sentry-monitor`, `workflow-fix-and-ship`.
 
 **Chain:** `plan-stub-checker` → approval → `plan-test-coverage` → … see `docs/PLAN-LOOPS.md`  
 **Execute:** `debug-fe-be-integration` / `workflow-fix-and-ship` → `test-playwright`

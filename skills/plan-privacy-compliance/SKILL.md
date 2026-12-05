@@ -27,16 +27,7 @@ Not legal advice. This operationalizes common GDPR and Japan APPI
 (個人情報保護法) requirements into engineering findings. Flag genuine ambiguity
 for a lawyer.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-privacy-compliance** (this) | Data inventory, consent timing, deletion/export, store labels |
-| `audit-analytics` | Event taxonomy + whether analytics *fires before consent* |
-| `plan-mobile-readiness` | Submission mechanics (demo account, 2.5.2) — not the data-flow diff |
-| `plan-rls-audit` | Who can *read* rows — not what you promised to collect |
-| `plan-error-handling` | PII in Sentry/logs |
-| `enhance-email-deliverability` | Lawful send / unsubscribe (consent to mail) |
+Neighbors: `audit-analytics`, `plan-mobile-readiness`, `plan-rls-audit`, `plan-error-handling`, `enhance-email-deliverability`.
 
 Do **not** fire for "privacy manifest / Data Safety form paperwork only" if the
 user is mid-store-submit → still run this for the *data-flow* half, then

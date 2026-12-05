@@ -12,14 +12,6 @@ license: MIT
 **Degree of freedom: MIXED.** Which query/index/N+1 to fix `[HIGH freedom]`;
 existing-index probes and EXPLAIN ANALYZE `[LOW freedom — run exactly]`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **backend-db-performance** (this) | Optimize slow queries, indexes, and N+1s |
-| `audit-db-schema` | Schema consistency, constraints, naming, indexes, and migrations review |
-| `plan-rls-audit` | Plan-only Supabase/Postgres RLS and access-control audit |
-
 ## How to reason
 
 1. **Observe** — EXPLAIN ANALYZE / `pg_stat_statements` / existing `pg_indexes`
@@ -39,7 +31,6 @@ existing-index probes and EXPLAIN ANALYZE `[LOW freedom — run exactly]`.
 - **Existing first** — listed `pg_indexes` / migrations before `CREATE INDEX`
 - **EXPLAIN** — the claimed winner has ANALYZE output, not intuition
 - **No duplicate index** — the proposed name was queried and absent
-- **Right owner** — schema consistency → `audit-db-schema`; RLS access → `plan-rls-audit`
 
 Systematic approach to identifying and fixing database performance issues.
 

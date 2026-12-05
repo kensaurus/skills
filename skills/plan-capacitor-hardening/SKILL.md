@@ -13,13 +13,7 @@ effort: high
 **Degree of freedom: HIGH** — native-layer inventory and plan. Stay
 **plan-only**. No config, manifest, or code edits until approved.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-capacitor-hardening** (this) | Native-layer / WebView security plan |
-| `plan-mobile-readiness` | Store submission mechanics |
-| `enhance-capacitor-ui` | Hybrid shell UI |
+Neighbors: `enhance-capacitor-ui`.
 
 ## How to reason (every plan item)
 

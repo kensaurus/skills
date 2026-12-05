@@ -19,15 +19,7 @@ effort: high
 **Task:** Profile the app, find performance issues across layers, plan fixes. **Measure, don't
 guess. Audit & plan only — do not optimize in this pass.**
 
-## This skill vs neighbors
-
-| Skill | Does |
-|-------|------|
-| **plan-perf-audit** (this) | Plan with measured baselines |
-| `audit-performance` | Audit + may optimize |
-| `audit-bundle-size` | JS bundle focus + reduction |
-| `backend-db-performance` | Query/index fixes (execution) |
-| `mobile-rn-performance` | RN perf fixes (execution) |
+Neighbors: `audit-bundle-size`, `backend-db-performance`, `mobile-rn-performance`.
 
 **Loop:** see `docs/PLAN-LOOPS.md` — after `plan-test-coverage`, parallel with `plan-security-audit`, before `plan-docs-sync`
 

@@ -23,14 +23,7 @@ one and placement collapses.
 **Audit first. Apply DNS/config on approval.** Template markup stays on
 `design-email`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-email-deliverability** (this) | SPF/DKIM/DMARC, bounces, complaints, unsubscribe headers |
-| `design-email` | Template markup, copy, React Email / MJML |
-| `plan-privacy-compliance` | Consent to collect; this owns consent *to send* |
-| `audit-analytics` | Whether open/click events fire (not inbox placement) |
+Neighbors: `plan-privacy-compliance`, `audit-analytics`.
 
 "Build a welcome email" alone → `design-email`; this skill owns inbox placement, not templates.
 

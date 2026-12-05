@@ -19,18 +19,7 @@ never see it work (median B2B activation 37%, Userpilot n=62). This skill
 shortens the path from landing to the first real outcome and proves it with
 events, not a tour.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-onboarding** (this) | Landing → signup → first value → habit, as one journey |
-| `enhance-web-ux` | Any single route's flows and density |
-| `audit-ui-states` | Empty / loading / error states audit (findings) |
-| `enhance-web-forms` | Form structure, validation, a11y |
-| `audit-analytics` | Whether events exist and fire after consent |
-| `enhance-web-conversion` | Pricing, upgrade prompts — after activation |
-| `design-email` | Day-1/3/7 re-engagement mail this skill may request |
-| `plan-gtm` | Decides *what* activation means for the business; this skill builds it |
+Neighbors: `enhance-web-ux`, `audit-ui-states`, `enhance-web-forms`, `audit-analytics`, `enhance-web-conversion`, `design-email`, `plan-gtm`.
 
 Do **not** fire for "add a product tour" as stated — tours are a last resort here.
 
@@ -60,7 +49,6 @@ Do **not** fire for "add a product tour" as stated — tours are a last resort h
 - **Steps counted** — before/after step counts are in the report from a real walkthrough
 - **Nothing removed** — every auth provider, setting, and route still exists; fields were deferred, not deleted
 - **Consent-gated** — no event fires before the consent state the app already uses
-- **Right owner** — pricing/upgrade → `enhance-web-conversion`; single-route polish → `enhance-web-ux`
 
 ---
 

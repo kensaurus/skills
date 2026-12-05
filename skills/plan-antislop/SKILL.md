@@ -14,14 +14,7 @@ effort: high
 **Degree of freedom: HIGH** — inventory tells, score, plan. Stay
 **plan-only**. No rewrites until each phase is approved.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-antislop** (this) | Authenticity / slop burndown (plan only) |
-| `enhance-web-ui` / `enhance-web-ux` | Apply polish after the plan |
-| `plan-uiux-unification` | Design-system + IA unification |
-| `plan-dead-code` | Provably unreachable code, deps, duplication |
+Neighbors: `plan-uiux-unification`, `plan-dead-code`.
 
 ## How to reason (every plan item)
 

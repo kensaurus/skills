@@ -55,18 +55,7 @@ item for Phase 5, not a conclusion.
 > excludes /api; handler has no `getUser()` check | probe P5-a confirmed
 > 200 while logged out.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-auth-flows** (this) | Session lifecycle, route×gate matrix, OAuth, provider traps |
-| `audit-security` | OWASP checklist (injection, headers, deps) — may fix inline |
-| `plan-security-audit` | Plan-only hardening burndown |
-| `plan-rls-audit` | Data-layer who-can-read-which-rows |
-| `plan-secrets-audit` | Where `service_role` / keys live |
-| `plan-privacy-compliance` | Consent / policy vs collection — not session gates |
-| `backend-patterns` | Building the middleware / guard fixes after this audit |
-| `test-exploratory` | Live guest vs logged-in probe (runtime complement to this static matrix) |
+Neighbors: `audit-security`, `plan-security-audit`, `plan-secrets-audit`, `plan-privacy-compliance`, `backend-patterns`, `test-exploratory`.
 
 ---
 

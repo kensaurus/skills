@@ -12,14 +12,6 @@ license: MIT
 **Degree of freedom: MIXED.** Which layer and message `[HIGH freedom]`;
 existing-type/boundary probes `[LOW freedom — run exactly]`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **backend-error-handling** (this) | Implement error boundaries, toasts, and one API error shape |
-| `plan-error-handling` | Plan-only audit of silent failures and observability gaps |
-| `debug-sentry-monitor` | Operate Sentry: triage and fix issues, cut noise, monitor after deploy |
-
 ## How to reason
 
 1. **Observe** — existing error types, boundaries, `ActionResult` / `ApiError`
@@ -39,7 +31,6 @@ existing-type/boundary probes `[LOW freedom — run exactly]`.
 - **Reuse shape** — searched `ActionResult` / `ApiError` / `error.tsx` before adding a type
 - **User-safe** — `INTERNAL_ERROR` is generic; PII is not in the client message
 - **Layered** — boundary + action result + toast, not toast-only
-- **Right owner** — plan-only observability audit → `plan-error-handling`; live Sentry triage → `debug-sentry-monitor`
 
 Layered error handling for full-stack apps: one action-result shape, boundaries, and toasts.
 

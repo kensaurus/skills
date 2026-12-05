@@ -31,17 +31,7 @@ Copy this checklist and tick items as you go:
 - [ ] Step 7: Verdict: any Critical is NO-GO; 2+ High unmitigated is not GO
 ```
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-quality-gate** (this) | One go/no-go verdict across red-team, security, bundle, performance, unit tests |
-| `workflow-launch-ready` | Launch-preparation sweep for a new app or major release |
-| `workflow-release-prep` | Local working tree to a merge-ready PR against main; never merge |
-| `audit-security` | Audit and fix app code against OWASP: injection, headers, dependencies |
-| `test-red-team` | Red-team a running web, React Native, or Capacitor app |
-| `audit-performance` | Audit and fix runtime performance: Core Web Vitals, load priority |
-| `audit-bundle-size` | Analyse and shrink a web app's JavaScript bundle |
+Neighbors: `workflow-launch-ready`.
 
 ## How to reason
 

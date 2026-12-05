@@ -20,16 +20,7 @@ runs the mobile skills in the order their outputs depend on each other: separate
 the surfaces, fix the shell plumbing, run the native-feel pass, then prove it
 with accessibility, layout, and device checks before one PR.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-mobile-native-uiux** (this) | The end-to-end run: every step below, one branch, one PR |
-| `enhance-mobile-native-feel` | The design pass alone (step 3), no verification sweep or PR |
-| `mobile-rn-screen` | One React Native screen |
-| `plan-mobile-readiness` | Store submission audit, plan-only; run it after this if a release is next |
-| `plan-capacitor-hardening` | Native-layer security, plan-only |
-| `design-mobile-first` | A new touch-first UI, not an existing app |
+Neighbors: `mobile-rn-screen`, `plan-mobile-readiness`, `plan-capacitor-hardening`, `design-mobile-first`.
 
 Copy this checklist and tick items as you go:
 
@@ -70,7 +61,6 @@ Copy this checklist and tick items as you go:
 - **Fixes scoped** — a11y fixes stayed on the screens this pass touched; the rest are listed
 - **Device evidence** — back, font scale, reduce motion, large screen each have a screenshot or output; iOS is `not run` when no Mac was available
 - **Store build flagged** — the PR says whether any change needs a native build
-- **Right owner** — store paperwork → `plan-mobile-readiness`; security → `plan-capacitor-hardening`
 
 ---
 

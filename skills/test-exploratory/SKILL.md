@@ -25,17 +25,7 @@ Your turn ends with the Phase 3 report after all three identities have run — n
 This is **not** `test-qa` (story/CRUD), **not** `test-red-team` (hostile
 matrix), **not** `test-playwright` (this-diff PDCA + fix-as-you-go).
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|:------|:-----|
-| **test-exploratory** (this) | Unscripted wander + junk/nav-abuse + **guest vs authed diff table** |
-| `test-qa` | Story-driven CRUD / smoke — explicitly not a monkey test |
-| `test-red-team` | Adversarial feature×dimension matrix (security/data/perf) |
-| `test-playwright` | Session diff + blast radius; **fixes** inline |
-| `audit-auth-flows` | Static route×gate matrix (code). This skill is the **live probe** |
-| `audit-ux-journeys` | Story completability / IA — not junk submit + double-click |
-| `audit-accessibility` | WCAG / axe only |
+Neighbors: `test-playwright`, `audit-auth-flows`, `audit-ux-journeys`, `audit-accessibility`.
 
 ## How to reason (before a finding)
 

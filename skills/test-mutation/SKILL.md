@@ -26,15 +26,7 @@ trivially produce 90% coverage with no meaningful assertions, and every
 coverage ratchet will wave them through. Mutants do not care about
 coverage theater.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **test-mutation** (this) | Install / run / triage mutation testing; score ratchet |
-| `plan-test-coverage` | What *should* be tested — plan only, no harness |
-| `test-unit` | Write the tests |
-| `audit-gate-logic` / `housekeep-gates` | Ratchet policy this score plugs into |
-| `enhance-agent-guardrails` | Wording of the agent-rule hook |
+Neighbors: `plan-test-coverage`, `test-unit`, `audit-gate-logic`, `housekeep-gates`, `enhance-agent-guardrails`.
 
 ## How to reason (every survivor)
 

@@ -25,15 +25,7 @@ Copy this checklist and tick items as you go:
 - [ ] Step 7: Summary report from the Housekeep Report template
 ```
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-housekeep** (this) | README sync, confirmed dead artifacts removed, safe dependency updates |
-| `housekeep-dead-code` | Remove dead code by category, one commit each, then a Knip ratchet |
-| `plan-dead-code` | Plan-only Knip audit of unused files, exports, deps; deletes nothing |
-| `housekeep-backlog` | Inventory parked work into a living BACKLOG.md |
-| `housekeep-files` | Copy-not-move organizer for document trees, not repos |
+Neighbors: `housekeep-dead-code`, `housekeep-files`.
 
 ## How to reason
 

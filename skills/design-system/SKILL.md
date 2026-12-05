@@ -15,14 +15,6 @@ existing `ui/` / token inventory `[LOW freedom — run exactly]`.
 
 Build scalable, maintainable design systems with consistent tokens, variants, and documentation.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **design-system** (this) | New design system from scratch: tokens, variants, theming |
-| `housekeep-design` | Consolidating a drifted design system into one token and component source |
-| `plan-uiux-unification` | Plan-only UI/UX and design-system audit emitting a unification burndown |
-
 ## How to reason
 
 1. **Inventory** — `components/ui`, tokens, `cva`, shadcn/Radix
@@ -42,7 +34,6 @@ Build scalable, maintainable design systems with consistent tokens, variants, an
 - **Did not fork** — existing primitives were extended, not recreated
 - **Semantic tokens** — components reference tokens, not primitives or hex
 - **A11y + dark** — focus, disabled, and dark variants exist
-- **Right owner** — drifted existing system → `housekeep-design`; plan-only unification → `plan-uiux-unification`
 
 ## Check existing first  [LOW freedom — run exactly]
 

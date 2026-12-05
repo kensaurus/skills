@@ -29,13 +29,6 @@ Copy this checklist and tick items as you go:
 - [ ] Step 6: Commit; never push or open a PR from this skill
 ```
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-git-commit** (this) | One conventional commit from an already-scoped change; never push |
-| `workflow-release-prep` | Local working tree to a merge-ready PR against main; never merge |
-
 ## How to reason
 
 1. **Scope** — named files/hunks already decided; else stop

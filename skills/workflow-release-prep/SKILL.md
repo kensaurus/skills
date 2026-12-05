@@ -31,20 +31,7 @@ sequence and the go/no-go.
 Scope is the **local working tree only** — not open PRs, not
 merged-unreleased work. One developer's pending change, prepared properly.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-release-prep** (this) | Whole dirty tree → merge-ready PR; sequence + verdict |
-| `workflow-pr` | Lifecycle of an **already-committed** / existing PR, including merge |
-| `workflow-launch-ready` | Product launch sweep (SEO / PWA / i18n), not git prep |
-| `workflow-quality-gate` | Pre-release *quality* sweep; does not commit or open a PR |
-| `workflow-git-commit` | Conventional commit messages only |
-| `audit-code-review` | Quality / security / maintainability of a named diff |
-| `split-to-prs` (Cursor extra) | Slice one pile into reviewable PRs — wait for approval |
-| `babysit` (Cursor extra) | Keep an **open** PR green (comments / conflicts / CI) |
-| `housekeep-backlog` | What's *not* done across the repo |
-| `docs-adr` | Decisions made along the way |
+Neighbors: `workflow-launch-ready`, `workflow-quality-gate`, `split-to-prs`, `babysit`, `housekeep-backlog`, `docs-adr`.
 
 Pre-release trio: `housekeep-backlog` (what's parked) → this skill
 (what's done, onto a PR) → `docs-adr` (decisions).

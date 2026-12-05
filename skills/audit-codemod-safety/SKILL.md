@@ -22,16 +22,7 @@ through. A mechanical transform proves **syntax, not semantics**.
 Present findings. Do not re-run the transform or edit the diffs. Hand fixes
 to a follow-up session.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-codemod-safety** (this) | Source-transform correctness at scale — behavior, completeness, consistency |
-| `audit-code-review` | General PR / diff quality on a named change set |
-| `plan-data-integrity` | Data / SQL / destructive migrations — not JS/TS source mods |
-| `audit-code-quality` | Repo-wide anti-patterns, not one mechanical pass |
-| `burndown-full` | Drive a leftover MATCH pattern to zero — this *audits* whether the pass was safe |
-| `audit-gate-logic` | If size defeated review and syntax defeated linters, that is also a gate-logic finding |
+Neighbors: `audit-code-review`, `audit-code-quality`, `burndown-full`, `audit-gate-logic`.
 
 ## How to reason
 

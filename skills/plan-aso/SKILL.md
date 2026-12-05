@@ -23,16 +23,7 @@ approved.**
 **ASO is two funnels:** keywords decide who *finds* the app; screenshots +
 first impression decide who *installs*.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-aso** (this) | Find + install conversion of the *listing* |
-| `plan-mobile-readiness` | Submission mechanics, privacy manifest, demo account |
-| `plan-privacy-compliance` | Honest privacy labels (don't ASO-lie about data) |
-| `enhance-web-seo` / `plan-aeo-readiness` | Web / answer-engine discoverability |
-| `audit-monetization-iap` | Whether IAP actually works |
-| `design-frontend` | Asset production after the plan is approved |
+Neighbors: `plan-privacy-compliance`, `enhance-web-seo`, `plan-aeo-readiness`, `audit-monetization-iap`, `design-frontend`.
 
 Do **not** fire for "will Play reject us / Guideline 2.5.2" →
 `plan-mobile-readiness`.

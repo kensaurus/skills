@@ -21,16 +21,7 @@ did, name the one step that lost the most, ship one experiment against it,
 publish one thing, write it down. `iterate-post-launch` owns production
 defects; this owns growth.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **iterate-gtm-weekly** (this) | Weekly funnel read → one experiment → one post → scorecard |
-| `iterate-post-launch` | Sentry / production signals → fix |
-| `workflow-gtm` | The initial plan-to-apply run this loop follows |
-| `audit-analytics` | When a funnel cell is blind, add the event first |
-| `docs-launch-kit` | The post, when it is a launch |
-| `workflow-feedback-to-closure` | Turning user feedback into tickets |
+Neighbors: `workflow-gtm`, `audit-analytics`, `docs-launch-kit`, `workflow-feedback-to-closure`.
 
 Do **not** fire for "errors spiked in production" → `iterate-post-launch`.
 
@@ -56,7 +47,6 @@ Do **not** fire for "errors spiked in production" → `iterate-post-launch`.
 - **One experiment** — exactly one, with a metric and a stop date; a second becomes next week's
 - **Attributed** — last week's change has a number beside it, even if "no change" or "unmeasured"
 - **Recorded** — scorecard row appended in `plan-gtm.md` (or the file `workflow-gtm` produced)
-- **Right owner** — production errors → `iterate-post-launch`; new events → `audit-analytics`
 
 ---
 

@@ -28,18 +28,7 @@ while consolidating. **Net enforcement strictly ≥ before.**
 This is the execution arm of `audit-gate-logic`, the same way
 `housekeep-design` executes `plan-uiux-unification`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **housekeep-gates** (this) | Consolidate / delete / wire the aggregator |
-| `audit-gate-logic` | Read-only map — bypass, ratchets, archaeology |
-| `audit-cicd` | Pipeline cost, speed, storage |
-| `workflow-quality-gate` | *Runs* the pre-release sweep |
-| `enhance-agent-guardrails` | *Installs* new guard classes, not accreted-gate cleanup |
-| `workflow-green-repo` | Make the repo green — does not redesign the gate graph |
-| `housekeep-backlog` | Parked-work register — not CI gates |
-| `housekeep-dead-code` | Owns the dead-code `--max-issues` ratchet that joins this aggregator |
+Neighbors: `workflow-quality-gate`, `enhance-agent-guardrails`, `workflow-green-repo`, `housekeep-backlog`, `housekeep-dead-code`.
 
 ## How to reason
 

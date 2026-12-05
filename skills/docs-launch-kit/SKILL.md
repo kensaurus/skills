@@ -19,17 +19,7 @@ uses) with one angle, per-channel copy, UTM links, and a calendar. A launch is
 a **cadence** — every meaningful release gets a kit — so the file is versioned,
 not overwritten.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **docs-launch-kit** (this) | Announcement copy per channel + calendar + UTMs |
-| `enhance-readme` | README hero, screenshots, badges |
-| `docs-writer` | Reference docs, changelog entries, long-form articles |
-| `plan-antislop` | Voice audit when the copy reads generated |
-| `enhance-web-seo` | Titles/meta for the pages the posts link to |
-| `plan-gtm` | Which channels and which ICP — this skill writes for that decision |
-| `deploy-npm` / `workflow-ship-and-observe` | The release itself |
+Neighbors: `enhance-readme`, `docs-writer`, `plan-antislop`, `enhance-web-seo`, `plan-gtm`, `deploy-npm`, `workflow-ship-and-observe`.
 
 Do **not** fire for "write the changelog" alone → `docs-writer`.
 
@@ -61,7 +51,6 @@ Do **not** fire for "write the changelog" alone → `docs-writer`.
 - **Native format** — HN copy has no marketing adjectives; PH copy fits its fields; Reddit follows the subreddit rules quoted in the file
 - **No solicitation** — no "upvote us" links, vote rings, or DMs asking for votes
 - **Disclosure** — the maker is identified as the maker on every channel
-- **Right owner** — README visuals → `enhance-readme`; changelog → `docs-writer`
 
 ---
 

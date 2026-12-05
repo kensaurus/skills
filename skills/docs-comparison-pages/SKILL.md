@@ -20,16 +20,7 @@ the pages and took 78% of the clicks and six of seven leads. They also sit
 squarely inside Google's scaled-content-abuse policy when generated in bulk.
 This skill writes a few pages that survive both a buyer and a reviewer.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **docs-comparison-pages** (this) | Comparison / alternatives / migration page content and its freshness contract |
-| `enhance-web-seo` | Title, meta, canonical, JSON-LD, sitemap for those pages |
-| `plan-aeo-readiness` | Whether answer engines can read and cite them |
-| `docs-writer` | Product docs and the migration steps' technical accuracy |
-| `plan-antislop` | Voice audit when a page reads generated |
-| `docs-launch-kit` | Launch posts — not evergreen pages |
+Neighbors: `enhance-web-seo`, `plan-aeo-readiness`, `docs-writer`, `plan-antislop`, `docs-launch-kit`.
 
 Do **not** fire for "write a blog post about our launch" → `docs-launch-kit`.
 
@@ -55,7 +46,6 @@ Do **not** fire for "write a blog post about our launch" → `docs-launch-kit`.
 - **Both directions** — the page names at least one thing the alternative does better
 - **No template stamping** — two pages share structure, never paragraphs
 - **Freshness contract** — `lastVerified` in frontmatter and a visible "checked on" line; review cadence recorded
-- **Right owner** — meta/schema → `enhance-web-seo`; voice → `plan-antislop`
 
 ---
 

@@ -22,13 +22,7 @@ rollback/hotfix has been executed.
 
 **Before any browser action, read `protocol-browser-anti-stall`.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-ship-and-observe** (this) | Merged, green code to a verified, monitored production release |
-| `deploy-verify` | Post-deploy smoke test across browser, Sentry, Supabase, Langfuse, public web |
-| `deploy-npm` | Release an npm package: version, CHANGELOG, publish, verify |
+Neighbors: `deploy-verify`.
 
 ## How to reason
 

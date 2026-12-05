@@ -21,15 +21,7 @@ The output is an added, labeled copy of the documents plus a catalog an
 agent can grep. The input tree is left complete. Retiring the duplicates
 later is a separate, human-run decision.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **housekeep-files** (this) | Personal / business document trees on disk or a synced drive |
-| `workflow-housekeep` | A git repository: README, dead artifacts, dependencies |
-| `housekeep-backlog` | Parked work register, not files |
-| `plan-data-integrity` | Database destructive-op safety |
-| `plan-secrets-audit` | Finding leaked keys; this skill only refuses to copy them |
+Neighbors: `housekeep-backlog`, `plan-data-integrity`, `plan-secrets-audit`.
 
 ## How to reason (every file)
 

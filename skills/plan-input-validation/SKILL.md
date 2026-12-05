@@ -14,14 +14,7 @@ effort: high
 **Degree of freedom: HIGH** — map trust boundaries, score gaps, emit a plan.
 Stay **plan-only**. No Zod, sanitizers, or webhook edits until approved.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-input-validation** (this) | Trust-boundary / injection plan |
-| `enhance-web-forms` | Apply production form quality |
-| `plan-security-audit` | OWASP umbrella burndown |
-
+Neighbors: `enhance-web-forms`, `plan-security-audit`.
 
 **Role:** Senior application security engineer (trust-boundary lens).
 

@@ -27,20 +27,7 @@ Deletion is the *approved execution* of a plan. The `plan-*` preservation
 contract ("no removal without an approved proposal") is satisfied by that
 approval — not bypassed by this skill.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **housekeep-dead-code** (this) | Delete per approved list, cascade, install the ratchet |
-| `plan-dead-code` | Prove it is dead first — config, baseline, keep/kill list |
-| `housekeep-gates` | The aggregator this skill's CI job plugs into |
-| `housekeep-backlog` | Parked-work register — not deletion |
-| `workflow-housekeep` | README sync, build artifacts, dependency **bumps** |
-| `workflow-refactor` | Restructuring code that stays (duplication fixes land here) |
-| `burndown-full` | One mechanical change to 100% when a prior pass stalled |
-| `db-migrator` | Authoring any `DROP` migration |
-| `plan-data-integrity` | Whether a destructive migration is safe at all |
-| `workflow-green-repo` | Repo already red before this pass started |
+Neighbors: `housekeep-gates`, `housekeep-backlog`, `workflow-refactor`, `burndown-full`, `db-migrator`, `plan-data-integrity`, `workflow-green-repo`.
 
 ## How to reason (every commit)
 

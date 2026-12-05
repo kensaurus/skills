@@ -21,14 +21,7 @@ Most of an agent's turn is model time on the provider's servers, and no local
 tuning changes that. This skill wins back the **local** part: hooks, tools,
 builds, git, terminal rendering, and a CPU that other processes keep pinned.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-agent-speed** (this) | The agent host: Claude Code/Cursor config, hooks, status line, worktrees, OS scanners |
-| `audit-performance` | The product's runtime speed (Core Web Vitals, bundles, queries) |
-| `workflow-environment-ready` | Proving tools and verify commands work before a long run |
-| `iterate-agent-harness` | Turning an agent failure into a guard with a regression test |
+Neighbors: `workflow-environment-ready`, `iterate-agent-harness`.
 
 ## How to reason
 

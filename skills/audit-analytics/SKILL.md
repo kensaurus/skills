@@ -24,16 +24,7 @@ funnel step was never instrumented, so every decision on it is guesswork.
 > **Present findings. Propose a canonical taxonomy. Do not rewrite events
 > until approved.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-analytics** (this) | Event coverage, naming, consent-gated *firing* |
-| `plan-privacy-compliance` | Legal data-flow + store labels; **run both** when consent is in play |
-| `data-visualization` | Charts/dashboards as UI — not whether events exist |
-| `iterate-post-launch` | What to fix next from *existing* prod signals |
-| `audit-ux-journeys` | Task completion / IA; may recommend this skill when funnels are blind |
-| `workflow-feature-flag` | Flag rollout; not event taxonomy |
+Neighbors: `plan-privacy-compliance`, `data-visualization`, `iterate-post-launch`, `audit-ux-journeys`, `workflow-feature-flag`.
 
 Do **not** fire for "build me a chart" → `data-visualization`.
 Do **not** fire for "GDPR / privacy labels" alone → `plan-privacy-compliance`

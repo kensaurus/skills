@@ -20,16 +20,7 @@ rate is Y, it falls over at Z.
 **`audit-resilience` tells you retries exist; this proves whether they save you
 when 500 people arrive at once.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **test-load** (this) | Concurrent traffic profiles + measured SLO |
-| `audit-resilience` | Timeouts/retries/idempotency *in code* |
-| `audit-infra-cost` | Consumes these capacity numbers to right-size |
-| `audit-performance` | Single-user Web Vitals / bundle |
-| `backend-db-performance` | Query/index fixes after this names the bottleneck |
-| `plan-llm-cost-guardrails` | Model-token spend, not HTTP concurrency |
+Neighbors: `audit-infra-cost`, `audit-performance`, `backend-db-performance`, `plan-llm-cost-guardrails`.
 
 Load against production only with explicit sign-off and rate caps — an uncapped run is a self-inflicted outage. Prefer prod-like staging.
 

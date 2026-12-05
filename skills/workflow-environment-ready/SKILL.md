@@ -32,13 +32,6 @@ Copy this checklist and tick items as you go:
 - [ ] Step 6: Readiness report: READY / READY WITH NOTES / BLOCKED
 ```
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-environment-ready** (this) | Prove runtimes, installs, services, env names, and gate commands run |
-| `workflow-green-repo` | Drive typecheck, lint, tests, and build to green when fixing is authorized |
-
 ## How to reason
 
 1. **Detect** — required runtimes, services, env names, gate commands

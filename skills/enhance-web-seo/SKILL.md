@@ -17,13 +17,7 @@ in order of impact.
 
 Before browser work, read `protocol-browser-anti-stall` and apply it.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-web-seo** (this) | SEO audit and fixes: meta, structured data, sitemap, canonical, indexing |
-| `workflow-launch-ready` | Launch-preparation sweep for a new app or major release |
-| `workflow-gtm` | Taking a shipped repo to market: measure, message, get found, launch |
+Neighbors: `workflow-launch-ready`, `workflow-gtm`.
 
 ## How to reason
 

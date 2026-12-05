@@ -25,15 +25,8 @@ major matching, `cap sync`, secrets, and store preflight
 > shell plumbing every other mobile skill points to: system bars and insets,
 > keyboard, splash, Android back, haptics defaults.
 
-## This skill vs neighbors
+Neighbors: `enhance-capacitor-ui`, `enhance-mobile-native-feel`, `plan-capacitor-hardening`, `plan-mobile-readiness`.
 
-| Skill | Owns |
-|---|---|
-| **mobile-capacitor-platform** (this) | Native config and plugins: system bars, keyboard, splash, back, push, deep links, OTA, CI, migrations |
-| `enhance-capacitor-ui` | One codebase on web + iOS + Android: form factor vs platform vs pointer |
-| `enhance-mobile-native-feel` | App-wide native-feel pass: chrome, IA, lists, motion, haptic meaning |
-| `plan-capacitor-hardening` | Native-layer security plan (plan-only) |
-| `plan-mobile-readiness` | Store submission audit (plan-only) |
 >
 > Distilled from [cap-go/capgo-skills](https://github.com/cap-go/capgo-skills) (MIT). For deep per-task playbooks, install the full pack: `npx skills add Cap-go/capgo-skills` or `claude plugin marketplace add Cap-go/capgo-skills`.
 

@@ -24,12 +24,7 @@ Live reference after the exemplar was applied:
 `skills/audit-auth-flows/SKILL.md`. New skill from scratch →
 `meta-skill-creator`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-skill-prompts** (this) | Upgrade how an existing SKILL.md instructs, never what it does |
-| `meta-skill-creator` | Create or update a pack SKILL.md: frontmatter, house limits, T1–T8 |
+Neighbors: `meta-skill-creator`.
 
 ## Phase 0 — Classify the skill  [HIGH freedom]
 
@@ -128,7 +123,6 @@ that run unattended add one line saying when the turn may end.
 - **Headings exist** — T3 is `## Worked example`, T4 is `## Self-critique…`, not a table cell
 - **Behavior same** — no phase-order, stance, or trigger change
 - **One example** — not a second tutorial
-- **Right owner** — new skill from scratch → `meta-skill-creator`
 
 ## Phase 2 — Preserve invariants  [LOW freedom — run exactly]
 

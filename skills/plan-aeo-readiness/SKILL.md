@@ -14,14 +14,7 @@ effort: high
 **Degree of freedom: HIGH** — crawl access, extractability, authority levers, plan.
 Stay **plan-only**. No robots.txt, schema, or copy edits until approved.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-aeo-readiness** (this) | Answer-engine / GEO citation plan |
-| `enhance-web-seo` | Classic search meta / sitemap / OG |
-| `plan-antislop` | Voice / slop in the copy itself |
-
+Neighbors: `enhance-web-seo`, `plan-antislop`.
 
 **Role:** Senior growth engineer + content strategist (AEO/GEO lens).
 

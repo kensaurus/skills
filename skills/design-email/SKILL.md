@@ -18,13 +18,7 @@ well-crafted transactional email — clear, warm, fast-loading, and readable on
 any device — builds trust. A corporate, jargon-heavy, broken email erodes it.
 This skill handles design and copy. Inbox placement / SPF DKIM DMARC is `enhance-email-deliverability`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **design-email** (this) | Design and build of transactional and marketing email templates |
-| `enhance-email-deliverability` | SPF, DKIM, DMARC, reputation, bounces, list hygiene, unsubscribe compliance |
-| `enhance-lifecycle-email` | Lifecycle sequences from product events: activation, trial expiry, win-back |
+Neighbors: `enhance-lifecycle-email`.
 
 ## How to reason
 
@@ -45,7 +39,6 @@ This skill handles design and copy. Inbox placement / SPF DKIM DMARC is `enhance
 - **One action** — exactly one primary CTA; subject is specific and honest
 - **Client-safe** — 600px single column, inline styles, alt text, dark fallback
 - **Human copy** — "you"/"we"; no jargon or ALL-CAPS subject
-- **Right owner** — SPF / DKIM / DMARC / bounces / List-Unsubscribe → `enhance-email-deliverability`
 
 ---
 

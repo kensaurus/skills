@@ -31,17 +31,7 @@ that are measuring taste, not correctness.
 
 Present findings. Do not rewrite detectors, baselines, or tokens here.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-doctrine** (this) | Rule *content* — remedy, named token, Tier-D practice |
-| `audit-gate-logic` | Rule *machinery* — bypass, gaming, required-but-not |
-| `housekeep-gates` | Consolidate / delete duplicate gates (apply-now) |
-| `enhance-arch-boundaries` | Install boundary *enforcement*, not judge doctrine |
-| `housekeep-design` | Token/component SSOT — the sanctioned-form side |
-| `docs-adr` | Record a justified divergence from Tier-D |
-| `housekeep-backlog` | Un-remedied long-tail axes as `BL-` rows |
+Neighbors: `housekeep-gates`, `enhance-arch-boundaries`, `housekeep-design`, `docs-adr`, `housekeep-backlog`.
 
 ## The governance contract
 

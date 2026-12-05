@@ -23,16 +23,7 @@ can double a bill nobody is watching.
 > **Quantify and plan. Apply only on approval.** Never propose a cut that
 > weakens backups (`plan-backup-dr`) or user experience.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-infra-cost** (this) | Compute, storage, bandwidth, platform fees |
-| `audit-cicd` | GitHub Actions minutes / artifacts |
-| `plan-llm-cost-guardrails` | Model tokens / quota abuse |
-| `test-load` | Measured peak — right-size to this, not a guess |
-| `audit-bundle-size` / `audit-performance` | Client payload (feeds egress) |
-| `backend-db-performance` | The index that stops compute burn |
+Neighbors: `test-load`, `audit-bundle-size`, `audit-performance`, `backend-db-performance`.
 
 ## How to reason
 

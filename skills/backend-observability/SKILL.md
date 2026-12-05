@@ -12,14 +12,6 @@ license: MIT
 **Degree of freedom: MIXED.** What to wrap and alert on `[HIGH freedom]`;
 correlation ids, PII redaction, and the DoD `[LOW freedom — run exactly]`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **backend-observability** (this) | Implement correlated errors, traces, structured logs with PII redaction |
-| `plan-error-handling` | Plan-only audit of silent failures and observability gaps |
-| `debug-sentry-monitor` | Operate Sentry: triage and fix issues, cut noise, monitor after deploy |
-
 ## How to reason
 
 1. **Observe** — which ids, logs, spans, and PII already exist
@@ -39,7 +31,6 @@ correlation ids, PII redaction, and the DoD `[LOW freedom — run exactly]`.
 - **Correlated** — same request/trace id on the log, Sentry, and Langfuse
 - **Redacted** — deny-list at the logger + `beforeSend`, not per-call hope
 - **Leveled** — no `console.log` in prod; handled paths are not `error`
-- **Right owner** — plan-only audit → `plan-error-handling`; investigate a Sentry issue → `debug-sentry-monitor`
 
 > The build-time counterpart to your monitoring stack. The Sentry plugin installs the SDK; `debug-sentry-monitor` triages after the fact; `audit-langfuse-llm` audits LLM traces. This skill is about instrumenting **correctly while you build** so those tools have signal to work with — and so a 3am incident is debuggable.
 

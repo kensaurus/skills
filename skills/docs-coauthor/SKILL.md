@@ -17,13 +17,7 @@ the three-stage order, six-step section loop, and Reader Testing
 
 > **Guiding principle — orient the reader before the mechanism.** Even a spec, PRD, or RFC should *open* by answering what this is, why it exists, and who it's for — in plain language — before diving into detail. That's the same reader-first instinct this workflow's Reader Testing stage enforces at the end; apply it from the first sentence. See `docs-writer` for the full "write for the reader's mental model first" rule.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **docs-coauthor** (this) | Co-authoring specs, PRDs, RFCs, proposals: gather context, draft, reader-test |
-| `docs-writer` | Developer docs: README content, API references, code comments, changelog entries |
-| `docs-adr` | Architecture Decision Records: what was decided, why, what was rejected |
+Neighbors: `docs-writer`.
 
 ## How to reason
 
@@ -44,7 +38,6 @@ the three-stage order, six-step section loop, and Reader Testing
 - **Reader-first open** — what / why / who before mechanism
 - **Fresh-instance test ran** — an author reread is not Reader Testing
 - **User owns the doc** — they confirm impact; you do not ship unreviewed
-- **Right owner** — INDEX.md / rejected alternatives → `docs-adr`; README prose → `docs-writer`
 
 ## When to Offer This Workflow  [HIGH freedom]
 

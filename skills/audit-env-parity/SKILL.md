@@ -23,15 +23,7 @@ set in prod — deploy is green, feature is broken.
 > **Never print secret values.** Present the gap matrix; do not change host
 > config until approved.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-env-parity** (this) | Same keys exist (and mean the same) in every env |
-| `workflow-environment-ready` | *Local* machine can build/test/reach services |
-| `plan-secrets-audit` | Credential *exposure* in git / over-scoped keys |
-| `plan-data-integrity` | Destructive ops; staging pointing at prod is shared |
-| `workflow-feature-flag` | Flag rollout process, not "staging flag ≠ prod flag" |
+Neighbors: `workflow-environment-ready`, `plan-secrets-audit`, `plan-data-integrity`, `workflow-feature-flag`.
 
 Do **not** fire for "did I commit a key" → `plan-secrets-audit`.
 Do **not** fire for "prove this laptop can run the suite" →

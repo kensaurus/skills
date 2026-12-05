@@ -13,13 +13,7 @@ effort: high
 **Degree of freedom: HIGH** — map silent paths, score, plan. Stay
 **plan-only**. No code or SDK edits until each phase is approved.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-error-handling** (this) | Silent-failure + Sentry/Langfuse plan |
-| `debug-sentry-monitor` | Live Sentry triage |
-| `audit-langfuse-llm` | LLM eval / trace quality |
+Neighbors: `debug-sentry-monitor`, `audit-langfuse-llm`.
 
 ## How to reason (every plan item)
 

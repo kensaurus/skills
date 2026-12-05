@@ -20,14 +20,7 @@ is high. Stay **plan-only**. No rewrites until approved.
 plan corrections. README, CONTRIBUTING, setup/onboarding, API docs, JSDoc/docstrings,
 architecture notes, `.env.example`, CLI `--help`, changelogs. **Audit & plan only.**
 
-## This skill vs neighbors
-
-| Skill | Does |
-|-------|------|
-| **plan-docs-sync** (this) | Plan doc corrections from code truth |
-| `docs-writer` | Write/improve docs (execution) |
-| `workflow-housekeep` | README refresh as part of housekeeping |
-| `plan-stub-checker` | Stubs/dead UI — often surfaces phantom docs |
+Neighbors: `docs-writer`, `workflow-housekeep`, `plan-stub-checker`.
 
 **Loop position:** run **last** in the six-skill plan loop. See `docs/PLAN-LOOPS.md`.
 

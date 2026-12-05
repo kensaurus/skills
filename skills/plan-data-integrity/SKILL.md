@@ -22,14 +22,7 @@ migrations, tokens, or destructive commands until each phase is approved.**
 
 **Find what could wipe prod. Gate it. Change nothing until approved.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-data-integrity** (this) | Prevent irreversible loss — unguarded deletes, unsafe migrations, backups the agent can also wipe |
-| `plan-backup-dr` | Can you restore? RPO/RTO, drill evidence |
-| `audit-db-schema` | Schema design quality |
-| `plan-rls-audit` | Who can read/write which rows |
+Neighbors: `audit-db-schema`, `plan-rls-audit`.
 
 ## How to reason (every plan item)
 

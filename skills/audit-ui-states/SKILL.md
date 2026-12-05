@@ -23,17 +23,7 @@ in the demo and falls apart the first time a list is empty or a request fails.
 
 > **Present the matrix first. Implement only on approval.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-ui-states** (this) | Per-screen empty/loading/error/offline/overflow matrix |
-| `plan-stub-checker` | Dead buttons, fake data, unwired handlers |
-| `audit-resilience` | Backend timeouts/retries — not the front-end empty state |
-| `audit-responsive` | Breakpoint layout / linearized desktop |
-| `audit-ux` | Heuristics and microcopy voice |
-| `enhance-web-forms` | Form field/error/success patterns |
-| `test-visual-regression` | Lock the states this skill designs |
+Neighbors: `plan-stub-checker`, `audit-resilience`, `audit-responsive`, `audit-ux`, `enhance-web-forms`, `test-visual-regression`.
 
 Do **not** fire for "desktop looks like a phone" → `audit-responsive`.
 Do **not** fire for "this button does nothing" → `plan-stub-checker`.

@@ -19,16 +19,7 @@ one user (a shared artifact, a badge on their site, an invite) becomes the
 input for the next. Build one or two loops, measure each separately, and stop
 calling a funnel step a loop.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-growth-loops** (this) | Badge, share, invite, referral mechanics and their events |
-| `enhance-web-conversion` | Landing/pricing copy and upgrade prompts |
-| `enhance-onboarding` | Getting the *invited* user to value (loop closes there) |
-| `backend-patterns` | Referral credit ledger, idempotent reward grants |
-| `audit-analytics` | Taxonomy the loop events must fit |
-| `plan-gtm` | Chose the loop in its channel plan |
+Neighbors: `enhance-web-conversion`, `enhance-onboarding`, `backend-patterns`, `audit-analytics`, `plan-gtm`.
 
 Do **not** fire for "write the referral email" alone → `design-email`.
 
@@ -54,7 +45,6 @@ Do **not** fire for "write the referral email" alone → `design-email`.
 - **Consent** — invites are user-initiated, single-send, with the recipient's opt-out; no contact-list scraping
 - **Badge honest** — removable on paid plans; links to a page that says what the product did
 - **Value before signup** — the landing side of every loop shows the artifact before asking for an account
-- **Right owner** — copy → `enhance-web-conversion`; reward ledger → `backend-patterns`
 
 ---
 

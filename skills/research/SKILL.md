@@ -21,15 +21,7 @@ docs. Then map findings back to specific files. **Do not implement until
 the user asks or approves.**
 Recognizing a library, tool, or product name is not knowing its current state. Search the name as written and fetch the installed version's docs even when you think you already know the answer — that is the whole point of this skill.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **research** (this) | Current-year, version-matched investigation + gap analysis + plan |
-| `plan-*` | Audit → approved burndown (no implementation) |
-| `docs-adr` | Decision memory after a choice is made |
-| `workflow-onboard` | First-contact repo orientation, not industry research |
-| `complete-everything` | Execute an already-approved plan |
+Neighbors: `docs-adr`, `workflow-onboard`, `complete-everything`.
 
 ## How to reason
 

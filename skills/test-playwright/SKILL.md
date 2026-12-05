@@ -27,15 +27,7 @@ Read `protocol-browser-anti-stall` before any browser action — Rule 0
 state change, max-4-attempts-per-goal, tab discipline, and persisted auth
 (`references/playwright-session-coordination.md`).
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|:------|:-----|
-| **test-playwright** (this) | This-diff + blast radius; **fix as you go** |
-| `test-qa` | Full-app story/CRUD smoke — not this session's diff |
-| `test-exploratory` | Unscripted **guest vs authed** wander (do not reclaim) |
-| `test-red-team` | Hostile feature×dimension matrix; report first |
-| `test-visual-regression` | Pixel baselines |
+Neighbors: `test-red-team`.
 
 ## How to reason (each surface)
 

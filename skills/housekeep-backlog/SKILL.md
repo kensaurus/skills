@@ -22,19 +22,7 @@ for parked work: regenerate, diff against the last run, keep stable IDs.
 Prefer `docs/BACKLOG.md`. Use a root `BACKLOG.md` only if the host already
 has one.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **housekeep-backlog** (this) | Discover + dedup + write/diff the register |
-| `complete-everything` | Execute **one** approved plan to closure |
-| `burndown-full` | Drive **one** mechanical change to 100% |
-| `docs-adr` | Decision memory, not parked-work inventory |
-| `plan-stub-checker` | Stub/dead-UI plan (feeds this register) |
-| `workflow-feature-flag` | Flag debt execution |
-| `workflow-housekeep` | README / dead files / deps — not the backlog |
-| `workflow-release-prep` | What's *done* in the dirty tree → merge-ready PR |
-| `enhance-agent-guardrails` | Installs the same-PR / "read BACKLOG.md" wording |
+Neighbors: `complete-everything`, `burndown-full`, `docs-adr`, `plan-stub-checker`, `workflow-feature-flag`, `workflow-housekeep`, `workflow-release-prep`, `enhance-agent-guardrails`.
 
 ## How to reason (every candidate)
 

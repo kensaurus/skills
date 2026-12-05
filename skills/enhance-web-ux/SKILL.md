@@ -21,16 +21,7 @@ code changes that make the page feel hand-crafted — not template-generated.
 > **Before any browser interaction, follow the rules in the
 > `protocol-browser-anti-stall` skill.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-web-ux** (this) | NN/g-grounded code changes to one existing page's flows |
-| `audit-ux` | Per-page diagnosis: NN/g heuristics, microcopy, HEART; no fixes |
-| `enhance-web-ui` | Hierarchy, spacing, type and visual personality of a page |
-| `enhance-readability` | Line length, reading level, grouping, density of content |
-| `enhance-ux-laws` | Measured fix pass on one screen against seven Laws of UX |
-| `plan-antislop` | Repo-wide slop audit and plan, no implementation |
+Neighbors: `enhance-ux-laws`.
 
 ## How to reason
 
@@ -51,7 +42,6 @@ code changes that make the page feel hand-crafted — not template-generated.
 - **Cited** — every change names an NN/g heuristic, not "looks bad"
 - **Silent pains** — inventory has more than user-reported rows
 - **Primitive-first** — repeating bugs patched at the helper, not one consumer
-- **Right owner** — composition/type → `enhance-web-ui`; repo-wide slop plan → `plan-antislop`; heuristics-only → `audit-ux`
 
 ---
 

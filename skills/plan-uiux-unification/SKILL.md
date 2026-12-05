@@ -20,16 +20,7 @@ inconsistent design system, layout, typography, and repo rules. Find every viola
 document it, produce a burndown + enhancement plan. **Enhance the existing design system;
 do not replace it, strip features, fabricate data, or rewrite UI in this pass.**
 
-## This skill vs neighbors
-
-| Skill | Does |
-|-------|------|
-| **plan-uiux-unification** (this) | Plan only — full inventory, burndown, roadmap; no fixes |
-| `audit-responsive` | Linearized desktop / breakpoint IA — audit then fix |
-| `audit-uiux-design-system` | Visual/token/component audit; may recommend or fix |
-| `audit-ux` | Heuristics, flows, microcopy quality |
-| `enhance-web-ui` / `enhance-web-ux` | Implement visual/UX improvements |
-| `design-system` | Build or extend the design system itself |
+Neighbors: `audit-responsive`, `audit-uiux-design-system`, `audit-ux`, `enhance-web-ui`, `enhance-web-ux`.
 
 **Chain:** Step 1 of six-skill plan loop — see `docs/PLAN-LOOPS.md`  
 **Execute:** `audit-responsive` (layout/IA) → `enhance-web-ux` / `enhance-web-ui` → `test-playwright`

@@ -21,17 +21,7 @@ session is free to "improve" its way back to an alternative you already
 ruled out.** Re-litigated decisions are the slowest form of drift. An
 ADR makes the decision durable and its reversal deliberate.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **docs-adr** (this) | Why we chose X; rejected alternatives; INDEX.md |
-| `plan-docs-sync` | Docs vs *what the code is* — not why |
-| `handoff` | Session state for the next chat — not permanent decisions |
-| `docs-writer` | Tutorials / README prose |
-| `enhance-arch-boundaries` | Mechanical layering; this records the model |
-| `workflow-housekeep` | Periodic index / status sweep |
-| `housekeep-backlog` | Parked-work register (`BACKLOG.md`), not decisions |
+Neighbors: `plan-docs-sync`, `handoff`, `docs-writer`, `enhance-arch-boundaries`, `workflow-housekeep`, `housekeep-backlog`.
 
 ## How to reason
 

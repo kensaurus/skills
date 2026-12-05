@@ -42,7 +42,6 @@ first command — session naming, persistent logins (incl. the Google/CDP block)
 - **Headed + `-s=`** — every call; never a shared session name
 - **Inspection-only eval** — `eval` / `run-code` never click, type, or submit
 - **Evidence before retry** — max 4 attempts, then BLOCKER
-- **Right owner** — product QA behavior stays with the calling test/audit skill
 
 ---
 

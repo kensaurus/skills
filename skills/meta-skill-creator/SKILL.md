@@ -16,13 +16,7 @@ house limits, frontmatter shape, and the T1–T8 checklist are
 
 Guidance for creating effective skills.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **meta-skill-creator** (this) | Create or update a pack SKILL.md: frontmatter, house limits, T1–T8 |
-| `enhance-skill-prompts` | Upgrade how an existing SKILL.md instructs, not what it does |
-| `audit-skill-conflicts` | Read-only pack audit: contradictory directives, overlapping triggers, stale cross-refs, bloat |
+Neighbors: `audit-skill-conflicts`.
 
 ## About Skills
 
@@ -138,7 +132,6 @@ Never write the retired layout alias (use `audit-responsive`).
 - **Name matches dir** and the family-first convention
 - **T1–T4 present as headings/register**, not only mentioned in a table
 - **Description** carries distinct triggers; no clone of a neighbor
-- **Right owner** — prompt-only upgrade of an existing skill → `enhance-skill-prompts`
 
 ### Anatomy of a Skill
 
