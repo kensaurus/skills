@@ -16,14 +16,6 @@ pre-documentation checks and the verification statement
 
 Create clear, useful documentation for developers.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **docs-writer** (this) | Developer docs: README content, API references, code comments, changelog entries |
-| `enhance-readme` | README visuals: theme-aware hero, feature tour, screenshots, accurate badges |
-| `docs-coauthor` | Co-authored specs, PRDs, RFCs, proposals in three stages |
-
 ## Core principle — write for the reader's mental model first
 
 Write in plain language. Follow [references/plain-language-ste.md](references/plain-language-ste.md): short active sentences, one instruction per sentence, one meaning per word, and no AI tells. It also has a Vale prose-lint recipe to keep the docs that way.
@@ -50,10 +42,10 @@ Everything else in this skill (templates, API docs, comments) serves this princi
 
 ## How to reason
 
-1. **Observe** — existing README/docs, the code being documented, the audience
-2. **Interpret** — which silent reader questions (what / why / who / how / when) are unanswered
-3. **Classify** — README / API reference / comments / architecture — match the repo's pattern
-4. **Verify** — signatures and examples match the code you read
+1. Observe: existing README/docs, the code being documented, the audience
+2. Interpret: which silent reader questions (what / why / who / how / when) are unanswered
+3. Classify: README / API reference / comments / architecture — match the repo's pattern
+4. Verify: signatures and examples match the code you read
 
 ## Worked example
 
@@ -64,10 +56,10 @@ Everything else in this skill (templates, API docs, comments) serves this princi
 
 ## Self-critique before reporting
 
-- **Pre-doc check stated** — existing docs and code listed, not assumed
-- **First screen** — what / why / who in plain language
-- **Examples run** — copy-pasteable; signatures match the file you read
-- **Right owner** — visual README makeover → `enhance-readme`; docs/code drift plan → `plan-docs-sync`; long-form collab → `docs-coauthor`
+- Pre-doc check stated: existing docs and code listed, not assumed
+- First screen: what / why / who in plain language
+- Examples run: copy-pasteable; signatures match the file you read
+- Right owner: visual README makeover → `enhance-readme`; docs/code drift plan → `plan-docs-sync`; long-form collab → `docs-coauthor`
 
 ## Pre-documentation checks  [LOW freedom — run exactly]
 

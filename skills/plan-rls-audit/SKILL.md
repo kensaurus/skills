@@ -13,16 +13,7 @@ effort: high
 **Degree of freedom: MIXED** — access matrix and severity are judgment; table
 inventory and policy reads run exactly. Stay **plan-only**. No SQL until approved.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-rls-audit** (this) | Who can read/write which rows |
-| `plan-security-audit` | OWASP umbrella (not the first RLS match) |
-| `audit-db-schema` | Schema design quality |
-| `plan-secrets-audit` | Where `service_role` lives |
-| `audit-auth-flows` | App-layer session / route×gate / getSession vs getUser |
-
+Neighbors: `plan-security-audit`, `audit-db-schema`, `plan-secrets-audit`.
 
 **Role:** Senior backend engineer + Supabase security specialist.
 
@@ -32,10 +23,10 @@ no SQL runs until each phase is approved.**
 
 ## How to reason (every plan item)
 
-1. **Propose** — enable RLS, scope a policy, rotate a client `service_role`, or fix inverted logic
-2. **Risk** — anon/authed can read or write rows they should not
-3. **Keep-working** — tables whose policies already enforce ownership
-4. **Phase** — Stop exposure → Ownership → Correctness-perf → Adjacent gates (do not execute)
+1. Propose: enable RLS, scope a policy, rotate a client `service_role`, or fix inverted logic
+2. Risk: anon/authed can read or write rows they should not
+3. Keep-working: tables whose policies already enforce ownership
+4. Phase: Stop exposure → Ownership → Correctness-perf → Adjacent gates (do not execute)
 
 ## Worked example
 
@@ -44,6 +35,8 @@ no SQL runs until each phase is approved.**
 > **Keep-working:** `orders` INSERT already checks owner.
 > **Phase:** Phase 1 — Stop active exposure (Critical).
 > **Direction:** policy shape only — no SQL in this pass. Client `service_role` → `plan-secrets-audit`.
+
+---
 
 Missing or misconfigured Row-Level Security is the most documented vibe-coding
 catastrophe of the 2025–2026 era. An audit of 50 vibe-coded apps across Lovable,
@@ -99,10 +92,10 @@ security advisor). For **every** table and view:
 - **Inverted logic** (the disclosed inverted-policy class): a policy that *looks* like it
   checks auth but blocks the wrong party. Read each policy's truth table, don't
   trust its name.
-- **Missing operation coverage**: a SELECT policy with no INSERT/UPDATE/DELETE
+- Missing operation coverage: a SELECT policy with no INSERT/UPDATE/DELETE
   policy (or vice-versa) — RLS denies by default *only* if RLS is on, so confirm
   each operation the app performs is actually governed.
-- **Ownership not enforced**: policy references `auth.uid()` but doesn't tie it to
+- Ownership not enforced: policy references `auth.uid()` but doesn't tie it to
   a row-owner column (`user_id = auth.uid()`), so any logged-in user reads every
   other user's rows.
 
@@ -166,11 +159,11 @@ severity, and a remediation *direction* (not the SQL — that's execution).
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — every table has `relrowsecurity` + policy set from MCP/migrations/advisor; unseen tables listed
-2. **plan-only** — no `ALTER TABLE`, no `CREATE POLICY`, no widening access to "verify"
-3. **severity/phase justified** — RLS-off / `USING (true)` / inverted / client `service_role` = Critical even if the fix is one line
-4. **right-owner** — rotate exposed `service_role` → `plan-secrets-audit`; app-layer session/route gates → `audit-auth-flows`; schema design → `audit-db-schema`
-5. **no-false-safety** — client `.eq('user_id', …)` is not RLS; anon key is public; "works in the demo" is not secure
+1. evidenced-not-assumed: every table has `relrowsecurity` + policy set from MCP/migrations/advisor; unseen tables listed
+2. plan-only: no `ALTER TABLE`, no `CREATE POLICY`, no widening access to "verify"
+3. severity/phase justified: RLS-off / `USING (true)` / inverted / client `service_role` = Critical even if the fix is one line
+4. right-owner: rotate exposed `service_role` → `plan-secrets-audit`; app-layer session/route gates → `audit-auth-flows`; schema design → `audit-db-schema`
+5. no-false-safety: client `.eq('user_id', …)` is not RLS; anon key is public; "works in the demo" is not secure
 
 ---
 
@@ -219,10 +212,10 @@ cross-check with Supabase's security advisor.
 
 ## Chains with
 
-- **Security spine** — entry: `plan-input-validation`; credentials:
+- Security spine: entry: `plan-input-validation`; credentials:
   `plan-secrets-audit`; data access: **this skill**; blast radius:
   `plan-data-integrity`; observability: `plan-error-handling`.
-- **`plan-secrets-audit`** — any exposed `service_role` key found here hands
+- `plan-secrets-audit`: any exposed `service_role` key found here hands
   straight over (rotation, not relocation).
 - **Execution:** `db-migrator`, `backend-patterns`, `backend-db-performance`,
   `audit-security`.

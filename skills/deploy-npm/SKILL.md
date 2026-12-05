@@ -14,19 +14,12 @@ disable-model-invocation: true
 git/gh/npm publish steps `[LOW freedom — run exactly]`. Never `pnpm publish`
 locally when the repo uses Trusted Publisher.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **deploy-npm** (this) | Releasing an npm package: version, CHANGELOG, publish, verify |
-| `workflow-ship-and-observe` | Taking merged, green app code to a verified, monitored production release |
-
 ## How to reason
 
-1. **Observe** — branch, dirty tree, open PRs, pending changesets, release.yml trigger
-2. **Interpret** — is this a changeset-ready release or a no-op?
-3. **Classify** — proceed / stop-and-ask (dirty tree, conflicting PRs, no changeset)
-4. **Severity** — publishing the wrong bump or skipping verify is a user-facing break
+1. Observe: branch, dirty tree, open PRs, pending changesets, release.yml trigger
+2. Interpret: is this a changeset-ready release or a no-op?
+3. Classify: proceed / stop-and-ask (dirty tree, conflicting PRs, no changeset)
+4. Severity: publishing the wrong bump or skipping verify is a user-facing break
 
 ## Worked example
 
@@ -37,10 +30,9 @@ locally when the repo uses Trusted Publisher.
 
 ## Self-critique before reporting
 
-- **Phase order** — no publish before version PR + green CI
-- **Verify** — `npm view` (and GH Release) ran after publish, not assumed
-- **No local publish** — Trusted Publisher path only
-- **Right owner** — running app deploy → `workflow-ship-and-observe`
+- Phase order: no publish before version PR + green CI
+- Verify: `npm view` (and GH Release) ran after publish, not assumed
+- No local publish: Trusted Publisher path only
 
 This skill is opinionated for repos that use:
 
@@ -351,19 +343,19 @@ gh release edit "main-pkg@x.y.z" --latest
 
 If `changeset publish` fails with `404 Not Found - "<pkg>@<version>" is not in this registry` and your provenance config is on, the issue is almost always:
 
-1. **Old npm CLI**: `setup-node@v4` with `node-version: 22` ships npm 10, which has a broken OIDC handshake. **Bump `node-version: 24`** in the Release workflow — Node 24 ships npm 11.5+ with the fix.
-2. **Missing Trusted Publisher rule**: every publishable package needs a rule on `npmjs.com → Package → Settings → Trusted Publishers` pointing at exactly `<owner>/<repo>/.github/workflows/release.yml` on branch `master`.
-3. **Branch mismatch**: the workflow runs on `release/feature` but the Trusted Publisher rule pins `master`. Either restrict workflow to master or add a rule per branch.
+1. Old npm CLI: `setup-node@v4` with `node-version: 22` ships npm 10, which has a broken OIDC handshake. **Bump `node-version: 24`** in the Release workflow — Node 24 ships npm 11.5+ with the fix.
+2. Missing Trusted Publisher rule: every publishable package needs a rule on `npmjs.com → Package → Settings → Trusted Publishers` pointing at exactly `<owner>/<repo>/.github/workflows/release.yml` on branch `master`.
+3. Branch mismatch: the workflow runs on `release/feature` but the Trusted Publisher rule pins `master`. Either restrict workflow to master or add a rule per branch.
 
 ---
 
 ## Anti-patterns to avoid
 
 1. **Editing `.changeset/*.md` after `changeset version` ran** — those files are deleted by `version` and re-creating them won't re-bump. Make a new changeset for follow-up changes.
-2. **Force-pushing the changesets-release/master bot branch** — the bot owns it and will overwrite next push to master. Empty commits are fine; rewrites are not.
-3. **Manually editing `CHANGELOG.md`** — Changesets owns it. Edit the changeset markdown before `version`, or write a follow-up changeset.
-4. **Publishing without `--admin` to bypass CodeQL alert summary** — only acceptable when the workflow CodeQL (`javascript-typescript`) actually passed and you've reviewed the alerts to confirm they're informational. Document the call in the umbrella release notes under "Known follow-ups".
-5. **Running `pnpm publish` locally** — circumvents provenance, breaks Trusted Publisher chain. Always go through the workflow.
+2. Force-pushing the changesets-release/master bot branch: the bot owns it and will overwrite next push to master. Empty commits are fine; rewrites are not.
+3. Manually editing `CHANGELOG.md`: Changesets owns it. Edit the changeset markdown before `version`, or write a follow-up changeset.
+4. Publishing without `--admin` to bypass CodeQL alert summary: only acceptable when the workflow CodeQL (`javascript-typescript`) actually passed and you've reviewed the alerts to confirm they're informational. Document the call in the umbrella release notes under "Known follow-ups".
+5. Running `pnpm publish` locally: circumvents provenance, breaks Trusted Publisher chain. Always go through the workflow.
 
 ---
 

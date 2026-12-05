@@ -632,7 +632,7 @@ function AnimatedChip({ active }) {
 
 - **Direct feedback** (tap confirmation, toggle): 100–180ms
 - **Small state change** (counter increment, pill swap): 180–260ms
-- **Screen entrance / large spatial transition**: 220–360ms (or defer to native stack)
+- Screen entrance / large spatial transition: 220–360ms (or defer to native stack)
 - **Prefer `withSpring`** for anything the user drags (gesture-driven).
 - **Prefer `withTiming` ease-out** for programmatic state changes.
 - **Never animate layout props** (`width`, `height`, `padding`, `margin`) with
@@ -748,11 +748,11 @@ function AnimatedChip({ active }) {
   `accessibilityLabel`, `accessibilityRole`, Dynamic Type, Reduce Motion,
   minimum legibility sizes.
   <https://developer.apple.com/design/human-interface-guidelines/accessibility>
-- **Material Design 3 — NavigationBar spec**: active indicator is a 64×32
+- Material Design 3 — NavigationBar spec: active indicator is a 64×32
   `cornerFull` pill in `SecondaryContainer` colour wrapping the icon — never
   a full-cell fill. Reference for N-S13 active-state mass.
   <https://m3.material.io/components/navigation-bar/overview>
-- **Material Design 3 — Touch Targets**: 48×48dp minimum for all interactive
+- Material Design 3 — Touch Targets: 48×48dp minimum for all interactive
   controls; use a 48×48dp `box` with padding to achieve target size without
   changing visual size.
   <https://m3.material.io/foundations/interaction/states/overview>

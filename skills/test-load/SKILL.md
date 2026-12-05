@@ -20,25 +20,16 @@ rate is Y, it falls over at Z.
 **`audit-resilience` tells you retries exist; this proves whether they save you
 when 500 people arrive at once.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **test-load** (this) | Concurrent traffic profiles + measured SLO |
-| `audit-resilience` | Timeouts/retries/idempotency *in code* |
-| `audit-infra-cost` | Consumes these capacity numbers to right-size |
-| `audit-performance` | Single-user Web Vitals / bundle |
-| `backend-db-performance` | Query/index fixes after this names the bottleneck |
-| `plan-llm-cost-guardrails` | Model-token spend, not HTTP concurrency |
+Neighbors: `audit-infra-cost`, `audit-performance`, `backend-db-performance`, `plan-llm-cost-guardrails`.
 
 Load against production only with explicit sign-off and rate caps — an uncapped run is a self-inflicted outage. Prefer prod-like staging.
 
 ## How to reason
 
-1. **Observe** — profile, VUs, p95/p99, error types, host/DB metrics
-2. **Interpret** — SLO miss vs capacity vs cascade (pool / limiter / memory)
-3. **Classify** — pass / degrade / breaking-point / invalid (unsigned prod)
-4. **Severity** — named failing resource + whether failure is graceful
+1. Observe: profile, VUs, p95/p99, error types, host/DB metrics
+2. Interpret: SLO miss vs capacity vs cascade (pool / limiter / memory)
+3. Classify: pass / degrade / breaking-point / invalid (unsigned prod)
+4. Severity: named failing resource + whether failure is graceful
 
 ## Worked example
 
@@ -63,19 +54,19 @@ Load against production only with explicit sign-off and rate caps — an uncappe
 
 ## Phase 1 — Model realistic load  [HIGH freedom]
 
-- **Journeys, not one URL** — signup → browse → action, with think-time
-- **Mix** — weight by real traffic (mostly reads)
-- **Data variety** — pool of users/inputs, not one cached row
-- **Auth** — real login or pre-provisioned tokens (unauthenticated misses RLS cost)
+- Journeys, not one URL: signup → browse → action, with think-time
+- Mix: weight by real traffic (mostly reads)
+- Data variety: pool of users/inputs, not one cached row
+- Auth: real login or pre-provisioned tokens (unauthenticated misses RLS cost)
 
 ---
 
 ## Phase 2 — Graduated profiles  [LOW freedom — smoke → load → stress → spike]
 
-1. **Smoke** — few VUs; script + baseline healthy
-2. **Load** — ramp to expected peak, soak several minutes (SLO pass/fail)
-3. **Stress** — past peak until degrade; name the failing resource
-4. **Spike** — instant jump (viral ad); does it recover?
+1. Smoke: few VUs; script + baseline healthy
+2. Load: ramp to expected peak, soak several minutes (SLO pass/fail)
+3. Stress: past peak until degrade; name the failing resource
+4. Spike: instant jump (viral ad); does it recover?
 5. Optional **soak** — 30+ min for leaks / pool exhaustion
 
 ---
@@ -105,18 +96,18 @@ Keep the reusable script in the repo as a reviewable change (commit only when as
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **SLO stated first** — a run without a target is noise
-2. **Not unsigned prod** — if only prod exists, stop
+1. SLO stated first: a run without a target is noise
+2. Not unsigned prod: if only prod exists, stop
 3. **Percentiles, not averages**
-4. **Breaking resource named** — not "it got slow"
+4. Breaking resource named: not "it got slow"
 5. **Journeys, not one URL**
 
 ## Output format
 
-1. **Design** — SLO, journeys, env, profiles
-2. **Results** — profile | VUs | throughput | p50/p95/p99 | errors | vs SLO
-3. **Breaking point** — where, why, graceful vs cascade
-4. **Handoff** — `backend-db-performance`, `backend-patterns`, `audit-resilience`, `audit-infra-cost`
+1. Design: SLO, journeys, env, profiles
+2. Results: profile | VUs | throughput | p50/p95/p99 | errors | vs SLO
+3. Breaking point: where, why, graceful vs cascade
+4. Handoff: `backend-db-performance`, `backend-patterns`, `audit-resilience`, `audit-infra-cost`
 
 ## Related
 

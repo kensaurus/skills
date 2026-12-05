@@ -13,22 +13,14 @@ effort: high
 **Degree of freedom: MIXED** — Steps 0, 1, 3 `[HIGH freedom]`; Steps 2 and 4
 MCP/SQL probes `[LOW freedom — run exactly]` (run the query; do not invent a schema).
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-db-schema** (this) | Schema consistency, constraints, naming, indexes, and migrations |
-| `backend-db-performance` | Optimize slow queries, indexes, and N+1s |
-| `plan-data-integrity` | Plan-only audit of destructive-operation and migration safety |
-| `plan-rls-audit` | Plan-only Supabase/Postgres RLS and access-control audit |
-| `plan-backup-dr` | Plan-only audit of whether the project can recover from data loss |
+Neighbors: `backend-db-performance`.
 
 ## How to reason
 
-1. **Observe** — quote the column, constraint, advisor row, or query result
-2. **Interpret** — what fails at write-time, read-time, or migrate-time?
-3. **Classify** — naming / type / constraint / index / RLS / migration / correct
-4. **Severity** — missing FK/RLS on public data = P0; type/index drift = P1; naming = P2
+1. Observe: quote the column, constraint, advisor row, or query result
+2. Interpret: what fails at write-time, read-time, or migrate-time?
+3. Classify: naming / type / constraint / index / RLS / migration / correct
+4. Severity: missing FK/RLS on public data = P0; type/index drift = P1; naming = P2
 
 ## Worked example
 
@@ -40,11 +32,11 @@ MCP/SQL probes `[LOW freedom — run exactly]` (run the query; do not invent a s
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — query result or advisor URL, not "Postgres usually…"
-2. **Reproducible** — same SQL twice; do not cite a stale `list_tables`
-3. **Severity justified** — P0 = data loss, leak, or unconstrained money type
-4. **Right owner** — who-can-read-what → `plan-rls-audit`; DELETE/TRUNCATE → `plan-data-integrity`; RPO → `plan-backup-dr`
-5. **No migrations applied** — findings only
+1. Evidenced: query result or advisor URL, not "Postgres usually…"
+2. Reproducible: same SQL twice; do not cite a stale `list_tables`
+3. Severity justified: P0 = data loss, leak, or unconstrained money type
+4. Right owner: who-can-read-what → `plan-rls-audit`; DELETE/TRUNCATE → `plan-data-integrity`; RPO → `plan-backup-dr`
+5. No migrations applied: findings only
 
 ---
 

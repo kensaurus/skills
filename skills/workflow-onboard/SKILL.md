@@ -28,10 +28,10 @@ Copy this checklist and tick items as you go:
 
 ## How to reason
 
-1. **Read** — manifests, routes, schema, auth — don't guess
-2. **Map** — stack, features, data, how-to-run
-3. **Gap** — missing README/schema said out loud
-4. **Brief** — scannable; top-3 complexity called out
+1. Read: manifests, routes, schema, auth — don't guess
+2. Map: stack, features, data, how-to-run
+3. Gap: missing README/schema said out loud
+4. Brief: scannable; top-3 complexity called out
 
 ## Worked example
 
@@ -42,10 +42,10 @@ Copy this checklist and tick items as you go:
 
 ## Self-critique before reporting
 
-- **Files read** — briefing cites files, not folklore
-- **Secrets safe** — env names only, never values
-- **Gaps explicit** — missing schema/README is stated, not invented
-- **Right owner** — preflight commands/services → `workflow-environment-ready`; parked work → `housekeep-backlog`
+- Files read: briefing cites files, not folklore
+- Secrets safe: env names only, never values
+- Gaps explicit: missing schema/README is stated, not invented
+- Right owner: preflight commands/services → `workflow-environment-ready`; parked work → `housekeep-backlog`
 
 ---
 
@@ -89,14 +89,14 @@ git diff HEAD~5 --stat         # files changed recently
 
 Produce a structured briefing covering:
 
-1. **What it is** — one sentence on the product's purpose
-2. **Tech stack** — framework + DB + auth + mobile targets
-3. **Feature map** — top-level routes grouped by capability
-4. **Data model** — the entities and relationships the feature map depends on, not the whole schema
-5. **Auth pattern** — how sessions work and who the roles are
-6. **How to run** — exact commands from `package.json` scripts
-7. **Environment** — required env vars (names only) and where to find values
-8. **Top 3 to understand first** — the areas with the most business logic or complexity
+1. What it is: one sentence on the product's purpose
+2. Tech stack: framework + DB + auth + mobile targets
+3. Feature map: top-level routes grouped by capability
+4. Data model: the entities and relationships the feature map depends on, not the whole schema
+5. Auth pattern: how sessions work and who the roles are
+6. How to run: exact commands from `package.json` scripts
+7. Environment: required env vars (names only) and where to find values
+8. Top 3 to understand first: the areas with the most business logic or complexity
 
 Format as a scannable briefing, not a wall of text. Use short tables where helpful.
 

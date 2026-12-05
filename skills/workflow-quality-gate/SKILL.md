@@ -31,24 +31,14 @@ Copy this checklist and tick items as you go:
 - [ ] Step 7: Verdict: any Critical is NO-GO; 2+ High unmitigated is not GO
 ```
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-quality-gate** (this) | One go/no-go verdict across red-team, security, bundle, performance, unit tests |
-| `workflow-launch-ready` | Launch-preparation sweep for a new app or major release |
-| `workflow-release-prep` | Local working tree to a merge-ready PR against main; never merge |
-| `audit-security` | Audit and fix app code against OWASP: injection, headers, dependencies |
-| `test-red-team` | Red-team a running web, React Native, or Capacitor app |
-| `audit-performance` | Audit and fix runtime performance: Core Web Vitals, load priority |
-| `audit-bundle-size` | Analyse and shrink a web app's JavaScript bundle |
+Neighbors: `workflow-launch-ready`.
 
 ## How to reason
 
-1. **Observe** — what did each gate actually return?
-2. **Interpret** — blocker vs recommended; plan-only fork vs apply-now
-3. **Classify** — GO / GO WITH CONDITIONS / NO-GO
-4. **Severity** — any Critical, or 2+ High without a named mitigation, is NO-GO
+1. Observe: what did each gate actually return?
+2. Interpret: blocker vs recommended; plan-only fork vs apply-now
+3. Classify: GO / GO WITH CONDITIONS / NO-GO
+4. Severity: any Critical, or 2+ High without a named mitigation, is NO-GO
 
 ## Worked example
 
@@ -59,10 +49,10 @@ Copy this checklist and tick items as you go:
 
 ## Self-critique before reporting
 
-- **Gates in order** — an earlier Critical paused the remaining sweep or was explicitly continued
-- **Verdict matches rubric** — Critical ⇒ NO-GO; 2+ High without owner+deadline ⇒ not GO
-- **Plan-only honored** — user said plan-only ⇒ `plan-security-audit`, not `audit-security` fixes
-- **Right owner** — dirty tree to a PR → `workflow-release-prep`; silent-bypass of CI → `audit-gate-logic`
+- Gates in order: an earlier Critical paused the remaining sweep or was explicitly continued
+- Verdict matches rubric: Critical ⇒ NO-GO; 2+ High without owner+deadline ⇒ not GO
+- Plan-only honored: user said plan-only ⇒ `plan-security-audit`, not `audit-security` fixes
+- Right owner: dirty tree to a PR → `workflow-release-prep`; silent-bypass of CI → `audit-gate-logic`
 
 ---
 
@@ -89,9 +79,16 @@ fix inline; do not use it when the user said plan-only.
 
 ---
 
+## Running the chain  [LOW freedom — run exactly]
+
+- Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
+- End each phase with one short result: what it produced, the evidence, and the next phase. That line is what carries the chain through a compaction.
+- If this sequence is no longer in view after a compaction, load this skill again and resume at the first unfinished phase.
+- A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
+
 ## Gate 1: Red team (read test-red-team)  [HIGH freedom]
 
-> Read the `test-red-team` skill and follow it.
+> Load the `test-red-team` skill now and follow it.
 
 Output: coverage matrix + severity-ranked defect list.
 
@@ -103,7 +100,7 @@ Critical defects must be resolved before the verdict can be GO.
 
 ## Gate 2: Security audit (read audit-security)  [HIGH freedom]
 
-> Read the `audit-security` skill and follow it.
+> Load the `audit-security` skill now and follow it.
 
 Focus on static code patterns missed by the live red team:
 - Secrets hardcoded in source
@@ -115,7 +112,7 @@ Focus on static code patterns missed by the live red team:
 
 ## Gate 3: Bundle size (read audit-bundle-size)  [HIGH freedom]
 
-> Read the `audit-bundle-size` skill and follow it.
+> Load the `audit-bundle-size` skill now and follow it.
 
 Threshold: first-load JS > 200 KB (gzip) is a Medium defect; > 400 KB is High.
 
@@ -123,7 +120,7 @@ Threshold: first-load JS > 200 KB (gzip) is a Medium defect; > 400 KB is High.
 
 ## Gate 4: Performance (read audit-performance)  [HIGH freedom]
 
-> Read the `audit-performance` skill and follow it.
+> Load the `audit-performance` skill now and follow it.
 
 Thresholds (Lighthouse mobile, simulated 4G):
 - LCP > 4 s → High
@@ -134,7 +131,7 @@ Thresholds (Lighthouse mobile, simulated 4G):
 
 ## Gate 5: Unit tests (read test-unit)  [HIGH freedom]
 
-> Read the `test-unit` skill and follow it.
+> Load the `test-unit` skill now and follow it.
 
 Check: does the existing test suite pass? Are there obvious coverage gaps in
 the code path that was changed for this release?

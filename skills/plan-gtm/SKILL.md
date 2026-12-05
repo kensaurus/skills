@@ -24,61 +24,37 @@ this quarter. Neither alone is a strategy.
 how the product is marketed and how it should be, emit `plan-gtm.md` with a
 phased burndown mapped to execution skills. **Change nothing until approved.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-gtm** (this) | Strategy: who, why-us, how-paid, which channels, what to measure |
-| `workflow-gtm` | Executes the approved phases in order |
-| `plan-pricing` | Value metric, tiers, price points — after this skill picks the model |
-| `enhance-web-conversion` | Hero, pricing page, upgrade prompts (apply) |
-| `enhance-onboarding` | First-session activation (apply) |
-| `enhance-lifecycle-email` / `enhance-growth-loops` | Nudges and loops (apply) |
-| `docs-launch-kit` / `docs-comparison-pages` | Launch posts; "X vs Y" pages (apply) |
-| `audit-registry-listing` | README / npm / GitHub surface for repo-as-product |
-| `iterate-gtm-weekly` | The weekly loop after Phase 4 |
-| `enhance-web-seo` / `plan-aeo-readiness` | Classic search / AI-engine citation |
-| `audit-analytics` | Whether the funnel is instrumented at all |
-| `plan-aso` | App Store / Play listing (mobile) |
-| `design-prd` | What to build next — not how to sell what exists |
-| `workflow-grilling` | Generic interview; this skill uses its rules on GTM questions |
+Neighbors: `plan-pricing`, `enhance-web-conversion`, `enhance-onboarding`, `enhance-lifecycle-email`, `enhance-growth-loops`, `docs-launch-kit`, `docs-comparison-pages`, `audit-registry-listing`, `iterate-gtm-weekly`, `enhance-web-seo`, `plan-aeo-readiness`, `audit-analytics`, `plan-aso`, `design-prd`, `workflow-grilling`.
 
 Do **not** fire for "write the landing page" (→ `enhance-web-landing`) or
 "why is my SEO bad" alone (→ `enhance-web-seo`).
 
 ## How to reason (every finding)
 
-1. **Observe** — quote the file, route, or copy that shows how the product is sold today
-2. **Interpret** — what a first-time visitor and a first-time user actually experience
-3. **Classify** — positioning / model / activation / discoverability / distribution / measurement
-4. **Decide** — keep, tune, or switch; one execution skill; one metric that proves it
+1. Observe: quote the file, route, or copy that shows how the product is sold today
+2. Interpret: what a first-time visitor and a first-time user actually experience
+3. Classify: positioning / model / activation / discoverability / distribution / measurement
+4. Decide: keep, tune, or switch; one execution skill; one metric that proves it
 
 ## Worked example
 
-> **Observe:** `LICENSE` is MIT; `README` hero says "145 skills"; `/pricing`
-> route absent; `posthog.init` in `layout.tsx`; no `activated` event; 3.6k npm
-> downloads, 9 GitHub stars.
-> **Interpret:** free forever with no ask; visitors count features, not
-> outcomes; installs happen, nobody comes back or bookmarks.
-> **Classify:** positioning (feature-count hero) + measurement (no activation
-> event) + distribution (install ≠ retained).
-> **Decide:** tune — lead the hero with the completion-gate outcome
-> (`enhance-web-conversion`); define `activated` = first skill run in a real
-> repo (`enhance-onboarding` + `audit-analytics`); monetization stays free
-> until activation is measured. Metric: activated installs / week.
+> **Observe:** MIT `LICENSE`; README hero says "145 skills"; no `/pricing`; `posthog.init` but no `activated` event; 3.6k npm downloads, 9 stars.
+> **Interpret:** free with no ask; the hero sells features, not outcomes; nobody returns.
+> **Classify:** positioning (feature-count hero), measurement (no activation event), distribution (install ≠ retained).
+> **Decide:** lead the hero with the completion-gate outcome (`enhance-web-conversion`); `activated` = first skill run in a real repo (`enhance-onboarding`, `audit-analytics`); stay free until measured. Metric: activated installs per week.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — every inventory row cites file:line, a route, or a
+1. evidenced-not-assumed: every inventory row cites file:line, a route, or a
    number the founder supplied; "unmeasured" is written where no number exists
-2. **decisions-are-theirs** — monetization model, license, ICP, and budget came
+2. decisions-are-theirs: monetization model, license, ICP, and budget came
    from the interview log in the founder's words, not from your recommendation
-3. **one-metric** — the plan names one north-star and one activation event
-4. **two-channels-max** — no plan lists five channels; each carries its caveat
-5. **plan-only** — no copy, pricing, route, robots, or license edits
-6. **honest-growth** — no fake scarcity, upvote rings, fabricated testimonials,
+3. one-metric: the plan names one north-star and one activation event
+4. two-channels-max: no plan lists five channels; each carries its caveat
+5. plan-only: no copy, pricing, route, robots, or license edits
+6. honest-growth: no fake scarcity, upvote rings, fabricated testimonials,
    or analytics before consent anywhere in the plan
-7. **right-owner** — each phase hands to exactly one execution skill
+7. right-owner: each phase hands to exactly one execution skill
 
 ---
 
@@ -108,18 +84,18 @@ answer with each**, **facts from the repo are never asked**, **log decisions
 in the founder's words**. Walk the ladder in order; skip rungs the inventory
 already answered.
 
-1. **90-day goal metric** — recommend: activated users per week (pre-revenue)
+1. 90-day goal metric: recommend: activated users per week (pre-revenue)
    or MRR (post-revenue). Not stars, not upvotes.
-2. **Who exactly** — role + situation + what they use today instead. Recommend
+2. Who exactly: role + situation + what they use today instead. Recommend
    the ICP the inventory implies.
-3. **Current numbers and channels** — visits, signups, activation, paid,
+3. Current numbers and channels: visits, signups, activation, paid,
    where the last spike came from. Ask for the dashboard or CSV.
-4. **Monetization intent** — stay free / freemium / trial / usage / open-core
+4. Monetization intent: stay free / freemium / trial / usage / open-core
    / hosted. Recommend from the model-fit table below; the choice is theirs.
-5. **Budget** — hours per week and money per month for growth work.
-6. **Geography and language** — which market first (e.g. JP vs EN).
-7. **Alternatives** — the three things a buyer compares against.
-8. **Constraints** — brand, legal, store policy, team, "never do X".
+5. Budget: hours per week and money per month for growth work.
+6. Geography and language: which market first (e.g. JP vs EN).
+7. Alternatives: the three things a buyer compares against.
+8. Constraints: brand, legal, store policy, team, "never do X".
 
 Stop when the plan can be written. Close with the **decision log**. If the
 signup form has no "how did you hear about us" field, propose one in Phase 1
@@ -268,9 +244,9 @@ End the turn with a standalone recap in chat: the decision log in one line, the 
 
 ## Chains with
 
-- **`workflow-gtm`** — executes the approved phases.
-- **Growth gate** — pairs with `plan-aeo-readiness`, `plan-aso` in `docs/PLAN-LOOPS.md`.
-- **`audit-analytics`** — run first when the funnel table is all "unmeasured".
-- **`iterate-gtm-weekly`** — the weekly loop after Phase 4 (`iterate-post-launch` keeps production bugs).
+- `workflow-gtm`: executes the approved phases.
+- Growth gate: pairs with `plan-aeo-readiness`, `plan-aso` in `docs/PLAN-LOOPS.md`.
+- `audit-analytics`: run first when the funnel table is all "unmeasured".
+- `iterate-gtm-weekly`: the weekly loop after Phase 4 (`iterate-post-launch` keeps production bugs).
 
 > Plan at high effort. Execute after approval at the default effort under `approved-plan-execution.mdc` (no reward hacking, no feature deletion).

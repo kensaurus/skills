@@ -22,49 +22,34 @@ This skill runs **one coherent pass** over the whole app so it reads as native o
 The failure mode this prevents: fixing one screen's padding while the navigation
 model, list rendering, and feedback language stay web-shaped.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-mobile-native-feel** (this) | App-wide pass on an existing mobile app: chrome, IA, lists, motion, haptics, type/icon/color |
-| `workflow-mobile-native-uiux` | This pass plus accessibility, layout, device QA, and a PR, in order |
-| `mobile-capacitor-platform` | Capacitor shell plumbing this pass relies on: SystemBars, keyboard, splash, back |
-| `mobile-rn-screen` | One React Native screen, pixel-level polish after this pass |
-| `enhance-capacitor-ui` | Hybrid apps where the same code also ships a desktop web surface |
-| `design-mobile-first` | A new touch-first UI from scratch |
-| `mobile-rn-performance` | Jank, startup, bundle, memory when the UI is already native-shaped |
-| `enhance-motion` | Web motion pass (Framer/Motion, CSS, GSAP) |
-| `plan-mobile-readiness` | Store submission audit, plan-only |
+Neighbors: `workflow-mobile-native-uiux`, `mobile-capacitor-platform`, `mobile-rn-screen`, `enhance-capacitor-ui`, `design-mobile-first`, `mobile-rn-performance`, `enhance-motion`, `plan-mobile-readiness`.
 
 ## How to reason
 
-1. **Observe** — stack and versions from the manifest; one screenshot per top-level screen
-2. **Score** — ten native-feel checks, pass/fail with evidence (`references/native-feel-scorecard.md`)
-3. **Fix in order** — chrome → IA → lists → motion → haptics → type/icon/color
-4. **Verify** — emulator or device screenshots, reduced motion, targets, contrast, fling
+1. Observe: stack and versions from the manifest; one screenshot per top-level screen
+2. Score: ten native-feel checks, pass/fail with evidence (`references/native-feel-scorecard.md`)
+3. Fix in order: chrome → IA → lists → motion → haptics → type/icon/color
+4. Verify: emulator or device screenshots, reduced motion, targets, contrast, fling
 
 ## Worked example
 
-> **Observe:** Expo SDK 54, Reanimated 4, Expo Router with a custom `View`-based tab
-> bar; Capacitor absent. Home = one `ScrollView` with 14 cards; "Orders" = 600-row
-> `FlatList`; buttons are `TouchableOpacity`; no `expo-haptics`; six accent colors.
-> **Score:** 2/10 (safe areas and dark mode pass).
-> **Fix:** `NativeTabs` with 4 destinations + Search; home cut to 4 cards and a sheet
-> for the rest; Orders → FlashList v2 with `getItemType`; `Pressable` + `withSpring`
-> scale 0.97; `Haptics.selectionAsync` on tab change, `notificationAsync(Success)` on
-> order placed; two accent roles; body 16sp with Dynamic Type.
-> **Verify:** 9/10 (Android nav-bar tint still pending); fling has no blank cells;
+> **Observe:** Expo SDK 54, Reanimated 4, custom `View` tab bar. Home is one
+> `ScrollView` with 14 cards; Orders is a 600-row `FlatList`; buttons are
+> `TouchableOpacity`; no `expo-haptics`; six accent colors. Score 2/10.
+> **Fix:** `NativeTabs` with 4 destinations + Search; home cut to 4 cards and
+> a sheet; Orders → FlashList v2 with `getItemType`; `Pressable` + `withSpring`
+> scale 0.97; `Haptics.selectionAsync` on tab change; two accent roles.
+> **Verify:** 9/10 (Android nav-bar tint pending); fling has no blank cells;
 > reduced motion removes travel; every target ≥ 44pt.
 
 ## Self-critique before reporting
 
-- **Chrome is native** — tab bar / sheets come from the platform where the SDK allows it; no JS tab bar on iOS 26+
-- **Back behaves** — Android back closes the open sheet, then pops the route, then leaves the app; probed, not assumed
-- **IA shrank** — the home screen answers one question; secondary flows moved to sheets
-- **Lists virtualize** — nothing over ~300 rows is a `ScrollView` or `FlatList` with blank cells on fling
-- **Feedback is consistent** — each haptic keeps its documented meaning; none on routine taps
-- **Reduced motion honored** — spatial motion drops, opacity feedback stays
-- **Right owner** — one screen's pixel polish → `mobile-rn-screen`; desktop surface regressions → `enhance-capacitor-ui`
+- Chrome is native: tab bar / sheets come from the platform where the SDK allows it; no JS tab bar on iOS 26+
+- Back behaves: Android back closes the open sheet, then pops the route, then leaves the app; probed, not assumed
+- IA shrank: the home screen answers one question; secondary flows moved to sheets
+- Lists virtualize: nothing over ~300 rows is a `ScrollView` or `FlatList` with blank cells on fling
+- Feedback is consistent: each haptic keeps its documented meaning; none on routine taps
+- Reduced motion honored: spatial motion drops, opacity feedback stays
 
 ---
 

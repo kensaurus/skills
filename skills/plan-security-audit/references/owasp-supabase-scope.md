@@ -28,11 +28,11 @@ Use Supabase MCP when available: `list_tables`, policies, `get_advisors`, securi
 
 ## Methodology (order)
 
-1. **Fingerprint stack** — DB, auth, hosting, integrations
-2. **RLS-first pass** — enumerate public tables + policies
-3. **Bundle/secret scan** — client bundle + source for keys, service_role
-4. **Auth-path trace** — protected routes/endpoints → server-side enforcement?
-5. **Dependency scan** — versions vs CVEs, transitive
+1. Fingerprint stack: DB, auth, hosting, integrations
+2. RLS-first pass: enumerate public tables + policies
+3. Bundle/secret scan: client bundle + source for keys, service_role
+4. Auth-path trace: protected routes/endpoints → server-side enforcement?
+5. Dependency scan: versions vs CVEs, transitive
 6. **Map finding → OWASP category**
 
 ## Secret scan patterns

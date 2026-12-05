@@ -22,10 +22,10 @@ Copy this checklist and tick items as you go:
 
 ## How to reason
 
-1. **Observe** — independent tasks vs one shared file
-2. **Interpret** — worktree / cloud / best-of-N
-3. **Classify** — parallel-safe / must-serialize
-4. **Severity** — two agents editing one path is a conflict, not speed
+1. Observe: independent tasks vs one shared file
+2. Interpret: worktree / cloud / best-of-N
+3. Classify: parallel-safe / must-serialize
+4. Severity: two agents editing one path is a conflict, not speed
 
 ## Worked example
 
@@ -36,16 +36,16 @@ Copy this checklist and tick items as you go:
 
 ## Self-critique before reporting
 
-- **Isolation** — no two agents owned the same files
-- **Prompt named** — each delegate had a concrete done-check
-- **Compared if best-of-N** — a winner was picked with a reason
-- **Right owner** — one sequential feature → `workflow-build-feature`
+- Isolation: no two agents owned the same files
+- Prompt named: each delegate had a concrete done-check
+- Compared if best-of-N: a winner was picked with a reason
+- Right owner: one sequential feature → `workflow-build-feature`
 
 ## Why Run Agents in Parallel?  [HIGH freedom]
-- **Compare approaches**: same brief to several agents (Cursor: different models; Claude Code: subagents, optionally at different `effort`) → pick the best result
-- **Isolate work**: Each agent edits its own files without conflicts
-- **Delegate background tasks**: Offload bug fixes, tests, docs while you work on something else
-- **Speed**: Multiple independent tasks done simultaneously
+- Compare approaches: same brief to several agents (Cursor: different models; Claude Code: subagents, optionally at different `effort`) → pick the best result
+- Isolate work: Each agent edits its own files without conflicts
+- Delegate background tasks: Offload bug fixes, tests, docs while you work on something else
+- Speed: Multiple independent tasks done simultaneously
 
 ## When delegation pays  [HIGH freedom]
 

@@ -14,21 +14,12 @@ license: MIT
 
 **Degree of freedom: MIXED.** Taste and audit judgment `[HIGH freedom]`; keep-the-stack, no-break-functionality `[LOW freedom — run exactly]`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-web-redesign** (this) | Upgrade an existing site or app to premium quality |
-| `enhance-web-ui` | One-page polish: hierarchy, spacing, type, visual personality |
-| `design-frontend` | New production-grade UI from scratch, not a polish pass |
-| `plan-antislop` | Plan-only AI-slop audit across prose, UI, code, IA |
-
 ## How to reason
 
-1. **Scan** — framework, styling, current patterns
-2. **Triage** — AI-tells first (3+ = slop; kill those)
-3. **Fix** — existing stack, Fix Priority order; no rewrite
-4. **Preserve** — flows still work; deps exist before import
+1. Scan: framework, styling, current patterns
+2. Triage: AI-tells first (3+ = slop; kill those)
+3. Fix: existing stack, Fix Priority order; no rewrite
+4. Preserve: flows still work; deps exist before import
 
 ## Worked example
 
@@ -39,18 +30,17 @@ license: MIT
 
 ## Self-critique before reporting
 
-- **Same stack** — no framework or styling-library migration
-- **Tells killed** — Phase 0 fingerprints actually gone, not restyled in place
-- **States exist** — hover/focus/loading/empty/error present
-- **Right owner** — one-page polish → `enhance-web-ui`; plan-only slop → `plan-antislop`; greenfield → `design-frontend`
+- Same stack: no framework or styling-library migration
+- Tells killed: Phase 0 fingerprints actually gone, not restyled in place
+- States exist: hover/focus/loading/empty/error present
 
 ## How This Works
 
 When applied to an existing project, follow this sequence:
 
-1. **Scan** — Read the codebase. Identify the framework, styling method (Tailwind, vanilla CSS, styled-components, etc.), and current design patterns.
-2. **Diagnose** — Run through the audit below. List every generic pattern, weak point, and missing state you find.
-3. **Fix** — Apply targeted upgrades working with the existing stack. Do not rewrite from scratch. Improve what's there.
+1. Scan: Read the codebase. Identify the framework, styling method (Tailwind, vanilla CSS, styled-components, etc.), and current design patterns.
+2. Diagnose: Run through the audit below. List every generic pattern, weak point, and missing state you find.
+3. Fix: Apply targeted upgrades working with the existing stack. Do not rewrite from scratch. Improve what's there.
 
 ## Phase 0: 60-Second AI-Tell Triage  [HIGH freedom]
 
@@ -87,13 +77,13 @@ Full list: [references/design-audit.md](references/design-audit.md) §Upgrade Te
 
 Apply changes in this order for maximum visual impact with minimum risk:
 
-1. **Font swap** — biggest instant improvement, lowest risk
-2. **Color palette cleanup** — remove clashing or oversaturated colors
-3. **Hover and active states** — makes the interface feel alive
-4. **Layout and spacing** — proper grid, max-width, consistent padding
-5. **Replace generic components** — swap cliche patterns for modern alternatives
-6. **Add loading, empty, and error states** — makes it feel finished
-7. **Polish typography scale and spacing** — the premium final touch
+1. Font swap: biggest instant improvement, lowest risk
+2. Color palette cleanup: remove clashing or oversaturated colors
+3. Hover and active states: makes the interface feel alive
+4. Layout and spacing: proper grid, max-width, consistent padding
+5. Replace generic components: swap cliche patterns for modern alternatives
+6. Add loading, empty, and error states: makes it feel finished
+7. Polish typography scale and spacing: the premium final touch
 
 ## Rules  [LOW freedom — run exactly]
 

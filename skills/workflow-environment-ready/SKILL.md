@@ -32,19 +32,12 @@ Copy this checklist and tick items as you go:
 - [ ] Step 6: Readiness report: READY / READY WITH NOTES / BLOCKED
 ```
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-environment-ready** (this) | Prove runtimes, installs, services, env names, and gate commands run |
-| `workflow-green-repo` | Drive typecheck, lint, tests, and build to green when fixing is authorized |
-
 ## How to reason
 
-1. **Detect** — required runtimes, services, env names, gate commands
-2. **Probe** — run each check; record observed output
-3. **Classify** — cannot-run (env) vs runs-and-fails (code)
-4. **Verdict** — READY / READY WITH NOTES / BLOCKED
+1. Detect: required runtimes, services, env names, gate commands
+2. Probe: run each check; record observed output
+3. Classify: cannot-run (env) vs runs-and-fails (code)
+4. Verdict: READY / READY WITH NOTES / BLOCKED
 
 ## Worked example
 
@@ -55,10 +48,10 @@ Copy this checklist and tick items as you go:
 
 ## Self-critique before reporting
 
-- **Executed** — every row is a command + output, not a config inference
-- **Secrets** — presence/absence only
-- **Cannot-run vs red** — code failures are notes, not BLOCKED
-- **Right owner** — commands run but code is red → `workflow-green-repo`; diagnose a hung command → `debug-error`
+- Executed: every row is a command + output, not a config inference
+- Secrets: presence/absence only
+- Cannot-run vs red: code failures are notes, not BLOCKED
+- Right owner: commands run but code is red → `workflow-green-repo`; diagnose a hung command → `debug-error`
 
 ## Phase 0 — Detect the stack and requirements  [LOW freedom — run exactly]
 

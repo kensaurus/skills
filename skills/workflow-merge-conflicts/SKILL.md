@@ -26,10 +26,10 @@ Copy this checklist and tick items as you go:
 
 ## How to reason
 
-1. **Identify** — operation (merge/rebase/cherry-pick) and conflicted files
-2. **Intent** — why each side changed, from commits/PRs — not the markers
-3. **Preserve** — both intents if possible; else the merge's stated goal
-4. **Verify** — typecheck + tests + lint; then finish the operation
+1. Identify: operation (merge/rebase/cherry-pick) and conflicted files
+2. Intent: why each side changed, from commits/PRs — not the markers
+3. Preserve: both intents if possible; else the merge's stated goal
+4. Verify: typecheck + tests + lint; then finish the operation
 
 ## Worked example
 
@@ -40,10 +40,10 @@ Copy this checklist and tick items as you go:
 
 ## Self-critique before reporting
 
-- **Intent, not text** — no "ours/theirs" from appearance alone
-- **No invented behavior** — resolution does not add a third design
-- **Checks run** — semantic conflicts caught after a clean text merge
-- **Right owner** — message after resolve → `workflow-git-commit`; open PR lifecycle → `workflow-pr`
+- Intent, not text: no "ours/theirs" from appearance alone
+- No invented behavior: resolution does not add a third design
+- Checks run: semantic conflicts caught after a clean text merge
+- Right owner: message after resolve → `workflow-git-commit`; open PR lifecycle → `workflow-pr`
 
 1. **See the current state.** `[LOW freedom — run exactly]` `git status` for the operation in progress
    (merge/rebase/cherry-pick) and the conflicting files; `git log --oneline

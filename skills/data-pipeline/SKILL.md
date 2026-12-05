@@ -15,10 +15,10 @@ idempotency, atomic writes, overlap lock, and the DoD `[LOW freedom — run exac
 
 ## How to reason
 
-1. **Observe** — job, retry path, write targets, schedule
-2. **Interpret** — at-least-once vs atomic vs contract vs overlap
-3. **Classify** — upsert / window-recompute / quarantine / lock / watermark
-4. **Severity** — retry double-count outranks a missing metric
+1. Observe: job, retry path, write targets, schedule
+2. Interpret: at-least-once vs atomic vs contract vs overlap
+3. Classify: upsert / window-recompute / quarantine / lock / watermark
+4. Severity: retry double-count outranks a missing metric
 
 ## Worked example
 
@@ -29,10 +29,10 @@ idempotency, atomic writes, overlap lock, and the DoD `[LOW freedom — run exac
 
 ## Self-critique before reporting
 
-- **Idempotent** — same-window re-run proven identical, not assumed
-- **Atomic** — mid-fail leaves no half-written batch
-- **Locked** — the scheduled job has an overlap guard
-- **Right owner** — schema/constraints → `audit-db-schema`; post-hoc corruption hunt → `plan-data-integrity`
+- Idempotent: same-window re-run proven identical, not assumed
+- Atomic: mid-fail leaves no half-written batch
+- Locked: the scheduled job has an overlap guard
+- Right owner: schema/constraints → `audit-db-schema`; post-hoc corruption hunt → `plan-data-integrity`
 
 > Pipelines fail silently: a retry double-counts, a partial write corrupts a table, a schema drift poisons a dashboard, and nobody notices until the numbers are wrong. This skill bakes correctness in at build time. It complements post-hoc data-integrity audit skills (which *detect* these after the fact) and the Supabase plugin (DB/Edge Functions/RLS).
 
@@ -41,22 +41,22 @@ Any job that **moves, transforms, or aggregates** data: ingestion/ETL/ELT, sched
 
 ## Non-negotiables (the 5 that prevent silent corruption)  [LOW freedom — run exactly]
 
-1. **Idempotency** — running the same job twice must not change the result. Retries, at-least-once queues, and overlapping cron fires are guaranteed, not hypothetical.
+1. Idempotency: running the same job twice must not change the result. Retries, at-least-once queues, and overlapping cron fires are guaranteed, not hypothetical.
  - Use `INSERT ... ON CONFLICT (natural_key) DO UPDATE` (upsert), not blind `INSERT`.
  - Derive a deterministic dedup key from the source event, not `now()` or a random id.
  - For aggregates: recompute-and-replace a window, or use idempotent deltas — never `count = count + 1` on a path that can retry.
 
-2. **Atomicity** — a job either fully applies or not at all. No half-written batches.
+2. Atomicity: a job either fully applies or not at all. No half-written batches.
  - Wrap multi-row writes in a transaction; stage to a temp/raw table then swap.
  - A function that writes to 3 tables must not leave 1 of them updated on failure.
 
-3. **Data contracts** — validate shape at the boundary before trusting input.
+3. Data contracts: validate shape at the boundary before trusting input.
  - Parse/validate (zod / pydantic / JSON schema) at ingestion; reject or quarantine bad rows, don't `any`-cast them downstream.
  - Pin expected columns/types; fail loudly on schema drift instead of silently coercing.
 
-4. **Explicit delivery semantics** — know and document whether each stage is at-least-once, at-most-once, or exactly-once, and make the consumer match. Most queues/cron are at-least-once → consumers MUST be idempotent (see #1).
+4. Explicit delivery semantics: know and document whether each stage is at-least-once, at-most-once, or exactly-once, and make the consumer match. Most queues/cron are at-least-once → consumers MUST be idempotent (see #1).
 
-5. **Observability** — a pipeline you can't see is a pipeline that's already broken.
+5. Observability: a pipeline you can't see is a pipeline that's already broken.
  - Emit per-run: rows in / out / rejected, duration, watermark, status. Persist it (a `pipeline_runs` table or logs), don't just `console.log`.
  - Alert on: zero rows when rows expected, reject-rate spike, run overran, run skipped.
 

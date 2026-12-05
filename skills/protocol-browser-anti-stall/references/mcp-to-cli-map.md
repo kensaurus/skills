@@ -119,7 +119,7 @@ so most explicit waits are unnecessary. Always set an explicit `timeout` when yo
 ## Gotchas
 
 - **`npm i -g` is unreliable under `fnm`/`nvm`** (per-shell global prefix). Always use `npx --yes @playwright/cli@latest`.
-- **Never log into Google from a Playwright-launched browser** — it is blocked at the CDP layer.
+- Never log into Google from a Playwright-launched browser: it is blocked at the CDP layer.
   See `playwright-session-coordination.md` for the real-Chrome workaround.
 - Snapshot `.yml` artifacts land in `.playwright-cli/`; screenshots should be directed to
   `.playwright-mcp/` with `--filename`. Both are gitignored.

@@ -18,10 +18,10 @@ Design clean, consistent, and developer-friendly APIs.
 
 ## How to reason
 
-1. **Survey** — existing docs, schema, and similar endpoints
-2. **Model** — resources, relations, REST vs GraphQL
-3. **Contract** — paths, statuses, error shape, auth, pagination
-4. **Check** — naming matches this repo; no duplicate endpoint
+1. Survey: existing docs, schema, and similar endpoints
+2. Model: resources, relations, REST vs GraphQL
+3. Contract: paths, statuses, error shape, auth, pagination
+4. Check: naming matches this repo; no duplicate endpoint
 
 ## Worked example
 
@@ -32,10 +32,10 @@ Design clean, consistent, and developer-friendly APIs.
 
 ## Self-critique before reporting
 
-- **Pre-design stated** — docs, schema, and similar endpoints were checked out loud
-- **One error shape** — every failure uses `{ error: { code, message, details } }`
-- **Lists paginate** — no unbounded `GET /resources`
-- **Right owner** — live 4xx/5xx repro → `debug-fe-be-integration`; product scope still fuzzy → `design-prd`
+- Pre-design stated: docs, schema, and similar endpoints were checked out loud
+- One error shape: every failure uses `{ error: { code, message, details } }`
+- Lists paginate: no unbounded `GET /resources`
+- Right owner: live 4xx/5xx repro → `debug-fe-be-integration`; product scope still fuzzy → `design-prd`
 
 ## Pre-design checks  [LOW freedom — run exactly]
 
@@ -111,9 +111,9 @@ POST /users/123/orders # Create order for user
 
 ## Request/Response Format  [LOW freedom — run this shape]
 
-- **Request body** — flat JSON, camelCase keys, no envelope.
-- **Success** — `{ "data": { ... } }` for one resource; `{ "data": [...], "meta": { total, page, perPage, totalPages } }` for lists.
-- **Error** — one shape everywhere: `{ "error": { "code", "message", "details" } }`; `code` is machine-readable, `details` is a per-field list.
+- Request body: flat JSON, camelCase keys, no envelope.
+- Success: `{ "data": { ... } }` for one resource; `{ "data": [...], "meta": { total, page, perPage, totalPages } }` for lists.
+- Error: one shape everywhere: `{ "error": { "code", "message", "details" } }`; `code` is machine-readable, `details` is a per-field list.
 
 ```json
 {
@@ -165,10 +165,10 @@ Request, single, and list bodies in full: [references/examples.md](references/ex
 
 ## Query Parameters
 
-- **Filtering** — `?role=admin&status=active`, date bounds as `?createdAfter=2024-01-01`.
-- **Sorting** — `?sort=name`; `-` prefix for descending; comma-separated for multiple (`?sort=role,-name`).
-- **Pagination** — `?page=2&perPage=20` by default; `?cursor=abc123` for large or live lists; never an unbounded list.
-- **Field selection** — `?fields=id,name,email`; relations via `?include=orders,profile`.
+- Filtering: `?role=admin&status=active`, date bounds as `?createdAfter=2024-01-01`.
+- Sorting: `?sort=name`; `-` prefix for descending; comma-separated for multiple (`?sort=role,-name`).
+- Pagination: `?page=2&perPage=20` by default; `?cursor=abc123` for large or live lists; never an unbounded list.
+- Field selection: `?fields=id,name,email`; relations via `?include=orders,profile`.
 
 Example URLs for each: [references/examples.md](references/examples.md) §Query parameters.
 
@@ -191,9 +191,9 @@ alternative for server-to-server callers: [references/examples.md](references/ex
 
 ## Common Patterns
 
-- **Bulk operations** — `POST /users/bulk` with `{ create: [...], update: [...], delete: [ids] }`.
-- **Search** — `POST /users/search` with `{ query, filters, sort }` when the criteria outgrow query strings.
-- **Actions (non-CRUD)** — a verb sub-resource under the noun: `POST /orders/123/cancel`, `POST /users/123/verify-email`, `POST /payments/123/refund`.
+- Bulk operations: `POST /users/bulk` with `{ create: [...], update: [...], delete: [ids] }`.
+- Search: `POST /users/search` with `{ query, filters, sort }` when the criteria outgrow query strings.
+- Actions (non-CRUD): a verb sub-resource under the noun: `POST /orders/123/cancel`, `POST /users/123/verify-email`, `POST /payments/123/refund`.
 
 Bodies for bulk and search: [references/examples.md](references/examples.md) §Bulk operations, §Search.
 

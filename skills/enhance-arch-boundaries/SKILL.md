@@ -21,22 +21,14 @@ reasonable, no single diff is wrong, and after forty sessions the
 layering is gone.** A rule in AGENTS.md is advisory. A dependency-cruiser
 rule in the aggregator gate is physics.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-arch-boundaries** (this) | Mechanical boundary rules + shrink-only baseline |
-| `audit-backend-architecture` | Advises which pattern to adopt — does not enforce |
-| `housekeep-gates` | Wires this check into the aggregator |
-| `docs-adr` | Records *why* the model was chosen |
-| `enhance-agent-guardrails` | Broader guard install; this owns the import graph |
+Neighbors: `housekeep-gates`, `docs-adr`, `enhance-agent-guardrails`.
 
 ## How to reason
 
-1. **Observe** — folder layout, existing conventions, any architecture audit
-2. **Interpret** — what layering does the repo already mean to have?
-3. **Classify** — recoverable model / no intended structure (stop) / inventing (forbidden)
-4. **Severity** — client → server-only / service-role is the worst edge
+1. Observe: folder layout, existing conventions, any architecture audit
+2. Interpret: what layering does the repo already mean to have?
+3. Classify: recoverable model / no intended structure (stop) / inventing (forbidden)
+4. Severity: client → server-only / service-role is the worst edge
 
 ## Worked example
 
@@ -77,19 +69,19 @@ Nx module-boundary tags, import-linter (Python).
 
 Core rules, each mapped to the confirmed model:
 
-- **Layer direction** — lower layers cannot import upward; skipping
+- Layer direction: lower layers cannot import upward; skipping
   layers flagged where the model says so.
-- **Feature isolation** — features import each other only via a public
+- Feature isolation: features import each other only via a public
   surface (`features/x/index.ts`), never deep paths. Shared code goes
   through `shared/`, not sideways.
-- **No circular dependencies** — anywhere. Cycles are where "change one
+- No circular dependencies: anywhere. Cycles are where "change one
   thing" stops being possible.
-- **Forbidden edges** — client importing server-only / service-role
+- Forbidden edges: client importing server-only / service-role
   modules (cross-ref `plan-rls-audit` / `plan-secrets-audit`), UI
   importing the DB layer directly, production importing test utilities,
   anything importing generated internals.
-- **No orphans** — modules nothing reaches (feeds `workflow-housekeep`).
-- **Dependency hygiene** — no `devDependencies` from shipped code;
+- No orphans: modules nothing reaches (feeds `workflow-housekeep`).
+- Dependency hygiene: no `devDependencies` from shipped code;
   deprecated internals marked un-importable so migration ratchets.
 
 ---
@@ -136,19 +128,19 @@ repo on fixing them all.
 
 ## Self-critique before claiming done  [LOW freedom — do not skip]
 
-1. **Model confirmed** — or you stopped; you did not invent a layering
-2. **Baseline shrink-only** — new violations fail; no silent growth
-3. **Probe per rule class** — a test import failed CI
-4. **Right owner** — pattern advice → `audit-backend-architecture`; why → `docs-adr`
-5. **Aggregator wired** — `housekeep-gates`
+1. Model confirmed: or you stopped; you did not invent a layering
+2. Baseline shrink-only: new violations fail; no silent growth
+3. Probe per rule class: a test import failed CI
+4. Right owner: pattern advice → `audit-backend-architecture`; why → `docs-adr`
+5. Aggregator wired: `housekeep-gates`
 
 ## Output format
 
-1. **Architecture model** — ten-line statement of layers, directions, features, special zones
-2. **Rule set** — rule | what it forbids | why (mapped to the model)
-3. **Grandfathered baseline** — count by rule | worst-first burndown
-4. **Wiring** — gate job, hook parity, graph location, agent-rule text added
-5. **Probe evidence** — violation per rule class | CI result
+1. Architecture model: ten-line statement of layers, directions, features, special zones
+2. Rule set: rule | what it forbids | why (mapped to the model)
+3. Grandfathered baseline: count by rule | worst-first burndown
+4. Wiring: gate job, hook parity, graph location, agent-rule text added
+5. Probe evidence: violation per rule class | CI result
 
 Applied directly (enhance-family). Pause for approval only on the model
 confirmation and before committing the baseline.

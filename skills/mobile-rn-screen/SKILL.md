@@ -30,10 +30,10 @@ iOS and Android without forking.
 
 ## How to reason
 
-1. **Recon** — screen file, tree, tokens, safe-area chain
-2. **Rank** — primary / secondary / metadata / actions
-3. **Forensics** — 3 sizes + keyboard + silent pains
-4. **Primitive** — fix the shared wrapper; no hex in the screen
+1. Recon: screen file, tree, tokens, safe-area chain
+2. Rank: primary / secondary / metadata / actions
+3. Forensics: 3 sizes + keyboard + silent pains
+4. Primitive: fix the shared wrapper; no hex in the screen
 
 ## Worked example
 
@@ -44,15 +44,15 @@ iOS and Android without forking.
 
 ## Self-critique before reporting
 
-- **Compose first** — hierarchy/safe-area/targets before color or motion
-- **Both platforms** — iOS shadow + Android elevation/ripple were both written
-- **Tokens only** — no hex literals; ReduceMotion falls back to instant
-- **Right owner** — FPS / bundle / Hermes → `mobile-rn-performance`; emulator down → `mobile-emulator-start`
+- Compose first: hierarchy/safe-area/targets before color or motion
+- Both platforms: iOS shadow + Android elevation/ripple were both written
+- Tokens only: no hex literals; ReduceMotion falls back to instant
+- Right owner: FPS / bundle / Hermes → `mobile-rn-performance`; emulator down → `mobile-emulator-start`
 
 > **Vague-but-visceral native feedback ("button is weirdly big", "text
 > gets cut off on my phone", "scrolling feels janky", "can't tap that",
 > "looks like a web page") almost always maps to one of the Hidden
-> Failure Modes (N1–N15) below — start there, not at decoration.**
+> Failure Modes (N1–N15) in [references/details.md](references/details.md) — start there, not at decoration.**
 
 > Before taking any screenshots, follow `mobile-emulator-start` SKILL.md to
 > bring up a working dev loop on the Android emulator. For iOS, trigger
@@ -154,11 +154,11 @@ Read: the screen file in full
 
 Extract:
 
-- **Navigation context**: native stack / modal / bottom sheet / tab root?
+- Navigation context: native stack / modal / bottom sheet / tab root?
  What presents this screen, what does it navigate to?
-- **Primary task**: the ONE thing a user comes here to do.
-- **Data shape**: entities displayed, all fields available (not just shown).
-- **ScreenContainer / SafeAreaView chain**: which wrapper handles safe-area
+- Primary task: the ONE thing a user comes here to do.
+- Data shape: entities displayed, all fields available (not just shown).
+- ScreenContainer / SafeAreaView chain: which wrapper handles safe-area
  insets? Is `headerShown: false`? Are there nested scroll containers?
 
 ### 1b. Map the component tree
@@ -214,25 +214,7 @@ Grep: hex literals in apps/mobile/src/ (ESLint no-restricted-syntax should catch
 
 ## Step 1.5 — Domain Colour & Density Tier  [HIGH freedom]
 
-Before touching any colour, name the product class. The same `/8` tint that
-reads "premium and restrained" on a B2B dashboard reads "monochromatic and
-dead" on a learning app.
-
-| Tier | Examples | Surface bg tint | Accent fill | Categorical hue use |
-|------|----------|-----------------|-------------|---------------------|
-| **A — Vibrant / Gamified** | Duolingo, language learning, fitness, casual games | `/15–/25` + ring `/30–/40` | solid token, white-on-solid | every meaningful category has a distinct hue (correct/error/streak/xp/premium) |
-| **B — Expressive Consumer** | Spotify, Notion playful, lifestyle apps | `/10–/18` + ring `/20–/28` | semi-solid | 3–5 semantic hues, decorative palette restrained |
-| **C — Productive / Pro Tools** | Linear, GitHub Mobile, design tools | `/6–/12` tint + ring `/15` | one accent + 4 semantic states | accent for primary action only |
-| **D — Restrained / Data-Dense** | Finance, analytics, healthcare, admin | mostly neutral; `/4–/8` on status only | one accent for CTA | colour reserved for data signal |
-
-**How to detect tier:**
-1. Read the app's onboarding — "play, streak, level, fun, journey, master" → A/B; "workspace, dashboard, report, audit, pipeline" → C/D.
-2. Look at the primary CTA: solid saturated with chunky shadow → A; solid muted → B/C; outline/ghost → D.
-3. Count semantic hues in the token set. More than 5 with brand meaning (xp, streak, premium, tone-1..6, correct, error) → tier A.
-
-**Tier mismatch is the top hidden cause of "looks dull" feedback on consumer apps.**
-A tier-A app with tier-D `/8` tints will look washed-out even though every
-token is technically "correct".
+Before touching any colour, name the product class and its tier (A vibrant / gamified, B expressive consumer, C productive, D restrained / data-dense). Read [references/colour-tier.md](references/colour-tier.md) for the tint and accent table per tier, the three detection cues, and why a tier mismatch is the top hidden cause of "looks dull".
 
 ---
 
@@ -370,7 +352,7 @@ for what stays. (NN/g #8 Aesthetic & Minimalist.)
 For a tier-A/B product, take the standard-phone screenshot and apply a
 10–15px blur. A 3-up or 4-up of category tiles should show as 3–4 *distinct*
 colour blobs. If they blur to the same neutral → token tints are the wrong
-tier (see H15 in this skill's Hidden Failure Modes).
+tier (see the tier table in [references/colour-tier.md](references/colour-tier.md)).
 
 ### 3.5e — Large dynamic type probe
 
@@ -389,95 +371,19 @@ Fix: remove fixed heights on Text containers; use `numberOfLines={1}` +
 
 ## Step 4 — Pain Inventory  [HIGH freedom]
 
-Maintain a single table. Include user-reported pains AND silent ones from Step 3.5.
-
-| # | Source | Pain | Config | Notes |
-|---|--------|------|--------|-------|
-| 1 | user | "Back button overlaps the header title" | 390pt | double safe-area inset |
-| 2 | user | "Streak number shows up twice on the home screen" | all | dup-datum — H14 |
-| 3 | live | Tab bar clips last row of FlatList | 360px | missing contentInset |
-| 4 | live | CTA wraps to 2 lines on 360px | compact | label too long — S9 |
-| 5 | live | All 3 tone cards blur to same neutral | 412px | tier-A with tier-D tints |
-
-**Do not skip silent pains.** The user reports the loudest issue; the worst ones
-are often invisible to them.
-
-### 4b — Silent-Pain Catalogue for RN (always check these)
-
-| # | Pain class | Where to look | NN/g | Symptom |
-|---|-----------|---------------|------|---------|
-| S1 | Safe area violation | Screenshot on notched device; check top/bottom edges | #1 Visibility | Status bar overlaps content; home indicator covers CTA |
-| S2 | Sub-minimum touch target | `onLayout` on Pressable; < 44×44pt (iOS) / 48×48dp (Android) | Fitts's, #4 | Users mis-tap; icon buttons always affected |
-| S3 | Keyboard occlusion | Tap input, keyboard opens; is the field visible? | #1 Visibility | Active input hidden behind keyboard |
-| S4 | Tab bar content clipping | Scroll FlatList to last item | #8 Minimalist | Bottom card partially hidden behind tab bar |
-| S5 | Large text breakage | Enable Accessibility → largest font size | #4 Consistency | Labels wrap; containers clip; icons misalign |
-| S6 | Platform shadow mismatch | Compare iOS and Android screenshots | #4 Consistency | Cards flat on Android, lifted on iOS (or vice versa) |
-| S7 | Gesture conflict | Try swipe on a SwipeRow inside a ScrollView | #3 User Control | Swipe opens but also scrolls; one gesture cancels the other |
-| S8 | JS-thread jank | Trigger animation while scrolling a long list | #1 Visibility | Animation stutters; 60fps drops below 30fps |
-| S9 | Wrapping label / CTA | Screenshot at 360×800 | #4 Consistency, Fitts's | Button text breaks to 2 lines at compact width |
-| S10 | Information duplication | Step 3.5c scan | #8 Minimalist | Same count/status shown 2–3× on one screen |
-| S11 | Wrapper-collapsed tiles | Step 3.5a onLayout measurements | #4 Consistency | Grid tiles uneven; some narrower than expected |
-| S12 | Dead conditional slot | Step 3.5b zero-state probe | #8 Minimalist | Reserved space for absent illustration/media |
-| S13 | Active-state mass mismatch | Compare active vs inactive tab/dock items | #4 Consistency | Active tab uses full-cell background fill — looks 1.5× heavier |
-| S14 | Brand-color competition | Count brand-tinted elements per zone | Visual hierarchy | Multiple brand-colored surfaces in one region; CTA loses scent |
-| S15 | Monochromatic surface | Step 3.5d category squint | #1 Visibility, #6 Recognition | Tier-A app with tier-D /5–/8 tints; tiles all same neutral |
-| S16 | Left-anchored stacked cards | Screenshot | #4 Consistency | Every card full-width, every label left; no horizontal balance |
-| S17 | Missing Android ripple | Tap Pressable on Android with ripple=null | #1 Visibility | No visual feedback on Android tap |
-| S18 | Double safe-area inset | Check wrapper chain for 2× useSafeAreaInsets | #4 Consistency | Extra gap at top/bottom; ScreenBackButton appears too low |
-| S19 | Web-shaped feedback | Grep `TouchableOpacity`, `Vibration.vibrate`; tap on device | #1 Visibility, #4 | Opacity-only press, no ripple, haptic on every tap or none on confirm |
-| S20 | JS-drawn tab bar on iOS 26 | `position: 'absolute'` bar in a layout file | #4 Consistency | Bar ignores Liquid Glass, does not minimize on scroll, dates the app |
+Keep one table of user-reported AND silent pains from Step 3.5; the worst are often invisible to the user. Read [references/pain-inventory.md](references/pain-inventory.md) for the table shape and the S1–S20 silent-pain catalogue to check on every screen.
 
 ---
 
 ## Step 5 — Heuristic Map  [HIGH freedom]
 
-For each pain, name the violated heuristic. A pain that cannot be tied to
-a heuristic is probably a personal taste call — defer it.
-
-| # | Pain | NN/g # | RN failure mode | Why it violates |
-|---|------|--------|-----------------|-----------------|
-| 1 | Back button overlaps title | #4 Consistency | N13 (double inset) | Two inset additions produce layout inconsistency |
-| 2 | Streak shown twice | #8 Minimalist | S10 (info duplication) | Redundant copies fragment attention |
-| 3 | Tab bar clips FlatList | #1 Visibility | N4 (tab bar clipping) | System-status element (tab bar) hides content |
-| 4 | CTA wraps at 360px | #4 Consistency, Fitts | S9 (wrapping CTA) | Hit-target shape unstable across screen widths |
-| 5 | All tone cards same neutral | #1 Visibility, #6 Recognition | S15 (monochromatic) | Category signal hidden; user must read every label |
+Tie each pain to an NN/g heuristic and an RN failure mode (N1–N15, S1–S20); a pain with no heuristic is a taste call, so defer it. Example table: [references/heuristic-and-primitive-map.md](references/heuristic-and-primitive-map.md).
 
 ---
 
 ## Step 6 — Primitive Match (no inventions)  [HIGH freedom]
 
-For each fix, match an existing primitive or token:
-
-| # | Fix | Primitive / token | File |
-|---|-----|-------------------|------|
-| 1 | Remove double inset | ScreenContainer already applies insets; remove the extra `useSafeAreaInsets().top` from the child | ScreenName.tsx |
-| 2 | Delete duplicate streak display | Remove the footer strip; keep the hero badge (most actionable placement) | HomeScreen.tsx |
-| 3 | Add `contentInsetAdjustmentBehavior` or `contentInset` to FlatList | `FlatList` prop | ScreenName.tsx |
-| 4 | Abbreviate CTA label or use `numberOfLines={1}` + icon | existing `Button` primitive | ScreenName.tsx |
-| 5 | Bump tile tint from `/8` to `/20` + ring | design-token constants from `@org/design-tokens` | tile component |
-
-**If a fix would add a new primitive, stop and ask: "could this be a variant on
-an existing component?" Almost always: yes.**
-
-### 6b — Primitive-First Patch Decision
-
-Same rule as `enhance-web-ui` — fix the wrapper, not the consumer:
-
-```
-Does the bug appear on more than one screen?
-├── Yes → Walk UP the component tree. Find the first shared component
-│ that hosts the bug. If ≥ 3 screens use it → fix at the primitive.
-└── No → Fix at the consumer. Document: "if a 2nd screen reuses this
- pattern, move the fix to the primitive."
-```
-
-Concrete RN cues that the primitive is broken:
-
-- `FlatList` on 3 screens all missing `contentInset` → add it to a shared `ScreenList` wrapper.
-- Every `Pressable` in the codebase has `hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}`
- copy-pasted → make it the default in a `TouchablePrimitive` wrapper.
-- Every screen's `Text` for metadata has `fontSize: 12, color: theme.colors.secondary` inline
- → create a `MetaText` primitive.
+Match each fix to an existing primitive or token, never a new one, and fix a bug seen on several screens at the shared primitive. Read [references/heuristic-and-primitive-map.md](references/heuristic-and-primitive-map.md) for the example match table and the 6b primitive-first decision tree with RN cues.
 
 ---
 

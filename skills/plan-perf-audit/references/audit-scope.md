@@ -21,9 +21,9 @@
 
 ## Methodology
 
-1. **Measure first** — baselines per layer. No fix without baseline.
-2. **Trace hot paths** — highest-traffic screens/endpoints/queries first.
-3. **Root-cause** — tie slow metric to path:line or query.
+1. Measure first: baselines per layer. No fix without baseline.
+2. Trace hot paths: highest-traffic screens/endpoints/queries first.
+3. Root-cause: tie slow metric to path:line or query.
 4. **Quantify expected gain** where possible (e.g. code-split route → −340KB initial JS).
 
 ## Measurement commands (adapt)

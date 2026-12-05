@@ -26,7 +26,6 @@ honors the key, Cursor ignores it. Mechanical fixed-sequence skills declare
 - Degree of freedom: MIXED — declared per phase
 - How to reason in this audit
 - Worked example
-- This skill vs neighbors
 - Phase 0 — Detect the auth stack  [HIGH freedom]
 - Phase 1 — Route × gate coverage matrix  [HIGH freedom — the centerpiece]
 - Phase 2 — Provider and framework traps  [HIGH freedom, except the grep = LOW]
@@ -70,10 +69,10 @@ a justified severity. Placed once, referenced by each phase. -->
 
 Every finding is recorded in this shape, in this order:
 
-1. **Observe** — what does the code/probe actually show? (quote the line or the response)
-2. **Interpret** — what does that mean for who can reach what? (don't assume intent)
-3. **Classify** — real exposure / defense-in-depth-gap / correct-as-is / needs-a-probe
-4. **Severity** — by blast radius: unauth data access & auth bypass = critical;
+1. Observe: what does the code/probe actually show? (quote the line or the response)
+2. Interpret: what does that mean for who can reach what? (don't assume intent)
+3. Classify: real exposure / defense-in-depth-gap / correct-as-is / needs-a-probe
+4. Severity: by blast radius: unauth data access & auth bypass = critical;
    everything else justified against what an attacker actually gains.
 
 If you cannot complete Interpret from static code, it is a **needs-a-probe**
@@ -99,18 +98,11 @@ tutorial. The output-format section carries the rest. -->
 > excludes /api; handler has no `getUser()` check | probe P5-a confirmed
 > 200 while logged out.
 
-## This skill vs neighbors
+Neighbors: `audit-security`, `plan-security-audit`, `plan-secrets-audit`, `plan-privacy-compliance`, `backend-patterns`, `test-exploratory`.
 
-| Skill | Owns |
-|---|---|
-| **audit-auth-flows** (this) | Session lifecycle, route×gate matrix, OAuth, provider traps |
-| `audit-security` | OWASP checklist (injection, headers, deps) — may fix inline |
-| `plan-security-audit` | Plan-only hardening burndown |
-| `plan-rls-audit` | Data-layer who-can-read-which-rows |
-| `plan-secrets-audit` | Where `service_role` / keys live |
-| `plan-privacy-compliance` | Consent / policy vs collection — not session gates |
-| `backend-patterns` | Building the middleware / guard fixes after this audit |
-| `test-exploratory` | Live guest vs logged-in probe (runtime complement to this static matrix) |
+<!-- TECHNIQUE: routing once (ADR-0018). The description already names
+plan-rls-audit, so it is not repeated here; the other neighbors' descriptions
+ride the skill listing, so a name is enough. No neighbors table. -->
 
 ---
 
@@ -133,19 +125,19 @@ Every protected route / action, one row. Apply the reasoning chain per row.
 
 Hunt the gaps this exposes:
 
-- **Matcher holes** — `config.matcher` misses a protected path. API
+- Matcher holes: `config.matcher` misses a protected path. API
   routes and server actions often bypass page middleware — each needs
   its own check.
-- **Layout-only protection** — a layout/wrapper is a client-side
+- Layout-only protection: a layout/wrapper is a client-side
   illusion. It does not gate data fetches or direct API/action calls.
-- **Middleware-as-only-gate** — the CVE-2025-29927 class. Any route
+- Middleware-as-only-gate: the CVE-2025-29927 class. Any route
   where middleware is the *sole* authorization layer is a finding
   **regardless of framework version or host**. Patching the CVE is not
   defense in depth.
-- **Server action exposure** — Next.js server actions are POST
+- Server action exposure: Next.js server actions are POST
   endpoints callable directly. Each mutating action must check identity
   itself.
-- **Unlisted routes** — grep the router; do not trust the matcher list.
+- Unlisted routes: grep the router; do not trust the matcher list.
 
 ---
 
@@ -271,13 +263,13 @@ name evidence; never generic "verify" lines. -->
 
 Challenge every finding against this rubric; drop or downgrade any that fail:
 
-1. **Evidenced, not assumed** — quoted line or probe result? If it rests on
+1. Evidenced, not assumed: quoted line or probe result? If it rests on
    "the code probably…", mark unconfirmed or run the probe.
-2. **Reproducible** — did the probe succeed twice, or once? Flaky ≠ finding.
-3. **Severity justified** — "critical" requires actual unauth access or
+2. Reproducible: did the probe succeed twice, or once? Flaky ≠ finding.
+3. Severity justified: "critical" requires actual unauth access or
    bypass, not theoretical risk.
-4. **Right layer** — app-layer (yours) or data-layer (→ `plan-rls-audit`)?
-5. **No false safety** — did you confirm a gate *works*, or only that it
+4. Right layer: app-layer (yours) or data-layer (→ `plan-rls-audit`)?
+5. No false safety: did you confirm a gate *works*, or only that it
    *exists*? A check a probe bypassed is critical, not a pass.
 
 ---
@@ -309,20 +301,20 @@ Challenge every finding against this rubric; drop or downgrade any that fail:
 
 ## Output format
 
-1. **Route × gate matrix** — the table, gaps highlighted
-2. **Findings** — issue | layer (edge/route/data) | severity (critical =
+1. Route × gate matrix: the table, gaps highlighted
+2. Findings: issue | layer (edge/route/data) | severity (critical =
    unauth access / auth bypass) | file:line or probe | fix shape — each
    finding in the worked-example shape
-3. **Provider-trap list** — exact call to change (`getSession` →
+3. Provider-trap list: exact call to change (`getSession` →
    `getUser`, etc.)
-4. **Probe log** — P5-x | expected | actual | evidence
-5. **Fix plan** — auth-bypass and getSession-authz first, then session
+4. Probe log: P5-x | expected | actual | evidence
+5. Fix plan: auth-bypass and getSession-authz first, then session
    lifecycle, then enumeration/OAuth. Handoffs: `plan-rls-audit`,
    `plan-secrets-audit`, `plan-security-audit`, `backend-patterns`.
    Present and stop.
 
 <!-- TECHNIQUE: T5 terminology — this file uses finding (not issue/problem),
 gate (not check/guard) for the auth layer, and probe for live evidence.
-T6 conciseness — neighbor table kept (routing), official CVE/getSession/
+T6 conciseness — routing said once (description + one Neighbors line), official CVE/getSession/
 getClaims/10s facts kept (not restated twice). Teaching comments live only
 in this exemplar; strip them from the live SKILL.md. -->

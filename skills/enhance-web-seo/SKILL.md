@@ -17,20 +17,14 @@ in order of impact.
 
 Before browser work, read `protocol-browser-anti-stall` and apply it.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-web-seo** (this) | SEO audit and fixes: meta, structured data, sitemap, canonical, indexing |
-| `workflow-launch-ready` | Launch-preparation sweep for a new app or major release |
-| `workflow-gtm` | Taking a shipped repo to market: measure, message, get found, launch |
+Neighbors: `workflow-launch-ready`, `workflow-gtm`.
 
 ## How to reason
 
-1. **Detect** — metadata API, robots, sitemap, generator
-2. **Measure** — live title, OG, JSON-LD, headings, LCP/CLS
-3. **Fix** — impact order: title → OG → robots/sitemap → JSON-LD → CWV
-4. **Re-measure** — same probes on each changed route
+1. Detect: metadata API, robots, sitemap, generator
+2. Measure: live title, OG, JSON-LD, headings, LCP/CLS
+3. Fix: impact order: title → OG → robots/sitemap → JSON-LD → CWV
+4. Re-measure: same probes on each changed route
 
 ## Worked example
 
@@ -41,10 +35,10 @@ Before browser work, read `protocol-browser-anti-stall` and apply it.
 
 ## Self-critique before reporting
 
-- **Live, not source-only** — titles/OG/JSON-LD read from the rendered head
-- **Unique per page** — no inherited home title on inner routes
-- **Indexable** — robots/sitemap exist; no accidental `Disallow: /` or noindex
-- **Right owner** — JS/LCP budget → `audit-bundle-size`; AEO citations → `plan-aeo-readiness`
+- Live, not source-only: titles/OG/JSON-LD read from the rendered head
+- Unique per page: no inherited home title on inner routes
+- Indexable: robots/sitemap exist; no accidental `Disallow: /` or noindex
+- Right owner: JS/LCP budget → `audit-bundle-size`; AEO citations → `plan-aeo-readiness`
 
 ---
 

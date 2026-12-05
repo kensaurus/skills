@@ -12,20 +12,12 @@ license: MIT
 **Degree of freedom: MIXED.** What to wrap and alert on `[HIGH freedom]`;
 correlation ids, PII redaction, and the DoD `[LOW freedom — run exactly]`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **backend-observability** (this) | Implement correlated errors, traces, structured logs with PII redaction |
-| `plan-error-handling` | Plan-only audit of silent failures and observability gaps |
-| `debug-sentry-monitor` | Operate Sentry: triage and fix issues, cut noise, monitor after deploy |
-
 ## How to reason
 
-1. **Observe** — which ids, logs, spans, and PII already exist
-2. **Interpret** — can you pivot error ↔ trace ↔ log ↔ user from any one?
-3. **Classify** — add-correlation / convert-console / redact / wrap-span / alert
-4. **Severity** — uncorrelated prod 500 outranks a missing debug field
+1. Observe: which ids, logs, spans, and PII already exist
+2. Interpret: can you pivot error ↔ trace ↔ log ↔ user from any one?
+3. Classify: add-correlation / convert-console / redact / wrap-span / alert
+4. Severity: uncorrelated prod 500 outranks a missing debug field
 
 ## Worked example
 
@@ -36,10 +28,9 @@ correlation ids, PII redaction, and the DoD `[LOW freedom — run exactly]`.
 
 ## Self-critique before reporting
 
-- **Correlated** — same request/trace id on the log, Sentry, and Langfuse
-- **Redacted** — deny-list at the logger + `beforeSend`, not per-call hope
-- **Leveled** — no `console.log` in prod; handled paths are not `error`
-- **Right owner** — plan-only audit → `plan-error-handling`; investigate a Sentry issue → `debug-sentry-monitor`
+- Correlated: same request/trace id on the log, Sentry, and Langfuse
+- Redacted: deny-list at the logger + `beforeSend`, not per-call hope
+- Leveled: no `console.log` in prod; handled paths are not `error`
 
 > The build-time counterpart to your monitoring stack. The Sentry plugin installs the SDK; `debug-sentry-monitor` triages after the fact; `audit-langfuse-llm` audits LLM traces. This skill is about instrumenting **correctly while you build** so those tools have signal to work with — and so a 3am incident is debuggable.
 
@@ -56,7 +47,7 @@ A prod incident is only debuggable if you can pivot **error ↔ trace ↔ log �
 ## Structured logging discipline  [HIGH freedom]
 - **Structured, not string-soup.** Emit JSON with stable fields (`level`, `msg`, `request_id`, `event`, domain ids). One event per line. Use the platform logger (pino / structlog / slog), not bare `console.log`.
 - **Levels mean things:** `error` = needs a human; `warn` = degraded but handled; `info` = state transitions / business events; `debug` = dev-only, off in prod. Don't log `error` for handled flow.
-- **No `console.log` shipped to prod** — it's unsearchable, unleveled, and a PII leak risk. Remove or convert to a leveled structured log.
+- No `console.log` shipped to prod: it's unsearchable, unleveled, and a PII leak risk. Remove or convert to a leveled structured log.
 - **Log decisions, not noise:** log the branch taken + key inputs/outputs at boundaries, not every line. A log you'd never grep is cost, not signal.
 
 ## PII / secret redaction (non-negotiable)  [LOW freedom — run exactly]

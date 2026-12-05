@@ -27,47 +27,30 @@ Deletion is the *approved execution* of a plan. The `plan-*` preservation
 contract ("no removal without an approved proposal") is satisfied by that
 approval — not bypassed by this skill.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **housekeep-dead-code** (this) | Delete per approved list, cascade, install the ratchet |
-| `plan-dead-code` | Prove it is dead first — config, baseline, keep/kill list |
-| `housekeep-gates` | The aggregator this skill's CI job plugs into |
-| `housekeep-backlog` | Parked-work register — not deletion |
-| `workflow-housekeep` | README sync, build artifacts, dependency **bumps** |
-| `workflow-refactor` | Restructuring code that stays (duplication fixes land here) |
-| `burndown-full` | One mechanical change to 100% when a prior pass stalled |
-| `db-migrator` | Authoring any `DROP` migration |
-| `plan-data-integrity` | Whether a destructive migration is safe at all |
-| `workflow-green-repo` | Repo already red before this pass started |
+Neighbors: `housekeep-gates`, `housekeep-backlog`, `workflow-refactor`, `burndown-full`, `db-migrator`, `plan-data-integrity`, `workflow-green-repo`.
 
 ## How to reason (every commit)
 
-1. **Scope** — one category, one commit, from the approved list only
-2. **Verify** — typecheck + affected tests + build after each category
-3. **Attribute** — red after a batch means *this* batch; bisect the batch
-4. **Cascade** — deletion exposes new deadness; re-run, don't assume
+1. Scope: one category, one commit, from the approved list only
+2. Verify: typecheck + affected tests + build after each category
+3. Attribute: red after a batch means *this* batch; bisect the batch
+4. Cascade: deletion exposes new deadness; re-run, don't assume
 
 Never carry two categories in one commit. The whole value of the sequence
 is that a failure names its own cause.
 
 ## Worked example
 
-> **Scope:** approved list has 9 unused files (7 unused shadcn components).
-> `knip --fix-type files --allow-remove-files` → 9 deleted.
-> **Verify:** `tsc --noEmit` clean, 214 tests pass, build ok → commit
-> `chore(dead-code): remove 9 unreferenced modules`.
-> **Cascade:** re-run Knip — unused exports fell 22 → 6 and unused deps
-> 4 → 6 (two deps were only used by deleted files). The plan's numbers were
-> already stale in the right direction.
-> **Next:** `--fix-type exports,types` → typecheck flags 11 now-unused
-> locals → `remove-unused-vars` → re-run Knip → clean.
-> **Then:** `--fix-type dependencies` → 6 removed → `npm ci` + build.
-> **Red:** build breaks. `date-fns` was referenced only inside a Tailwind
-> config string. Restore that one dep, tag the finding `keep-config`, add
-> the config file as an `entry`. **Do not** restore the other five.
-> **Ratchet:** baseline was 41/12; now 3/0. CI pinned at `--max-issues 3`.
+> **Scope:** 9 approved unused files (7 shadcn components) deleted with
+> `knip --fix-type files --allow-remove-files`. Typecheck, 214 tests,
+> build pass → commit.
+> **Cascade:** re-run Knip: unused exports 22 → 6; unused deps 4 → 6 (two
+> served only deleted files).
+> **Next:** `--fix-type exports,types`, then `dependencies` → `npm ci` + build.
+> **Red:** build breaks: `date-fns` was used only in a Tailwind config string.
+> Restore it as `keep-config`; add the config as an `entry`. The other
+> five stay gone.
+> **Ratchet:** baseline 41/12, now 3/0; CI pinned at `--max-issues 3`.
 
 ---
 
@@ -291,13 +274,13 @@ same npm script CI calls, so "passes locally" predicts CI.
 
 A gate nobody tested is a gate nobody has.
 
-- **Fresh-clone probe** — deletions can pass locally on a warm
+- Fresh-clone probe: deletions can pass locally on a warm
   `node_modules` and fail on a clean install:
   ```
   git clone . /tmp/dc-probe && cd /tmp/dc-probe && npm ci \
     && npm run typecheck && npm test && npm run build && npm run knip
   ```
-- **Deliberate-violation probe** — on a scratch branch, add
+- Deliberate-violation probe: on a scratch branch, add
   `export const zz = 1` to any file and push. The `dead-code` job **and** the
   aggregator must go red. If the aggregator stays green, it is counting a
   skipped job as success — that is `housekeep-gates` Phase 1. Delete the
@@ -334,26 +317,26 @@ A gate nobody tested is a gate nobody has.
 
 ## Self-critique before claiming done  [LOW freedom — do not skip]
 
-1. **Approved list only** — nothing deleted that the plan did not list, or
+1. Approved list only: nothing deleted that the plan did not list, or
    the extra was justified in writing
-2. **One category per commit** — history is bisectable
-3. **Verified between** — typecheck, tests, build ran *after each* category
+2. One category per commit: history is bisectable
+3. Verified between: typecheck, tests, build ran *after each* category
    with fresh output; the final gate ran after the final edit
-4. **Cascade completed** — C2/C3 looped until stable, not run once
-5. **No suppression laundering** — no `@ts-ignore`, `any`, skipped or
+4. Cascade completed: C2/C3 looped until stable, not run once
+5. No suppression laundering: no `@ts-ignore`, `any`, skipped or
    deleted test, or weakened assertion used to get green
-6. **Nothing hidden** — the count fell because code left the repo. No
+6. Nothing hidden: the count fell because code left the repo. No
    `ignore*` entry, `--exclude`, narrowed `--include`, `--workspace` scope,
    `--no-exit-code`, `rules: warn` downgrade, or disabled compiler/lint
    flag was used to move a number
-7. **Ratchet live** — script + CI job + aggregator wiring exist, the
+7. Ratchet live: script + CI job + aggregator wiring exist, the
    baseline is the post-cleanup number, and both probes ran (fresh clone
    green, deliberate violation red)
-8. **Schema gated** — no `DROP` without a confirmed target and a reviewed
+8. Schema gated: no `DROP` without a confirmed target and a reviewed
    reversible migration
-9. **Restores recorded** — every false positive is written back into
+9. Restores recorded: every false positive is written back into
    `knip.json`/tags so the next run does not re-report it
-10. **Net enforcement ≥ before** — dead code down, gate coverage up
+10. Net enforcement ≥ before: dead code down, gate coverage up
 
 ## Definition of Done
 
@@ -373,13 +356,13 @@ A gate nobody tested is a gate nobody has.
 
 ## Output format
 
-1. **Per-category log** — category | plan rows applied | items removed | new chain items surfaced | gate result | commit SHA
-2. **Baseline vs now** — every metric from the plan's 4a table, before → after
-3. **False positives** — item | why it was live | config/tag written back
-4. **Ratchet** — scripts, CI job, aggregator wiring, pinned numbers
-5. **Probe evidence** — fresh clone | deliberate violation | bundle leak
-6. **Deferred** — what was left and why (owner, risk, or missing coverage)
-6. **Handoffs** — duplication → `workflow-refactor`; migrations →
+1. Per-category log: category | plan rows applied | items removed | new chain items surfaced | gate result | commit SHA
+2. Baseline vs now: every metric from the plan's 4a table, before → after
+3. False positives: item | why it was live | config/tag written back
+4. Ratchet: scripts, CI job, aggregator wiring, pinned numbers
+5. Probe evidence: fresh clone | deliberate violation | bundle leak
+6. Deferred: what was left and why (owner, risk, or missing coverage)
+6. Handoffs: duplication → `workflow-refactor`; migrations →
    `db-migrator`; leftover parked items → `housekeep-backlog`; gate
    consolidation → `housekeep-gates`
 

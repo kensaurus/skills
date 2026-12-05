@@ -125,12 +125,12 @@ rg -n "NativeTabs|createBottomTabNavigator|<Tabs|ion-tab-button|position: ?'abso
 rg -n "<ScrollView|<FlatList|<FlashList|BottomSheet|ion-modal|presentation: ?'formSheet'" -g "*.{tsx,ts,html}" -c
 ```
 
-- **IA10** — count destinations; 3–5 passes, a "More" tab or 6+ fails. Bar visible on every
+- IA10: count destinations; 3–5 passes, a "More" tab or 6+ fails. Bar visible on every
   section screenshot (modals excepted). Source: HIG Tab bars.
-- **IA11** — on the home screenshot count cards above the fold and primary CTAs; ≤5 cards and
+- IA11: on the home screenshot count cards above the fold and primary CTAs; ≤5 cards and
   one CTA passes. Secondary content behind a sheet, segmented control, or second screen.
   Source: NN/g progressive disclosure.
-- **IA12** — walk one filter and one confirm flow; a sheet that keeps the list visible passes,
+- IA12: walk one filter and one confirm flow; a sheet that keeps the list visible passes,
   a full-page push for ≤2 fields fails.
 - Fix owner for all three: `enhance-mobile-native-feel`.
 
@@ -186,7 +186,7 @@ mid-step, completion signal) + error tracking on the money path. Delegate implem
 - **Quadrants:** High-impact/Low-effort → *Quick wins* (ship this week). High/High → *Roadmap*.
   Low impact → *Deprioritized* regardless of ease (fixing easy-but-irrelevant things is audit
   theater).
-- **Blockers bypass the grid** — a story that cannot be completed is first in line, always.
+- Blockers bypass the grid: a story that cannot be completed is first in line, always.
 - **Report hygiene:** number findings; one observation + one recommendation each; ≤1 paragraph;
   annotated screenshot for the top findings; always include the "working well" section (readers
   accept criticism better, and it protects strengths from being "fixed" away).

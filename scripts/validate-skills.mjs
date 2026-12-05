@@ -33,6 +33,11 @@
  *     (Windows PowerShell 5.1 decodes BOM-less scripts with the ANSI code page)
  *   - profiles.json: every named skill has skills/<name>/SKILL.md, every
  *     skills/ folder is in at least one profile, and `core` is not empty
+ *   - (ADR-0018) a first-party SKILL.md stays <= BODY_MAX_BYTES, so Claude
+ *     Code re-attaches all of it after compaction (first 5,000 tokens kept);
+ *     a `## Worked example` is <= WORKED_MAX_CHARS and <= WORKED_MAX_STEPS
+ *     labeled steps; bold spans and em dashes across skills/ are ratchets
+ *     (TONE_MAX), because a prompt's formatting shapes the reply's
  *   - the pack's Claude Code skill listing (skills + skills-cursor + top-level
  *     model-invocable commands, measured as the client measures it) <=
  *     LISTING_MAX_CHARS, a ratchet (ADR-0010); agent descriptions are
@@ -50,6 +55,14 @@ const NAME_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/; // lowercase, hyphen-separated, no
 const DESC_MAX = 320;
 const DESC_HEADROOM_WARN = 315;
 const BODY_WARN = 500;
+// ADR-0018. Compaction keeps the first 5,000 tokens of each loaded skill
+// (code.claude.com/docs/en/skills); 18,000 bytes is ~4,500 tokens of prose.
+const BODY_MAX_BYTES = 18_000;
+const WORKED_MAX_CHARS = 600;
+const WORKED_MAX_STEPS = 5;
+// Ratchets over skills/*/SKILL.md (thirdparty-* excluded): lower, never raise.
+const TONE_MAX = { bold: 3460, emDash: 2874 };
+const tone = { bold: 0, emDash: 0 };
 
 // Claude Code frontmatter extensions (code.claude.com/docs/en/skills →
 // "Frontmatter reference"; sub-agents → "Supported frontmatter fields").
@@ -268,6 +281,20 @@ for (const group of groups) {
           errors.push(`${id}: SKILL.md line ${i + 1} links outside the skill folder (${link[1]}) — name the skill, or link a full URL`);
         }
       });
+    }
+
+    if (group === "skills" && !dir.startsWith("thirdparty-")) {
+      const bytes = Buffer.byteLength(raw, "utf8");
+      if (bytes > BODY_MAX_BYTES) errors.push(`${id}: SKILL.md is ${bytes} bytes > ${BODY_MAX_BYTES}; compaction would cut it — move a section to references/ (ADR-0018)`);
+      const worked = body.match(/^## Worked example[^\n]*\n([\s\S]*?)(?=^## |^---$|(?![\s\S]))/m);
+      if (worked) {
+        const text = worked[1].trim();
+        const steps = (text.match(/^>\s*\*\*[^*]+\*\*/gm) || []).length;
+        if (text.length > WORKED_MAX_CHARS) errors.push(`${id}: worked example is ${text.length} chars > ${WORKED_MAX_CHARS} (ADR-0018)`);
+        if (steps > WORKED_MAX_STEPS) errors.push(`${id}: worked example has ${steps} labeled steps > ${WORKED_MAX_STEPS} (ADR-0018)`);
+      }
+      tone.bold += (body.match(/\*\*[^*\n]+\*\*/g) || []).length;
+      tone.emDash += (body.match(/—/g) || []).length;
     }
 
     // body length (warning only)
@@ -537,8 +564,12 @@ if (listingTotal > LISTING_MAX_CHARS) {
   errors.push(`skill listing: ${listingTotal} chars > ${LISTING_MAX_CHARS} (${listingLine}) — shorten descriptions or flip user-only rituals to disable-model-invocation: true; never raise the cap (ADR-0010)`);
 }
 
+for (const k of Object.keys(TONE_MAX)) {
+  if (tone[k] > TONE_MAX[k]) errors.push(`tone ratchet: ${tone[k]} ${k} in skills/ > ${TONE_MAX[k]} — write plainer prose (docs-writer references/plain-language-ste.md); never raise the cap (ADR-0018)`);
+}
+
 if (asJson) {
-  console.log(JSON.stringify({ total, errors, warnings, listing, listingTotal, listingEntries, agentDescChars }, null, 2));
+  console.log(JSON.stringify({ total, errors, warnings, listing, listingTotal, listingEntries, agentDescChars, tone }, null, 2));
 } else {
   for (const w of warnings) console.warn(`⚠ ${w}`);
   if (errors.length) {
@@ -549,7 +580,7 @@ if (asJson) {
       (warnings.length ? ` (${warnings.length} warning(s)).` : ".") +
       ` Skill listing: ${listingTotal} chars, ${listingEntries} entries (ratchet ${LISTING_MAX_CHARS};` +
       ` Claude Code's default budget on a 1M Opus 5.5 session is ${LISTING_DEFAULT_BUDGET_CHARS}, shared with built-ins);` +
-      ` agents ${agentDescChars} chars.`);
+      ` agents ${agentDescChars} chars. Tone: ${tone.bold} bold, ${tone.emDash} em dashes (ratchet ${TONE_MAX.bold}/${TONE_MAX.emDash}).`);
   }
 }
 

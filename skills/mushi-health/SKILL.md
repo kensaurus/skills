@@ -17,10 +17,10 @@ Steps 1–6 in order `[LOW freedom — run exactly]`.
 
 ## How to reason
 
-1. **Observe** — `doctor`, `deploy check`, keys, logs, cron — in that order
-2. **Interpret** — first red is root vs downstream symptom
-3. **Classify** — creds / functions-down / keys / logs / cron-missing
-4. **Severity** — paused project or invalid API key outranks a quiet QA cron on a new project
+1. Observe: `doctor`, `deploy check`, keys, logs, cron — in that order
+2. Interpret: first red is root vs downstream symptom
+3. Classify: creds / functions-down / keys / logs / cron-missing
+4. Severity: paused project or invalid API key outranks a quiet QA cron on a new project
 
 ## Worked example
 
@@ -31,10 +31,10 @@ Steps 1–6 in order `[LOW freedom — run exactly]`.
 
 ## Self-critique before reporting
 
-- **In order** — did not skip ahead of the first ❌
-- **Evidence** — each row cites command output or a query, not memory
-- **Stopped to fix** — first red was remediated before later steps
-- **Right owner** — e2e loop proof → `mushi-integration`; targeted diagnosis → `diagnose_setup`
+- In order: did not skip ahead of the first ❌
+- Evidence: each row cites command output or a query, not memory
+- Stopped to fix: first red was remediated before later steps
+- Right owner: e2e loop proof → `mushi-integration`; targeted diagnosis → `diagnose_setup`
 
 Run these checks in order. Stop and fix at the first ❌ before continuing.
 

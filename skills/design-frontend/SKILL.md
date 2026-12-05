@@ -15,21 +15,12 @@ discovery `[LOW freedom — run exactly]`.
 
 > Discover design systems, respect existing patterns, create beautiful interfaces.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **design-frontend** (this) | New production-grade UI from scratch, not a polish pass |
-| `enhance-web-redesign` | Upgrading an existing site or app to premium quality |
-| `enhance-web-ui` | Polishing one existing page: hierarchy, spacing, type, visual personality |
-| `enhance-web-landing` | Landing pages, portfolios, and marketing sites with a point of view |
-
 ## How to reason
 
-1. **Discover** — tokens, `components/ui`, forbidden patterns
-2. **Reuse** — extend existing components; do not fork a second Button
-3. **Compose** — new surface on those tokens
-4. **Check** — type mins, 44px targets, reduced-motion, none of the named defaults in the Anti-Generic list
+1. Discover: tokens, `components/ui`, forbidden patterns
+2. Reuse: extend existing components; do not fork a second Button
+3. Compose: new surface on those tokens
+4. Check: type mins, 44px targets, reduced-motion, none of the named defaults in the Anti-Generic list
 
 ## Worked example
 
@@ -40,10 +31,9 @@ discovery `[LOW freedom — run exactly]`.
 
 ## Self-critique before reporting
 
-- **Discovery stated** — token file, radius, and forbidden list were spoken before JSX
-- **Reuse first** — no duplicate primitive next to `components/ui`
-- **Mins held** — readable type ≥ `text-xs`; tap targets ≥44px
-- **Right owner** — polish existing → `enhance-web-ui`; landing → `enhance-web-landing`; redesign existing → `enhance-web-redesign`
+- Discovery stated: token file, radius, and forbidden list were spoken before JSX
+- Reuse first: no duplicate primitive next to `components/ui`
+- Mins held: readable type ≥ `text-xs`; tap targets ≥44px
 
 ---
 

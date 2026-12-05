@@ -14,21 +14,14 @@ effort: high
 **Degree of freedom: HIGH** — inventory call sites, score unbounded
 paths, plan. Stay **plan-only**. No limits or routing changes until approved.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-llm-cost-guardrails** (this) | Token / quota / runaway-loop plan |
-| `audit-langfuse-llm` | Quality and cost traces |
-| `audit-infra-cost` | Hosting / egress bill |
-| `audit-llm-security` | Unbounded consumption as an attack |
+Neighbors: `audit-langfuse-llm`, `audit-infra-cost`, `audit-llm-security`.
 
 ## How to reason (every plan item)
 
-1. **Propose** — token cap, kill switch, breaker, or fallback
-2. **Risk** — worst-case spend × who can reach the path
-3. **Keep-working** — call sites that already bound tokens and account usage
-4. **Phase** — caps → breakers → fallback → visibility (do not execute)
+1. Propose: token cap, kill switch, breaker, or fallback
+2. Risk: worst-case spend × who can reach the path
+3. Keep-working: call sites that already bound tokens and account usage
+4. Phase: caps → breakers → fallback → visibility (do not execute)
 
 ## Worked example
 
@@ -36,6 +29,8 @@ paths, plan. Stay **plan-only**. No limits or routing changes until approved.
 > **Risk:** public `/api/chat` can replay a 50K context until the bill dies; RPM-only does not count.
 > **Keep-working:** summarizer path already sets `max_tokens`.
 > **Phase:** Phase 1 — caps & kill switch.
+
+---
 
 **Role:** Senior platform engineer (LLM spend + abuse resistance).
 
@@ -70,35 +65,35 @@ performance, or trace visibility (`plan-error-handling`). This owns *bounded spe
 ## The audit — 3-layer guardrail model  [HIGH freedom]
 
 ### Layer 1 · Limits (token-aware, not request-count)
-- **Token-bucket / quota per (user, model)** — any per-identity limit?
-- **Token-based, not just RPM** — prompt-TPM and output-TPM ceilings.
-- **Output-token / context caps** — `max_tokens` (Anthropic),
+- Token-bucket / quota per (user, model): any per-identity limit?
+- Token-based, not just RPM: prompt-TPM and output-TPM ceilings.
+- Output-token / context caps: `max_tokens` (Anthropic),
   `max_completion_tokens` or `max_output_tokens` (OpenAI); bound worst-case
   cost; truncate RAG context.
-- **Short + long windows** — per-minute burst *and* per-day/month budget.
-- **Tiered limits** — free vs paid wired to Stripe entitlement.
+- Short + long windows: per-minute burst *and* per-day/month budget.
+- Tiered limits: free vs paid wired to Stripe entitlement.
 
 ### Layer 2 · Circuit breakers
-- **Cost-velocity breaker** — spend/min threshold.
-- **Loop / repeat detection** — retry-storms, growing-context loops.
-- **Daily-spend kill switch** — hard cap backstop.
-- **Error-rate breaker** — mostly-failing caller identity.
+- Cost-velocity breaker: spend/min threshold.
+- Loop / repeat detection: retry-storms, growing-context loops.
+- Daily-spend kill switch: hard cap backstop.
+- Error-rate breaker: mostly-failing caller identity.
 
 ### Layer 3 · Fallback chain
 - **Primary → cheaper model → cache → graceful 503.**
 - **Semantic cache** before paid calls.
-- **Model routing by complexity** — flag patterns that send every call to the most
+- Model routing by complexity: flag patterns that send every call to the most
   expensive model tier.
 
 ### Cross-cutting
-- **Streaming usage accounting** — read usage from the stream or spend is
+- Streaming usage accounting: read usage from the stream or spend is
   invisible: OpenAI Chat Completions sends it only with
   `stream_options.include_usage`; Anthropic sends it in `message_start` and
   cumulative `message_delta` events.
-- **Retry discipline** — token-aware backoff.
-- **Abuse vectors** — unauthenticated AI endpoints; hand boundary fixes to
+- Retry discipline: token-aware backoff.
+- Abuse vectors: unauthenticated AI endpoints; hand boundary fixes to
   `plan-input-validation`.
-- **Langfuse cost alerts** — 50/75/90% thresholds; per-user attribution.
+- Langfuse cost alerts: 50/75/90% thresholds; per-user attribution.
 
 ---
 
@@ -107,7 +102,7 @@ performance, or trace visibility (`plan-error-handling`). This owns *bounded spe
 1. **Inventory LLM call sites** and public AI endpoints.
 2. **Test each against Layers 1–3.**
 3. **Score** = worst-case spend × reachability.
-4. **Phase** — Layer 1 caps and daily kill switch first.
+4. Phase: Layer 1 caps and daily kill switch first.
 5. **Emit `plan-llm-cost-guardrails.md`, then end the turn** with a standalone recap in chat: the two or three highest-impact findings and the first phase to approve. The file is the deliverable — write it before the recap.
 
 ---
@@ -115,18 +110,18 @@ performance, or trace visibility (`plan-error-handling`). This owns *bounded spe
 ## Guardrails  [LOW freedom — run exactly]
 
 - **Plan only.** No limits, gateway config, or routing changes.
-- **Spend cap is non-negotiable for launch** — flag absence as at least High.
-- **Token-aware or it doesn't count** — don't credit RPM-only limits.
+- Spend cap is non-negotiable for launch: flag absence as at least High.
+- Token-aware or it doesn't count: don't credit RPM-only limits.
 - **Bounded blast radius**, not zero runaways.
 - **Cross-hand abuse** to `plan-input-validation`.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — each unbounded path names a call site, not "we should cap AI"
-2. **plan-only** — no limits, gateway, or routing edits this pass
-3. **phase justified** — Layer 1 caps + daily kill switch before fallback polish
-4. **right-owner** — quality/evals → `audit-langfuse-llm`; unauth AI input → `plan-input-validation`
-5. **no-false-safety** — RPM-only is not a token cap; missing spend cap is at least High
+1. evidenced-not-assumed: each unbounded path names a call site, not "we should cap AI"
+2. plan-only: no limits, gateway, or routing edits this pass
+3. phase justified: Layer 1 caps + daily kill switch before fallback polish
+4. right-owner: quality/evals → `audit-langfuse-llm`; unauth AI input → `plan-input-validation`
+5. no-false-safety: RPM-only is not a token cap; missing spend cap is at least High
 
 ---
 
@@ -166,10 +161,10 @@ Simulate a runaway in test env after Phase 1; confirm cap holds before bill move
 
 ## Chains with
 
-- **Observability & spend loop** — pairs with `plan-error-handling` (visibility) and
+- Observability & spend loop: pairs with `plan-error-handling` (visibility) and
   `audit-langfuse-llm` (quality); this owns *bounded spend*.
-- **`audit-llm-security`** — LLM10 unbounded consumption is the attack-shaped twin.
-- **`audit-infra-cost`** — hosting/egress, not tokens.
+- `audit-llm-security`: LLM10 unbounded consumption is the attack-shaped twin.
+- `audit-infra-cost`: hosting/egress, not tokens.
 - **Execution:** `backend-patterns`, `audit-langfuse-llm`, `backend-observability`.
 - **Verify:** sandbox load/abuse test — caps, breakers, fallback trip before spend escapes.
 

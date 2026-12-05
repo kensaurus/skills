@@ -27,16 +27,7 @@ Not legal advice. This operationalizes common GDPR and Japan APPI
 (個人情報保護法) requirements into engineering findings. Flag genuine ambiguity
 for a lawyer.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-privacy-compliance** (this) | Data inventory, consent timing, deletion/export, store labels |
-| `audit-analytics` | Event taxonomy + whether analytics *fires before consent* |
-| `plan-mobile-readiness` | Submission mechanics (demo account, 2.5.2) — not the data-flow diff |
-| `plan-rls-audit` | Who can *read* rows — not what you promised to collect |
-| `plan-error-handling` | PII in Sentry/logs |
-| `enhance-email-deliverability` | Lawful send / unsubscribe (consent to mail) |
+Neighbors: `audit-analytics`, `plan-mobile-readiness`, `plan-rls-audit`, `plan-error-handling`, `enhance-email-deliverability`.
 
 Do **not** fire for "privacy manifest / Data Safety form paperwork only" if the
 user is mid-store-submit → still run this for the *data-flow* half, then
@@ -44,10 +35,10 @@ user is mid-store-submit → still run this for the *data-flow* half, then
 
 ## How to reason (every plan item)
 
-1. **Propose** — what must change (policy, SDK gate, deletion path, label)
-2. **Risk** — what stays non-compliant or leaking if we skip it
-3. **Keep-working** — collection that is already disclosed and gated
-4. **Phase** — P0 / P1 / P2 (do not execute)
+1. Propose: what must change (policy, SDK gate, deletion path, label)
+2. Risk: what stays non-compliant or leaking if we skip it
+3. Keep-working: collection that is already disclosed and gated
+4. Phase: P0 / P1 / P2 (do not execute)
 
 ## Worked example
 
@@ -103,9 +94,9 @@ restricts transfers outside Japan without consent/adequacy.
 
 ## Phase 2 — Phased plan (approve before executing)  [HIGH freedom — plan only]
 
-- **P0** — undisclosed collection, absent deletion, consent after fire, PII in logs
-- **P1** — incomplete deletion, missing export, no retention job, wrong store form
-- **P2** — consent granularity, policy wording, processor docs
+- P0: undisclosed collection, absent deletion, consent after fire, PII in logs
+- P1: incomplete deletion, missing export, no retention job, wrong store form
+- P2: consent granularity, policy wording, processor docs
 
 Each item: what's wrong, requirement (GDPR art. / APPI / store), fix shape,
 execute-via (`audit-analytics`, `plan-rls-audit`, `plan-error-handling`, or a
@@ -113,11 +104,11 @@ policy/text change).
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **From code, not the policy** — inventory derived from collection sites
-2. **Not legal advice** — ambiguity flagged for a lawyer
-3. **Collected-but-undisclosed is P0** — do not bury it in P2 wording
-4. **Right owner** — analytics fire-before-consent also → `audit-analytics`
-5. **Nothing rewritten** — no policy/SDK/deletion job until approved
+1. From code, not the policy: inventory derived from collection sites
+2. Not legal advice: ambiguity flagged for a lawyer
+3. Collected-but-undisclosed is P0: do not bury it in P2 wording
+4. Right owner: analytics fire-before-consent also → `audit-analytics`
+5. Nothing rewritten: no policy/SDK/deletion job until approved
 
 ## Definition of Done
 
@@ -132,11 +123,11 @@ policy/text change).
 
 ## Output format
 
-1. **Data inventory** — item | where | stored | shared | retention | basis
-2. **Findings** — issue | GDPR/APPI/store | severity | evidence
-3. **Store-label diff** — claimed vs actual
-4. **Phased plan** — P0/P1/P2 → executing skill
-5. **Recap and await approval** — end the turn with a standalone recap in chat: the two or three highest-impact findings (collected-but-undisclosed first) and the first phase to approve. `plan-privacy-compliance.md` is the deliverable; write it before the recap.
+1. Data inventory: item | where | stored | shared | retention | basis
+2. Findings: issue | GDPR/APPI/store | severity | evidence
+3. Store-label diff: claimed vs actual
+4. Phased plan: P0/P1/P2 → executing skill
+5. Recap and await approval: end the turn with a standalone recap in chat: the two or three highest-impact findings (collected-but-undisclosed first) and the first phase to approve. `plan-privacy-compliance.md` is the deliverable; write it before the recap.
 
 ## Related
 

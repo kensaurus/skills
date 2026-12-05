@@ -18,24 +18,14 @@ reproduce-before-edit, regression test, and PR evidence
 
 Triage → fix → verify → ship. Every step leaves evidence.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-fix-and-ship** (this) | One bug from triage through regression test, fix, PR, deploy check |
-| `workflow-feedback-to-closure` | Many reports deduplicated into tickets, each driven to closure |
-| `debug-error` | Diagnosis of one bug with hypotheses and runtime evidence |
-| `workflow-build-feature` | A whole feature end to end, not a bug |
-| `debug-sentry-monitor` | Sentry triage, noise cuts, instrumentation, post-deploy monitoring |
-| `workflow-spec-tdd` | Spec, plan, TDD loop before writing a line |
-| `workflow-pr` | Existing PR lifecycle: review, bot feedback, conflicts, merge |
+Neighbors: `workflow-build-feature`, `debug-sentry-monitor`, `workflow-spec-tdd`.
 
 ## How to reason
 
-1. **Reproduce** — exact local steps before any edit
-2. **Isolate** — one-sentence root cause, not the crash site
-3. **Fix** — smallest change plus a test that would have caught it
-4. **Prove** — same repro is green; nearby flows still work
+1. Reproduce: exact local steps before any edit
+2. Isolate: one-sentence root cause, not the crash site
+3. Fix: smallest change plus a test that would have caught it
+4. Prove: same repro is green; nearby flows still work
 
 ## Worked example
 
@@ -46,10 +36,10 @@ Triage → fix → verify → ship. Every step leaves evidence.
 
 ## Self-critique before reporting
 
-- **Reproduced first** — steps were stated before the first edit
-- **Root named** — "X because Y", not "it was broken"
-- **Regression test** — a test that fails on the old code exists
-- **Right owner** — many reports → `workflow-feedback-to-closure`; FE↔BE contract → `debug-fe-be-integration`
+- Reproduced first: steps were stated before the first edit
+- Root named: "X because Y", not "it was broken"
+- Regression test: a test that fails on the old code exists
+- Right owner: many reports → `workflow-feedback-to-closure`; FE↔BE contract → `debug-fe-be-integration`
 
 ---
 
@@ -66,6 +56,13 @@ Triage → fix → verify → ship. Every step leaves evidence.
 The turn ends at the Done criteria (Phase 6 only when a deploy is in scope) or at a real gate — a decision only the user can make, a missing credential, a failing service. A phase summary is a progress note, not a stopping point.
 
 ---
+
+## Running the chain  [LOW freedom — run exactly]
+
+- Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
+- End each phase with one short result: what it produced, the evidence, and the next phase. That line is what carries the chain through a compaction.
+- If this sequence is no longer in view after a compaction, load this skill again and resume at the first unfinished phase.
+- A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
 
 ## Phase 1: Triage  [HIGH freedom]
 
@@ -96,7 +93,7 @@ supabase:query_logs
 
 ## Phase 2: Root cause (read debug-error)  [HIGH freedom]
 
-> Read the `debug-error` skill and follow it.
+> Load the `debug-error` skill now and follow it.
 
 Required output: one-sentence root cause statement — "The bug is X because Y."
 
@@ -115,7 +112,7 @@ Rules:
 
 ## Phase 4: Verify (read test-playwright)  [LOW freedom — hand off]
 
-> Read the `test-playwright` skill and follow it.
+> Load the `test-playwright` skill now and follow it.
 
 Drive the live app through the exact repro scenario. Confirm the fix resolves it. Check that nearby flows still work (regression scope = files touched ± 1 level).
 
@@ -123,7 +120,7 @@ Drive the live app through the exact repro scenario. Confirm the fix resolves it
 
 ## Phase 5: PR (read workflow-pr)  [LOW freedom — hand off]
 
-> Read the `workflow-pr` skill and follow it.
+> Load the `workflow-pr` skill now and follow it.
 
 PR description must include:
 - Root cause (one sentence)

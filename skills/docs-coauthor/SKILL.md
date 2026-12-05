@@ -17,20 +17,14 @@ the three-stage order, six-step section loop, and Reader Testing
 
 > **Guiding principle — orient the reader before the mechanism.** Even a spec, PRD, or RFC should *open* by answering what this is, why it exists, and who it's for — in plain language — before diving into detail. That's the same reader-first instinct this workflow's Reader Testing stage enforces at the end; apply it from the first sentence. See `docs-writer` for the full "write for the reader's mental model first" rule.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **docs-coauthor** (this) | Co-authoring specs, PRDs, RFCs, proposals: gather context, draft, reader-test |
-| `docs-writer` | Developer docs: README content, API references, code comments, changelog entries |
-| `docs-adr` | Architecture Decision Records: what was decided, why, what was rejected |
+Neighbors: `docs-writer`.
 
 ## How to reason
 
-1. **Observe** — doc type, audience, desired impact, template or existing draft
-2. **Interpret** — what the next reader will lack that the authors already know
-3. **Classify** — offer the workflow / work freeform / start at the highest-unknown section
-4. **Test** — predict reader questions; a fresh instance must answer them from the doc alone
+1. Observe: doc type, audience, desired impact, template or existing draft
+2. Interpret: what the next reader will lack that the authors already know
+3. Classify: offer the workflow / work freeform / start at the highest-unknown section
+4. Test: predict reader questions; a fresh instance must answer them from the doc alone
 
 ## Worked example
 
@@ -41,10 +35,9 @@ the three-stage order, six-step section loop, and Reader Testing
 
 ## Self-critique before reporting
 
-- **Reader-first open** — what / why / who before mechanism
-- **Fresh-instance test ran** — an author reread is not Reader Testing
-- **User owns the doc** — they confirm impact; you do not ship unreviewed
-- **Right owner** — INDEX.md / rejected alternatives → `docs-adr`; README prose → `docs-writer`
+- Reader-first open: what / why / who before mechanism
+- Fresh-instance test ran: an author reread is not Reader Testing
+- User owns the doc: they confirm impact; you do not ship unreviewed
 
 ## When to Offer This Workflow  [HIGH freedom]
 
@@ -56,9 +49,9 @@ the three-stage order, six-step section loop, and Reader Testing
 **Initial offer:**
 Offer the user a structured workflow for co-authoring the document. Explain the three stages:
 
-1. **Context Gathering**: User provides all relevant context while Claude asks clarifying questions
-2. **Refinement & Structure**: Iteratively build each section through brainstorming and editing
-3. **Reader Testing**: Test the doc with a fresh Claude (no context) to catch blind spots before others read it
+1. Context Gathering: User provides all relevant context while Claude asks clarifying questions
+2. Refinement & Structure: Iteratively build each section through brainstorming and editing
+3. Reader Testing: Test the doc with a fresh Claude (no context) to catch blind spots before others read it
 
 Explain that this approach helps ensure the doc works well when others read it (including when they paste it into Claude). Ask if they want to try this workflow or prefer to work freeform.
 

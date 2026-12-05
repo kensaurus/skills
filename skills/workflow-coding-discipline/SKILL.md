@@ -14,26 +14,27 @@ Trivial one-liners may skip the full loop; a wrong architectural guess may not.
 
 ## How to reason
 
-1. **Observe** — what is already in the repo vs what you are about to invent
-2. **Interpret** — is this a one-liner or a tradeoff that needs a question?
-3. **Classify** — proceed / ask / simplify
-4. **Severity** — a silent assumption that changes public behavior is a fail
+1. Observe: what is already in the repo vs what you are about to invent
+2. Interpret: is this a one-liner or a tradeoff that needs a question?
+3. Classify: proceed / ask / simplify
+4. Severity: a silent assumption that changes public behavior is a fail
 
 ## Worked example
 
-> **Observe:** user said "just add caching"; repo already has TanStack Query on the same endpoint.
-> **Interpret:** a second cache would duplicate, not simplify.
-> **Classify:** ask, then reuse Query — do not add Redis.
-> **Check:** surgical edit; no new abstraction.
+> **Observe:** user said "just add caching"; the repo already has TanStack Query on that endpoint.
+> **Interpret:** a second cache would duplicate it. The repo answers the question.
+> **Classify:** proceed. Raise `staleTime` on the existing query; no Redis, no question.
+> **Check:** a one-line diff, and the reply names the assumption ("cached 5 min in Query").
 
 ## Self-critique before reporting
 
-- **Thought first** — confusion was surfaced, not coded through
-- **Simpler option** — no extra layer without a repeating pattern
-- **Surgical** — unrelated files untouched
-- **Right owner** — scoped refactor → `workflow-refactor`; repo-wide pattern → `audit-code-quality`
+- Assumption named: the reply says what was assumed, in one line
+- Asked only when it mattered: any question was about a costly fork, with a recommended answer
+- Simpler option: no extra layer without a repeating pattern
+- Surgical: unrelated files untouched
+- Right owner: scoped refactor → `workflow-refactor`; repo-wide pattern → `audit-code-quality`
 
-Four guardrails to apply on every non-trivial coding task. Bias toward caution over speed. For trivial one-liners (typo fixes, obvious renames), use judgment — not every change needs full rigor.
+Four guardrails for non-trivial coding. Move fast where the repo already answers the question; slow down only where a wrong guess is expensive. Typo fixes and obvious renames need none of this.
 
 If a project's own rules contradict any guideline below, the project rules win.
 
@@ -41,16 +42,16 @@ If a project's own rules contradict any guideline below, the project rules win.
 
 ## 1. Think Before Coding  [HIGH freedom]
 
-**State your assumptions. Say when you're confused. Surface tradeoffs.**
+**Decide from the repo, name the assumption, ask only about costly forks.**
 
 Before writing code:
 
-- State your assumptions explicitly. If uncertain, ask instead of guessing.
-- If multiple interpretations exist, present them — don't silently pick one.
-- If a simpler approach exists than what was requested, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+- Read what the repo already does. The existing pattern is usually the answer.
+- When the request is loose, take the most likely reading, build it, and say the assumption in one line.
+- Ask only when two readings lead to different code and a wrong guess is costly: a public API, the data model, money, auth, or deleting things. Ask one question and give your recommended answer.
+- If a simpler approach exists than what was requested, say so.
 
-**Anti-pattern:** Reading an ambiguous request, picking one interpretation, building 200 lines, then discovering the user meant something else.
+**Anti-pattern:** picking one reading of a costly, ambiguous request, building 200 lines, then finding out the user meant the other. The opposite anti-pattern is stopping to ask about something the repo already answers.
 
 ---
 
@@ -122,18 +123,9 @@ Before saying "done", confirm:
 
 - [ ] Every diff line traces to the user's request (Surgical Changes)
 - [ ] No unrequested features, abstractions, or configurability (Simplicity First)
-- [ ] Assumptions stated, ambiguities surfaced, not silently picked (Think Before Coding)
+- [ ] Assumptions named in one line; questions only about costly forks (Think Before Coding)
 - [ ] Success criteria defined and verified — not just "the code compiles" (Goal-Driven Execution)
 - [ ] Adjacent code, comments, and formatting left alone unless touching them was the task
-
----
-
-## When These Guidelines Are Working
-
-- Diffs are minimal — no unrelated changes
-- Code is simple the first time — fewer rewrites
-- Clarifying questions appear *before* implementation, not after mistakes
-- PRs feel hand-crafted, not AI-sprawled
 
 ---
 

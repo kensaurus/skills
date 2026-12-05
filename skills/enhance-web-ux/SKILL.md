@@ -21,23 +21,14 @@ code changes that make the page feel hand-crafted — not template-generated.
 > **Before any browser interaction, follow the rules in the
 > `protocol-browser-anti-stall` skill.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-web-ux** (this) | NN/g-grounded code changes to one existing page's flows |
-| `audit-ux` | Per-page diagnosis: NN/g heuristics, microcopy, HEART; no fixes |
-| `enhance-web-ui` | Hierarchy, spacing, type and visual personality of a page |
-| `enhance-readability` | Line length, reading level, grouping, density of content |
-| `enhance-ux-laws` | Measured fix pass on one screen against seven Laws of UX |
-| `plan-antislop` | Repo-wide slop audit and plan, no implementation |
+Neighbors: `enhance-ux-laws`.
 
 ## How to reason
 
-1. **Recon** — journey, primary task, unused data, primitives
-2. **Forensics** — 1440/1024/800 + rects + silent-pain catalogue
-3. **Map** — each pain → NN/g + existing primitive (no inventions)
-4. **Verify** — before/after + uniformity recheck + category squint
+1. Recon: journey, primary task, unused data, primitives
+2. Forensics: 1440/1024/800 + rects + silent-pain catalogue
+3. Map: each pain → NN/g + existing primitive (no inventions)
+4. Verify: before/after + uniformity recheck + category squint
 
 ## Worked example
 
@@ -48,10 +39,9 @@ code changes that make the page feel hand-crafted — not template-generated.
 
 ## Self-critique before reporting
 
-- **Cited** — every change names an NN/g heuristic, not "looks bad"
-- **Silent pains** — inventory has more than user-reported rows
-- **Primitive-first** — repeating bugs patched at the helper, not one consumer
-- **Right owner** — composition/type → `enhance-web-ui`; repo-wide slop plan → `plan-antislop`; heuristics-only → `audit-ux`
+- Cited: every change names an NN/g heuristic, not "looks bad"
+- Silent pains: inventory has more than user-reported rows
+- Primitive-first: repeating bugs patched at the helper, not one consumer
 
 ---
 
@@ -146,10 +136,10 @@ Viewport table, playwright-cli loop, and the recording example (2a–2c): [refer
 ## Step 2.5 — DOM FORENSICS (catch the silent bugs)  [LOW freedom — run exactly]
 
 Screenshots show *what looks weird*; DOM forensics shows *why*. Run all four gates before declaring the page understood, especially on "looks weird", "feels off", "stacked", or "monochromatic" feedback:
-- **2.5a Repeated-element uniformity gate** — measure rects of tiles, segments, columns, nav rows; `widthSpan > 1` under a shared `grid-cols-N` parent is a wrapper-collapse bug.
-- **2.5b Conditional-slot zero-state probe** — render every optional slot sparse at 800px; a floor its content fills < 40% of is a dead slot.
-- **2.5c Information-duplication scan per fold** — any datum appearing ≥ 2 times in one fold is a duplicate (NN/g #8).
-- **2.5d Category-squint colour pass** — 10–15px blur; tier-A/B tiles must blur to distinct hues, tier-D to near-uniform neutrals.
+- 2.5a Repeated-element uniformity gate: measure rects of tiles, segments, columns, nav rows; `widthSpan > 1` under a shared `grid-cols-N` parent is a wrapper-collapse bug.
+- 2.5b Conditional-slot zero-state probe: render every optional slot sparse at 800px; a floor its content fills < 40% of is a dead slot.
+- 2.5c Information-duplication scan per fold: any datum appearing ≥ 2 times in one fold is a duplicate (NN/g #8).
+- 2.5d Category-squint colour pass: 10–15px blur; tier-A/B tiles must blur to distinct hues, tier-D to near-uniform neutrals.
 Rect script, symptoms, and tier rules: [references/forensics.md](references/forensics.md) §Step 2.5.
 
 ---

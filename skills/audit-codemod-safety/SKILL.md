@@ -22,23 +22,14 @@ through. A mechanical transform proves **syntax, not semantics**.
 Present findings. Do not re-run the transform or edit the diffs. Hand fixes
 to a follow-up session.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-codemod-safety** (this) | Source-transform correctness at scale — behavior, completeness, consistency |
-| `audit-code-review` | General PR / diff quality on a named change set |
-| `plan-data-integrity` | Data / SQL / destructive migrations — not JS/TS source mods |
-| `audit-code-quality` | Repo-wide anti-patterns, not one mechanical pass |
-| `burndown-full` | Drive a leftover MATCH pattern to zero — this *audits* whether the pass was safe |
-| `audit-gate-logic` | If size defeated review and syntax defeated linters, that is also a gate-logic finding |
+Neighbors: `audit-code-review`, `audit-code-quality`, `burndown-full`, `audit-gate-logic`.
 
 ## How to reason
 
-1. **Observe** — quote the rule, the before/after AST or text, and a concrete diff hunk
-2. **Interpret** — does the swap change runtime meaning, or only spelling?
-3. **Classify** — silent behavior change / incomplete migration / consistent-as-is / needs-a-probe
-4. **Severity** — silent runtime change on a hot path = critical
+1. Observe: quote the rule, the before/after AST or text, and a concrete diff hunk
+2. Interpret: does the swap change runtime meaning, or only spelling?
+3. Classify: silent behavior change / incomplete migration / consistent-as-is / needs-a-probe
+4. Severity: silent runtime change on a hot path = critical
 
 ## Worked example
 
@@ -144,16 +135,16 @@ remove but left dangling; or new ones it referenced but never created.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — quoted hunk or surviving old-pattern grep, not "looks fine"
-2. **Semantics not syntax** — compiles/lints is not a pass
-3. **Severity justified** — critical = silent runtime change
-4. **Right owner** — CI waved it through → also `audit-gate-logic`
-5. **No re-run** — findings only; do not re-apply the transform
+1. Evidenced: quoted hunk or surviving old-pattern grep, not "looks fine"
+2. Semantics not syntax: compiles/lints is not a pass
+3. Severity justified: critical = silent runtime change
+4. Right owner: CI waved it through → also `audit-gate-logic`
+5. No re-run: findings only; do not re-apply the transform
 
 ## Output format
 
-1. **Transform summary** — tool | rule | files touched | AST or text | tests covering the paths?
-2. **Behavior-change findings** — file:line | trap type | severity (critical = silent runtime change) | why the diff looks fine but isn't
-3. **Coverage / consistency findings** — surviving old-pattern instances | inconsistent conversions | orphans
-4. **Verification log** — high-risk files traced | result; test-coverage verdict on transformed paths
-5. **Fix plan** — silent behavior changes first, then migration completeness, then consistency; handoffs to `test-visual-regression`, `plan-test-coverage`, `audit-gate-logic`, a fix session. Present and stop.
+1. Transform summary: tool | rule | files touched | AST or text | tests covering the paths?
+2. Behavior-change findings: file:line | trap type | severity (critical = silent runtime change) | why the diff looks fine but isn't
+3. Coverage / consistency findings: surviving old-pattern instances | inconsistent conversions | orphans
+4. Verification log: high-risk files traced | result; test-coverage verdict on transformed paths
+5. Fix plan: silent behavior changes first, then migration completeness, then consistency; handoffs to `test-visual-regression`, `plan-test-coverage`, `audit-gate-logic`, a fix session. Present and stop.

@@ -19,20 +19,14 @@ same blue, `text-[13px]` next to `text-sm`, Lucide and Heroicons side by side. T
 picks one canonical form for each conflict, migrates everything to it, and locks the door
 behind you.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **housekeep-design** (this) | Consolidate a drifted design system into one token and component SSOT |
-| `plan-uiux-unification` | Plan-only UI/UX audit that emits a unification burndown; no code |
-| `design-system` | Build a new design system: tokens, variants, theming |
+Neighbors: `design-system`.
 
 ## How to reason
 
-1. **Observe** — which tokens, components, or icon libraries compete?
-2. **Interpret** — is this duplication or an intentional variant?
-3. **Classify** — merge-to-canonical / keep-as-variant / ask (visible brand change)
-4. **Severity** — a second Button that ships in prod outranks a unused hex alias
+1. Observe: which tokens, components, or icon libraries compete?
+2. Interpret: is this duplication or an intentional variant?
+3. Classify: merge-to-canonical / keep-as-variant / ask (visible brand change)
+4. Severity: a second Button that ships in prod outranks a unused hex alias
 
 ## Worked example
 
@@ -45,10 +39,9 @@ behind you.
 
 ## Self-critique before reporting
 
-- **Zero-hit** — every deprecated form was re-searched from scratch, not from memory
-- **Equivalent** — screenshots or an explicit authorized upgrade; no silent restyle
-- **One SSOT** — no leftover parallel token file or second Button
-- **Right owner** — plan-only burndown still open → `plan-uiux-unification`, not this
+- Zero-hit: every deprecated form was re-searched from scratch, not from memory
+- Equivalent: screenshots or an explicit authorized upgrade; no silent restyle
+- One SSOT: no leftover parallel token file or second Button
 
 > **One source of truth per decision.** When two patterns compete, take the **best of
 > both** (more accessible, tokenized, more reused, better named) as canonical and migrate
@@ -113,13 +106,13 @@ rg -n "from '(lucide-react|@heroicons|react-icons|@phosphor)" -g "*.{tsx,jsx}" -
 ```
 
 Conflict classes to record:
-- **Token duplication** — same value under multiple names; near-duplicate values (e.g.
+- Token duplication: same value under multiple names; near-duplicate values (e.g.
   `#3B82F6` and `#3C82F7`) that should collapse to one.
-- **Naming drift** — visual names (`--blue`) vs semantic (`--primary`); inconsistent scales.
-- **Component duplication** — multiple implementations of the same UI (2 Buttons, 3 Cards).
-- **Raw / arbitrary usage** — hardcoded colors, `text-[13px]`, off-scale spacing/radius.
-- **Mixed icon libraries** — pick one, migrate the rest.
-- **Dark-mode gaps** — tokens without dark variants; hardcoded `bg-white`/`text-black`.
+- Naming drift: visual names (`--blue`) vs semantic (`--primary`); inconsistent scales.
+- Component duplication: multiple implementations of the same UI (2 Buttons, 3 Cards).
+- Raw / arbitrary usage: hardcoded colors, `text-[13px]`, off-scale spacing/radius.
+- Mixed icon libraries: pick one, migrate the rest.
+- Dark-mode gaps: tokens without dark variants; hardcoded `bg-white`/`text-black`.
 
 State totals out loud: "Found N conflicts across M files."
 

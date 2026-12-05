@@ -18,10 +18,10 @@ Create MCP servers that enable LLMs to interact with external services.
 
 ## How to reason
 
-1. **Observe** — the real agent job (search, create, send), not the raw API catalog
-2. **Interpret** — compose-from-primitives vs one workflow tool
-3. **Classify** — prefixed action names, typed params, annotations (readOnly / destructive / idempotent)
-4. **Verify** — Inspector + valid/invalid/edge; errors tell the agent what to do next
+1. Observe: the real agent job (search, create, send), not the raw API catalog
+2. Interpret: compose-from-primitives vs one workflow tool
+3. Classify: prefixed action names, typed params, annotations (readOnly / destructive / idempotent)
+4. Verify: Inspector + valid/invalid/edge; errors tell the agent what to do next
 
 ## Worked example
 
@@ -32,10 +32,10 @@ Create MCP servers that enable LLMs to interact with external services.
 
 ## Self-critique before reporting
 
-- **Names** — action-oriented and service-prefixed
-- **Errors actionable** — next step in the message; no hardcoded credentials
-- **Annotations match** — destructive tools say so
-- **Right owner** — pack SKILL.md authoring → `meta-skill-creator`; calling an existing MCP is not this skill
+- Names: action-oriented and service-prefixed
+- Errors actionable: next step in the message; no hardcoded credentials
+- Annotations match: destructive tools say so
+- Right owner: pack SKILL.md authoring → `meta-skill-creator`; calling an existing MCP is not this skill
 
 ## Overview
 

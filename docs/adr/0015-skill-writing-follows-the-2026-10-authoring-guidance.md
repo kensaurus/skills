@@ -1,6 +1,6 @@
 # 0015. Skill writing follows the 2026-10 authoring guidance, with gates where a check can hold the line
 
-Status: Accepted            Date: 2026-10-19
+Status: Accepted; decision 2 superseded by 0018            Date: 2026-10-19
 
 ## Context
 

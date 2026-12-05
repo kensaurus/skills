@@ -16,10 +16,10 @@ Create design philosophies that are expressed visually. Output .md files (philos
 
 ## How to reason
 
-1. **Inventory** — existing brand assets and visual language
-2. **Name** — 1–2 word movement
-3. **Compose** — form, space, color; text as accent only
-4. **Refine** — second pass; nothing overlaps; museum craft
+1. Inventory: existing brand assets and visual language
+2. Name: 1–2 word movement
+3. Compose: form, space, color; text as accent only
+4. Refine: second pass; nothing overlaps; museum craft
 
 ## Worked example
 
@@ -30,10 +30,10 @@ Create design philosophies that are expressed visually. Output .md files (philos
 
 ## Self-critique before reporting
 
-- **Brand-first** — new art complements existing assets; it does not invent a second identity
-- **Text is accent** — no paragraph dump on the canvas
-- **Craft pass** — second refine happened; nothing overlaps or clips
-- **Right owner** — UI chrome → `design-frontend`; data charts → `data-visualization`; token SSOT → `design-system`
+- Brand-first: new art complements existing assets; it does not invent a second identity
+- Text is accent: no paragraph dump on the canvas
+- Craft pass: second refine happened; nothing overlaps or clips
+- Right owner: UI chrome → `design-frontend`; data charts → `data-visualization`; token SSOT → `design-system`
 
 ## Process
 

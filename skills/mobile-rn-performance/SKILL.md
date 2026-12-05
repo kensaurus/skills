@@ -28,10 +28,10 @@ before/after, 16KB alignment, and upgrade-helper diffs
 
 ## How to reason
 
-1. **Measure** — RN perf monitor / profiler numbers first
-2. **Category** — FPS, bundle, TTI, native, memory, or animation
-3. **Fix** — the profiled hotspot only
-4. **Re-measure** — before/after on a real low-end device
+1. Measure: RN perf monitor / profiler numbers first
+2. Category: FPS, bundle, TTI, native, memory, or animation
+3. Fix: the profiled hotspot only
+4. Re-measure: before/after on a real low-end device
 
 ## Worked example
 
@@ -42,10 +42,10 @@ before/after, 16KB alignment, and upgrade-helper diffs
 
 ## Self-critique before reporting
 
-- **Not vibes** — a number existed before the patch
-- **Hotspot only** — no unprofiled memo/lazy spray
-- **Both platforms** — Android measured; iOS-affecting native changes verified on macOS CI
-- **Right owner** — layout / safe-area / touch feel → `mobile-rn-screen`; on-device walk → `mobile-emulator-test`; hybrid axes → `enhance-capacitor-ui`
+- Not vibes: a number existed before the patch
+- Hotspot only: no unprofiled memo/lazy spray
+- Both platforms: Android measured; iOS-affecting native changes verified on macOS CI
+- Right owner: layout / safe-area / touch feel → `mobile-rn-screen`; on-device walk → `mobile-emulator-test`; hybrid axes → `enhance-capacitor-ui`
 
 ## Diagnose first, then fix  [HIGH freedom]
 Never optimize blind. Identify the symptom, then apply the matching category. Measure before/after.
@@ -70,7 +70,7 @@ Never optimize blind. Identify the symptom, then apply the matching category. Me
 - Enable Hermes (default on modern RN) — smaller, faster startup.
 - Audit the bundle: tree-shake, avoid pulling whole libraries for one function, lazy-load heavy screens.
 - Ship per-architecture / split APKs; drop unused locales and assets.
-- **Android 16KB page-size alignment** — required for Google Play; verify all third-party native libs are aligned or builds get rejected.
+- Android 16KB page-size alignment: required for Google Play; verify all third-party native libs are aligned or builds get rejected.
 
 ## 3. TTI / startup (HIGH)
 - Defer non-critical work past first paint (analytics, feature flags, heavy init).

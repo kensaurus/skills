@@ -21,19 +21,14 @@ in plaintext logs. This audit finds those gaps before production does.
 > **Read-only.** This skill inventories resilience gaps and hands each to the right fix skill.
 > It does not change code.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-resilience** (this) | Read-only code audit: timeouts, retries, breakers, idempotency, rate limits, PII logs |
-| `test-load` | Run a k6 or Artillery load profile to find the breaking point |
+Neighbors: `test-load`.
 
 ## How to reason
 
-1. **Observe** — quote the call/mutation and whether timeout, retry+jitter, or idempotency key exists
-2. **Interpret** — hang, retry storm, double-write, or silent catch?
-3. **Classify** — Implemented / Partial / Missing (per matrix row)
-4. **Severity** — payment/webhook without idempotency, or no timeout on a live path = Critical
+1. Observe: quote the call/mutation and whether timeout, retry+jitter, or idempotency key exists
+2. Interpret: hang, retry storm, double-write, or silent catch?
+3. Classify: Implemented / Partial / Missing (per matrix row)
+4. Severity: payment/webhook without idempotency, or no timeout on a live path = Critical
 
 ## Worked example
 
@@ -141,11 +136,11 @@ rg -n "password|token|secret|email|ssn|card|cvv" -g "*.{ts,tsx,js,py}" | rg -n "
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — `file:line` on the call, not "probably has a timeout"
-2. **Reproducible** — the Phase 0/2 grep still hits that surface
-3. **Severity justified** — Critical = double-charge / data-loss / pool-exhaust
-4. **Right owner** — implement via `backend-patterns` / `backend-error-handling`; LLM quota → `plan-llm-cost-guardrails`
-5. **No-false-safety** — passing tests ≠ production-ready; empty `catch` ≠ handled
+1. Evidenced: `file:line` on the call, not "probably has a timeout"
+2. Reproducible: the Phase 0/2 grep still hits that surface
+3. Severity justified: Critical = double-charge / data-loss / pool-exhaust
+4. Right owner: implement via `backend-patterns` / `backend-error-handling`; LLM quota → `plan-llm-cost-guardrails`
+5. No-false-safety: passing tests ≠ production-ready; empty `catch` ≠ handled
 
 ## Related
 

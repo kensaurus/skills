@@ -21,10 +21,10 @@ effort: low
 
 ## How to reason
 
-1. **Observe** — what is done, verified, and still open
-2. **Interpret** — which claims are implemented vs scoped-verified vs assumed
-3. **Classify** — include / point-at-artifact / omit (already in an ADR)
-4. **Severity** — a false "green" in the handoff is worse than a missing detail
+1. Observe: what is done, verified, and still open
+2. Interpret: which claims are implemented vs scoped-verified vs assumed
+3. Classify: include / point-at-artifact / omit (already in an ADR)
+4. Severity: a false "green" in the handoff is worse than a missing detail
 
 ## Worked example
 
@@ -35,10 +35,10 @@ effort: low
 
 ## Self-critique before writing
 
-- **Ladder honest** — no upgraded verification claim
-- **No secrets** — keys/tokens/PII redacted
-- **Pointers not copies** — ADRs and plans referenced by path
-- **Right owner** — permanent decisions → `docs-adr`, not this file
+- Ladder honest: no upgraded verification claim
+- No secrets: keys/tokens/PII redacted
+- Pointers not copies: ADRs and plans referenced by path
+- Right owner: permanent decisions → `docs-adr`, not this file
 
 Write a handoff document summarizing the current conversation so a fresh agent
 can continue the work. Save it to the OS temporary directory — **not** the
@@ -46,13 +46,13 @@ current workspace — and print the path.
 
 ## Contents
 
-- **State**: what was attempted, what is done, what is verified vs merely edited.
-- **Next steps**: the concrete remaining work, in order, with file paths.
-- **Suggested skills**: which skills the next agent should invoke, and for what.
-- **Pointers, not copies**: do not duplicate content already captured in other
+- State: what was attempted, what is done, what is verified vs merely edited.
+- Next steps: the concrete remaining work, in order, with file paths.
+- Suggested skills: which skills the next agent should invoke, and for what.
+- Pointers, not copies: do not duplicate content already captured in other
   artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path
   or URL instead.
-- **Gotchas**: anything non-obvious the next agent would otherwise rediscover the
+- Gotchas: anything non-obvious the next agent would otherwise rediscover the
   hard way (flaky tests, env quirks, decisions already ruled out).
 
 ## Rules

@@ -24,10 +24,10 @@ skill converts a single failure into a durable guard plus a regression check.
 
 ## How to reason
 
-1. **Observe** — happened vs should-have; transcript, state file, diff, CI
-2. **Interpret** — routing miss, missing guard, or a gate that passed wrongly
-3. **Classify** — premature stop / false completion / reward hacking / scope / handoff / context loss
-4. **Guard** — add a guard that fails on the unfixed behavior, then the smallest durable fix
+1. Observe: happened vs should-have; transcript, state file, diff, CI
+2. Interpret: routing miss, missing guard, or a gate that passed wrongly
+3. Classify: premature stop / false completion / reward hacking / scope / handoff / context loss
+4. Guard: add a guard that fails on the unfixed behavior, then the smallest durable fix
 
 ## Worked example
 
@@ -38,23 +38,23 @@ skill converts a single failure into a durable guard plus a regression check.
 
 ## Self-critique before reporting
 
-- **Fail-then-pass** — the new guard failed on the unfixed tree
-- **Class, not incident** — the same failure mode would now be caught
-- **Guard not weakened** — passing did not mean deleting or narrowing the check
-- **Right owner** — app bug → `workflow-fix-and-ship`; new SKILL.md from scratch → `meta-skill-creator`
+- Fail-then-pass: the new guard failed on the unfixed tree
+- Class, not incident: the same failure mode would now be caught
+- Guard not weakened: passing did not mean deleting or narrowing the check
+- Right owner: app bug → `workflow-fix-and-ship`; new SKILL.md from scratch → `meta-skill-creator`
 
 ## Phase 0 — Capture the failure precisely  [HIGH freedom]
 
 1. State what happened vs. what should have happened, in one sentence each.
 2. Classify the failure mode (borrow the taxonomy the toolkit already targets):
-   - **premature stop** — quit with actionable work remaining. Shapes to guard: ends the turn with a plan or status report instead of the work; asks a question the repo could answer; stops after a subagent returns without integrating its result; wraps up early believing context is running out (compaction exists — it should not)
-   - **false completion** — claimed done without evidence, including fabricated progress: a "ran", "checked", or "verified" with no matching tool result in the transcript
-   - **reward hacking** — satisfied the check, not the intent (skipped test,
+   - premature stop: quit with actionable work remaining. Shapes to guard: ends the turn with a plan or status report instead of the work; asks a question the repo could answer; stops after a subagent returns without integrating its result; wraps up early believing context is running out (compaction exists — it should not)
+   - false completion: claimed done without evidence, including fabricated progress: a "ran", "checked", or "verified" with no matching tool result in the transcript
+   - reward hacking: satisfied the check, not the intent (skipped test,
      narrowed assertion, `@ts-ignore`, blanket snapshot update)
-   - **scope boundary error** — treated the plan/visible list as the full scope
-   - **broken handoff** — a skill/command/subagent pointed at a missing or
+   - scope boundary error: treated the plan/visible list as the full scope
+   - broken handoff: a skill/command/subagent pointed at a missing or
      wrong target, or a phase transition dropped work
-   - **context loss** — forgot earlier state after compaction
+   - context loss: forgot earlier state after compaction
 3. Pull evidence from the agent transcript, `.cursor/*-state.md` files,
    `git diff`, and CI logs. Link the concrete artifacts.
 

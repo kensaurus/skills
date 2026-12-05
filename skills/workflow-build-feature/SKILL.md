@@ -17,23 +17,12 @@ phase order and "no implementation before RED" `[LOW freedom — run exactly]`.
 One command that runs the full feature loop. Don't skip phases — each gate
 catches a class of defects the next phase can't.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-build-feature** (this) | Whole feature loop: spec, build, unit tests, Playwright, PR |
-| `workflow-spec-tdd` | Spec, plan, TDD loop only, before writing a line |
-| `workflow-fix-and-ship` | One bug-fix lifecycle from triage to PR |
-| `test-unit` | Unit and integration tests for a named module or change |
-| `test-playwright` | Headed PDCA check of this session's diff, fix as you go |
-| `workflow-pr` | Existing PR lifecycle: review, bot feedback, conflicts, merge |
-
 ## How to reason
 
-1. **Contract** — what observable behavior is in / out of scope?
-2. **Sequence** — which phase is next, and what would skipping it hide?
-3. **Prove** — RED was real; GREEN and smoke cover the contract
-4. **Handoff** — PR evidence is complete; no silent "looks done"
+1. Contract: what observable behavior is in / out of scope?
+2. Sequence: which phase is next, and what would skipping it hide?
+3. Prove: RED was real; GREEN and smoke cover the contract
+4. Handoff: PR evidence is complete; no silent "looks done"
 
 ## Worked example
 
@@ -44,10 +33,9 @@ catches a class of defects the next phase can't.
 
 ## Self-critique before reporting
 
-- **Phases intact** — none of spec / RED / unit / smoke / PR were skipped
-- **RED was real** — the failing test existed before implementation
-- **Full-stack** — if data was touched, the migration was applied and verified
-- **Right owner** — one named bug → `workflow-fix-and-ship`; spec loop only → `workflow-spec-tdd`
+- Phases intact: none of spec / RED / unit / smoke / PR were skipped
+- RED was real: the failing test existed before implementation
+- Full-stack: if data was touched, the migration was applied and verified
 
 ---
 
@@ -64,9 +52,16 @@ The turn ends at the Done criteria or at a real gate — a decision only the use
 
 ---
 
+## Running the chain  [LOW freedom — run exactly]
+
+- Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
+- End each phase with one short result: what it produced, the evidence, and the next phase. That line is what carries the chain through a compaction.
+- If this sequence is no longer in view after a compaction, load this skill again and resume at the first unfinished phase.
+- A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
+
 ## Phase 1: Spec (read workflow-spec-tdd)  [LOW freedom — run exactly]
 
-> Read the `workflow-spec-tdd` skill and follow it.
+> Load the `workflow-spec-tdd` skill now and follow it.
 
 Key outputs:
 - Written spec (what it does, what it doesn't do, acceptance criteria)
@@ -91,7 +86,7 @@ Implement against the spec. Rules:
 
 ## Phase 3: Unit tests (read test-unit)  [LOW freedom — hand off]
 
-> Read the `test-unit` skill and follow it.
+> Load the `test-unit` skill now and follow it.
 
 Focus on:
 - The new code's happy path, error paths, and edge cases
@@ -101,7 +96,7 @@ Focus on:
 
 ## Phase 4: Smoke test (read test-playwright)  [LOW freedom — hand off]
 
-> Read the `test-playwright` skill and follow it.
+> Load the `test-playwright` skill now and follow it.
 
 Drive the live app through the new feature as a real user. Fix pain points inline (full-stack: UI + API + DB). Capture screenshots as evidence.
 
@@ -111,7 +106,7 @@ Before any browser action, apply `protocol-browser-anti-stall` rules.
 
 ## Phase 5: PR (read workflow-pr)  [LOW freedom — hand off]
 
-> Read the `workflow-pr` skill and follow it.
+> Load the `workflow-pr` skill now and follow it.
 
 Include in the PR description:
 - Link to the spec / acceptance criteria

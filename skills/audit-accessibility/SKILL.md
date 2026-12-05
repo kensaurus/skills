@@ -14,20 +14,14 @@ effort: high
 playwright/axe/Tab sequences `[LOW freedom — run exactly]`. Read
 `protocol-browser-anti-stall` before any browser step.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-accessibility** (this) | WCAG 2.2 AA audit: axe-core, keyboard, contrast, target size, focus, ARIA |
-| `thirdparty-web-interface-guidelines` | Vercel Web Interface Guidelines compliance: focus, forms, animation, copy |
-| `workflow-mobile-native-uiux` | Full native UI/UX run on Capacitor, Expo, or RN, through to PR |
+Neighbors: `thirdparty-web-interface-guidelines`, `workflow-mobile-native-uiux`.
 
 ## How to reason
 
-1. **Observe** — quote axe rule+selector, heading list, or Tab snapshot
-2. **Interpret** — can a keyboard or AT user complete the task?
-3. **Classify** — WCAG fail / axe-false-positive / manual-only / correct-as-is
-4. **Severity** — Level A = P0; Level AA = P1; best-practice = P2
+1. Observe: quote axe rule+selector, heading list, or Tab snapshot
+2. Interpret: can a keyboard or AT user complete the task?
+3. Classify: WCAG fail / axe-false-positive / manual-only / correct-as-is
+4. Severity: Level A = P0; Level AA = P1; best-practice = P2
 
 ## Worked example
 
@@ -39,12 +33,12 @@ playwright/axe/Tab sequences `[LOW freedom — run exactly]`. Read
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **WCAG SC + numbers** — not "contrast is bad"; quote ratio or selector
-2. **Keyboard, not axe-only** — 2.1.1 fails even if axe is clean
-3. **Every reachable page** — obscure routes still count
-4. **Severity justified** — Level A = P0
-5. **Axe is ~30–40%** — heading/focus/link-text/reading-order always manual
-6. **2.2 additions probed** — 2.4.11, 2.5.7, 2.5.8, 3.3.8 each have a probe result, not "axe clean"
+1. WCAG SC + numbers: not "contrast is bad"; quote ratio or selector
+2. Keyboard, not axe-only: 2.1.1 fails even if axe is clean
+3. Every reachable page: obscure routes still count
+4. Severity justified: Level A = P0
+5. Axe is ~30–40%: heading/focus/link-text/reading-order always manual
+6. 2.2 additions probed: 2.4.11, 2.5.7, 2.5.8, 3.3.8 each have a probe result, not "axe clean"
 
 ---
 

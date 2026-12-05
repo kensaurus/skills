@@ -17,20 +17,14 @@ trace-both-sides probes `[LOW freedom — run exactly]`.
 Systematic approach to debugging frontend-backend integration issues by analyzing backend
 logs, production errors, and source code to identify root causes and fix both sides.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **debug-fe-be-integration** (this) | Live FE and BE contract failures, traced on both sides |
-| `debug-error` | One bug in one layer, hypotheses and runtime evidence first |
-| `audit-fe-api` | Contract-alignment audit of frontend API calls against backend implementation |
+Neighbors: `audit-fe-api`.
 
 ## How to reason
 
-1. **Observe** — status, payload, validation error, both logs
-2. **Interpret** — FE omitted a field vs BE schema drifted vs auth/CORS
-3. **Classify** — missing-param / type / 404 / 401 / 500 / CORS
-4. **Severity** — 500 on a write path outranks a cosmetic 422 message
+1. Observe: status, payload, validation error, both logs
+2. Interpret: FE omitted a field vs BE schema drifted vs auth/CORS
+3. Classify: missing-param / type / 404 / 401 / 500 / CORS
+4. Severity: 500 on a write path outranks a cosmetic 422 message
 
 ## Worked example
 
@@ -41,10 +35,9 @@ logs, production errors, and source code to identify root causes and fix both si
 
 ## Self-critique before reporting
 
-- **Both sides read** — FE call and BE schema/logs, not one side guessed
-- **Contract named** — status + payload field, not "they disagree"
-- **Fix matches class** — 404 is not patched as a Zod default
-- **Right owner** — single-layer crash → `debug-error`; proactive contract audit → `audit-fe-api`
+- Both sides read: FE call and BE schema/logs, not one side guessed
+- Contract named: status + payload field, not "they disagree"
+- Fix matches class: 404 is not patched as a Zod default
 
 ---
 
@@ -220,12 +213,12 @@ SemanticSearch: "validation schema for <ENDPOINT>" target: [backend directory]
 
 For each error, read the complete request chain:
 
-1. **Frontend call** — Read the file making the API call (service, hook, or component)
-2. **API client config** — Read the axios/fetch interceptor configuration
-3. **Backend route** — Read the route handler
-4. **Backend controller** — Read the controller/service logic
-5. **Validation schema** — Read the Zod/Joi/Yup schema for the endpoint
-6. **Database query** — Read the DB query (if the error is data-related)
+1. Frontend call: Read the file making the API call (service, hook, or component)
+2. API client config: Read the axios/fetch interceptor configuration
+3. Backend route: Read the route handler
+4. Backend controller: Read the controller/service logic
+5. Validation schema: Read the Zod/Joi/Yup schema for the endpoint
+6. Database query: Read the DB query (if the error is data-related)
 
 ### 3c. Verify Data State with Supabase MCP
 
@@ -462,6 +455,6 @@ const schema = z.object({
 
 ## Integration with Other Skills
 
-- **`audit-fe-api`**: Proactive audit from FE code perspective (run first).
-- **`debug-sentry-monitor`**: Triage and fix Sentry errors from production.
-- **`audit-db-schema`**: Verify DB schema matches API expectations.
+- `audit-fe-api`: Proactive audit from FE code perspective (run first).
+- `debug-sentry-monitor`: Triage and fix Sentry errors from production.
+- `audit-db-schema`: Verify DB schema matches API expectations.
