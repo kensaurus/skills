@@ -5,8 +5,8 @@ Supersedes: ADR-0015 decision 2 (neighbors table where routing overlaps)
 
 ## Context
 
-Measured on 2026-12-05 over the 162 first-party skills (1.52 MB of
-`SKILL.md`):
+Measured on 2026-12-05 over the 159 first-party skills (162 with the three
+`thirdparty-*`; about 1.52 MB of `SKILL.md`):
 
 - Five fixed sections made up about 305 KB (about 20%): the neighbors table
   (65 KB), How to reason (54 KB), Worked example (80 KB), Self-critique

@@ -181,6 +181,11 @@ No, for most skills. Skills that talk to Sentry, Supabase, or Langfuse tell you 
 **Will this slow my agent down or cost more?**
 A little, and you control it. A playbook's full text loads only when it runs. What rides in every request is a one-line description of each installed skill: about 39,000 characters for the full pack. A profile install (`--profile core`) is a small fraction of that. `/kenji` and `/handoff` are not in that listing at all. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
 
+**Does it actually help?**
+We test it. The same request goes to the agent with the pack and without it, and a judge model grades each reply. In the debugging case, the reply without the pack failed and the reply with it passed. Every skill is also short enough to stay whole after Claude Code compacts a long session. Details and the real output: [Proof, not promises](../README.md#proof-not-promises).
+
+<img src="screenshots/capture-evals.svg" width="100%" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The auth audit and the direct-coding case score 1.00 both ways.">
+
 **Can I remove skills I don't need?**
 Yes. `npx @kensaurus/skills --auto --profile core --prune` keeps the core set and removes the rest of this pack's skills, after copying them to a `.kenji-pruned/` backup folder. It removes by folder name, so a skill of yours with a name this pack does not ship is never touched.
 

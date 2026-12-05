@@ -24,6 +24,8 @@
 
 <sub>After you install, describe the job in chat. The matching playbook runs, checks its own result, and opens the PR.</sub>
 
+<p><b>New in 2.9.0:</b> every skill now fits what Claude Code keeps after it compacts a long session, and a debugging request that fails without the pack passes with it. <a href="#proof-not-promises">See the proof</a>.</p>
+
 </div>
 
 ## <img src="docs/screenshots/icons/install.png" width="28" height="28" alt="" align="absmiddle"> Quickstart
@@ -368,6 +370,26 @@ Four more, as stills:
   </tr>
 </table>
 
+## <img src="docs/screenshots/icons/shield.png" width="28" height="28" alt="" align="absmiddle"> Proof, not promises
+
+A skill earns its place only if the agent does better with it than without it. Three task evals send the same request twice, once with the pack and once without it. A judge model reads each reply and votes three times. The capture is real output from 2026-12-05.
+
+<img src="docs/screenshots/capture-evals.svg" width="100%" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The summary table shows the auth audit and the direct-coding case at 1.00 both ways, and the debugging case at 1.00 with the pack and 0.00 without, a difference of plus 1.00. Three cases, mean difference plus 0.33, 49 seconds, 77 cents.">
+
+The request was a crash right after signup. Without the pack, the judge failed the diagnosis on all three votes. With it, the reply named the cause, a profile row that nothing creates, and fixed it where the row should be made. The other two cases pass either way, which shows the slimmer 2.9.0 skills kept their behavior. To run them yourself: `claude plugin eval . --case "task-*" --runs 1`. That run makes real model calls; ours cost $0.77.
+
+### Lean enough to stay whole
+
+<img src="docs/screenshots/sizes-chart-en.svg" width="100%" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte line. mobile-rn-screen 23,448 to 16,530 bytes, enhance-web-web3d 21,868 to 16,439, enhance-capacitor-ui 21,395 to 16,380, audit-ux 18,720 to 16,226, mobile-emulator-test 18,059 to 17,673, housekeep-dead-code 18,029 to 16,856.">
+
+When Claude Code compacts a long session, it keeps only the first 5,000 tokens of each skill it loaded ([Claude Code docs](https://code.claude.com/docs/en/skills)). Six skills were longer than that, so their last steps could drop out mid-task. In 2.9.0 every `SKILL.md` is under 18,000 bytes, and `npm test` fails if one grows past it. Three more changes make the agent faster to act:
+
+- **Each skill names its neighbors once.** The 136 comparison tables are gone, and the skills are 85,566 bytes smaller in total.
+- **A long workflow loads one playbook per phase**, not the whole chain up front.
+- **The coding rules act on the repo's own pattern.** The agent states its assumption and asks only when a wrong guess would be costly.
+
+Why each choice was made: [ADR-0018](docs/adr/0018-say-routing-once-and-fit-the-compaction-budget.md). The full story: [Six of my skills were too long to survive compaction](docs/articles/lean-skills.md) ([日本語](docs/articles/lean-skills.ja.md)).
+
 ## <img src="docs/screenshots/icons/inside.png" width="28" height="28" alt="" align="absmiddle"> What's inside
 
 <picture>
@@ -596,7 +618,7 @@ mkdir -p skills/my-skill && $EDITOR skills/my-skill/SKILL.md
 npm test   # spec validation, counts, index, install tests, dead-code check
 ```
 
-Each skill must pass [Agent Skills spec](https://agentskills.io/specification) validation (`npm run validate:skills`): `name` matches the folder, `description` is at most 320 characters, and the body is under 500 lines. See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/README.md](docs/README.md), [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md), and [docs/TRIGGER-CHEATSHEET.md](docs/TRIGGER-CHEATSHEET.md). Releases: [docs/PUBLISHING.md](docs/PUBLISHING.md).
+Each skill must pass [Agent Skills spec](https://agentskills.io/specification) validation (`npm run validate:skills`): `name` matches the folder, `description` is at most 320 characters, and the body is under 500 lines and 18,000 bytes. A worked example stays under 600 characters, and each skill names its neighbors once ([ADR-0018](docs/adr/0018-say-routing-once-and-fit-the-compaction-budget.md)). See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/README.md](docs/README.md), [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md), and [docs/TRIGGER-CHEATSHEET.md](docs/TRIGGER-CHEATSHEET.md). Releases: [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ## Related
 
