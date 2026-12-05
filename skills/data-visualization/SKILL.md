@@ -16,10 +16,10 @@ Neighbors: `design-generative-art`.
 
 ## How to reason
 
-1. **Observe** — existing chart library, tokens, data shape
-2. **Interpret** — reuse a component vs new chart type
-3. **Classify** — line / bar / area / donut / sparkline / table-fallback
-4. **Severity** — inaccessible or empty-state-less chart outranks a missing gradient
+1. Observe: existing chart library, tokens, data shape
+2. Interpret: reuse a component vs new chart type
+3. Classify: line / bar / area / donut / sparkline / table-fallback
+4. Severity: inaccessible or empty-state-less chart outranks a missing gradient
 
 ## Worked example
 
@@ -30,10 +30,10 @@ Neighbors: `design-generative-art`.
 
 ## Self-critique before reporting
 
-- **Existing lib** — grepped `package.json`; did not add a second chart library
-- **Accessible** — sr-only table or text alternative present
-- **States** — loading + empty handled
-- **Right owner** — event taxonomy → `audit-analytics`; empty/loading frames → `audit-ui-states`
+- Existing lib: grepped `package.json`; did not add a second chart library
+- Accessible: sr-only table or text alternative present
+- States: loading + empty handled
+- Right owner: event taxonomy → `audit-analytics`; empty/loading frames → `audit-ui-states`
 
 Create beautiful, accessible, and interactive data visualizations for dashboards and reports.
 

@@ -23,10 +23,10 @@ Neighbors: `workflow-build-feature`, `workflow-fix-and-ship`, `workflow-mobile-n
 
 ## How to reason
 
-1. **Validate** — repo commands green; no secrets in the branch
-2. **Open** — template + complete description
-3. **Drive** — poll checks; address every thread
-4. **Gate** — mergeable_state clean AND threads 0; merge only if asked
+1. Validate: repo commands green; no secrets in the branch
+2. Open: template + complete description
+3. Drive: poll checks; address every thread
+4. Gate: mergeable_state clean AND threads 0; merge only if asked
 
 ## Worked example
 
@@ -37,10 +37,10 @@ Neighbors: `workflow-build-feature`, `workflow-fix-and-ship`, `workflow-mobile-n
 
 ## Self-critique before reporting
 
-- **Already committed** — dirty tree was routed to `workflow-release-prep`
-- **Both gates** — never treat `mergeable: true` as approval
-- **Merge gated** — no merge unless the user explicitly asked
-- **Right owner** — uncommitted pile → `workflow-release-prep`; keep-green loop after open → `babysit`
+- Already committed: dirty tree was routed to `workflow-release-prep`
+- Both gates: never treat `mergeable: true` as approval
+- Merge gated: no merge unless the user explicitly asked
+- Right owner: uncommitted pile → `workflow-release-prep`; keep-green loop after open → `babysit`
 
 ## Invocation boundary
 

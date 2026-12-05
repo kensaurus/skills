@@ -30,10 +30,10 @@ Neighbors: `plan-test-coverage`, `test-unit`, `audit-gate-logic`, `housekeep-gat
 
 ## How to reason (every survivor)
 
-1. **Observe** — mutant (operator/line) and which tests still passed
-2. **Interpret** — missing assertion, untested branch, dead code, or equivalent?
-3. **Classify** — the four triage classes in Phase 2
-4. **Severity** — blast radius: entitlements/auth/money outrank formatters
+1. Observe: mutant (operator/line) and which tests still passed
+2. Interpret: missing assertion, untested branch, dead code, or equivalent?
+3. Classify: the four triage classes in Phase 2
+4. Severity: blast radius: entitlements/auth/money outrank formatters
 
 ## Worked example
 
@@ -88,15 +88,15 @@ so only tests covering the mutated line rerun.
 Run, then classify every surviving mutant — this triage **is** the
 deliverable:
 
-1. **Missing assertion** — the test executes the line but asserts nothing
+1. Missing assertion: the test executes the line but asserts nothing
    about its effect. Fix: strengthen the test. Each of these is a hole a
    bug could walk through today.
-2. **Untested branch** — no test reaches the mutated logic despite
+2. Untested branch: no test reaches the mutated logic despite
    file-level coverage. Fix: add the case (hand to `plan-test-coverage`).
-3. **Dead / vestigial code** — the mutant survives because the code has
+3. Dead / vestigial code: the mutant survives because the code has
    no observable effect. Fix: delete the code, not add a test
    (`workflow-housekeep`).
-4. **Equivalent mutant** — the mutation does not change behavior (e.g.
+4. Equivalent mutant: the mutation does not change behavior (e.g.
    `<` vs `<=` on a boundary that cannot occur). No test can kill it;
    mark ignored with a comment. Expect a small percentage; a large one
    means the mutator is mutating the wrong things.
@@ -135,18 +135,18 @@ fifty in a formatting helper.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Scope was narrow** — whole-repo first run is a failure mode, not a flex
-2. **Every survivor classified** — no "look at the HTML later"
-3. **Floor measured** — set the `break` floor from the first measured score, not an aspiration
-4. **Right owner** — write the missing test → `test-unit`; delete dead code → `plan-dead-code` → `housekeep-dead-code`
+1. Scope was narrow: whole-repo first run is a failure mode, not a flex
+2. Every survivor classified: no "look at the HTML later"
+3. Floor measured: set the `break` floor from the first measured score, not an aspiration
+4. Right owner: write the missing test → `test-unit`; delete dead code → `plan-dead-code` → `housekeep-dead-code`
 5. **Strengthen tests only on approval**
 
 ## Output format
 
-1. **Scope & config** — mutated paths | exclusions | tool + modes
-2. **Score report** — baseline mutation score | per-module breakdown | coverage-vs-mutation gap (high coverage + low mutation score = assertion theater)
-3. **Survivor triage** — mutant | file:line | class | fix filed
-4. **CI wiring** — PR job, scheduled run, ratchet policy
+1. Scope & config: mutated paths | exclusions | tool + modes
+2. Score report: baseline mutation score | per-module breakdown | coverage-vs-mutation gap (high coverage + low mutation score = assertion theater)
+3. Survivor triage: mutant | file:line | class | fix filed
+4. CI wiring: PR job, scheduled run, ratchet policy
 
 Implement the harness and triage. Strengthen tests only on approval —
 each fix is a reviewable change.

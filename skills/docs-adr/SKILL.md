@@ -25,10 +25,10 @@ Neighbors: `plan-docs-sync`, `handoff`, `docs-writer`, `enhance-arch-boundaries`
 
 ## How to reason
 
-1. **Observe** — the decision, the rejected alternative, who already tried to reverse it
-2. **Interpret** — would a fresh agent "improve" back to the rejected option?
-3. **Classify** — ADR / not-an-ADR (linter already enforces, routine impl)
-4. **Severity** — load-bearing unusual choice first
+1. Observe: the decision, the rejected alternative, who already tried to reverse it
+2. Interpret: would a fresh agent "improve" back to the rejected option?
+3. Classify: ADR / not-an-ADR (linter already enforces, routine impl)
+4. Severity: load-bearing unusual choice first
 
 ## Worked example
 
@@ -142,17 +142,17 @@ memory, not archaeology for its own sake.
 
 ## Self-critique before writing ADRs  [LOW freedom — do not skip]
 
-1. **Backfill list shown first** — decisions are theirs; recording is yours
-2. **Rejected alternatives filled** — an ADR without them will not stop re-proposal
-3. **One page** — two decisions or it's docs (`docs-writer`)
-4. **Never edit Accepted** — supersede
-5. **Not everything** — linter-enforced and TODOs stay out
+1. Backfill list shown first: decisions are theirs; recording is yours
+2. Rejected alternatives filled: an ADR without them will not stop re-proposal
+3. One page: two decisions or it's docs (`docs-writer`)
+4. Never edit Accepted: supersede
+5. Not everything: linter-enforced and TODOs stay out
 
 ## Output format
 
-1. **System files** — the directory, INDEX.md, agent-rule text added
-2. **Backfilled ADRs** — each one page, rejected-alternatives filled
-3. **Lifecycle wiring** — same-PR rule, handoff hook, housekeep sweep item
+1. System files: the directory, INDEX.md, agent-rule text added
+2. Backfilled ADRs: each one page, rejected-alternatives filled
+3. Lifecycle wiring: same-PR rule, handoff hook, housekeep sweep item
 
 Present the backfill list for confirmation **before** writing the ADRs —
 the decisions are theirs; the recording is yours.

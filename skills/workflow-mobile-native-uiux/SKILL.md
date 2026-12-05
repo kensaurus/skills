@@ -36,31 +36,29 @@ Copy this checklist and tick items as you go:
 
 ## How to reason
 
-1. **Baseline** — stack, versions, before-screenshots, scorecard
-2. **Order** — surfaces → plumbing → native feel; each later step assumes the earlier one
-3. **Prove** — a11y, layout, and device probes with evidence, not "looks fine"
-4. **Ship** — one PR carrying before/after, the scorecard, and the probe table
+1. Baseline: stack, versions, before-screenshots, scorecard
+2. Order: surfaces → plumbing → native feel; each later step assumes the earlier one
+3. Prove: a11y, layout, and device probes with evidence, not "looks fine"
+4. Ship: one PR carrying before/after, the scorecard, and the probe table
 
 ## Worked example
 
 > Illustrative.
-> **Baseline:** Capacitor 8.1, React + Ionic, PWA and both stores from one codebase;
-> `targetSdkVersion 35`; JS tab bar; scorecard 3/10.
-> **Order:** step 1 splits `useIsMobile` into form factor / platform / pointer; step 2
-> moves to `targetSdkVersion 36`, `SystemBars`, deletes `StatusBar.setBackgroundColor`,
-> adds the back listener; step 3 moves secondary flows to sheets and fixes haptic styles.
-> **Prove:** 2.5.8 probe finds 11 icon buttons at 20 px; fixed on touched screens, 3 left
-> on the untouched settings page go in the report. Tablet AVD landscape was a stretched
-> phone; fixed. Back from a nested route exited the app; fixed.
-> **Ship:** scorecard 3 → 9/10; PR notes a store build is needed (native config changed).
+> **Baseline:** Capacitor 8.1, React + Ionic, one codebase for PWA and both stores;
+> `targetSdkVersion 35`, a JS tab bar, scorecard 3/10.
+> **Order:** split `useIsMobile` into form factor, platform and pointer; move to SDK 36
+> with `SystemBars` and a back listener; move secondary flows into sheets.
+> **Prove:** the 2.5.8 probe finds 11 icon buttons at 20 px, fixed on touched screens.
+> Back from a nested route exited the app; fixed.
+> **Ship:** scorecard 9/10; the PR says a store build is needed.
 
 ## Self-critique before reporting
 
-- **Order kept** — no native-feel edits before the plumbing they depend on
-- **Skips named** — every skipped step has its reason in the report
-- **Fixes scoped** — a11y fixes stayed on the screens this pass touched; the rest are listed
-- **Device evidence** — back, font scale, reduce motion, large screen each have a screenshot or output; iOS is `not run` when no Mac was available
-- **Store build flagged** — the PR says whether any change needs a native build
+- Order kept: no native-feel edits before the plumbing they depend on
+- Skips named: every skipped step has its reason in the report
+- Fixes scoped: a11y fixes stayed on the screens this pass touched; the rest are listed
+- Device evidence: back, font scale, reduce motion, large screen each have a screenshot or output; iOS is `not run` when no Mac was available
+- Store build flagged: the PR says whether any change needs a native build
 
 ---
 
@@ -88,6 +86,13 @@ progress note, not a stopping point.
 
 ---
 
+## Running the chain  [LOW freedom — run exactly]
+
+- Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
+- End each phase with one short result: what it produced, the evidence, and the next phase. That line is what carries the chain through a compaction.
+- If this sequence is no longer in view after a compaction, load this skill again and resume at the first unfinished phase.
+- A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
+
 ## Step 0: Baseline  [LOW freedom — run exactly]
 
 ```bash
@@ -102,14 +107,14 @@ fill the `enhance-mobile-native-feel` scorecard. These are the "before" set.
 
 ## Step 1: Surfaces (read enhance-capacitor-ui)  [HIGH freedom]
 
-> Read the `enhance-capacitor-ui` skill and follow it.
+> Load the `enhance-capacitor-ui` skill now and follow it.
 
 Done when no `useIsMobile` answers platform or pointer, chrome visibility is
 CSS-gated, and the six-cell matrix was viewed.
 
 ## Step 2: Plumbing (read mobile-capacitor-platform)  [LOW freedom — run exactly]
 
-> Read the `mobile-capacitor-platform` skill and follow its *Version discipline*
+> Load the `mobile-capacitor-platform` skill now and follow its *Version discipline*
 > and *Native shell plumbing* sections only.
 
 Done when every plumbing row has its probe result and the dead-bar-config grep
@@ -117,14 +122,14 @@ returns zero hits.
 
 ## Step 3: Native feel (read enhance-mobile-native-feel)  [HIGH freedom]
 
-> Read the `enhance-mobile-native-feel` skill and follow it.
+> Load the `enhance-mobile-native-feel` skill now and follow it.
 
 Run the whole fix order. Done when the re-scored card and the reduced-motion,
 target-size, and back gates pass.
 
 ## Step 4: Accessibility (read audit-accessibility)  [HIGH freedom]
 
-> Read the `audit-accessibility` skill and follow it.
+> Load the `audit-accessibility` skill now and follow it.
 
 That skill reports first. Here, the request to fix the app's UI/UX approves fixing
 Level A and AA findings on the screens steps 1–3 touched; list the rest in the
@@ -135,7 +140,7 @@ mark the axe rows `not run`.
 
 ## Step 5: Layout (read audit-responsive)  [HIGH freedom]
 
-> Read the `audit-responsive` skill and follow it.
+> Load the `audit-responsive` skill now and follow it.
 
 Include the native cells (`844 390` and `1024 768`). That skill waits for approval
 when the scope is large; here, the request to fix the app's UI/UX is that approval
@@ -144,7 +149,7 @@ Done when no screen is a stretched portrait phone in landscape or on a tablet.
 
 ## Step 6: Device QA (read mobile-emulator-test)  [LOW freedom — hand off]
 
-> Read the `mobile-emulator-test` skill and follow it.
+> Load the `mobile-emulator-test` skill now and follow it.
 
 Run the walk plus its *Native-feel probes* (back, font scale 2.0, reduce motion,
 large screen, gesture vs 3-button nav). iOS needs a Mac with a simulator;
@@ -152,7 +157,7 @@ otherwise report iOS as `not run`, never as passed.
 
 ## Step 7: PR (read workflow-pr)  [LOW freedom — hand off]
 
-> Read the `workflow-pr` skill and follow it.
+> Load the `workflow-pr` skill now and follow it.
 
 The PR description carries: before/after screenshots per top-level screen, the
 scorecard before → after, the probe table from step 6, the skipped steps with

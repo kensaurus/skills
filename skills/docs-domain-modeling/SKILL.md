@@ -25,10 +25,10 @@ skill can do; this skill is for **changing** the model, not consuming it.
 
 ## How to reason
 
-1. **Observe** — the word just used, and what CONTEXT.md already pins
-2. **Interpret** — conflict, overload, or a genuine new concept
-3. **Classify** — challenge / sharpen / write the glossary entry / offer an ADR
-4. **Capture** — write the moment it crystallizes; do not batch
+1. Observe: the word just used, and what CONTEXT.md already pins
+2. Interpret: conflict, overload, or a genuine new concept
+3. Classify: challenge / sharpen / write the glossary entry / offer an ADR
+4. Capture: write the moment it crystallizes; do not batch
 
 ## Worked example
 
@@ -39,10 +39,10 @@ skill can do; this skill is for **changing** the model, not consuming it.
 
 ## Self-critique before reporting
 
-- **Domain language** — definitions are not table or column names
-- **Avoid filled** — rejected synonyms are listed
-- **Inline, not batched** — each resolved term is in CONTEXT.md this turn
-- **Right owner** — INDEX.md / rejected alternatives → `docs-adr`; interview-the-user → `workflow-grilling`
+- Domain language: definitions are not table or column names
+- Avoid filled: rejected synonyms are listed
+- Inline, not batched: each resolved term is in CONTEXT.md this turn
+- Right owner: INDEX.md / rejected alternatives → `docs-adr`; interview-the-user → `workflow-grilling`
 
 ## File structure  [LOW freedom — this shape]
 
@@ -85,9 +85,9 @@ _Avoid_: <rejected synonyms, comma-separated>
 
 Only offer to create an ADR when **all three** hold:
 
-1. **Hard to reverse** — changing your mind later costs something real.
-2. **Surprising without context** — a future reader will ask "why this way?"
-3. **A real trade-off** — genuine alternatives existed and one was picked for
+1. Hard to reverse: changing your mind later costs something real.
+2. Surprising without context: a future reader will ask "why this way?"
+3. A real trade-off: genuine alternatives existed and one was picked for
    specific reasons.
 
 ADR body: Status, Context (the forces), Decision (what and why), Consequences

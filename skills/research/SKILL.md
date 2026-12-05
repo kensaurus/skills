@@ -25,10 +25,10 @@ Neighbors: `docs-adr`, `workflow-onboard`, `complete-everything`.
 
 ## How to reason
 
-1. **Observe** — installed versions, current files, existing pattern
-2. **Interpret** — what is actually missing vs what just looks old
-3. **Classify** — keep / replace / add / reject (deprecated, CVE, untyped)
-4. **Decide** — one recommended approach mapped to concrete files
+1. Observe: installed versions, current files, existing pattern
+2. Interpret: what is actually missing vs what just looks old
+3. Classify: keep / replace / add / reject (deprecated, CVE, untyped)
+4. Decide: one recommended approach mapped to concrete files
 
 ## Worked example
 

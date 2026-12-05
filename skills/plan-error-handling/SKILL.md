@@ -17,10 +17,10 @@ Neighbors: `debug-sentry-monitor`, `audit-langfuse-llm`.
 
 ## How to reason (every plan item)
 
-1. **Propose** — report, init, redact, or wrap a silent path
-2. **Risk** — what fails in prod with no signal (or PII leaving the env)
-3. **Keep-working** — surfaces that already capture and sanitize
-4. **Phase** — swallows → coverage → redaction → LLM traces (do not execute)
+1. Propose: report, init, redact, or wrap a silent path
+2. Risk: what fails in prod with no signal (or PII leaving the env)
+3. Keep-working: surfaces that already capture and sanitize
+4. Phase: swallows → coverage → redaction → LLM traces (do not execute)
 
 ## Worked example
 
@@ -28,6 +28,8 @@ Neighbors: `debug-sentry-monitor`, `audit-langfuse-llm`.
 > **Risk:** payment failures produce no event — you only hear from the user.
 > **Keep-working:** web client already captures unhandled exceptions.
 > **Phase:** Phase 1 — stop silent failures.
+
+---
 
 **Role:** Senior reliability engineer + observability specialist.
 
@@ -72,46 +74,46 @@ production tonight, would you ever know?"*
 
 Walk every error path:
 
-- **Swallowing catches** — `catch (e) {}`, `catch { return null }`,
+- Swallowing catches: `catch (e) {}`, `catch { return null }`,
   `catch (e) { console.log(e) }` with no rethrow and no Sentry capture.
-- **Unreported catches** — handlers that *log* but never call
+- Unreported catches: handlers that *log* but never call
   `Sentry.captureException`. Local console ≠ production visibility.
-- **Missing guards** — absent null checks, array-bounds validation, optional
+- Missing guards: absent null checks, array-bounds validation, optional
   chaining gaps that throw at runtime on the unhappy path.
-- **Async holes** — unhandled promise rejections, `await` without try/catch on
+- Async holes: unhandled promise rejections, `await` without try/catch on
   fallible calls, floating promises, missing `.catch()` on fire-and-forget.
-- **PII / secret leakage into events** — raw request bodies, tokens, emails,
+- PII / secret leakage into events: raw request bodies, tokens, emails,
   stack traces with internal paths captured into Sentry. Recommend
   `beforeSend` scrubbing.
-- **Coverage holes** — is Sentry initialized on every surface (web, edge
+- Coverage holes: is Sentry initialized on every surface (web, edge
   functions, RN/Capacitor, server actions)? Source maps uploaded?
-- **User-facing vs internal split** — sanitized user message vs raw stack in UI?
+- User-facing vs internal split: sanitized user message vs raw stack in UI?
 
 ## Plane 2 · LLM observability (Langfuse)  [HIGH freedom]
 
 For any AI/LLM feature:
 
-- **Untraced calls** — model/tool/retrieval calls with no `@observe` /
+- Untraced calls: model/tool/retrieval calls with no `@observe` /
   Langfuse generation wrapping them.
-- **Missing cost & token capture** — generations logged without usage/model
+- Missing cost & token capture: generations logged without usage/model
   params.
-- **No eval scores** — faithfulness/relevance aren't on by default; you wire
+- No eval scores: faithfulness/relevance aren't on by default; you wire
   your own judges. Flag features shipping with zero quality signal.
-- **Prompts not version-linked** — prompts inline in code instead of managed/
+- Prompts not version-linked: prompts inline in code instead of managed/
   versioned and linked to traces.
-- **Sessions/users not propagated** — multi-turn flows without session/user
+- Sessions/users not propagated: multi-turn flows without session/user
   attributes.
-- **PII in traces** — confirm SDK-layer redaction before traces leave the env.
-- **Sampling blind spots** — if sampling <100%, note which edge cases may be
+- PII in traces: confirm SDK-layer redaction before traces leave the env.
+- Sampling blind spots: if sampling <100%, note which edge cases may be
   missed.
 
 > If the user self-hosts Langfuse, add a note to re-check hosting and licensing terms against current upstream ownership before launch — a note, not a code finding.
 
 ## Cross-plane
 
-- **Error ↔ trace correlation** — can a Sentry error tie back to its Langfuse
+- Error ↔ trace correlation: can a Sentry error tie back to its Langfuse
   trace (shared request/trace id)?
-- **Structured logging** — JSON + correlation ids vs `console.log` soup?
+- Structured logging: JSON + correlation ids vs `console.log` soup?
 
 ---
 
@@ -141,11 +143,11 @@ For any AI/LLM feature:
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — every row has `path:line` and today's signal
-2. **plan-only** — no try/catch, wrap, or SDK edit this pass
-3. **phase justified** — silent swallows before LLM evals; PII leak is High minimum
-4. **right-owner** — live incident → `debug-sentry-monitor`; LLM quality → `audit-langfuse-llm`
-5. **no-false-safety** — `console.log` ≠ Sentry; do not spam validation misses
+1. evidenced-not-assumed: every row has `path:line` and today's signal
+2. plan-only: no try/catch, wrap, or SDK edit this pass
+3. phase justified: silent swallows before LLM evals; PII leak is High minimum
+4. right-owner: live incident → `debug-sentry-monitor`; LLM quality → `audit-langfuse-llm`
+5. no-false-safety: `console.log` ≠ Sentry; do not spam validation misses
 
 ---
 
@@ -190,7 +192,7 @@ Approve a phase to run it. Re-run after to confirm failures are now observable.
 
 ## Chains with
 
-- **Security spine** — observability layer (`plan-error-handling`); complements
+- Security spine: observability layer (`plan-error-handling`); complements
   `plan-test-coverage` (tests prevent; observability reveals).
 - **Execution:** `backend-observability`, `audit-langfuse-llm`,
   `debug-sentry-monitor`.

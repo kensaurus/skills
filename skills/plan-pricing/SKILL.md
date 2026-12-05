@@ -28,31 +28,26 @@ Do **not** fire for "fix the pricing page" → `enhance-web-conversion`.
 
 ## How to reason (every proposal)
 
-1. **Metric** — which unit rises when the customer gets more value, and can they estimate it before signing?
-2. **Package** — which capabilities belong together for which segment; does one meter span all tiers?
-3. **Point** — where does the price sit against alternatives, cost, and the corridor the research gives?
-4. **Prove** — which method (Van Westendorp → Gabor-Granger → MaxDiff → conjoint) confirms it, and what would change the answer?
+1. Metric: which unit rises when the customer gets more value, and can they estimate it before signing?
+2. Package: which capabilities belong together for which segment; does one meter span all tiers?
+3. Point: where does the price sit against alternatives, cost, and the corridor the research gives?
+4. Prove: which method (Van Westendorp → Gabor-Granger → MaxDiff → conjoint) confirms it, and what would change the answer?
 
 ## Worked example
 
-> **Metric:** a bug-report SDK meters `reports/month`; buyers think in
-> "apps monitored" and can estimate that before signing. Propose: primary metric
-> = apps, secondary overage = reports beyond an allowance.
-> **Package:** Free 1 app / 50 reports · Pro 3 apps · Team 10 apps + SSO;
-> Enterprise "from ¥…" with audit log. Three tiers, same CTA verb.
-> **Point:** Pro at ¥2,900/mo sits under the cheapest alternative's ¥4,800;
-> current ¥980 is inside the "too cheap" band two customers named in interviews.
-> **Prove:** Van Westendorp on the 40 free-tier accounts for a corridor, then
-> Gabor-Granger on Pro; keep the metric fixed for two years, revisit rates.
+> **Metric:** a bug-report SDK meters `reports/month`, but buyers estimate "apps monitored" before signing. Make apps primary; charge overage on reports past an allowance.
+> **Package:** Free 1 app / 50 reports · Pro 3 apps · Team 10 apps + SSO; Enterprise "from ¥…" with audit log. Same CTA verb on every tier.
+> **Point:** Pro at ¥2,900/mo, under the cheapest alternative's ¥4,800. Today's ¥980 sits in the "too cheap" band two interviewees named.
+> **Prove:** Van Westendorp on the 40 free-tier accounts for a corridor, then Gabor-Granger on Pro. Keep the metric for two years; revisit rates.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **one-metric-sentence** — "Our customer receives more value when ___ increases" is written and the metric is that blank
-2. **estimable** — a buyer can predict their bill before signing; usage meters show the unit, allowance, and a live estimate
-3. **anchor-present** — the enterprise or top tier shows a number or "from"; nothing is pure "Contact sales"
-4. **corridor-not-guess** — every price point cites a method run or planned, or a named alternative's price; otherwise **unmeasured**
-5. **plan-only** — no plan enum, Stripe product, price, or copy changed
-6. **right-owner** — page copy → `enhance-web-conversion`; billing correctness → `audit-payment-system`
+1. one-metric-sentence: "Our customer receives more value when ___ increases" is written and the metric is that blank
+2. estimable: a buyer can predict their bill before signing; usage meters show the unit, allowance, and a live estimate
+3. anchor-present: the enterprise or top tier shows a number or "from"; nothing is pure "Contact sales"
+4. corridor-not-guess: every price point cites a method run or planned, or a named alternative's price; otherwise **unmeasured**
+5. plan-only: no plan enum, Stripe product, price, or copy changed
+6. right-owner: page copy → `enhance-web-conversion`; billing correctness → `audit-payment-system`
 
 ---
 

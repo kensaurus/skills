@@ -18,10 +18,10 @@ phase order, RED-before-GREEN, and Phase 5 checklist `[LOW freedom — run exact
 
 ## How to reason
 
-1. **Restate** — one-sentence ask + surface
-2. **Contract** — behavior, edges, out-of-scope, verifiable Done when
-3. **RED** — failing test at an agreed seam, watched fail
-4. **Verify** — Phase 5 checklist; no unverified "should work"
+1. Restate: one-sentence ask + surface
+2. Contract: behavior, edges, out-of-scope, verifiable Done when
+3. RED: failing test at an agreed seam, watched fail
+4. Verify: Phase 5 checklist; no unverified "should work"
 
 ## Worked example
 
@@ -32,9 +32,9 @@ phase order, RED-before-GREEN, and Phase 5 checklist `[LOW freedom — run exact
 
 ## Self-critique before reporting
 
-- **RED was watched** — the test failed before implementation
-- **Seam agreed** — tests hit the named public boundary, not internals
-- **YAGNI** — no extra flags or layers beyond the spec
+- RED was watched: the test failed before implementation
+- Seam agreed: tests hit the named public boundary, not internals
+- YAGNI: no extra flags or layers beyond the spec
 
 ## When this fires
 
@@ -92,9 +92,9 @@ When steps depend on each other, order them so each leaves the tree green and no
 
 ### Phase 4 — TDD (RED → GREEN → REFACTOR)  [LOW freedom — run exactly]
 For each plan step:
-1. **RED** — write the failing test first. Run it. **Watch it fail** (proves the test tests something).
-2. **GREEN** — write the *minimal* code to pass. No extra. Run it. Watch it pass.
-3. **REFACTOR** — clean up with tests green. Commit the step.
+1. RED: write the failing test first. Run it. **Watch it fail** (proves the test tests something).
+2. GREEN: write the *minimal* code to pass. No extra. Run it. Watch it pass.
+3. REFACTOR: clean up with tests green. Commit the step.
 
 Rules:
 - The first implementation task is always "write the failing test."

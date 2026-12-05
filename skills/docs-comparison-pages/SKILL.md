@@ -26,11 +26,11 @@ Do **not** fire for "write a blog post about our launch" → `docs-launch-kit`.
 
 ## How to reason
 
-1. **Query** — which bottom-funnel question does a real buyer type, and which alternative do they name?
-2. **Facts** — every claim about the competitor comes from their current public page, dated
-3. **Angle** — where is the product honestly better, honestly worse, and for whom
-4. **Unique** — what on this page could not be pasted onto the next one
-5. **Freshness** — who re-verifies competitor prices and features, and when
+1. Query: which bottom-funnel question does a real buyer type, and which alternative do they name?
+2. Facts: every claim about the competitor comes from their current public page, dated
+3. Angle: where is the product honestly better, honestly worse, and for whom
+4. Unique: what on this page could not be pasted onto the next one
+5. Freshness: who re-verifies competitor prices and features, and when
 
 ## Worked example
 
@@ -42,10 +42,10 @@ Do **not** fire for "write a blog post about our launch" → `docs-launch-kit`.
 
 ## Self-critique before reporting
 
-- **Dated facts** — every competitor claim carries the fetch date and URL in the source block
-- **Both directions** — the page names at least one thing the alternative does better
-- **No template stamping** — two pages share structure, never paragraphs
-- **Freshness contract** — `lastVerified` in frontmatter and a visible "checked on" line; review cadence recorded
+- Dated facts: every competitor claim carries the fetch date and URL in the source block
+- Both directions: the page names at least one thing the alternative does better
+- No template stamping: two pages share structure, never paragraphs
+- Freshness contract: `lastVerified` in frontmatter and a visible "checked on" line; review cadence recorded
 
 ---
 
@@ -68,13 +68,13 @@ unverifiable is omitted, not softened.
 
 Shape per page (order may vary, sections may not be skipped):
 
-1. **Verdict in two sentences** — who should pick which.
-2. **Comparison table** — 6–10 rows buyers care about; ✅/⚠️/❌ plus one clause each; prices with the checked-on date.
-3. **Where the alternative wins** — honest, specific.
-4. **Where this product wins** — with a screenshot or a real artifact.
+1. Verdict in two sentences: who should pick which.
+2. Comparison table: 6–10 rows buyers care about; ✅/⚠️/❌ plus one clause each; prices with the checked-on date.
+3. Where the alternative wins: honest, specific.
+4. Where this product wins: with a screenshot or a real artifact.
 5. **Migration** (migrate-from pages) — steps, code, data export/import, what does not carry over.
-6. **FAQ** — 3–5 real objections (→ FAQ JSON-LD via `enhance-web-seo`).
-7. **Sources** — the dated block from step 2.
+6. FAQ: 3–5 real objections (→ FAQ JSON-LD via `enhance-web-seo`).
+7. Sources: the dated block from step 2.
 
 Voice: first person plural, plain claims, no superlatives, no mannered prose (throat-clearing openers, stacked hedges, triplets for rhythm, a closing line that restates the paragraph). If a paragraph
 could sit on another vendor's page, rewrite it.

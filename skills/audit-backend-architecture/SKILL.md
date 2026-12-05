@@ -47,22 +47,21 @@ adopting it is over-engineering, flagged as loudly as a real gap.
 
 ## How to reason — Observe → Interpret → Classify → Severity
 
-1. **Observe** — topology signals + the `file:line` (or "searched, none found")
-2. **Interpret** — is there a present pain, a named future trigger, or no trigger?
-3. **Classify** — Implemented / Partial / Missing / N/A, then Adopt now / Adopt when / Defer
-4. **Severity** — dual-write, cascade-outage, silent inconsistency = Critical; Missing with no trigger = over-engineering, not a gap
+1. Observe: topology signals + the `file:line` (or "searched, none found")
+2. Interpret: is there a present pain, a named future trigger, or no trigger?
+3. Classify: Implemented / Partial / Missing / N/A, then Adopt now / Adopt when / Defer
+4. Severity: dual-write, cascade-outage, silent inconsistency = Critical; Missing with no trigger = over-engineering, not a gap
 
 ## Worked example
 
-> **Observe:** T1 Next.js + Supabase. `orders/service.ts` writes the row then
-> publishes to a queue in a second step. Product page hits the DB on every
-> request. No k8s, mesh, or multi-service fleet.
+> **Observe:** T1 Next.js + Supabase. `orders/service.ts` writes the row, then
+> publishes to a queue in a second step. The product page queries the DB on
+> every request. No k8s, mesh, or service fleet.
 > **Interpret:** a crash between write and publish loses the fulfillment event
 > (dual-write). Hot reads have no cache. Mesh and CQRS have no trigger.
-> **Classify:** Outbox = Adopt now; cache-aside = Adopt now; mesh / CQRS = Defer (T1 N/A).
+> **Classify:** Outbox and cache-aside: Adopt now. Mesh and CQRS: Defer (T1 N/A).
 > **Severity:** Critical for dual-write; High for the uncached hot path.
-> **Finding:** Outbox (#6) | orders/service.ts | Critical | Adopt now — close
-> dual-write. Mesh | N/A (T1) | Defer — no 10+ service fleet.
+> **Finding:** Outbox (#6) | orders/service.ts | Critical | Adopt now.
 
 ---
 
@@ -148,8 +147,8 @@ the stage. Detection + trade-offs in references/patterns.md.
 | 19 | **Database-per-service / data ownership** | T2+ (owned schemas at T1) | Each service/module owns its data; no cross-service table reads. **Anti-pattern:** shared DB + coupled deploys = distributed monolith | `backend-patterns`, `audit-db-schema` |
 
 Rules:
-- **Evidence or it didn't happen** — every verdict cites `file:line` or "searched, none found".
-- **N/A is a first-class verdict** — record *why* (topology tier), don't silently drop a row.
+- Evidence or it didn't happen: every verdict cites `file:line` or "searched, none found".
+- N/A is a first-class verdict: record *why* (topology tier), don't silently drop a row.
 - **Don't double-count** `audit-resilience`'s per-call concerns; link to it instead.
 
 ---
@@ -159,9 +158,9 @@ Rules:
 A pattern being "Missing" is only actionable if the codebase has the **trigger** that justifies it.
 For every candidate pattern, classify it into one of three buckets from the detected symptoms:
 
-- **Adopt now** — a real, present pain maps to this pattern (evidence: `file:line` + the symptom).
-- **Adopt when [trigger]** — not yet, but name the concrete signal that should flip it on.
-- **Defer (premature)** — no trigger present; adopting now is over-engineering. Say so plainly.
+- Adopt now: a real, present pain maps to this pattern (evidence: `file:line` + the symptom).
+- Adopt when [trigger]: not yet, but name the concrete signal that should flip it on.
+- Defer (premature): no trigger present; adopting now is over-engineering. Say so plainly.
 
 ### Maturity ladder (climb only when the rung's trigger fires)
 
@@ -249,10 +248,10 @@ recommending a service split that yields a **distributed monolith** (shared DB +
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — `file:line` or "searched, none found", not "they probably need a mesh"
-2. **Tier respected** — T3-only rows are N/A on T1, with why
-3. **Trigger named** — every Adopt now / Adopt when / Defer cites a symptom or its absence
-4. **Right owner** — per-call timeout/retry → `audit-resilience`; mechanical layer rules → `enhance-arch-boundaries`
+1. Evidenced: `file:line` or "searched, none found", not "they probably need a mesh"
+2. Tier respected: T3-only rows are N/A on T1, with why
+3. Trigger named: every Adopt now / Adopt when / Defer cites a symptom or its absence
+4. Right owner: per-call timeout/retry → `audit-resilience`; mechanical layer rules → `enhance-arch-boundaries`
 5. **Nothing changed** until approved
 
 ## Related

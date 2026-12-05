@@ -196,7 +196,7 @@ export function useKonamiCode(callback: () => void) {
 
 ## Principles
 
-1. **Purposeful play** — every interaction enhances understanding or provides feedback.
-2. **Progressive discovery** — basic interactions work immediately; fun reveals over time.
-3. **Respect user intent** — never block progress; provide skip/dismiss; respect `prefers-reduced-motion`.
-4. **Performance first** — delight should not cause jank or lag.
+1. Purposeful play: every interaction enhances understanding or provides feedback.
+2. Progressive discovery: basic interactions work immediately; fun reveals over time.
+3. Respect user intent: never block progress; provide skip/dismiss; respect `prefers-reduced-motion`.
+4. Performance first: delight should not cause jank or lag.

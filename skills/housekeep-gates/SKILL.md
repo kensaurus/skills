@@ -32,10 +32,10 @@ Neighbors: `workflow-quality-gate`, `enhance-agent-guardrails`, `workflow-green-
 
 ## How to reason
 
-1. **Observe** — archaeology map: cluster, winner, loser, current required checks
-2. **Interpret** — would deleting this loser drop unique coverage?
-3. **Classify** — port-then-delete / keep / not-yet-mapped
-4. **Severity** — deleting the only server-side-enforced gate is a regression
+1. Observe: archaeology map: cluster, winner, loser, current required checks
+2. Interpret: would deleting this loser drop unique coverage?
+3. Classify: port-then-delete / keep / not-yet-mapped
+4. Severity: deleting the only server-side-enforced gate is a regression
 
 ## Worked example
 
@@ -88,7 +88,7 @@ For each duplicate cluster, in this order:
    old config had, a test only the old workflow ran). Diff configs before
    deleting — retirement must not drop coverage.
 2. **Wire the winner** into the aggregator's `needs:`.
-3. **Retire the losers** — delete the workflow/config, do not
+3. Retire the losers: delete the workflow/config, do not
    disable-and-keep. A disabled gate is comprehension debt and resurrection
    bait for the next agent session.
 4. **Extract shared logic** into a reusable workflow or composite action
@@ -146,18 +146,18 @@ nobody learns `--no-verify`.
 
 ## Self-critique before claiming done  [LOW freedom — do not skip]
 
-1. **Map confirmed** — no "obvious duplicate" deleted unmapped
-2. **Skipped ≠ success** — aggregator checks dependency results
-3. **Losers deleted** — not disabled
-4. **Probes red** — violation + skip-path
-5. **Branch protection** — only after explicit confirmation
+1. Map confirmed: no "obvious duplicate" deleted unmapped
+2. Skipped ≠ success: aggregator checks dependency results
+3. Losers deleted: not disabled
+4. Probes red: violation + skip-path
+5. Branch protection: only after explicit confirmation
 
 ## Output format
 
-1. **Before/after map** — old gates → new structure (aggregator + needs list)
-2. **Per-cluster log** — winner | value ported from losers | losers deleted
-3. **Ratchet policy** — metric | enforcement point | floor behavior | reset rule
-4. **Probe evidence** — violation | gate response | pass/fail
+1. Before/after map: old gates → new structure (aggregator + needs list)
+2. Per-cluster log: winner | value ported from losers | losers deleted
+3. Ratchet policy: metric | enforcement point | floor behavior | reset rule
+4. Probe evidence: violation | gate response | pass/fail
 
 Applied phase-by-phase. Pause for approval between phases when blast
 radius is large. Branch-protection changes always get explicit confirmation.

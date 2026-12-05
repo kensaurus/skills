@@ -25,10 +25,10 @@ Neighbors: `test-unit`, `test-qa`, `test-playwright`, `workflow-spec-tdd`, `plan
 
 ## How to reason (every plan item)
 
-1. **Propose** — the given/when/then spec for a gap or a fake-green replacement
-2. **Risk** — critical flow ships untested, or a green suite that cannot fail
-3. **Keep-working** — stories that already have honest, asserting tests
-4. **Phase** — Critical+fake-green → Error-edge → Important → Minor (do not execute)
+1. Propose: the given/when/then spec for a gap or a fake-green replacement
+2. Risk: critical flow ships untested, or a green suite that cannot fail
+3. Keep-working: stories that already have honest, asserting tests
+4. Phase: Critical+fake-green → Error-edge → Important → Minor (do not execute)
 
 ## Worked example
 
@@ -126,11 +126,11 @@ Per gap: given/when/then spec + "what must keep working". **Plan only.**
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — stories cited from routes/handlers; coverage numbers from a real run or `[NEEDS RUN]`
-2. **plan-only** — no tests written, deleted, or skipped
-3. **severity/phase justified** — untested critical stories and fake-green outrank line-% gaps
-4. **right-owner** — mutation score / assertion theater → `test-mutation`; writing tests → `test-unit` / `test-playwright`; unwired UI → `plan-stub-checker`
-5. **no-false-safety** — coverage % is not depth; never invent stories or counts
+1. evidenced-not-assumed: stories cited from routes/handlers; coverage numbers from a real run or `[NEEDS RUN]`
+2. plan-only: no tests written, deleted, or skipped
+3. severity/phase justified: untested critical stories and fake-green outrank line-% gaps
+4. right-owner: mutation score / assertion theater → `test-mutation`; writing tests → `test-unit` / `test-playwright`; unwired UI → `plan-stub-checker`
+5. no-false-safety: coverage % is not depth; never invent stories or counts
 
 ---
 

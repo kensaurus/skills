@@ -22,10 +22,10 @@ Neighbors: `enhance-lifecycle-email`.
 
 ## How to reason
 
-1. **Detect** — React Email vs MJML vs none
-2. **Audit** — copy voice, subject, one action; client-safe layout
-3. **Write** — specific subject, human "you", plain-text twin
-4. **Preview** — 375px + dark mode; hand DNS off
+1. Detect: React Email vs MJML vs none
+2. Audit: copy voice, subject, one action; client-safe layout
+3. Write: specific subject, human "you", plain-text twin
+4. Preview: 375px + dark mode; hand DNS off
 
 ## Worked example
 
@@ -36,9 +36,9 @@ Neighbors: `enhance-lifecycle-email`.
 
 ## Self-critique before reporting
 
-- **One action** — exactly one primary CTA; subject is specific and honest
-- **Client-safe** — 600px single column, inline styles, alt text, dark fallback
-- **Human copy** — "you"/"we"; no jargon or ALL-CAPS subject
+- One action: exactly one primary CTA; subject is specific and honest
+- Client-safe: 600px single column, inline styles, alt text, dark fallback
+- Human copy: "you"/"we"; no jargon or ALL-CAPS subject
 
 ---
 

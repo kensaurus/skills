@@ -26,10 +26,10 @@ Neighbors: `audit-db-schema`, `plan-rls-audit`.
 
 ## How to reason (every plan item)
 
-1. **Propose** — gate, blast-radius split, backfill-before-drop, or token scope
-2. **Risk** — irreversible prod loss, including backups the same identity can wipe
-3. **Keep-working** — already-gated, transactional, isolated paths
-4. **Phase** — Gates & isolation → Migration safety → Backup blast-radius → Least-privilege (do not execute)
+1. Propose: gate, blast-radius split, backfill-before-drop, or token scope
+2. Risk: irreversible prod loss, including backups the same identity can wipe
+3. Keep-working: already-gated, transactional, isolated paths
+4. Phase: Gates & isolation → Migration safety → Backup blast-radius → Least-privilege (do not execute)
 
 ## Worked example
 
@@ -38,6 +38,8 @@ Neighbors: `audit-db-schema`, `plan-rls-audit`.
 > **Keep-working:** additive migrations already wrap in a transaction.
 > **Phase:** Phase 1 — Gates & isolation (Critical).
 > **Restore proof:** `plan-backup-dr`, never this skill.
+
+---
 
 In a widely reported 2026 incident, an AI agent deleted a startup's entire production
 database — *and every backup* — in seconds. Four structural failures: **overprivileged
@@ -71,17 +73,17 @@ only question is: *"what here could destroy data, and what stops it?"*
 ## The audit  [HIGH freedom]
 
 ### A · Destructive operations in code & migrations
-- **Unguarded `DELETE` / `UPDATE` without `WHERE`** — or WHERE that matches all.
+- Unguarded `DELETE` / `UPDATE` without `WHERE`: or WHERE that matches all.
 - **`TRUNCATE`, `DROP TABLE`, `DROP COLUMN`** in migrations — confirm intent.
-- **Column drops/renames without backfill** — silent data loss.
-- **Cascade reach** — `ON DELETE CASCADE` further than intended.
-- **Destructive verbs in agent/CI scope** — `drop`, `truncate`, `destroy`, `rm -rf`.
+- Column drops/renames without backfill: silent data loss.
+- Cascade reach: `ON DELETE CASCADE` further than intended.
+- Destructive verbs in agent/CI scope: `drop`, `truncate`, `destroy`, `rm -rf`.
 
 ### B · Migration discipline
-- **No transaction wrapping** — half-applied migrations.
+- No transaction wrapping: half-applied migrations.
 - **No down/rollback path.**
-- **Run straight against prod** — no staging dry-run.
-- **Supabase specifics** — prod-linked CLI without branch/preview check.
+- Run straight against prod: no staging dry-run.
+- Supabase specifics: prod-linked CLI without branch/preview check.
 
 ### C · Backup blast radius (prevent-wipe only)
 - **Backups in the same blast radius** as production — same credentials can delete both.
@@ -89,9 +91,9 @@ only question is: *"what here could destroy data, and what stops it?"*
   section only asks: can the same identity that wipes prod also wipe the backups?
 
 ### D · Privilege & isolation (least privilege)
-- **Overprivileged tokens** — destructive scope when only read/narrow write needed.
-- **No environment isolation** — staging reaches prod; shared connection strings.
-- **Production reachable from agent context** — top finding regardless of prompts.
+- Overprivileged tokens: destructive scope when only read/narrow write needed.
+- No environment isolation: staging reaches prod; shared connection strings.
+- Production reachable from agent context: top finding regardless of prompts.
 
 ### E · Confirmation gates
 - **No out-of-band gate** on destructive ops — must be system boundary (RBAC/
@@ -105,7 +107,7 @@ only question is: *"what here could destroy data, and what stops it?"*
 1. **Inventory destructive surface.** Migrations, SQL, scripts, agent/CI scopes.
 2. **Trace each to impact.** Reversible? gated? backed up outside blast radius?
 3. **Score.** "Agent can delete prod, backups share volume" = Critical, top of list.
-4. **Phase** — gates and blast-radius separation first.
+4. Phase: gates and blast-radius separation first.
 5. **Emit `plan-data-integrity.md`, then end the turn** with a standalone recap in chat: the two or three highest-impact findings and the first phase to approve. The file is the deliverable — write it before the recap. **Do not edit anything.**
 
 ---
@@ -122,11 +124,11 @@ only question is: *"what here could destroy data, and what stops it?"*
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — every wipe path cites a migration, script, or token scope
-2. **plan-only** — no SQL, no token edits, **never** a destructive "verify"
-3. **severity/phase justified** — agent-can-wipe-prod-and-backups is Critical, top of list
-4. **right-owner** — RPO/RTO/restore drill → `plan-backup-dr`; who-can-read-rows → `plan-rls-audit`; key rotation → `plan-secrets-audit`
-5. **no-false-safety** — prompt-rules are not a gate; backups in the same blast radius do not count
+1. evidenced-not-assumed: every wipe path cites a migration, script, or token scope
+2. plan-only: no SQL, no token edits, **never** a destructive "verify"
+3. severity/phase justified: agent-can-wipe-prod-and-backups is Critical, top of list
+4. right-owner: RPO/RTO/restore drill → `plan-backup-dr`; who-can-read-rows → `plan-rls-audit`; key rotation → `plan-secrets-audit`
+5. no-false-safety: prompt-rules are not a gate; backups in the same blast radius do not count
 
 ---
 
@@ -171,7 +173,7 @@ Restore proof is `plan-backup-dr`, never this skill.
 
 ## Chains with
 
-- **Security spine** — blast-radius layer (**this skill**); cross-hand tokens to
+- Security spine: blast-radius layer (**this skill**); cross-hand tokens to
   `plan-secrets-audit`. Recoverability → `plan-backup-dr`.
 - **Source transforms** (jscodeshift / find-replace / AI bulk edit) → `audit-codemod-safety`.
 - **Execution:** `db-migrator`, `backend-patterns`, infra config, `create-hook`.

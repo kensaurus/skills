@@ -32,10 +32,10 @@ missed the point. Defense in depth: edge + route handler / server action
 
 Every finding is recorded in this shape, in this order:
 
-1. **Observe** — what does the code/probe actually show? (quote the line or the response)
-2. **Interpret** — what does that mean for who can reach what? (don't assume intent)
-3. **Classify** — real exposure / defense-in-depth-gap / correct-as-is / needs-a-probe
-4. **Severity** — by blast radius: unauth data access & auth bypass = critical;
+1. Observe: what does the code/probe actually show? (quote the line or the response)
+2. Interpret: what does that mean for who can reach what? (don't assume intent)
+3. Classify: real exposure / defense-in-depth-gap / correct-as-is / needs-a-probe
+4. Severity: by blast radius: unauth data access & auth bypass = critical;
    everything else justified against what an attacker actually gains.
 
 If you cannot complete Interpret from static code, it is a **needs-a-probe**
@@ -43,17 +43,12 @@ item for Phase 5, not a conclusion.
 
 ## Worked example
 
-> **Observe:** `middleware.ts` matcher is `['/dashboard/:path*']`. The route
-> `/api/orders/[id]` has no check in the handler.
-> **Interpret:** API routes are not under the matcher, so middleware never
-> runs on them; the order endpoint is reachable without auth. Layout-level
-> checks don't cover direct API calls.
-> **Classify:** real exposure (not merely a defense-in-depth gap — data is
-> actually reachable).
-> **Severity:** critical — unauthenticated data access.
+> **Observe:** `middleware.ts` matcher is `['/dashboard/:path*']`. The handler
+> for `/api/orders/[id]` has no auth check.
+> **Interpret:** middleware never runs on `/api`; layout checks miss direct calls.
+> **Classify:** real exposure, not a defense-in-depth gap. Critical.
 > **Finding row:** `/api/orders/[id]` | edge+route | critical | matcher
-> excludes /api; handler has no `getUser()` check | probe P5-a confirmed
-> 200 while logged out.
+> excludes /api; no `getUser()` in handler | probe P5-a got 200 logged out.
 
 Neighbors: `audit-security`, `plan-security-audit`, `plan-secrets-audit`, `plan-privacy-compliance`, `backend-patterns`, `test-exploratory`.
 
@@ -78,19 +73,19 @@ Every protected route / action, one row. Apply the reasoning chain per row.
 
 Hunt the gaps this exposes:
 
-- **Matcher holes** — `config.matcher` misses a protected path. API
+- Matcher holes: `config.matcher` misses a protected path. API
   routes and server actions often bypass page middleware — each needs
   its own check.
-- **Layout-only protection** — a layout/wrapper is a client-side
+- Layout-only protection: a layout/wrapper is a client-side
   illusion. It does not gate data fetches or direct API/action calls.
-- **Middleware-as-only-gate** — the CVE-2025-29927 class. Any route
+- Middleware-as-only-gate: the CVE-2025-29927 class. Any route
   where middleware is the *sole* authorization layer is a finding
   **regardless of framework version or host**. Patching the CVE is not
   defense in depth.
-- **Server action exposure** — Next.js server actions are POST
+- Server action exposure: Next.js server actions are POST
   endpoints callable directly. Each mutating action must check identity
   itself.
-- **Unlisted routes** — grep the router; do not trust the matcher list.
+- Unlisted routes: grep the router; do not trust the matcher list.
 
 ---
 
@@ -205,13 +200,13 @@ the repo.
 
 Challenge every finding against this rubric; drop or downgrade any that fail:
 
-1. **Evidenced, not assumed** — quoted line or probe result? If it rests on
+1. Evidenced, not assumed: quoted line or probe result? If it rests on
    "the code probably…", mark unconfirmed or run the probe.
-2. **Reproducible** — did the probe succeed twice, or once? Flaky ≠ finding.
-3. **Severity justified** — "critical" requires actual unauth access or
+2. Reproducible: did the probe succeed twice, or once? Flaky ≠ finding.
+3. Severity justified: "critical" requires actual unauth access or
    bypass, not theoretical risk.
-4. **Right layer** — app-layer (yours) or data-layer (→ `plan-rls-audit`)?
-5. **No false safety** — did you confirm a gate *works*, or only that it
+4. Right layer: app-layer (yours) or data-layer (→ `plan-rls-audit`)?
+5. No false safety: did you confirm a gate *works*, or only that it
    *exists*? A check a probe bypassed is critical, not a pass.
 
 ---
@@ -243,14 +238,14 @@ Challenge every finding against this rubric; drop or downgrade any that fail:
 
 ## Output format
 
-1. **Route × gate matrix** — the table, gaps highlighted
-2. **Findings** — issue | layer (edge/route/data) | severity (critical =
+1. Route × gate matrix: the table, gaps highlighted
+2. Findings: issue | layer (edge/route/data) | severity (critical =
    unauth access / auth bypass) | file:line or probe | fix shape — each
    finding in the worked-example shape
-3. **Provider-trap list** — exact call to change (`getSession` →
+3. Provider-trap list: exact call to change (`getSession` →
    `getUser`, etc.)
-4. **Probe log** — P5-x | expected | actual | evidence
-5. **Fix plan** — auth-bypass and getSession-authz first, then session
+4. Probe log: P5-x | expected | actual | evidence
+5. Fix plan: auth-bypass and getSession-authz first, then session
    lifecycle, then enumeration/OAuth. Handoffs: `plan-rls-audit`,
    `plan-secrets-audit`, `plan-security-audit`, `backend-patterns`.
    Present and stop.

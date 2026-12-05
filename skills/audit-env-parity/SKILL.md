@@ -31,10 +31,10 @@ Do **not** fire for "prove this laptop can run the suite" →
 
 ## How to reason
 
-1. **Observe** — quote the `process.env` / `import.meta.env` read and whether the name exists in each env
-2. **Interpret** — which runtime path breaks if that name is missing or public-prefixed?
-3. **Classify** — referenced-but-unset / naming drift / secret reuse / hardcoded / dead
-4. **Severity** — prod-missing or public-prefix secret = P0 / Critical
+1. Observe: quote the `process.env` / `import.meta.env` read and whether the name exists in each env
+2. Interpret: which runtime path breaks if that name is missing or public-prefixed?
+3. Classify: referenced-but-unset / naming drift / secret reuse / hardcoded / dead
+4. Severity: prod-missing or public-prefix secret = P0 / Critical
 
 ## Worked example
 
@@ -103,18 +103,18 @@ review flag.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **No secret values** — names and present/absent only
-2. **Evidenced** — code read + env-has, not "probably set on Vercel"
-3. **Severity justified** — P0 = prod-missing on a live path
-4. **Right owner** — committed key → `plan-secrets-audit`; staging→prod data → `plan-data-integrity`
+1. No secret values: names and present/absent only
+2. Evidenced: code read + env-has, not "probably set on Vercel"
+3. Severity justified: P0 = prod-missing on a live path
+4. Right owner: committed key → `plan-secrets-audit`; staging→prod data → `plan-data-integrity`
 5. **Nothing changed** until approved
 
 ## Output format
 
-1. **Parity matrix** — key × env (present/absent/unknown) + demanded-by-code
-2. **Findings** — missing/dead/misnamed/leaked-prefix/hardcoded/drift
-3. **Secret handoff** — `plan-secrets-audit`
-4. **Fix plan** — prod-missing first, then leaks, then drift
+1. Parity matrix: key × env (present/absent/unknown) + demanded-by-code
+2. Findings: missing/dead/misnamed/leaked-prefix/hardcoded/drift
+3. Secret handoff: `plan-secrets-audit`
+4. Fix plan: prod-missing first, then leaks, then drift
 
 ## Related
 

@@ -31,10 +31,10 @@ Copy this checklist and tick items as you go:
 
 ## How to reason
 
-1. **Scope** — named files/hunks already decided; else stop
-2. **Type** — feat/fix/docs/… from the actual diff
-3. **Subject** — imperative, ≤50 chars, why in the body if needed
-4. **Bound** — commit only; never push or open a PR
+1. Scope: named files/hunks already decided; else stop
+2. Type: feat/fix/docs/… from the actual diff
+3. Subject: imperative, ≤50 chars, why in the body if needed
+4. Bound: commit only; never push or open a PR
 
 ## Worked example
 
@@ -45,10 +45,10 @@ Copy this checklist and tick items as you go:
 
 ## Self-critique before reporting
 
-- **No widen** — did not `git add .` / `-A`
-- **One concern** — mixed feat+fix was split or refused
-- **Conventional** — type + imperative subject, no trailing period
-- **Right owner** — whole dirty tree → `workflow-release-prep`; push/PR → `workflow-pr`
+- No widen: did not `git add .` / `-A`
+- One concern: mixed feat+fix was split or refused
+- Conventional: type + imperative subject, no trailing period
+- Right owner: whole dirty tree → `workflow-release-prep`; push/PR → `workflow-pr`
 
 ## Commit Format
 

@@ -30,10 +30,10 @@ Do **not** fire for "will Play reject us / Guideline 2.5.2" →
 
 ## How to reason (every plan item)
 
-1. **Propose** — keyword, locale, screenshot order, or ratings-prompt change
-2. **Risk** — find vs install: who never sees the app, or who sees it and bounces
-3. **Keep-working** — locales/assets that already convert
-4. **Phase** — quick / medium / ongoing (do not execute)
+1. Propose: keyword, locale, screenshot order, or ratings-prompt change
+2. Risk: find vs install: who never sees the app, or who sees it and bounces
+3. Keep-working: locales/assets that already convert
+4. Phase: quick / medium / ongoing (do not execute)
 
 ## Worked example
 
@@ -96,11 +96,11 @@ launch). Reviews responded to.
 
 ## Phase 3 — Prioritized plan (approve before executing)  [HIGH freedom — plan only]
 
-- **Quick** — fill keyword field, drop redundant title words, add missing
+- Quick: fill keyword field, drop redundant title words, add missing
   core-market locale, reorder screenshots value-first
-- **Medium** — benefit captions, localized screenshot text, preview video,
+- Medium: benefit captions, localized screenshot text, preview video,
   well-timed rating prompt
-- **Ongoing** — locale expansion, review cadence, store A/B on icon/shots,
+- Ongoing: locale expansion, review cadence, store A/B on icon/shots,
   keyword iteration
 
 Each item: current → change → find vs install → effort. Asset work flagged
@@ -108,10 +108,10 @@ for `design-frontend`.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **Per platform × locale** — do not audit EN-only and call JP done
-2. **Find vs install labeled** — every item says which funnel it moves
-3. **No ASO-lie** — privacy labels stay honest (`plan-privacy-compliance`)
-4. **Right owner** — Guideline 2.5.2 / demo account → `plan-mobile-readiness`
+1. Per platform × locale: do not audit EN-only and call JP done
+2. Find vs install labeled: every item says which funnel it moves
+3. No ASO-lie: privacy labels stay honest (`plan-privacy-compliance`)
+4. Right owner: Guideline 2.5.2 / demo account → `plan-mobile-readiness`
 5. **Nothing edited** on the listing until approved
 
 ## Definition of Done
@@ -125,11 +125,11 @@ for `design-frontend`.
 
 ## Output format
 
-1. **Inventory** — field × platform × locale
-2. **Find findings** — issue | severity | fix
-3. **Install findings** — issue | severity | fix
-4. **Plan** — quick / medium / ongoing
-5. **Recap and await approval** — end the turn with a standalone recap in chat: the two or three highest-impact findings and the first phase to approve. `plan-aso.md` is the deliverable; write it before the recap.
+1. Inventory: field × platform × locale
+2. Find findings: issue | severity | fix
+3. Install findings: issue | severity | fix
+4. Plan: quick / medium / ongoing
+5. Recap and await approval: end the turn with a standalone recap in chat: the two or three highest-impact findings and the first phase to approve. `plan-aso.md` is the deliverable; write it before the recap.
 
 ## Related
 

@@ -26,10 +26,10 @@ only — no robots.txt, schema, or copy edits until approved.**
 
 ## How to reason (every plan item)
 
-1. **Propose** — unblock a bot, SSR/expose, schema, or authority lever
-2. **Risk** — engines never see the page, or they see it and have nothing to cite
-3. **Keep-working** — pages already answer-first with valid schema
-4. **Phase** — Unblock → Structure → Authority → Entity-measure (do not execute)
+1. Propose: unblock a bot, SSR/expose, schema, or authority lever
+2. Risk: engines never see the page, or they see it and have nothing to cite
+3. Keep-working: pages already answer-first with valid schema
+4. Phase: Unblock → Structure → Authority → Entity-measure (do not execute)
 
 ## Worked example
 
@@ -38,6 +38,8 @@ only — no robots.txt, schema, or copy edits until approved.**
 > **Keep-working:** `/docs` is SSR and already direct-answer-first.
 > **Phase:** Phase 1 — Unblock & expose.
 > **Lever:** access before schema; do not promise a rank.
+
+---
 
 Ranking #1 on Google no longer buys an AI citation. Overlap between top Google links
 and AI-cited sources has **dropped from ~70% to below 20%**. LLM-referred visitors
@@ -62,16 +64,16 @@ prerequisite — note and hand that layer to `enhance-web-seo`.
 ## The audit  [HIGH freedom]
 
 ### A · Can AI even read the site?
-- **robots.txt** — GPTBot, ClaudeBot, PerplexityBot, Google-Extended, and each engine's other current crawler tokens allowed? Check the engines' published token lists; the set changes.
-- **CDN / Cloudflare** — AI-bot blocking can be on by default; if the site sits behind a CDN, confirm bot access with a live fetch.
-- **SSR vs JS-hidden** — content behind client JS/login/paywall can't be cited.
-- **llms.txt** — present? Recommend describing site structure for AI systems.
+- robots.txt: GPTBot, ClaudeBot, PerplexityBot, Google-Extended, and each engine's other current crawler tokens allowed? Check the engines' published token lists; the set changes.
+- CDN / Cloudflare: AI-bot blocking can be on by default; if the site sits behind a CDN, confirm bot access with a live fetch.
+- SSR vs JS-hidden: content behind client JS/login/paywall can't be cited.
+- llms.txt: present? Recommend describing site structure for AI systems.
 
 ### B · Extractable & answer-shaped?
-- **Direct-answer-first** — concise answer before context.
-- **Heading hierarchy** — H1→H2→H3, one topic per section.
-- **Schema markup** — FAQ, HowTo, Product, Review, Speakable JSON-LD valid.
-- **Sub-query coverage** — answers likely fan-out sub-questions.
+- Direct-answer-first: concise answer before context.
+- Heading hierarchy: H1→H2→H3, one topic per section.
+- Schema markup: FAQ, HowTo, Product, Review, Speakable JSON-LD valid.
+- Sub-query coverage: answers likely fan-out sub-questions.
 
 ### C · Citable / authoritative? (Princeton GEO levers)
 - **Expert quotes / attribution** (~+41% citation probability).
@@ -101,17 +103,17 @@ prerequisite — note and hand that layer to `enhance-web-seo`.
 
 - **Plan only.** No robots.txt, schema, or copy edits.
 - **Access before optimization.**
-- **Don't promise rankings** — frame as citation frequency, not fixed rank.
-- **Authenticity over gaming** — real expertise, not manufactured quote-stuffing.
+- Don't promise rankings: frame as citation frequency, not fixed rank.
+- Authenticity over gaming: real expertise, not manufactured quote-stuffing.
 - **Cross-hand copy** to `plan-antislop`.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — robots/CDN/SSR checked on real URLs, not assumed open
-2. **plan-only** — no robots.txt, schema, or copy edits
-3. **severity/phase justified** — blocked bots are finding #1, not buried under schema polish
-4. **right-owner** — classic meta/sitemap/OG → `enhance-web-seo`; slop copy → `plan-antislop`
-5. **no-false-safety** — do not promise rankings; citation frequency only; no manufactured quote-stuffing
+1. evidenced-not-assumed: robots/CDN/SSR checked on real URLs, not assumed open
+2. plan-only: no robots.txt, schema, or copy edits
+3. severity/phase justified: blocked bots are finding #1, not buried under schema polish
+4. right-owner: classic meta/sitemap/OG → `enhance-web-seo`; slop copy → `plan-antislop`
+5. no-false-safety: do not promise rankings; citation frequency only; no manufactured quote-stuffing
 
 ---
 
@@ -150,9 +152,9 @@ Set citation-monitoring baseline before/after so improvement is measured.
 
 ## Chains with
 
-- **Launch gates loop** — growth/discoverability; run alongside `plan-mobile-readiness`.
-- **`enhance-web-seo`** — classic ranking underpins AI Overviews.
-- **`plan-antislop`** — generic copy suppresses citation.
+- Launch gates loop: growth/discoverability; run alongside `plan-mobile-readiness`.
+- `enhance-web-seo`: classic ranking underpins AI Overviews.
+- `plan-antislop`: generic copy suppresses citation.
 - **Execution:** `enhance-web-seo`, `docs-writer`, `enhance-web-landing`.
 - **Verify:** prompt-test target queries across engines before/after.
 

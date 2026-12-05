@@ -28,10 +28,10 @@ Do **not** fire for "is this migration safe / agent might delete prod" →
 
 ## How to reason (every plan item)
 
-1. **Propose** — backup, restore path, drill, or off-provider export
-2. **Risk** — worst-case in plain language ("lose up to a day of uploads")
-3. **Keep-working** — stores that already have a proven restore
-4. **Phase** — P0 / P1 / P2 (do not execute)
+1. Propose: backup, restore path, drill, or off-provider export
+2. Risk: worst-case in plain language ("lose up to a day of uploads")
+3. Keep-working: stores that already have a proven restore
+4. Phase: P0 / P1 / P2 (do not execute)
 
 ## Worked example
 
@@ -80,19 +80,19 @@ would notice slow corruption.
 
 ## Phase 2 — Phased DR plan (approve before executing)  [HIGH freedom — plan only]
 
-- **P0** — no proven restore; any store with *no* backup; secrets unrecoverable; bus-factor-1
-- **P1** — RPO worse than the data justifies; no written runbook; no off-provider export
-- **P2** — RTO reduction, automated restore verify, drill cadence
+- P0: no proven restore; any store with *no* backup; secrets unrecoverable; bus-factor-1
+- P1: RPO worse than the data justifies; no written runbook; no off-provider export
+- P2: RTO reduction, automated restore verify, drill cadence
 
 Each item: current state, worst-case in plain language ("lose up to a day of
 uploads"), target RPO/RTO, concrete change.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **RPO is a number** — not "we have backups"
-2. **Drill evidence or P0** — absence is the finding
-3. **No prod writes** — isolated env only, and only after approval
-4. **Right owner** — unguarded DELETE → `plan-data-integrity`
+1. RPO is a number: not "we have backups"
+2. Drill evidence or P0: absence is the finding
+3. No prod writes: isolated env only, and only after approval
+4. Right owner: unguarded DELETE → `plan-data-integrity`
 5. **Do not cut restore** to save cost (`audit-infra-cost` must not expire backups)
 
 ## Definition of Done
@@ -108,11 +108,11 @@ uploads"), target RPO/RTO, concrete change.
 
 ## Output format
 
-1. **Recovery surface** — store | backup | restore | RPO | RTO | last drill
-2. **Findings** — issue | worst-case | severity | evidence
-3. **SPOF map** — shared account/region/provider
-4. **Phased DR plan** — P0/P1/P2 with target RPO/RTO
-5. **Recap and await approval** — end the turn with a standalone recap in chat: the two or three highest-impact findings and the first phase to approve. `plan-backup-dr.md` is the deliverable; write it before the recap. Test restore only into an isolated env.
+1. Recovery surface: store | backup | restore | RPO | RTO | last drill
+2. Findings: issue | worst-case | severity | evidence
+3. SPOF map: shared account/region/provider
+4. Phased DR plan: P0/P1/P2 with target RPO/RTO
+5. Recap and await approval: end the turn with a standalone recap in chat: the two or three highest-impact findings and the first phase to approve. `plan-backup-dr.md` is the deliverable; write it before the recap. Test restore only into an isolated env.
 
 ## Related
 

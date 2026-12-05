@@ -25,32 +25,30 @@ Do **not** fire for "write the changelog" alone → `docs-writer`.
 
 ## How to reason
 
-1. **Angle** — one problem the ICP recognizes, stated before the product name
-2. **Evidence** — every claim maps to a file, a changelog line, or a number that can be checked
-3. **Format** — each channel gets its native shape; nothing is cross-posted verbatim
-4. **Calendar** — sequence and timing; who answers comments and for how long
-5. **Measure** — UTM per channel; success is signups and activation, not points
+1. Angle: one problem the ICP recognizes, stated before the product name
+2. Evidence: every claim maps to a file, a changelog line, or a number that can be checked
+3. Format: each channel gets its native shape; nothing is cross-posted verbatim
+4. Calendar: sequence and timing; who answers comments and for how long
+5. Measure: UTM per channel; success is signups and activation, not points
 
 ## Worked example
 
-> **Angle:** "Coding agents call it done when it compiles" — not "145 skills".
+> **Angle:** "Coding agents call it done when it compiles", not "145 skills".
 > **Evidence:** `complete-everything` state file + `completion-judge` agent exist
 > in `skills/`; 3.6k npm downloads from `npm view`; no star count claimed.
-> **Format:** Show HN title states the mechanism; first comment explains why it
-> was built and what it does not do. PH tagline ≤60 chars, three gallery shots
-> from `docs/screenshots/`. Reddit r/cursor post leads with the failure story.
-> **Calendar:** HN Tuesday 13:00 UTC; PH the following week; Reddit on release
-> day; reply window 2 h for HN, all day for PH.
-> **Measure:** `?utm_source=hn&utm_medium=post&utm_campaign=v1.35`; report
-> signups per channel after 7 days.
+> **Format:** Show HN title states the mechanism; the first comment says what it
+> does not do. PH tagline ≤60 chars. The r/cursor post leads with the failure.
+> **Calendar:** HN Tuesday 13:00 UTC; PH the next week; Reddit on release day.
+> **Measure:** `?utm_source=hn&utm_medium=post&utm_campaign=v1.35`; signups per
+> channel after 7 days.
 
 ## Self-critique before reporting
 
-- **Angle first** — every post opens with the problem, not the product or a count
-- **Checked facts** — each number and feature in the copy was verified this session
-- **Native format** — HN copy has no marketing adjectives; PH copy fits its fields; Reddit follows the subreddit rules quoted in the file
-- **No solicitation** — no "upvote us" links, vote rings, or DMs asking for votes
-- **Disclosure** — the maker is identified as the maker on every channel
+- Angle first: every post opens with the problem, not the product or a count
+- Checked facts: each number and feature in the copy was verified this session
+- Native format: HN copy has no marketing adjectives; PH copy fits its fields; Reddit follows the subreddit rules quoted in the file
+- No solicitation: no "upvote us" links, vote rings, or DMs asking for votes
+- Disclosure: the maker is identified as the maker on every channel
 
 ---
 

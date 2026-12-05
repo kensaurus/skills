@@ -31,10 +31,10 @@ Neighbors: `workflow-refactor`.
 
 ## How to reason
 
-1. **Observe** — quote the smell (`file:line`) and whether `git blame` / CONTRIBUTING marks it intentional
-2. **Interpret** — bug/perf risk, or style-only drift?
-3. **Classify** — anti-pattern / naming / organisation / pattern-split / intentional
-4. **Severity** — runtime bug or data-fetch `useEffect` = High; naming-only = Low
+1. Observe: quote the smell (`file:line`) and whether `git blame` / CONTRIBUTING marks it intentional
+2. Interpret: bug/perf risk, or style-only drift?
+3. Classify: anti-pattern / naming / organisation / pattern-split / intentional
+4. Severity: runtime bug or data-fetch `useEffect` = High; naming-only = Low
 
 ## Worked example
 
@@ -302,11 +302,11 @@ rg "from '\.\." --type tsx | head -20 # relative imports instead of @/
 
 ## Self-critique before applying fixes  [LOW freedom — do not skip]
 
-1. **Evidenced** — `file:line` or rg hit, not "the codebase feels messy"
-2. **Reproducible** — the convention grep still finds it
-3. **Severity justified** — High = bug/perf, not naming taste
-4. **Right owner** — this PR/diff → `audit-code-review`
-5. **No-false-safety** — `git blame` checked; working intentional code left alone
+1. Evidenced: `file:line` or rg hit, not "the codebase feels messy"
+2. Reproducible: the convention grep still finds it
+3. Severity justified: High = bug/perf, not naming taste
+4. Right owner: this PR/diff → `audit-code-review`
+5. No-false-safety: `git blame` checked; working intentional code left alone
 
 ## Validation  [LOW freedom — run exactly]
 

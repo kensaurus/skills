@@ -14,10 +14,10 @@ existing-type/boundary probes `[LOW freedom — run exactly]`.
 
 ## How to reason
 
-1. **Observe** — existing error types, boundaries, `ActionResult` / `ApiError`
-2. **Interpret** — missing layer vs inconsistent shape vs swallowed catch
-3. **Classify** — reuse-existing / extend-codes / add-boundary / toast-only
-4. **Severity** — unhandled 500 on a mutation outranks a missing toast
+1. Observe: existing error types, boundaries, `ActionResult` / `ApiError`
+2. Interpret: missing layer vs inconsistent shape vs swallowed catch
+3. Classify: reuse-existing / extend-codes / add-boundary / toast-only
+4. Severity: unhandled 500 on a mutation outranks a missing toast
 
 ## Worked example
 
@@ -28,9 +28,9 @@ existing-type/boundary probes `[LOW freedom — run exactly]`.
 
 ## Self-critique before reporting
 
-- **Reuse shape** — searched `ActionResult` / `ApiError` / `error.tsx` before adding a type
-- **User-safe** — `INTERNAL_ERROR` is generic; PII is not in the client message
-- **Layered** — boundary + action result + toast, not toast-only
+- Reuse shape: searched `ActionResult` / `ApiError` / `error.tsx` before adding a type
+- User-safe: `INTERNAL_ERROR` is generic; PII is not in the client message
+- Layered: boundary + action result + toast, not toast-only
 
 Layered error handling for full-stack apps: one action-result shape, boundaries, and toasts.
 
@@ -73,9 +73,9 @@ rg "success: false|error:" src/features/*/server/ --type ts | head -10
 
 ## Error Handling Layers  [HIGH freedom]
 
-- **UI layer** — error boundaries, form validation errors, toast notifications.
-- **Application layer** — Server Action errors, API route errors, business-logic errors.
-- **Data layer** — database errors, Zod validation errors, external API errors.
+- UI layer: error boundaries, form validation errors, toast notifications.
+- Application layer: Server Action errors, API route errors, business-logic errors.
+- Data layer: database errors, Zod validation errors, external API errors.
 - Every error is caught at the lowest layer that can name it and surfaces upward as `ActionResult` or a typed API error, never as a raw throw to the UI.
 
 Layer diagram: [references/server-patterns.md](references/server-patterns.md) §Error handling layers.

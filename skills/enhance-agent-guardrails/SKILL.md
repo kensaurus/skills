@@ -25,10 +25,10 @@ installs those gates so the next fast session can't quietly reintroduce old clas
 
 ## How to reason
 
-1. **Detect** — hooks, CI, rules, scanners already present
-2. **Map** — which AI failure class is unguarded
-3. **Install** — additive only; pin versions; don't duplicate
-4. **Prove** — a planted finding is blocked, then removed
+1. Detect: hooks, CI, rules, scanners already present
+2. Map: which AI failure class is unguarded
+3. Install: additive only; pin versions; don't duplicate
+4. Prove: a planted finding is blocked, then removed
 
 ## Worked example
 
@@ -39,10 +39,10 @@ installs those gates so the next fast session can't quietly reintroduce old clas
 
 ## Self-critique before reporting
 
-- **Additive** — no existing check was weakened to make setup pass
-- **Bites** — plant-and-check blocked; planted value never committed
-- **Pinned** — scanner versions are not `latest`
-- **Right owner** — leaked-secret rotation → `plan-secrets-audit`; gate bypass → `audit-gate-logic`; gate sprawl → `housekeep-gates`
+- Additive: no existing check was weakened to make setup pass
+- Bites: plant-and-check blocked; planted value never committed
+- Pinned: scanner versions are not `latest`
+- Right owner: leaked-secret rotation → `plan-secrets-audit`; gate bypass → `audit-gate-logic`; gate sprawl → `housekeep-gates`
 
 ---
 

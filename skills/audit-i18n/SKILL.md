@@ -52,10 +52,10 @@ These apply to every string in every locale:
 
 ## How to reason — Observe → Interpret → Classify → Severity
 
-1. **Observe** — quote the source string or locale key (`file:line`) and the base-locale counterpart
-2. **Interpret** — does a native speaker get a next step, or a literal/dev-voiced phrase?
-3. **Classify** — hardcoded / missing key / too-literal / wrong-tone / format-mismatch / untranslated-key
-4. **Severity** — checkout, auth, and error strings first; `[TODO]` if you are not a native speaker
+1. Observe: quote the source string or locale key (`file:line`) and the base-locale counterpart
+2. Interpret: does a native speaker get a next step, or a literal/dev-voiced phrase?
+3. Classify: hardcoded / missing key / too-literal / wrong-tone / format-mismatch / untranslated-key
+4. Severity: checkout, auth, and error strings first; `[TODO]` if you are not a native speaker
 
 ## Worked example
 
@@ -82,10 +82,10 @@ public/locales → common path for react-i18next
 ```
 
 Identify:
-- **Library**: react-i18next / next-intl / vue-i18n / lingui / custom
-- **Active locales**: list of language codes (`en`, `ja`, `fr`, `de`, `zh`, etc.)
-- **Translation file format**: JSON / YAML / TypeScript / PO files
-- **Completeness**: are all locales present? Do non-English files have all keys?
+- Library: react-i18next / next-intl / vue-i18n / lingui / custom
+- Active locales: list of language codes (`en`, `ja`, `fr`, `de`, `zh`, etc.)
+- Translation file format: JSON / YAML / TypeScript / PO files
+- Completeness: are all locales present? Do non-English files have all keys?
 
 Fetch library docs:
 ```json
@@ -250,10 +250,10 @@ Save screenshots under `.playwright-mcp/`.
 
 ## Self-critique before applying  [LOW freedom — do not skip]
 
-1. **Evidenced** — `file:line` + key, not "Japanese feels off"
-2. **Native-or-TODO** — if you are not a native speaker, mark `[TODO]`; do not ship confident wrong idiom
-3. **Completeness first** — missing keys listed before quality nits
-4. **Right owner** — breakpoint overflow that is not locale-length → `audit-responsive`; WCAG → `audit-accessibility`
+1. Evidenced: `file:line` + key, not "Japanese feels off"
+2. Native-or-TODO: if you are not a native speaker, mark `[TODO]`; do not ship confident wrong idiom
+3. Completeness first: missing keys listed before quality nits
+4. Right owner: breakpoint overflow that is not locale-length → `audit-responsive`; WCAG → `audit-accessibility`
 5. **Do not delete copy** to "fix" i18n — extract or rewrite
 
 ---

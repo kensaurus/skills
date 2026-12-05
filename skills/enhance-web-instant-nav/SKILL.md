@@ -20,11 +20,11 @@ the exclusion list, `Sec-Purpose` handling, and re-measure `[LOW freedom — run
 
 ## How to reason
 
-1. **Observe** — quote 2nd-page LCP p75, bfcache test result, and the top 5 next-click paths
-2. **Rank** — probability × page cost. Prefetch broadly; prerender only ≥ ~50% likely next pages
-3. **Guard** — list every URL with GET side effects or per-user state; exclude or downgrade to prefetch
-4. **Ship** — rules + server guard + analytics guard in the same PR
-5. **Re-measure** — if 2nd-page LCP didn't drop, the rule isn't firing (DevTools → Application → Speculative loads)
+1. Observe: quote 2nd-page LCP p75, bfcache test result, and the top 5 next-click paths
+2. Rank: probability × page cost. Prefetch broadly; prerender only ≥ ~50% likely next pages
+3. Guard: list every URL with GET side effects or per-user state; exclude or downgrade to prefetch
+4. Ship: rules + server guard + analytics guard in the same PR
+5. Re-measure: if 2nd-page LCP didn't drop, the rule isn't firing (DevTools → Application → Speculative loads)
 
 ## Worked example
 
@@ -116,12 +116,12 @@ Blocker list: `references/bfcache-blockers.md`.
 
 ## Self-critique before reporting
 
-- **Exclusions listed** — every GET-with-side-effects URL is in the PR
-- **Server checks `Sec-Purpose`** — grep it
-- **No double analytics** — prerender → activation tested
-- **Prerender scarce** — only pages with ≥ ~50% next-click probability
-- **Re-measured** — 2nd-page LCP p75 dropped, or the rule isn't firing
-- **Right owner** — first-load LCP/INP/CLS → `audit-performance`; JS weight → `audit-bundle-size`
+- Exclusions listed: every GET-with-side-effects URL is in the PR
+- Server checks `Sec-Purpose`: grep it
+- No double analytics: prerender → activation tested
+- Prerender scarce: only pages with ≥ ~50% next-click probability
+- Re-measured: 2nd-page LCP p75 dropped, or the rule isn't firing
+- Right owner: first-load LCP/INP/CLS → `audit-performance`; JS weight → `audit-bundle-size`
 
 ## Required output
 

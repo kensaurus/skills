@@ -27,10 +27,10 @@ Neighbors: `audit-responsive`, `audit-ui-states`, `audit-uiux-design-system`, `t
 
 ## How to reason
 
-1. **Observe** — which surface, viewport, and state; what is volatile
-2. **Interpret** — will this pixel-lock a bug, or fail every run on a timestamp?
-3. **Classify** — baseline / exclude / mask
-4. **Severity** — unmasked volatile content = harness will be abandoned
+1. Observe: which surface, viewport, and state; what is volatile
+2. Interpret: will this pixel-lock a bug, or fail every run on a timestamp?
+3. Classify: baseline / exclude / mask
+4. Severity: unmasked volatile content = harness will be abandoned
 
 ## Worked example
 
@@ -102,17 +102,17 @@ Save ad-hoc captures under `.playwright-mcp/`, not the repo root.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **3× clean locally** — fewer is not "done"
-2. **Human reviewed baselines** — a broken screen must not be locked
-3. **Threshold tight** — anti-alias only; never hide real shifts
-4. **Right owner** — functional clicks stay on `test-playwright`
+1. 3× clean locally: fewer is not "done"
+2. Human reviewed baselines: a broken screen must not be locked
+3. Threshold tight: anti-alias only; never hide real shifts
+4. Right owner: functional clicks stay on `test-playwright`
 5. **Artifacts** under `.playwright-mcp/` for ad-hoc; baselines in the harness dir
 
 ## Output format
 
-1. **Baseline plan** — captured / excluded / why
-2. **Determinism checklist** — flakiness source → neutralization
-3. **CI wiring** — check, artifacts, update path
+1. Baseline plan: captured / excluded / why
+2. Determinism checklist: flakiness source → neutralization
+3. CI wiring: check, artifacts, update path
 4. Implement the harness; present artifact location
 
 ## Related

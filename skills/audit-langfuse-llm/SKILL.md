@@ -17,10 +17,10 @@ CLI traces and playwright `[LOW freedom — run exactly]`. Read
 
 ## How to reason
 
-1. **Observe** — quote the trace, prompt version, token/cost, or live output
-2. **Interpret** — is quality, cost, or the pipeline actually broken?
-3. **Classify** — missing-trace / prompt / cost / eval / grounding / correct
-4. **Severity** — pipeline break or untraced prod feature = P0; cost/eval gap = P1
+1. Observe: quote the trace, prompt version, token/cost, or live output
+2. Interpret: is quality, cost, or the pipeline actually broken?
+3. Classify: missing-trace / prompt / cost / eval / grounding / correct
+4. Severity: pipeline break or untraced prod feature = P0; cost/eval gap = P1
 
 ## Worked example
 
@@ -33,11 +33,11 @@ CLI traces and playwright `[LOW freedom — run exactly]`. Read
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Concrete numbers** — model + $/call or tokens, not "costs seem high"
-2. **Live, not static** — trigger the feature; missing post-trigger trace = P0
-3. **Severity justified** — P0 = pipeline break or untraced user-facing call
-4. **Right owner** — jailbreak/OWASP → `audit-llm-security`; token caps → `plan-llm-cost-guardrails`
-5. **Keys stay in env** — report host + presence, never secret values
+1. Concrete numbers: model + $/call or tokens, not "costs seem high"
+2. Live, not static: trigger the feature; missing post-trigger trace = P0
+3. Severity justified: P0 = pipeline break or untraced user-facing call
+4. Right owner: jailbreak/OWASP → `audit-llm-security`; token caps → `plan-llm-cost-guardrails`
+5. Keys stay in env: report host + presence, never secret values
 
 ---
 

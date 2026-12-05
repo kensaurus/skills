@@ -21,10 +21,10 @@ Neighbors: `test-qa`.
 
 ## How to reason (each test you add)
 
-1. **Observe** — target function, existing pattern, Sentry gap if any
-2. **Interpret** — behavior under test vs implementation detail
-3. **Classify** — write (public/edge/error) / skip (trivial/third-party/markup)
-4. **Severity** — prod-error gap and money/auth paths first
+1. Observe: target function, existing pattern, Sentry gap if any
+2. Interpret: behavior under test vs implementation detail
+3. Classify: write (public/edge/error) / skip (trivial/third-party/markup)
+4. Severity: prod-error gap and money/auth paths first
 
 ## Worked example
 
@@ -240,11 +240,11 @@ const user = { name: 'Jane Doe', email: 'jane@example.com', role: 'admin' };
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Wrote tests** — this skill does not stop at a plan
-2. **Behavior not markup** — no className / private internals
-3. **Matched harness** — same runner, naming, mock style as existing files
-4. **Isolated + deterministic** — factories, no shared mutable
-5. **Mutation theater not claimed** — score → `test-mutation`
+1. Wrote tests: this skill does not stop at a plan
+2. Behavior not markup: no className / private internals
+3. Matched harness: same runner, naming, mock style as existing files
+4. Isolated + deterministic: factories, no shared mutable
+5. Mutation theater not claimed: score → `test-mutation`
 
 ## Further reading
 

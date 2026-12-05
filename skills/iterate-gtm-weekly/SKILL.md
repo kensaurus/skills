@@ -27,39 +27,39 @@ Do **not** fire for "errors spiked in production" → `iterate-post-launch`.
 
 ## How to reason
 
-1. **Read** — the six funnel cells by source for the last 7 days vs the prior 7
-2. **Locate** — the single step with the largest absolute loss (not the smallest percentage)
-3. **Attribute** — did last week's experiment or post move anything; say so with the number
-4. **Choose** — one experiment on the losing step, one post, both small enough for this week
-5. **Record** — scorecard row appended; next review scheduled
+1. Read: the six funnel cells by source for the last 7 days vs the prior 7
+2. Locate: the single step with the largest absolute loss (not the smallest percentage)
+3. Attribute: did last week's experiment or post move anything; say so with the number
+4. Choose: one experiment on the losing step, one post, both small enough for this week
+5. Record: scorecard row appended; next review scheduled
 
 ## Worked example
 
-> **Read:** visits 4,120 (+9%), signups 310 (−4%), activated 71 (23%, flat), paid 6, refer 2; Show HN source dried up, organic docs traffic up.
-> **Locate:** signup → activated loses 239 users; visit → signup lost 22 more than last week but far fewer in absolute terms.
-> **Attribute:** last week's hero rewrite: visit→signup 7.9% → 7.5% — no lift; keep for one more week (sample small).
-> **Choose:** experiment — pre-fill the workspace with sample data for the "explore" JTBD answer (`enhance-onboarding`); post — a short comparison page announcement.
-> **Record:** row appended to `plan-gtm.md` scorecard; review next Monday.
+> **Read:** visits 4,120 (+9%), signups 310 (−4%), activated 71 (23%, flat), paid 6, refer 2; Show HN dried up, organic docs traffic up.
+> **Locate:** signup → activated loses 239 users, the biggest drop.
+> **Attribute:** last week's hero rewrite moved visit→signup 7.9% → 7.5%. No lift; keep it one more week (small sample).
+> **Choose:** experiment: pre-fill the workspace with sample data for the "explore" JTBD (`enhance-onboarding`). Post: a short comparison-page announcement.
+> **Record:** append the row to the `plan-gtm.md` scorecard; review next Monday.
 
 ## Self-critique before reporting
 
-- **Five lines** — the review fits: funnel by source · activation cohort · top drop-off · last experiment result · one post
-- **One experiment** — exactly one, with a metric and a stop date; a second becomes next week's
-- **Attributed** — last week's change has a number beside it, even if "no change" or "unmeasured"
-- **Recorded** — scorecard row appended in `plan-gtm.md` (or the file `workflow-gtm` produced)
+- Five lines: the review fits: funnel by source · activation cohort · top drop-off · last experiment result · one post
+- One experiment: exactly one, with a metric and a stop date; a second becomes next week's
+- Attributed: last week's change has a number beside it, even if "no change" or "unmeasured"
+- Recorded: scorecard row appended in `plan-gtm.md` (or the file `workflow-gtm` produced)
 
 ---
 
 ## Procedure  [LOW freedom — run exactly]
 
-1. **Pull numbers** — analytics dashboard or export for Visit → Signup →
+1. Pull numbers: analytics dashboard or export for Visit → Signup →
    Activated → Habit → Paid → Refer, by `utm_source` / referrer, this week vs
    last. Blind cell → write **unmeasured** and file the event with
    `audit-analytics` as this week's experiment if it is the losing step.
-2. **Launch results** — fill any `docs/launch/*.md` Results table older than 7 days.
-3. **Locate the loss** — absolute users lost per step; pick the largest.
-4. **Attribute** — last week's experiment: metric before / after; keep, revert, or extend.
-5. **Choose** — one experiment (owner skill named) + one post (channel named).
+2. Launch results: fill any `docs/launch/*.md` Results table older than 7 days.
+3. Locate the loss: absolute users lost per step; pick the largest.
+4. Attribute: last week's experiment: metric before / after; keep, revert, or extend.
+5. Choose: one experiment (owner skill named) + one post (channel named).
 6. **Write the row** and schedule next week.
 
 ## Levers by losing step  [HIGH freedom]

@@ -31,10 +31,10 @@ fallbacks and reduced-motion support from the first commit.
 
 ## How to reason
 
-1. **Fit** — does 3D serve comprehension/brand, or is it decoration?
-2. **Choose** — minimal stack from the matrix; one system per property
-3. **Integrate** — budget + reduced-motion + no-WebGL + `ssr: false` in the same change
-4. **Prove** — mid-tier FPS, fallbacks, LCP not waiting on WebGL
+1. Fit: does 3D serve comprehension/brand, or is it decoration?
+2. Choose: minimal stack from the matrix; one system per property
+3. Integrate: budget + reduced-motion + no-WebGL + `ssr: false` in the same change
+4. Prove: mid-tier FPS, fallbacks, LCP not waiting on WebGL
 
 ## Worked example
 
@@ -45,10 +45,10 @@ fallbacks and reduced-motion support from the first commit.
 
 ## Self-critique before reporting
 
-- **Fit passed** — non-3D alternative was considered and rejected for a reason
-- **Same change** — fallbacks, reduced-motion, and SSR safety shipped with the scene
-- **No blank canvas** — no-WebGL and mid-tier paths verified
-- **Right owner** — no-3D polish → `enhance-web-ui`; motion without 3D → `enhance-motion`; anti-slop landing → `enhance-web-landing`
+- Fit passed: non-3D alternative was considered and rejected for a reason
+- Same change: fallbacks, reduced-motion, and SSR safety shipped with the scene
+- No blank canvas: no-WebGL and mid-tier paths verified
+- Right owner: no-3D polish → `enhance-web-ui`; motion without 3D → `enhance-motion`; anti-slop landing → `enhance-web-landing`
 
 ---
 
@@ -58,18 +58,18 @@ When applied to an existing project, follow this sequence. **Never skip the
 audit and jump to code** — that is how 3D ends up as a 4 MB hero nobody on
 mobile can load.
 
-1. **Scan** — Read the codebase. Identify framework, rendering model (SSR /
+1. Scan: Read the codebase. Identify framework, rendering model (SSR /
  SSG / SPA), styling system, existing motion/3D libraries, build tool, and
  the current performance baseline.
-2. **Fit check** — Decide *whether* 3D/cinematic motion belongs on this
+2. Fit check: Decide *whether* 3D/cinematic motion belongs on this
  surface and *where*. Reject 3D-for-3D's-sake.
-3. **Diagnose** — Map concrete opportunities (hero, product viewer,
+3. Diagnose: Map concrete opportunities (hero, product viewer,
  scroll-story, background ambience) and the constraints around each.
-4. **Choose stack** — Use the Decision Matrix to pick the minimal library
+4. Choose stack: Use the Decision Matrix to pick the minimal library
  combination that fits the existing stack.
-5. **Implement** — Build with the chosen pattern, wiring performance budget,
+5. Implement: Build with the chosen pattern, wiring performance budget,
  fallbacks, reduced-motion, and SSR/hydration safety in the same change.
-6. **Verify** — Profile on a mid-tier device, test the no-WebGL and
+6. Verify: Profile on a mid-tier device, test the no-WebGL and
  reduced-motion paths, confirm Lighthouse / Web Vitals didn't regress.
 
 ---
@@ -160,16 +160,7 @@ different cost/benefit and a different stack.
 
 GSAP and all of its plugins (ScrollTrigger, SplitText, MorphSVG, …) are free for every use, so licensing does not constrain the choice.
 
-| Use case | Recommended stack | Rationale |
-|----------|-------------------|-----------|
-| Marketing page, scroll-driven 3D | Three.js (or R3F) + **GSAP ScrollTrigger** + HTML/Motion overlays | GSAP owns scroll orchestration; clean layer separation |
-| React app, interactive 3D viewer | **R3F** + drei + Motion | Declarative, state-driven, component-based |
-| Timeline-choreographed sequences | **R3F + GSAP** (timeline in `useGSAP`) | GSAP timeline control over R3F objects |
-| Physics-y drag / momentum / gestures | **R3F + React Spring** (`@react-spring/three`) | Spring physics feel natural |
-| High-count particles / instances | Three.js + GSAP, `InstancedMesh`/`BatchedMesh` | Imperative control, minimal overhead |
-| Smooth-scroll feel under GSAP | add **Lenis** (`lenis` / `react-lenis`) | Inertia scroll that ScrollTrigger can drive |
-| Pure UI delight (no real 3D) | **Motion** or **React Spring** only | Don't pull in WebGL for a hover effect |
-| Non-React repo | **vanilla three.js + GSAP** | R3F requires React; don't add React for one scene |
+Before choosing, read the use case → minimal stack table in [references/stack-and-patterns.md](references/stack-and-patterns.md) (scroll story, React viewer, timelines, physics, particles, UI-only, non-React).
 
 **One animation system per property.** GSAP *or* React Spring *or* Motion
 animating a given transform — never two on the same property. Coordinate by
@@ -179,65 +170,7 @@ timing or split properties (GSAP drives position, Spring drives scale).
 
 ## Phase 4: Integration Patterns  [HIGH freedom]
 
-Pick the pattern that matches the stack from Phase 3. Full, current code lives
-in the foundation references (see *Research & Foundation Skills*); below are the
-load-bearing shapes and the integration glue.
-
-### Pattern A — Layered Separation (vanilla three.js + GSAP + HTML)
-
-Best for non-React repos and marketing sites. Three layers: a 3D layer
-(scene/camera/render loop), an animation layer (GSAP ScrollTrigger), and an
-HTML/UI overlay. The scene exposes refs (camera, key meshes); GSAP animates
-those refs on scroll; HTML sits on top.
-
-```js
-// scroll.js — GSAP drives the scene's exposed refs
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-gsap.registerPlugin(ScrollTrigger);
-
-export function initScrollAnimations({ camera, model }) {
- const tl = gsap.timeline({
- scrollTrigger: { trigger: "#stage", start: "top top", end: "+=3000", scrub: 1, pin: true },
- });
- tl.to(camera.position, { x: 5, z: 10, onUpdate: () => camera.lookAt(0, 0, 0) })
- .to(model.rotation, { y: Math.PI * 2 }, 0);
- return () => tl.scrollTrigger?.kill(); // always return teardown
-}
-```
-
-### Pattern B — Unified React (R3F + Motion)
-
-Best for React apps with interactive, state-driven 3D. `<Canvas>` holds the
-scene; `motion.div` overlays carry HTML. Keep per-frame work in `useFrame`
-mutating **refs**, never React state.
-
-```tsx
-// Lazy-load the canvas so WebGL never blocks first paint / SSR
-const Scene = dynamic(() => import("./Scene"), { ssr: false, loading: () => <Poster /> });
-
-<Canvas camera={{ position: [0, 2, 5], fov: 45 }} dpr={[1, 1.5]} frameloop="demand">
- <Suspense fallback={null}><Scene /></Suspense>
-</Canvas>
-```
-
-### Pattern C — Hybrid (R3F + GSAP timelines)
-
-R3F renders; GSAP choreographs. Create the timeline inside `useGSAP` (scoped,
-auto-cleaned) and target the R3F object's `.current`.
-
-```tsx
-import { useGSAP } from "@gsap/react";
-useGSAP(() => {
- const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, scrub: 1 } });
- tl.to(groupRef.current.position, { y: 2, ease: "power2.inOut" });
-}, { scope: ref }); // useGSAP reverts on unmount — handles Strict Mode double-invoke
-```
-
-### Pattern D — Physics (R3F + React Spring)
-
-`@react-spring/three` for drag/momentum/gesture feedback that should feel
-weighty. Spring owns scale/position; nothing else touches those props.
+Pick the pattern for the Phase 3 stack from [references/stack-and-patterns.md](references/stack-and-patterns.md): A vanilla three.js + GSAP + HTML, B R3F + Motion, C R3F + GSAP timelines, D R3F + React Spring, each with its code shape.
 
 ---
 
@@ -322,18 +255,7 @@ Strict Mode.
 
 ## Common Pitfalls
 
-| Pitfall | Fix |
-|---------|-----|
-| Two libraries animate the same property | One system per property; split or sequence |
-| React state mutated in `useFrame` | Mutate refs; lift state out of the loop |
-| Scene renders every frame while idle/off-screen | `frameloop="demand"` + `IntersectionObserver` pause |
-| GSAP tween created in render body | Wrap in `useGSAP` / `contextSafe` |
-| Blank canvas on no-WebGL / slow device | Feature-detect + poster/video fallback |
-| WebGL initialized on server | `ssr: false` dynamic import; window guards |
-| Multi-MB model on the hero | Draco/KTX2 + lazy-load + poster + device-tier scene |
-| Scroll jank under ScrollTrigger | `scrub` numeric (smoothing), Lenis, refs not state |
-| Memory grows on route change | Dispose geometries/materials/textures + kill tweens |
-| Parallax/tilt fights native scroll | Reduced-motion gate + clamp; don't hijack the wheel |
+When a scene janks, leaks memory, renders blank or breaks SSR, check the pitfall → fix table in [references/stack-and-patterns.md](references/stack-and-patterns.md).
 
 ---
 
@@ -376,21 +298,9 @@ Strict Mode.
 
 ## Research & Foundation Skills
 
-**Foundation / deeper mechanics (in this repo):**
-- `design-motion` — Motion / GSAP / CSS animation patterns and physics micro-interactions.
-- `audit-performance` — Core Web Vitals (LCP/INP/CLS), bundle analysis.
-- `audit-accessibility` — reduced-motion, keyboard, screen-reader compliance.
+Foundation skills (`design-motion`, `audit-performance`, `audit-accessibility`) and dated external anchors for GSAP, R3F, WebGPU and 3D performance are in [references/research-anchors.md](references/research-anchors.md); read it when you need the source behind a budget or API rule.
 
-**Current external anchors:**
-- **GSAP is free for all use, plugins included.** Use `useGSAP()` (`@gsap/react`) for React cleanup/Strict-Mode safety. <https://gsap.com/resources/React/>
-- **R3F performance docs** — WebGL is expensive on weak devices; design for graceful degradation; mutate refs not state in `useFrame`. <https://r3f.docs.pmnd.rs/advanced/scaling-performance>
-- **three.js WebGPURenderer** — production-ready since r171, automatic WebGL2 fallback, `forceWebGL` to test. <https://threejs.org/manual/en/webgpurenderer.html>
-- **"100 Three.js Tips That Actually Improve Performance" (2026)** — <100 draw calls, Draco/KTX2, lazy-load below the fold, dispose everything, profile with stats-gl/renderer.info/Spector.js. <https://www.utsubo.com/blog/threejs-best-practices-100-tips>
-- **Cinematic 3D scroll with GSAP + Next.js + R3F** — DPR cap, refs for camera values, mobile simplification, reduced-motion, `useGSAP` cleanup, hydration safety. <https://mirax.cc/articles/cinematic-3d-scroll-gsap-nextjs-react-three-fiber>
-- **R3F mobile performance (2026)** — Draco + LOD + `OffscreenCanvas`/Web Worker + instancing for stable 60 FPS. <https://www.krapton.com/blog/boosting-react-three-fiber-mobile-performance-in-2026-a-deep-dive-d6105c>
-- **Optimizing 3D website performance** — device-tier detection, IntersectionObserver pause, static fallback for no-WebGL. <https://svilenkovic.com/3d/how-to-optimize-3d-website>
-
-- **`references/css-canvas-effects.md`** — CSS, SVG and Canvas 2D effect patterns to use when Three.js / R3F is overkill.
+- [references/css-canvas-effects.md](references/css-canvas-effects.md): CSS, SVG and Canvas 2D effect patterns to use when Three.js / R3F is overkill.
 
 > Adapted and generalized from the `web3d-integration-patterns` meta-skill in
 > [freshtechbro/claudedesignskills](https://github.com/freshtechbro/claudedesignskills)

@@ -27,10 +27,10 @@ Neighbors: `audit-responsive`, `audit-uiux-design-system`, `audit-ux`, `enhance-
 
 ## How to reason (every plan item)
 
-1. **Propose** — token, primitive, layout, or voice change against the existing DS
-2. **Risk** — brand-break, a11y fail, or a rewrite that strips a feature
-3. **Keep-working** — surfaces and tokens that already match the canonical system
-4. **Phase** — P0 broken/a11y → structural → polish (do not execute)
+1. Propose: token, primitive, layout, or voice change against the existing DS
+2. Risk: brand-break, a11y fail, or a rewrite that strips a feature
+3. Keep-working: surfaces and tokens that already match the canonical system
+4. Phase: P0 broken/a11y → structural → polish (do not execute)
 
 ## Worked example
 
@@ -174,11 +174,11 @@ Note where this app diverges from research.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — every violation cites a path you read; no invented copy
-2. **plan-only** — no UI/token edits, no PRs
-3. **severity/phase justified** — P0 is broken/inaccessible/brand-breaking, not taste
-4. **right-owner** — linearized breakpoint IA → `audit-responsive`; apply-now token cleanup → `housekeep-design`; per-page heuristics → `audit-ux`
-5. **no-false-safety** — `[NEEDS REAL CONTENT]` stays open; never fabricate examples to fill IA
+1. evidenced-not-assumed: every violation cites a path you read; no invented copy
+2. plan-only: no UI/token edits, no PRs
+3. severity/phase justified: P0 is broken/inaccessible/brand-breaking, not taste
+4. right-owner: linearized breakpoint IA → `audit-responsive`; apply-now token cleanup → `housekeep-design`; per-page heuristics → `audit-ux`
+5. no-false-safety: `[NEEDS REAL CONTENT]` stays open; never fabricate examples to fill IA
 
 ---
 

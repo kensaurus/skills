@@ -25,14 +25,14 @@ Neighbors: `housekeep-backlog`, `plan-data-integrity`, `plan-secrets-audit`.
 
 ## How to reason (every file)
 
-1. **Owner** — which legal entity or person pays for or signs this? Two
+1. Owner: which legal entity or person pays for or signs this? Two
    companies are two sets of books, even when one person runs both; a CV
    or an ID scan belongs to neither company.
-2. **Area** — company / finance / product / client / site / tax / identity.
-3. **Doc type and date** — invoice, receipt, contract, tax-return, payroll,
+2. Area: company / finance / product / client / site / tax / identity.
+3. Doc type and date: invoice, receipt, contract, tax-return, payroll,
    registration, lease, cv, brand, plan, correspondence, other. Date from
    the filename first, then the parent folder, else `undated`.
-4. **Copy or index** — signing keys, credentials, media over the size cap,
+4. Copy or index: signing keys, credentials, media over the size cap,
    installers: never copied, only cataloged where they already are.
 
 An ambiguous file goes to `90_inbox` with its best-guess tags. Guessing an
@@ -41,16 +41,16 @@ nowhere wrong.
 
 ## Worked example
 
-> **Owner:** `Form 9 - Certificate.pdf` sits in a folder named for
-> company B; the form is company B's incorporation paper → `acme-uk`.
+> **Owner:** `Form 9 - Certificate.pdf`, in a company B folder, is company B's
+> incorporation paper → `acme-uk`.
 > **Area / type:** company / registration; no date in the name → `undated`.
-> **Copy or index:** PDF, 80 KB → copy.
-> **Label:** `acme-uk_company_undated_registration__Form 9 - Certificate.pdf`
-> — original name kept after `__` so the old string still matches search.
-> **Catalog line:** entity, area, doc_type, tags `["acme","companies-house","incorporation"]`,
-> `original_path`, `canonical_path`, `sha256`, `persist: copied-source-kept`.
-> **Neighbor:** `AuthKey_XXXX.p8` in an app folder → `indexed-in-place`,
-> reason `secret`; the catalog records its folder, not its bytes.
+> PDF, 80 KB → copy.
+> **Label:** `acme-uk_company_undated_registration__Form 9 - Certificate.pdf`.
+> The original name stays after `__`, so old searches still match.
+> **Catalog line:** entity, area, doc_type, tags, both paths, `sha256`,
+> `persist: copied-source-kept`.
+> **Neighbor:** `AuthKey_XXXX.p8` → `indexed-in-place`, reason `secret`; the
+> catalog records its folder, not its bytes.
 
 ---
 
@@ -184,29 +184,29 @@ stating that the old tree was not removed.
 
 ## Self-critique before reporting
 
-- **Inventory predates the first copy** — `inventory.csv` mtime is earlier
+- Inventory predates the first copy: `inventory.csv` mtime is earlier
   than the first `copied-source-kept` line.
-- **Zero deletes** — the scripts were run unmodified; `apply-log.tsv` has
+- Zero deletes: the scripts were run unmodified; `apply-log.tsv` has
   no `removed` action; every `count-only` folder count is unchanged.
 - **Every source path in `inventory.csv` still exists** at its original
   size — `verify` exit code 0, report listed.
-- **No secret gained a second copy** — every `.p8 / .p12 / keystore /
+- No secret gained a second copy: every `.p8 / .p12 / keystore /
   credentials` row reads `indexed-in-place`.
 - **Prefixed names keep the original after `__`**, and no new path exceeds
   the length cap.
-- **Storage growth stated** — total bytes copied, so the human can decide
+- Storage growth stated: total bytes copied, so the human can decide
   when to retire the originals.
-- **Nothing person-specific leaked into shared artifacts** — the catalog
+- Nothing person-specific leaked into shared artifacts: the catalog
   holds paths and labels; the skill and its examples hold placeholders.
 
 ## Output format
 
-1. **Layout chosen** — option letter, roots created, area folders
-2. **Counts** — copied | skipped-exists | indexed-in-place by reason | failed
-3. **Verify** — exit code, source paths checked, hashes matched,
+1. Layout chosen: option letter, roots created, area folders
+2. Counts: copied | skipped-exists | indexed-in-place by reason | failed
+3. Verify: exit code, source paths checked, hashes matched,
    count-only folders unchanged
-4. **Catalog** — where `_ai-catalog.jsonl` and `_SEARCH.md` landed, line count
-5. **Left for the human** — duplicates to retire later, `90_inbox` items
+4. Catalog: where `_ai-catalog.jsonl` and `_SEARCH.md` landed, line count
+5. Left for the human: duplicates to retire later, `90_inbox` items
 
 The turn may end after `verify` exits 0 and the report is written; a
 non-zero verify is a finding to fix, never a reason to delete anything.

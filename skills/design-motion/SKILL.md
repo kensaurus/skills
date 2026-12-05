@@ -16,10 +16,10 @@ Create purposeful, performant animations that enhance UX without overwhelming us
 
 ## How to reason
 
-1. **Inventory** — existing motion library and `prefers-reduced-motion`
-2. **Purpose** — feedback, orientation, focus, or (rare) delight
-3. **Implement** — `transform`/`opacity` only; match the app's timing
-4. **Motion-safe** — reduced-motion becomes an instant state change
+1. Inventory: existing motion library and `prefers-reduced-motion`
+2. Purpose: feedback, orientation, focus, or (rare) delight
+3. Implement: `transform`/`opacity` only; match the app's timing
+4. Motion-safe: reduced-motion becomes an instant state change
 
 ## Worked example
 
@@ -30,9 +30,9 @@ Create purposeful, performant animations that enhance UX without overwhelming us
 
 ## Self-critique before reporting
 
-- **Purpose named** — not motion for its own sake
-- **GPU-only** — no width/height/top/left animation
-- **Reduced-motion proven** — a reduce setting was actually tested
+- Purpose named: not motion for its own sake
+- GPU-only: no width/height/top/left animation
+- Reduced-motion proven: a reduce setting was actually tested
 
 ## Check existing first  [LOW freedom — run exactly]
 

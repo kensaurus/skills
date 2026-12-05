@@ -26,10 +26,10 @@ Neighbors: `debug-fe-be-integration`, `audit-fe-api`, `test-qa`, `debug-sentry-m
 
 ## How to reason (every plan item)
 
-1. **Propose** — wiring, target, contract, or instrumentation gap
-2. **Risk** — silent failure, dead control, or a fabricated target
-3. **Keep-working** — already-wired controls and live data paths
-4. **Phase** — silent-failure P0 → mock-to-live → orphan → instrumentation (do not execute)
+1. Propose: wiring, target, contract, or instrumentation gap
+2. Risk: silent failure, dead control, or a fabricated target
+3. Keep-working: already-wired controls and live data paths
+4. Phase: silent-failure P0 → mock-to-live → orphan → instrumentation (do not execute)
 
 ## Worked example
 
@@ -104,7 +104,7 @@ Execute all passes in `references/detection-methodology.md`:
 2. Static analysis (unused exports, dead branches)
 3. Handler-binding (every interactive control → real effect?)
 4. Data-flow (display components → live source?)
-5. **Dynamic-invocation filter** — uncertain → `Review required`
+5. Dynamic-invocation filter: uncertain → `Review required`
 6. Config/env trace (integrations actually initialized?)
 
 Taxonomy: `references/detection-taxonomy.md`
@@ -150,10 +150,10 @@ Group by page/screen. Quantify totals.
 
 **Phased wiring plan:**
 
-1. **Silent-failure P0s** — dead controls, swallowed errors, missing RLS
-2. **Mock → live data** — replace fixtures with real queries
-3. **Orphan cleanup** — proposals only, dependency checks
-4. **Instrumentation gaps** — Sentry, analytics, loading/error/empty states
+1. Silent-failure P0s: dead controls, swallowed errors, missing RLS
+2. Mock → live data: replace fixtures with real queries
+3. Orphan cleanup: proposals only, dependency checks
+4. Instrumentation gaps: Sentry, analytics, loading/error/empty states
 
 Per confirmed stub: proposed wiring (target, contract, auth, states) + one-line "what must keep working."
 
@@ -168,11 +168,11 @@ Each phase independently reviewable + revertible.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — every stub cites file:line; no invented endpoints
-2. **plan-only** — no wiring, no handler edits, no fabricated tables
-3. **severity/phase justified** — silent-failure and missing RLS are P0, not polish
-4. **right-owner** — empty/error rendering of a wired control → `audit-ui-states`; live QA crawl → `test-qa`
-5. **no-false-safety** — `Review required` stays uncertain until the dynamic-invocation pass
+1. evidenced-not-assumed: every stub cites file:line; no invented endpoints
+2. plan-only: no wiring, no handler edits, no fabricated tables
+3. severity/phase justified: silent-failure and missing RLS are P0, not polish
+4. right-owner: empty/error rendering of a wired control → `audit-ui-states`; live QA crawl → `test-qa`
+5. no-false-safety: `Review required` stays uncertain until the dynamic-invocation pass
 
 ---
 

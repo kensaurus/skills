@@ -32,10 +32,10 @@ Do **not** fire for "GDPR / privacy labels" alone → `plan-privacy-compliance`
 
 ## How to reason
 
-1. **Observe** — quote the `track()` / schema name and where it fires
-2. **Interpret** — can the business answer the funnel question this event claims to answer?
-3. **Classify** — missing / dead / duplicate / phantom / PII / consent-before-init / correct
-4. **Severity** — key-funnel step never fired, or analytics before consent = P0
+1. Observe: quote the `track()` / schema name and where it fires
+2. Interpret: can the business answer the funnel question this event claims to answer?
+3. Classify: missing / dead / duplicate / phantom / PII / consent-before-init / correct
+4. Severity: key-funnel step never fired, or analytics before consent = P0
 
 ## Worked example
 
@@ -107,18 +107,18 @@ double-counts users.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — event name + file:line, not "we probably track signup"
-2. **Funnel first** — every finding maps to a step that must fire
-3. **No PII values** — report property *names*, never emails or user ids
-4. **Right owner** — legal inventory → `plan-privacy-compliance`
-5. **Nothing rewritten** — taxonomy proposed, not applied
+1. Evidenced: event name + file:line, not "we probably track signup"
+2. Funnel first: every finding maps to a step that must fire
+3. No PII values: report property *names*, never emails or user ids
+4. Right owner: legal inventory → `plan-privacy-compliance`
+5. Nothing rewritten: taxonomy proposed, not applied
 
 ## Output format
 
-1. **Funnel coverage** — step | required event | present? | notes
-2. **Taxonomy findings** — inconsistent/dead/duplicate/phantom | severity | fix
-3. **PII/consent** — event | problem | handoff to `plan-privacy-compliance`
-4. **Fix plan** — taxonomy → missing events → consent gate, severity-ordered
+1. Funnel coverage: step | required event | present? | notes
+2. Taxonomy findings: inconsistent/dead/duplicate/phantom | severity | fix
+3. PII/consent: event | problem | handoff to `plan-privacy-compliance`
+4. Fix plan: taxonomy → missing events → consent gate, severity-ordered
 
 ## Related
 

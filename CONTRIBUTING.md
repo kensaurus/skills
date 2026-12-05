@@ -94,10 +94,10 @@ Brief purpose statement.
 - [ ] Check 1
 - [ ] Check 2
 
-## Related Skills
-
-- `other-skill` — how it complements this one
+Neighbors: `other-skill` (only skills the description does not already name).
 ```
+
+Every first-party `SKILL.md` stays under 18,000 bytes, its worked example under 600 characters and 5 labeled steps, and routing is said once: the description, then one `Neighbors:` line, no table ([ADR-0018](docs/adr/0018-say-routing-once-and-fit-the-compaction-budget.md)).
 
 A skill whose name starts with a family prefix (`audit-`, `plan-`, `data-`, `workflow-`, …) fails `npm test` without the **Degree of freedom** line, `## Worked example`, and `## Self-critique`. Every skill's `description` also counts toward a fixed skill-listing budget ([ADR-0010](docs/adr/0010-measure-the-skill-listing-like-the-client.md)). If a new skill pushes it over, shorten descriptions or mark a user-only ritual `disable-model-invocation: true`; never raise the cap.
 

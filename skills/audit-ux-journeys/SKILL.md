@@ -48,22 +48,21 @@ its rules to every step.**
 
 ## How to reason — Observe → Interpret → Classify → Severity
 
-1. **Observe** — quote the story, the step, the route/nav evidence, and the walkthrough or funnel number
-2. **Interpret** — can the persona complete the claimed task, and is the next click obvious?
-3. **Classify** — COMPLETED / COMPLETED-WITH-FRICTION / BLOCKED; evidence tag `[data]` / `[observed]` / `[judgment]`
-4. **Severity** — Blocker = cannot complete; then impact × effort. A "confusing" page with 95% pass-through is not Critical
+1. Observe: quote the story, the step, the route/nav evidence, and the walkthrough or funnel number
+2. Interpret: can the persona complete the claimed task, and is the next click obvious?
+3. Classify: COMPLETED / COMPLETED-WITH-FRICTION / BLOCKED; evidence tag `[data]` / `[observed]` / `[judgment]`
+4. Severity: Blocker = cannot complete; then impact × effort. A "confusing" page with 95% pass-through is not Critical
 
 ## Worked example
 
-> **Observe:** Story "As a returning customer I want to reorder — done when
+> **Observe:** Story "As a returning customer I want to reorder, done when
 > confirmation shows." Desktop: 7 clicks; cart cleared on refresh at step 3.
-> Mobile 390: hamburger does not open; pricing unreachable. No analytics SDK.
-> **Interpret:** mobile cannot start the story; desktop completes with data-loss
-> friction. Nothing to upgrade the evidence tag.
+> Mobile 390: hamburger does not open. No analytics SDK.
+> **Interpret:** mobile cannot start the story; desktop completes with
+> data-loss friction. Evidence stays `[observed]`.
 > **Classify:** BLOCKED (mobile nav) + COMPLETED-WITH-FRICTION (desktop cart).
-> Evidence: `[observed]`.
-> **Severity:** Blocker for mobile findability; High for cart-loss.
-> **Finding:** Checkout loses cart on refresh | Blocker | observed | buy §3 |
+> **Severity:** Blocker for mobile nav; High for cart loss.
+> **Finding:** Checkout loses cart on refresh | High | observed | buy §3 |
 > High × Med | debug-error → enhance-web-ux
 
 ---
@@ -198,11 +197,11 @@ alone is not a journey audit).
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Walked, not grepped** — every story has an entry → completion (or BLOCKED) record
-2. **Evidence tagged** — `[judgment]` is never presented as `[data]`
-3. **Artifacts** — screenshots under `.playwright-mcp/`
-4. **Right owner** — per-page heuristics → `audit-ux`; forms → `enhance-web-forms`; breakpoint layout → `audit-responsive`
-5. **Nothing implemented** — report-first; delegate fixes
+1. Walked, not grepped: every story has an entry → completion (or BLOCKED) record
+2. Evidence tagged: `[judgment]` is never presented as `[data]`
+3. Artifacts: screenshots under `.playwright-mcp/`
+4. Right owner: per-page heuristics → `audit-ux`; forms → `enhance-web-forms`; breakpoint layout → `audit-responsive`
+5. Nothing implemented: report-first; delegate fixes
 
 ## Related
 

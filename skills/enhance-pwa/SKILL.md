@@ -20,10 +20,10 @@ Neighbors: `workflow-launch-ready`.
 
 ## How to reason
 
-1. **Audit** — manifest, SW, framework plugin already present
-2. **Choose** — caching strategy per asset type; Workbox over raw SW
-3. **Ship** — installable manifest + offline fallback + autoUpdate
-4. **Prove** — DevTools shows no installability errors; offline revisit works; Capacitor bridge not intercepted
+1. Audit: manifest, SW, framework plugin already present
+2. Choose: caching strategy per asset type; Workbox over raw SW
+3. Ship: installable manifest + offline fallback + autoUpdate
+4. Prove: DevTools shows no installability errors; offline revisit works; Capacitor bridge not intercepted
 
 ## Worked example
 
@@ -34,10 +34,10 @@ Neighbors: `workflow-launch-ready`.
 
 ## Self-critique before reporting
 
-- **No stale deploys** — `autoUpdate`, not silent stale cache
-- **No secrets in cache** — auth tokens and sensitive APIs are NetworkOnly
-- **Offline path** — fallback page or cached shell, not a browser error
-- **Right owner** — native Capacitor shell → `mobile-capacitor-platform`; confirm bridge via `mobile-emulator-test`
+- No stale deploys: `autoUpdate`, not silent stale cache
+- No secrets in cache: auth tokens and sensitive APIs are NetworkOnly
+- Offline path: fallback page or cached shell, not a browser error
+- Right owner: native Capacitor shell → `mobile-capacitor-platform`; confirm bridge via `mobile-emulator-test`
 
 ---
 
@@ -301,5 +301,5 @@ Key checks:
   Use `registerType: 'autoUpdate'` (the new service worker takes control at once; open tabs reload only when the app registers through `virtual:pwa-register`, e.g. `registerSW({ immediate: true })`) or `'prompt'` (the user is asked to reload) — never a silent background update that keeps serving stale precached code.
 - **Never cache auth tokens or sensitive API responses** in the service worker.
 - **Test offline mode manually** via DevTools → Network → Offline before shipping.
-- **Capacitor apps**: confirm the Capacitor bridge still works after adding the
+- Capacitor apps: confirm the Capacitor bridge still works after adding the
   service worker by running `mobile-emulator-test`.

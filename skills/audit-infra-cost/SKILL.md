@@ -27,10 +27,10 @@ Neighbors: `test-load`, `audit-bundle-size`, `audit-performance`, `backend-db-pe
 
 ## How to reason
 
-1. **Observe** — billed resource, pricing model, and (if exposed) the breakdown line
-2. **Interpret** — is this utilization, a leak (egress/storage/zombies), or a tier mismatch?
-3. **Classify** — safe quick win / medium / structural / do-not-cut (backup/UX)
-4. **Severity** — by $ magnitude × reliability risk, not by how easy the cut looks
+1. Observe: billed resource, pricing model, and (if exposed) the breakdown line
+2. Interpret: is this utilization, a leak (egress/storage/zombies), or a tier mismatch?
+3. Classify: safe quick win / medium / structural / do-not-cut (backup/UX)
+4. Severity: by $ magnitude × reliability risk, not by how easy the cut looks
 
 ## Worked example
 
@@ -90,11 +90,11 @@ the current pattern?
 Estimate saving magnitude ("egress is ~X% of the bill; CDN cuts most of it")
 and reliability risk.
 
-- **Safe quick wins** — CDN/cache, image optimize, expire temp logs, delete
+- Safe quick wins: CDN/cache, image optimize, expire temp logs, delete
   zombies, add the missing index
-- **Medium** — right-size to measured load, lifecycle-tier cold data, batch
+- Medium: right-size to measured load, lifecycle-tier cold data, batch
   chatty calls, queue long work
-- **Structural** — plan/tier change, architecture shift
+- Structural: plan/tier change, architecture shift
 
 Protect `plan-backup-dr` items. Do not expire backups to save cents.
 
@@ -111,17 +111,17 @@ Protect `plan-backup-dr` items. Do not expire backups to save cents.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Quantified** — each finding has a saving magnitude, even if rough
-2. **Backups protected** — no expire-backups-to-save-cents item
-3. **Right-sized to evidence** — `test-load` or utilization, not a guess
-4. **Right owner** — CI minutes → `audit-cicd`; tokens → `plan-llm-cost-guardrails`
+1. Quantified: each finding has a saving magnitude, even if rough
+2. Backups protected: no expire-backups-to-save-cents item
+3. Right-sized to evidence: `test-load` or utilization, not a guess
+4. Right owner: CI minutes → `audit-cicd`; tokens → `plan-llm-cost-guardrails`
 5. **Nothing applied** until approved
 
 ## Output format
 
-1. **Spend surface** — resource | model | rough share
-2. **Findings** — leak | est. saving | fix | risk
-3. **Fix plan** — safe-quick-win → structural
+1. Spend surface: resource | model | rough share
+2. Findings: leak | est. saving | fix | risk
+3. Fix plan: safe-quick-win → structural
 4. Read-only until approved
 
 ## Related

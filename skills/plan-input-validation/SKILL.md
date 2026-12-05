@@ -26,10 +26,10 @@ code changes until each phase is approved.**
 
 ## How to reason (every plan item)
 
-1. **Propose** — schema, sanitize, signature verify, or allowlist
-2. **Risk** — forgeable money/data, stored XSS, or injection
-3. **Keep-working** — boundaries that already validate + authenticate
-4. **Phase** — Forgeable paths → XSS → Schema pass → Uploads (do not execute)
+1. Propose: schema, sanitize, signature verify, or allowlist
+2. Risk: forgeable money/data, stored XSS, or injection
+3. Keep-working: boundaries that already validate + authenticate
+4. Phase: Forgeable paths → XSS → Schema pass → Uploads (do not execute)
 
 ## Worked example
 
@@ -38,6 +38,8 @@ code changes until each phase is approved.**
 > **Keep-working:** checkout session creation already uses the server-side secret.
 > **Phase:** Phase 1 — Forgeable money/data paths.
 > **Note:** origin proof ≠ safe to interpolate into SQL/HTML.
+
+---
 
 AI agents write code that works on the inputs you showed them. Two signature patterns
 recur: `dangerouslySetInnerHTML` without DOMPurify (XSS), and webhook handlers without
@@ -65,31 +67,31 @@ This skill owns the *boundary where untrusted data enters*.
 ## The four boundary classes  [HIGH freedom]
 
 ### 1 · Form & API input
-- **No schema validation** — bodies/params/query without Zod (or equivalent).
-- **Type-coerced trust** — `Number(req.body.amount)` with no bounds.
-- **Missing field-level checks** — email format, length caps, enum membership.
-- **Mass assignment** — spreading `req.body` into DB insert/update (`role`,
+- No schema validation: bodies/params/query without Zod (or equivalent).
+- Type-coerced trust: `Number(req.body.amount)` with no bounds.
+- Missing field-level checks: email format, length caps, enum membership.
+- Mass assignment: spreading `req.body` into DB insert/update (`role`,
   `is_admin`, `credits`).
-- **SQL/RPC injection** — string-interpolated queries or raw user input into SQL.
+- SQL/RPC injection: string-interpolated queries or raw user input into SQL.
 
 ### 2 · Rendered untrusted content (XSS)
 - **`dangerouslySetInnerHTML` / `v-html` / `innerHTML`** without DOMPurify.
-- **URL/attribute injection** — `javascript:` URIs, unvalidated redirects.
-- **Stored XSS** — content saved now, rendered raw later.
+- URL/attribute injection: `javascript:` URIs, unvalidated redirects.
+- Stored XSS: content saved now, rendered raw later.
 
 ### 3 · Webhooks & forged requests *(Stripe-aware)*
-- **Signature not verified** — or verified against **empty secret**
+- Signature not verified: or verified against **empty secret**
   (empty-secret bypass class).
-- **Raw-body mistake** — `JSON.stringify(req.body)` instead of raw bytes.
-- **No idempotency** — Stripe at-least-once retries double-process.
-- **Cross-gateway trust** — fulfilling without checking callback source.
-- **Missing timestamp tolerance** — replay window open.
+- Raw-body mistake: `JSON.stringify(req.body)` instead of raw bytes.
+- No idempotency: Stripe at-least-once retries double-process.
+- Cross-gateway trust: fulfilling without checking callback source.
+- Missing timestamp tolerance: replay window open.
 - **Returns 500 not 400** on bad signature → infinite Stripe retries.
 
 ### 4 · File uploads & other boundaries
 - **No type/size/MIME validation**; trusting client content-type.
 - **Path traversal** in filenames; **SSRF** in user-supplied URLs.
-- **Concurrency** — read-modify-write races without DB constraints.
+- Concurrency: read-modify-write races without DB constraints.
 
 ---
 
@@ -114,11 +116,11 @@ This skill owns the *boundary where untrusted data enters*.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — every boundary cites path:line; skip classes that do not exist
-2. **plan-only** — no Zod schemas, DOMPurify, or webhook config
-3. **severity/phase justified** — unauthenticated write / forgeable money is Critical
-4. **right-owner** — RLS row access → `plan-rls-audit`; leaked keys → `plan-secrets-audit`; OWASP umbrella → `plan-security-audit`
-5. **no-false-safety** — browser-only checks are UX; signature ≠ sanitization; empty webhook secret is a bypass
+1. evidenced-not-assumed: every boundary cites path:line; skip classes that do not exist
+2. plan-only: no Zod schemas, DOMPurify, or webhook config
+3. severity/phase justified: unauthenticated write / forgeable money is Critical
+4. right-owner: RLS row access → `plan-rls-audit`; leaked keys → `plan-secrets-audit`; OWASP umbrella → `plan-security-audit`
+5. no-false-safety: browser-only checks are UX; signature ≠ sanitization; empty webhook secret is a bypass
 
 ---
 
@@ -163,7 +165,7 @@ fixtures (real signed events) not mocked payloads.
 
 ## Chains with
 
-- **Security spine** — entry layer (**this skill**); data access: `plan-rls-audit`;
+- Security spine: entry layer (**this skill**); data access: `plan-rls-audit`;
   credentials: `plan-secrets-audit`.
 - **Execution:** `backend-patterns`, `backend-error-handling`, `audit-security`,
   `audit-fe-api`.

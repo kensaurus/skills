@@ -22,10 +22,10 @@ Neighbors: `housekeep-gates`, `audit-infra-cost`.
 
 ## How to reason
 
-1. **Observe** — quote the trigger, `runs-on`, `concurrency`, or `gh` minute/storage number
-2. **Interpret** — billed twice, doomed minutes, or a 10× runner on every push?
-3. **Classify** — double-bill / no-concurrency / expensive-runner / doomed-job / storage / correct
-4. **Severity** — by `$` × safety; never score a cut that drops coverage
+1. Observe: quote the trigger, `runs-on`, `concurrency`, or `gh` minute/storage number
+2. Interpret: billed twice, doomed minutes, or a 10× runner on every push?
+3. Classify: double-bill / no-concurrency / expensive-runner / doomed-job / storage / correct
+4. Severity: by `$` × safety; never score a cut that drops coverage
 
 ## Worked example
 
@@ -178,11 +178,11 @@ them before telling the user it is manual.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — workflow YAML or `gh` count, not "CI feels expensive"
-2. **Reproducible** — same trigger/`runs-on` still present
-3. **Severity justified** — ranked by `$` × runner multiplier
-4. **Right owner** — silent bypass / ratchet → `audit-gate-logic`; hosting bill → `audit-infra-cost`
-5. **No-false-safety** — no test deleted or skipped to save minutes; storage delete confirmed
+1. Evidenced: workflow YAML or `gh` count, not "CI feels expensive"
+2. Reproducible: same trigger/`runs-on` still present
+3. Severity justified: ranked by `$` × runner multiplier
+4. Right owner: silent bypass / ratchet → `audit-gate-logic`; hosting bill → `audit-infra-cost`
+5. No-false-safety: no test deleted or skipped to save minutes; storage delete confirmed
 
 ## Output: CI/CD Cost Audit Report
 

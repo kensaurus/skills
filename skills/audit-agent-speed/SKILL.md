@@ -25,11 +25,11 @@ Neighbors: `workflow-environment-ready`, `iterate-agent-harness`.
 
 ## How to reason
 
-1. **Observe**: measure CPU per process before blaming anything. Quote the numbers.
-2. **Interpret**: per-call cost × call rate × concurrent sessions. A 100 ms hook
+1. Observe: measure CPU per process before blaming anything. Quote the numbers.
+2. Interpret: per-call cost × call rate × concurrent sessions. A 100 ms hook
    on every tool call across 3 agents matters; a 2 s Stop hook that runs once doesn't.
-3. **Classify**: fix now (local, reversible) / ask (admin, committed, preference) / leave.
-4. **Verify**: re-measure after each fix and report each change's effect separately.
+3. Classify: fix now (local, reversible) / ask (admin, committed, preference) / leave.
+4. Verify: re-measure after each fix and report each change's effect separately.
 
 ## Worked example
 
@@ -125,13 +125,13 @@ Inventory every hook in `~/.claude/settings.json` and each repo's
 Agents create worktrees faster than anyone removes them. Inventory with
 `git worktree list --porcelain` per repo and classify:
 
-- **KEEP**: uncommitted changes, locked, path in a running process's command
+- KEEP: uncommitted changes, locked, path in a running process's command
   line, or activity in the last 24 h. Measure activity from `HEAD` and
   `logs/HEAD` mtimes in the worktree's git dir, **not** `index`: `git status`
   rewrites the index and makes every worktree look fresh.
-- **SAFE**: clean, idle, and either merged into the default branch or its PR
+- SAFE: clean, idle, and either merged into the default branch or its PR
   branch is `[gone]` on the remote (squash merges).
-- **REVIEW**: clean, but holds commits not on the default branch.
+- REVIEW: clean, but holds commits not on the default branch.
 
 Report the counts and list; remove SAFE ones only on approval, with
 `git worktree remove` (never `--force`).

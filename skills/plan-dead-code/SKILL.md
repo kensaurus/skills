@@ -35,15 +35,15 @@ skill's finding.
 
 ## How to reason (every candidate)
 
-1. **Observe** — which tool reported it, at what path, in which mode.
+1. Observe: which tool reported it, at what path, in which mode.
    Unsure? `npx knip --trace-export <name>` / `--trace-file <path>` shows
    exactly where Knip looked
-2. **Interpret** — is it unreferenced, or referenced in a way the tool
+2. Interpret: is it unreferenced, or referenced in a way the tool
    cannot see? (dynamic import, string route, generated types, Deno)
-3. **Classify** — `kill` / `keep-config` / `keep-tagged` / `chain` /
+3. Classify: `kill` / `keep-config` / `keep-tagged` / `chain` /
    `needs-owner`, per
    [`references/preservation-contract.md`](references/preservation-contract.md)
-4. **Severity × effort** — an unused dependency with an open advisory
+4. Severity × effort: an unused dependency with an open advisory
    outranks an unused type; a barrel explaining forty findings is one
    M-effort fix, not forty S-effort ones
 
@@ -57,21 +57,11 @@ twenty-seven and the phasing is wrong.
 
 ## Worked example
 
-> **Observe:** first `npx knip` on a Vite + React + Supabase app: 312
-> findings — 47 unused files, 180 unused exports, 61 unused types, 24 deps.
-> **Interpret:** `src/routes/**` is loaded via `import.meta.glob`, so no
-> file imports it; `src/types/supabase.ts` is generated; every `ui/*.tsx`
-> re-exports through a barrel; `supabase/functions/**` is Deno, never in
-> the Vite graph.
-> **Classify:** config-gap, not dead code. Add `entry` for the route glob,
-> `ignoreExportsUsedInFile` for interfaces/types, a separate workspace for
-> `supabase/functions`, and tag the design-system barrel `@public`.
-> **Re-run:** 41 findings — 9 unused files, 22 exports, 6 types, 4 deps.
-> **Baseline:** 41 default / 12 `--production`. That 12 is the highest-
-> confidence set: dead in shipped code.
-> **Plan:** kill the 9 files (7 are unused shadcn components — re-addable
-> with `npx shadcn add`), 4 deps; `@public` the barrel; 2 exports
-> `needs-owner` (look like a half-built public API).
+> **Observe:** first `npx knip` on a Vite + React + Supabase app: 312 findings.
+> **Interpret:** routes load via `import.meta.glob`, `supabase.ts` is generated, `ui/` re-exports through a barrel, `supabase/functions` is Deno.
+> **Classify:** config gaps, not dead code. Add the route glob to `entry`, a Deno workspace, `ignoreExportsUsedInFile` for types, `@public` on the barrel.
+> **Re-run:** 41 findings, 12 under `--production`: the highest-confidence set.
+> **Plan:** delete 9 files (7 unused shadcn components, re-addable with `npx shadcn add`) and 4 deps; 2 exports go `needs-owner`.
 
 ---
 
@@ -80,20 +70,20 @@ twenty-seven and the phasing is wrong.
 Config quality decides whether every later number means anything. Read,
 don't guess:
 
-- **Bundler / framework** — `vite.config.*`, `next.config.*`, `astro.config.*`,
+- Bundler / framework: `vite.config.*`, `next.config.*`, `astro.config.*`,
   `remix.config.*`, `expo`/`metro.config.*`, `nest-cli.json`
-- **Workspaces** — `pnpm-workspace.yaml`, `package.json#workspaces`, `nx.json`,
+- Workspaces: `pnpm-workspace.yaml`, `package.json#workspaces`, `nx.json`,
   `turbo.json`. A monorepo configured as one root project reports the whole
   repo as dead.
-- **Non-Node graphs** — `supabase/functions/**` (Deno), Cloudflare Workers,
+- Non-Node graphs: `supabase/functions/**` (Deno), Cloudflare Workers,
   `*.sql`, native shells. These are never in the app's module graph and must
   be separate workspaces or they report 100% unused.
-- **Generated code** — `types/supabase.ts`, `*.gen.ts`, GraphQL codegen,
+- Generated code: `types/supabase.ts`, `*.gen.ts`, GraphQL codegen,
   Prisma client, route trees
-- **Dynamic reference** — `rg "import\.meta\.glob|require\.context|await import\(|lazy\(" `
-- **Existing config** — `knip.json`, `knip.jsonc`, `package.json#knip`,
+- Dynamic reference: `rg "import\.meta\.glob|require\.context|await import\(|lazy\(" `
+- Existing config: `knip.json`, `knip.jsonc`, `package.json#knip`,
   `.jscpd.json`, `tsconfig` `noUnusedLocals`/`noUnusedParameters`
-- **Test/coverage state** — is behavior locked by tests yet? Record it.
+- Test/coverage state: is behavior locked by tests yet? Record it.
   Deleting before coverage exists means deletion has no safety net.
 
 Record: package manager, framework, workspace layout, non-Node arms,
@@ -151,9 +141,9 @@ npx knip                # everything
 Read findings in Knip's documented order, because it cascades — "getting
 the list of unused files right trickles down into the other issue types":
 
-1. **Unused files** — one dead file manufactures phantom unused exports
+1. Unused files: one dead file manufactures phantom unused exports
    *and* phantom unused deps downstream
-2. **Unresolved imports** — usually a `paths` gap, not dead code
+2. Unresolved imports: usually a `paths` gap, not dead code
 3. **Unused exports / types**
 4. **Unused dependencies**
 
@@ -193,12 +183,12 @@ commands, false positives, and the fix column are in
 > is a live credential in shipped output — stop the pass and go to
 > `plan-secrets-audit`.
 
-- **3a Unused variables and imports inside files** — Knip does not do this; baseline with `tsc --noEmit` under `noUnusedLocals` + `noUnusedParameters`, or the linter's unused rule, and record whether the flags are even on
-- **3b Copy-paste duplication** — `npx jscpd src --min-tokens 50 --reporters json`; record duplication % and top clone pairs; a refactor finding, not a deletion finding → `workflow-refactor`
-- **3c Debug residue** — `console.*` / `debugger`, `.only` / `.skip` / `.todo` / `x`-prefixed tests (flag `.only` **high**), commented-out blocks, `utils`/`helpers` dumping grounds
-- **3d Suppression debt** — `@ts-ignore` / `@ts-expect-error` / `eslint-disable` / `biome-ignore` and `any`, counted with `rg -o … | wc -l`; a stale `@ts-expect-error` is itself dead code
-- **3e Orphan assets** — every filename under `public/`, `assets/`, `static/` cross-referenced against source, CSS, and HTML; a folder referenced only by template string is `needs-owner`, not dead
-- **3f Env var drift, both directions** — referenced-but-undeclared vs declared-but-unreferenced, diffed against `.env.example`; names only, **never print values**
+- 3a Unused variables and imports inside files: Knip does not do this; baseline with `tsc --noEmit` under `noUnusedLocals` + `noUnusedParameters`, or the linter's unused rule, and record whether the flags are even on
+- 3b Copy-paste duplication: `npx jscpd src --min-tokens 50 --reporters json`; record duplication % and top clone pairs; a refactor finding, not a deletion finding → `workflow-refactor`
+- 3c Debug residue: `console.*` / `debugger`, `.only` / `.skip` / `.todo` / `x`-prefixed tests (flag `.only` **high**), commented-out blocks, `utils`/`helpers` dumping grounds
+- 3d Suppression debt: `@ts-ignore` / `@ts-expect-error` / `eslint-disable` / `biome-ignore` and `any`, counted with `rg -o … | wc -l`; a stale `@ts-expect-error` is itself dead code
+- 3e Orphan assets: every filename under `public/`, `assets/`, `static/` cross-referenced against source, CSS, and HTML; a folder referenced only by template string is `needs-owner`, not dead
+- 3f Env var drift, both directions: referenced-but-undeclared vs declared-but-unreferenced, diffed against `.env.example`; names only, **never print values**
 - **3g Dead database schema** [read-only this pass] — `supabase db lint`, `supabase inspect db unused-indexes`, `supabase inspect db seq-scans`, cross-referenced with `.from(` / `.rpc(` / `functions.invoke(` usage; low scans on a young or read-light database are not evidence; **no `DROP` is authored in this pass**
 Full commands, caveats, and routing for 3a–3g: [references/residue-greps.md](references/residue-greps.md) §The seven surfaces.
 
@@ -236,22 +226,22 @@ cause so execution fixes one thing instead of forty.
 
 ## Self-critique before delivering  [LOW freedom — do not skip]
 
-1. **Config settled** — hints resolved; no `ignore` used where `entry`,
+1. Config settled: hints resolved; no `ignore` used where `entry`,
    `paths`, `--production`, or a tag was the real fix
-2. **Both modes run** — `--production` and default, reported separately
-3. **Interpreted, not transcribed** — every `kill` names its evidence;
+2. Both modes run: `--production` and default, reported separately
+3. Interpreted, not transcribed: every `kill` names its evidence;
    dynamic/generated/Deno paths were actively checked
-4. **Nothing deleted** — no file, export, dep, asset, or row changed
-5. **Non-graph surfaces counted** — all seven of Phase 3, or explicitly
+4. Nothing deleted: no file, export, dep, asset, or row changed
+5. Non-graph surfaces counted: all seven of Phase 3, or explicitly
    `not run` with a reason
-6. **No secret values** — env findings are names only
-7. **Baseline is real** — every number came from an executed command, not
+6. No secret values: env findings are names only
+7. Baseline is real: every number came from an executed command, not
    an estimate
-8. **Right owner** — duplication → `workflow-refactor`; unwired UI →
+8. Right owner: duplication → `workflow-refactor`; unwired UI →
    `plan-stub-checker`; slop taste → `plan-antislop`; package existence →
    `plan-dependency-provenance`; circular deps → `enhance-arch-boundaries`;
    destructive SQL → `plan-data-integrity`
-9. **Safety net stated** — whether tests currently lock the behavior being
+9. Safety net stated: whether tests currently lock the behavior being
    deleted
 
 ## Definition of Done
@@ -270,15 +260,15 @@ cause so execution fixes one thing instead of forty.
 
 Full template: [`references/output-templates.md`](references/output-templates.md).
 
-1. **Config diff** — what `knip.json` changed and which hint each resolved
-2. **Before/after finding counts** — first run vs configured run (the honest
+1. Config diff: what `knip.json` changed and which hint each resolved
+2. Before/after finding counts: first run vs configured run (the honest
    measure of how much was never dead)
-3. **Baseline table** — 4a, fully populated
-4. **Keep/kill list** — 4b, chain heads only, grouped by class
-5. **Root causes** — 4e, the barrels and dumping grounds behind the counts
-6. **Phased burndown** — 4c with risk and "what must keep working" per phase
-7. **Ratchet proposal** — 4d
-8. **Handoffs** — per the self-critique owner list
+3. Baseline table: 4a, fully populated
+4. Keep/kill list: 4b, chain heads only, grouped by class
+5. Root causes: 4e, the barrels and dumping grounds behind the counts
+6. Phased burndown: 4c with risk and "what must keep working" per phase
+7. Ratchet proposal: 4d
+8. Handoffs: per the self-critique owner list
 
 Plan only. End the turn with a standalone recap in chat: the two or three highest-impact chain heads and the first phase to approve; the plan file is the deliverable, write it first. Deletion begins in `housekeep-dead-code`, after approval. The
 non-negotiables for this pass are in

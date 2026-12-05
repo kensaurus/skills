@@ -26,10 +26,10 @@ Neighbors: `deploy-verify`.
 
 ## How to reason
 
-1. **Pin** — SHA, environment, mechanism, rollback, signals
-2. **Ship** — pipeline deploy; backend deps first
-3. **Prove** — live revision equals SHA; smoke on critical flows
-4. **Watch** — window elapsed under thresholds, or roll back
+1. Pin: SHA, environment, mechanism, rollback, signals
+2. Ship: pipeline deploy; backend deps first
+3. Prove: live revision equals SHA; smoke on critical flows
+4. Watch: window elapsed under thresholds, or roll back
 
 ## Worked example
 
@@ -40,34 +40,34 @@ Neighbors: `deploy-verify`.
 
 ## Self-critique before reporting
 
-- **Revision proven** — a 200 is not "our SHA is live"
-- **Level honest** — deployed-verified ≠ observed-stable
-- **Threshold acted** — known-bad prod was not "monitored more"
-- **Right owner** — smoke methodology only → `deploy-verify`; npm package → `deploy-npm`; not-yet-green → `workflow-green-repo`
+- Revision proven: a 200 is not "our SHA is live"
+- Level honest: deployed-verified ≠ observed-stable
+- Threshold acted: known-bad prod was not "monitored more"
+- Right owner: smoke methodology only → `deploy-verify`; npm package → `deploy-npm`; not-yet-green → `workflow-green-repo`
 
 ## Phase 0 — Pin the target and the revision  [LOW freedom — run exactly]
 
 Never guess where or what you are shipping. Establish:
 
-1. **Source revision** — the exact commit SHA to release. Confirm it is merged
+1. Source revision: the exact commit SHA to release. Confirm it is merged
    and that the repository is green (route to `workflow-green-repo` /
    `complete-everything` if not). Record the SHA.
-2. **Target environment** — which environment and provider. Discover from the
+2. Target environment: which environment and provider. Discover from the
    repo, do not assume: `vercel.json`, `netlify.toml`, `fly.toml`,
    `Dockerfile`, `render.yaml`, Kubernetes manifests, GitHub Actions deploy
    workflows, `app.json`/EAS, `supabase/config.toml`, Terraform. Confirm the
    environment (staging vs production) with the user once and reuse it.
-3. **Deploy mechanism** — CI-on-merge, a manual pipeline trigger, or a CLI
+3. Deploy mechanism: CI-on-merge, a manual pipeline trigger, or a CLI
    command. Identify the exact command/workflow and how to read its status.
-4. **Backend dependencies** — migrations, edge functions, RLS, buckets,
+4. Backend dependencies: migrations, edge functions, RLS, buckets,
    secrets, cron. Per `full-stack-ship-discipline`, these must deploy and be
    verified alongside the frontend. Non-destructive schema required by the
    approved release ships without re-asking on a confirmed target; destructive
    data operations always ask first.
-5. **Rollback plan** — the concrete, executable way to revert this target
+5. Rollback plan: the concrete, executable way to revert this target
    (previous deployment promotion, image/tag rollback, revert-and-redeploy,
    migration down-path). If no rollback exists, say so before shipping.
-6. **Signals** — where errors and latency are observed (Sentry, provider logs,
+6. Signals: where errors and latency are observed (Sentry, provider logs,
    Supabase logs/advisors, uptime checks) and the thresholds that mean "roll
    back."
 

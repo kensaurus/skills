@@ -14,10 +14,10 @@ from-scratch re-search and the zero-hit gate `[LOW freedom — run exactly]`.
 
 ## How to reason
 
-1. **Observe** — the old pattern's remaining hits from a fresh search
-2. **Interpret** — planned files vs the real blast radius (tests, barrels, stories)
-3. **Classify** — still-old / already-new / false-positive
-4. **Severity** — leftover production call sites outrank a comment in CHANGELOG
+1. Observe: the old pattern's remaining hits from a fresh search
+2. Interpret: planned files vs the real blast radius (tests, barrels, stories)
+3. Classify: still-old / already-new / false-positive
+4. Severity: leftover production call sites outrank a comment in CHANGELOG
 
 ## Worked example
 
@@ -28,10 +28,10 @@ from-scratch re-search and the zero-hit gate `[LOW freedom — run exactly]`.
 
 ## Self-critique before reporting
 
-- **Fresh search** — done is zero hits from scratch, not memory
-- **Plan is not the boundary** — extras were appended, not ignored
-- **No skip** — tests/stories/re-exports burned down too
-- **Right owner** — one approved plan + deferrals → `complete-everything`; inventory → `housekeep-backlog`
+- Fresh search: done is zero hits from scratch, not memory
+- Plan is not the boundary: extras were appended, not ignored
+- No skip: tests/stories/re-exports burned down too
+- Right owner: one approved plan + deferrals → `complete-everything`; inventory → `housekeep-backlog`
 
 ## What problem this solves
 

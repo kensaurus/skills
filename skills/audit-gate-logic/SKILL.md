@@ -32,10 +32,10 @@ confirm the required-check list.
 
 ## How to reason
 
-1. **Observe** — quote the `if:`, `continue-on-error`, required-check list, or history
-2. **Interpret** — can a merge go green while the claimed check did not run or failed?
-3. **Classify** — silent bypass / ratchet game / conflict / archaeology / correct-as-is
-4. **Severity** — ships-broken-green = critical
+1. Observe: quote the `if:`, `continue-on-error`, required-check list, or history
+2. Interpret: can a merge go green while the claimed check did not run or failed?
+3. Classify: silent bypass / ratchet game / conflict / archaeology / correct-as-is
+4. Severity: ships-broken-green = critical
 
 ## Worked example
 
@@ -56,11 +56,11 @@ Inventory the full gating surface, not just the obvious jobs:
   each job, its triggers (`on:`), its `if:` conditions, path/branch filters.
 - **Required status checks** (branch protection / rulesets): which checks
   *actually* block merge vs which merely run.
-- **Ratchets / baselines**: coverage floors, lint-error baselines, bundle
+- Ratchets / baselines: coverage floors, lint-error baselines, bundle
   budgets, type-error counts, MATCH/DONE burndown, `workflow-green-repo`
   green baseline.
-- **Pre-commit / pre-push hooks**: local gates that may not mirror CI.
-- **Bot gates**: CodeRabbit / Sonar / Danger — block vs advise.
+- Pre-commit / pre-push hooks: local gates that may not mirror CI.
+- Bot gates: CodeRabbit / Sonar / Danger — block vs advise.
 
 For each gate record: what it checks, what happens on failure (block / warn /
 silently pass), and whether it is enforced server-side or only by convention.
@@ -191,18 +191,18 @@ create that branch or push it unless the user asked.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — YAML line, `gh api` result, or merged PR — not "probably bypassable"
-2. **Settings honesty** — if branch protection was invisible, say so; do not invent the required list
-3. **Severity justified** — critical = ships-broken-green
-4. **Right owner** — consolidation → `housekeep-gates`; cost → `audit-cicd`
-5. **Winner named** — every duplicate cluster has a winner + why
+1. Evidenced: YAML line, `gh api` result, or merged PR — not "probably bypassable"
+2. Settings honesty: if branch protection was invisible, say so; do not invent the required list
+3. Severity justified: critical = ships-broken-green
+4. Right owner: consolidation → `housekeep-gates`; cost → `audit-cicd`
+5. Winner named: every duplicate cluster has a winner + why
 
 ## Output format
 
-1. **Gate inventory** — gate | checks what | on-failure (block/warn/silent) | enforced where
-2. **Bypass findings** — gate | failure mode | severity (critical = ships-broken-green) | evidence
-3. **Ratchet findings** — ratchet | weakness | can it lock in / be gamed? | fix
-4. **Conflict map** — workflow A × workflow B | both-fire / both-skip / race
-5. **Archaeology map** — duplicate cluster | members | winner (+ why) | losers to retire
-6. **Proven holes** — merged PR / probe that passed a gate it shouldn't have
-7. **Fix plan** — silent-bypass first, then ratchet integrity, then conflicts. Consolidation → `housekeep-gates`; pipeline-side → `audit-cicd`; rule-to-mechanical gaps → `enhance-agent-guardrails`. Present and stop.
+1. Gate inventory: gate | checks what | on-failure (block/warn/silent) | enforced where
+2. Bypass findings: gate | failure mode | severity (critical = ships-broken-green) | evidence
+3. Ratchet findings: ratchet | weakness | can it lock in / be gamed? | fix
+4. Conflict map: workflow A × workflow B | both-fire / both-skip / race
+5. Archaeology map: duplicate cluster | members | winner (+ why) | losers to retire
+6. Proven holes: merged PR / probe that passed a gate it shouldn't have
+7. Fix plan: silent-bypass first, then ratchet integrity, then conflicts. Consolidation → `housekeep-gates`; pipeline-side → `audit-cicd`; rule-to-mechanical gaps → `enhance-agent-guardrails`. Present and stop.

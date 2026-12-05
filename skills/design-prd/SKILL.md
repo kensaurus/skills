@@ -18,10 +18,10 @@ informed by codebase analysis and competitive research.
 
 ## How to reason
 
-1. **Discover** — stack, features, schema, existing PRDs
-2. **Clarify** — only what is unclear, numbered with lettered options
-3. **Scope** — P0/P1/P2 plus explicit non-goals
-4. **Specify** — testable requirements, not implementation
+1. Discover: stack, features, schema, existing PRDs
+2. Clarify: only what is unclear, numbered with lettered options
+3. Scope: P0/P1/P2 plus explicit non-goals
+4. Specify: testable requirements, not implementation
 
 ## Worked example
 
@@ -32,10 +32,10 @@ informed by codebase analysis and competitive research.
 
 ## Self-critique before reporting
 
-- **Context recorded** — stack, features, schema, and existing PRDs were listed first
-- **Questions minimal** — only what was unclear, lettered; coding did not start first
-- **Testable FRs** — no "should be fast" without a number
-- **Right owner** — ready to implement → `workflow-build-feature`; UI from scratch → `design-frontend`; RLS matrix → `plan-rls-audit`
+- Context recorded: stack, features, schema, and existing PRDs were listed first
+- Questions minimal: only what was unclear, lettered; coding did not start first
+- Testable FRs: no "should be fast" without a number
+- Right owner: ready to implement → `workflow-build-feature`; UI from scratch → `design-frontend`; RLS matrix → `plan-rls-audit`
 
 ---
 
@@ -47,12 +47,12 @@ Before writing any PRD, understand the project from its source code.
 
 Read `package.json` (or equivalent) to extract:
 
-- **Framework**: Next.js, Remix, SvelteKit, Nuxt, Django, Rails, etc.
-- **UI library**: React, Vue, Svelte, Angular
-- **Database**: Supabase, Prisma, Drizzle, raw SQL
-- **Auth**: Supabase Auth, NextAuth, Clerk, Auth0
-- **State management**: TanStack Query, Zustand, Redux, Pinia
-- **CSS**: Tailwind, CSS Modules, Styled Components
+- Framework: Next.js, Remix, SvelteKit, Nuxt, Django, Rails, etc.
+- UI library: React, Vue, Svelte, Angular
+- Database: Supabase, Prisma, Drizzle, raw SQL
+- Auth: Supabase Auth, NextAuth, Clerk, Auth0
+- State management: TanStack Query, Zustand, Redux, Pinia
+- CSS: Tailwind, CSS Modules, Styled Components
 
 ### 0b. Discover Existing Features
 
@@ -199,10 +199,10 @@ If similar functionality already exists, the PRD should extend it rather than du
 
 ### Rules
 
-1. **Ask only what is truly unclear** — usually a handful; if nothing is, say so and proceed
+1. Ask only what is truly unclear: usually a handful; if nothing is, say so and proceed
 2. **Number all questions** (1, 2, 3...)
 3. **Provide lettered options** (A, B, C, D) for easy response
-4. **Make responding easy** — user can reply "1A, 2C, 3B"
+4. Make responding easy: user can reply "1A, 2C, 3B"
 
 ### Question Categories
 

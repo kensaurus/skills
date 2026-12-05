@@ -18,10 +18,10 @@ Neighbors: `plan-uiux-unification`, `plan-dead-code`.
 
 ## How to reason (every plan item)
 
-1. **Propose** — direction to remove a tell (not the rewrite)
-2. **Risk** — how loudly it reads as machine-made, and who sees it first
-3. **Keep-working** — copy/UI/code that already sounds or looks intentional
-4. **Phase** — copy → visual → IA → code (do not execute)
+1. Propose: direction to remove a tell (not the rewrite)
+2. Risk: how loudly it reads as machine-made, and who sees it first
+3. Keep-working: copy/UI/code that already sounds or looks intentional
+4. Phase: copy → visual → IA → code (do not execute)
 
 ## Worked example
 
@@ -29,6 +29,8 @@ Neighbors: `plan-uiux-unification`, `plan-dead-code`.
 > **Risk:** first-screen cadence is the loudest AI tell; readers bounce.
 > **Keep-working:** settings microcopy is already terse and product-specific.
 > **Phase:** Phase 1 — copy pass via `docs-writer`.
+
+---
 
 **Role:** Senior editor + product designer + staff engineer (authenticity lens).
 
@@ -75,17 +77,17 @@ Audit each surface the codebase actually has. Skip surfaces that don't apply
 The most detectable surface. Scan all user-facing strings, marketing copy,
 READMEs, microcopy, error messages, and comments for:
 
-- **Cadence tells** — "It's not just X, it's Y." / "In today's fast-paced world…"
+- Cadence tells: "It's not just X, it's Y." / "In today's fast-paced world…"
   / "Let's dive in." / "The result? …" / "But here's the thing:" / rhetorical
   question → one-line answer.
-- **Filler vocabulary** — *delve, tapestry, realm, landscape, leverage,
+- Filler vocabulary: *delve, tapestry, realm, landscape, leverage,
   seamless, robust, elevate, unlock, empower, navigate, foster, testament,
   bustling, vibrant, game-changer, at the end of the day.*
-- **Hedge-and-pad** — "it's important to note that", "it's worth mentioning",
+- Hedge-and-pad: "it's important to note that", "it's worth mentioning",
   "in conclusion", triple-adjective stacks, sentences that restate the heading.
-- **Punctuation tics** — em-dash overuse, "—and that's the point.", emoji as
+- Punctuation tics: em-dash overuse, "—and that's the point.", emoji as
   bullet points, Title Case Everywhere, bolded **every** other phrase.
-- **Empty symmetry** — three benefits that are the same benefit, "Fast. Simple.
+- Empty symmetry: three benefits that are the same benefit, "Fast. Simple.
   Powerful." triads, conclusions that summarize a 2-paragraph page.
 
 Output for each: file/line, the tell, *why a human wouldn't write it*, and a
@@ -95,17 +97,17 @@ direction for the fix (not the fix itself).
 
 The "I've seen this exact app 400 times" surface:
 
-- **Default-palette tell** — untouched shadcn violet/zinc, the default Tailwind
+- Default-palette tell: untouched shadcn violet/zinc, the default Tailwind
   blue-600 CTA, no brand color anywhere.
-- **Card-grid monotony** — every section is a 3-up grid of identical rounded
+- Card-grid monotony: every section is a 3-up grid of identical rounded
   cards with an icon, a bold title, and two lines of gray text.
-- **Centered-everything** — every section center-aligned, max-w-2xl, same
+- Centered-everything: every section center-aligned, max-w-2xl, same
   vertical rhythm, no asymmetry, no intentional focal point.
-- **Iconography slop** — a lucide icon on every feature whether it means
+- Iconography slop: a lucide icon on every feature whether it means
   anything or not; emoji in headings.
-- **No hierarchy** — all sections weighted equally; nothing is the hero, nothing
+- No hierarchy: all sections weighted equally; nothing is the hero, nothing
   recedes; uniform spacing top to bottom.
-- **Generic motion** — fade-in-on-scroll on everything, or no motion at all.
+- Generic motion: fade-in-on-scroll on everything, or no motion at all.
 
 Cross-check against the project's design tokens if `audit-uiux-design-system`
 data or a tokens file exists — slop is often *divergence from* the design system
@@ -115,17 +117,17 @@ plus *convergence toward* the framework default.
 
 Working code that no engineer would have left as-is:
 
-- **Placeholder residue** — `// TODO: implement`, `// your logic here`,
+- Placeholder residue: `// TODO: implement`, `// your logic here`,
   `foo`/`bar`/`data`/`handleClick` naming, `lorem ipsum`, commented-out
   scaffolding, `console.log('here')`.
-- **Comment slop** — comments restating the code (`// increment i by 1`),
+- Comment slop: comments restating the code (`// increment i by 1`),
   docstrings that paraphrase the function name, banner comments around trivial
   blocks.
-- **Over-abstraction** — a factory + interface + strategy for one concrete case;
+- Over-abstraction: a factory + interface + strategy for one concrete case;
   `utils/helpers/index.ts` dumping grounds; premature generics.
-- **Copy-paste uniformity** — five near-identical components that should be one
+- Copy-paste uniformity: five near-identical components that should be one
   parameterized component; the same try/catch boilerplate everywhere.
-- **Defensive theater** — `if (!data) return null` guards that can't trigger;
+- Defensive theater: `if (!data) return null` guards that can't trigger;
   empty catch blocks; types widened to `any` to silence the compiler.
 
 This overlaps `audit-code-quality` — here the lens is specifically *"looks
@@ -141,14 +143,14 @@ and deletion of unused files, exports, deps, and duplication belong there.
 
 The shape of the thing:
 
-- **Listicle-brain** — everything is a bulleted list because the model defaults
+- Listicle-brain: everything is a bulleted list because the model defaults
   to lists; no prose, no flow, no argument.
-- **Symmetrical IA** — every page has identical Hero → Features → Testimonials →
+- Symmetrical IA: every page has identical Hero → Features → Testimonials →
   CTA scaffolding regardless of purpose.
-- **README slop** — emoji-headers, a feature table no one asked for, "## Getting
+- README slop: emoji-headers, a feature table no one asked for, "## Getting
   Started" boilerplate, badges that don't link anywhere, a "Contributing"
   section on a solo throwaway.
-- **Empty completeness** — sections that exist because the template had them
+- Empty completeness: sections that exist because the template had them
   (FAQ with invented questions, "Roadmap" with placeholder quarters).
 
 ---
@@ -204,11 +206,11 @@ The shape of the thing:
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — `path:line` (or route + region) plus the tell
-2. **plan-only** — direction only; no rewrite and no ghost-written replacement
-3. **phase justified** — high-recognizability + small-effort leads; copy before code
-4. **right-owner** — functional bugs → `debug-*`; new surface from scratch → `design-frontend`
-5. **no-false-safety** — simple-and-intentional is not slop; don't invent anti-slop slop
+1. evidenced-not-assumed: `path:line` (or route + region) plus the tell
+2. plan-only: direction only; no rewrite and no ghost-written replacement
+3. phase justified: high-recognizability + small-effort leads; copy before code
+4. right-owner: functional bugs → `debug-*`; new surface from scratch → `design-frontend`
+5. no-false-safety: simple-and-intentional is not slop; don't invent anti-slop slop
 
 ---
 
@@ -264,7 +266,7 @@ Re-run `plan-antislop` after execution to confirm the burndown closed.
 
 ## Chains with
 
-- **Six-skill plan loop** — slots beside `plan-uiux-unification`; run after it so
+- Six-skill plan loop: slots beside `plan-uiux-unification`; run after it so
   visual-slop findings inherit the design-system burndown.
 - **Execution:** `enhance-web-ux`, `enhance-web-ui`, `enhance-web-landing`,
   `design-frontend`, `audit-i18n`, `docs-writer`, `workflow-refactor`.

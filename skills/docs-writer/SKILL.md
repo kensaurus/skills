@@ -42,10 +42,10 @@ Everything else in this skill (templates, API docs, comments) serves this princi
 
 ## How to reason
 
-1. **Observe** — existing README/docs, the code being documented, the audience
-2. **Interpret** — which silent reader questions (what / why / who / how / when) are unanswered
-3. **Classify** — README / API reference / comments / architecture — match the repo's pattern
-4. **Verify** — signatures and examples match the code you read
+1. Observe: existing README/docs, the code being documented, the audience
+2. Interpret: which silent reader questions (what / why / who / how / when) are unanswered
+3. Classify: README / API reference / comments / architecture — match the repo's pattern
+4. Verify: signatures and examples match the code you read
 
 ## Worked example
 
@@ -56,10 +56,10 @@ Everything else in this skill (templates, API docs, comments) serves this princi
 
 ## Self-critique before reporting
 
-- **Pre-doc check stated** — existing docs and code listed, not assumed
-- **First screen** — what / why / who in plain language
-- **Examples run** — copy-pasteable; signatures match the file you read
-- **Right owner** — visual README makeover → `enhance-readme`; docs/code drift plan → `plan-docs-sync`; long-form collab → `docs-coauthor`
+- Pre-doc check stated: existing docs and code listed, not assumed
+- First screen: what / why / who in plain language
+- Examples run: copy-pasteable; signatures match the file you read
+- Right owner: visual README makeover → `enhance-readme`; docs/code drift plan → `plan-docs-sync`; long-form collab → `docs-coauthor`
 
 ## Pre-documentation checks  [LOW freedom — run exactly]
 

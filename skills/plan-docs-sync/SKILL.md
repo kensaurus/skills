@@ -26,10 +26,10 @@ Neighbors: `docs-writer`, `workflow-housekeep`, `plan-stub-checker`.
 
 ## How to reason (every plan item)
 
-1. **Propose** — correction that makes the doc match code truth
-2. **Risk** — onboard fail, phantom API, or invented behavior if left stale
-3. **Keep-working** — claims already backed by path:line
-4. **Phase** — factual drift first; wording last (do not execute)
+1. Propose: correction that makes the doc match code truth
+2. Risk: onboard fail, phantom API, or invented behavior if left stale
+3. Keep-working: claims already backed by path:line
+4. Phase: factual drift first; wording last (do not execute)
 
 ## Worked example
 
@@ -104,11 +104,11 @@ Per drift: before/after correction + "what's still accurate here". **Plan only �
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — every drift is doc claim + code path:line (or `[NEEDS VERIFICATION]`)
-2. **plan-only** — no rewrites; deletions are proposals
-3. **phase justified** — factual drift before wording polish
-4. **right-owner** — why-we-chose-X → `docs-adr`; stubs/dead UI → `plan-stub-checker`
-5. **no-false-safety** — never document invented or aspirational behavior
+1. evidenced-not-assumed: every drift is doc claim + code path:line (or `[NEEDS VERIFICATION]`)
+2. plan-only: no rewrites; deletions are proposals
+3. phase justified: factual drift before wording polish
+4. right-owner: why-we-chose-X → `docs-adr`; stubs/dead UI → `plan-stub-checker`
+5. no-false-safety: never document invented or aspirational behavior
 
 ---
 

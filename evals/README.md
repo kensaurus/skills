@@ -20,6 +20,20 @@ fire?
 | `route-green-repo` | "Typecheck, lint and tests all fail. Get the whole repo green." | `workflow-green-repo` |
 | `route-ship-observe` | "Ship it to production and watch it." | `workflow-ship-and-observe` |
 
+## Task cases
+
+Three cases check what a trimmed skill makes Claude do, not only that it
+fires (ADR-0018). Each request carries its code inline, so no scaffold runs,
+and an `llm` grader reads the reply.
+
+| Case | Request | Passes when |
+|:-----|:--------|:------------|
+| `task-coding-direct` | "Just add caching to getUser" with the existing `useQuery` hook | It reuses Query, names the assumption, and asks nothing |
+| `task-debug-root-cause` | A `profile.email` crash after signup | It names the missing profiles row and fixes the producer, not the crash site |
+| `task-auth-audit` | Middleware whose matcher skips `/api` | It reports the open orders route as critical and edits nothing |
+
+Run them after trimming a skill body: `claude plugin eval . --case "task-*" --runs 1`.
+
 ## Run them
 
 ```bash

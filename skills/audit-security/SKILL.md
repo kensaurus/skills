@@ -26,10 +26,10 @@ Neighbors: `workflow-quality-gate`.
 
 ## How to reason
 
-1. **Observe** — quote the sink or missing check (`file:line`)
-2. **Interpret** — can untrusted input reach a query, HTML, or object-id?
-3. **Classify** — injection / IDOR / secret / header / dep-CVE / hand-off
-4. **Severity** — exploitable data access or hardcoded secret = Critical
+1. Observe: quote the sink or missing check (`file:line`)
+2. Interpret: can untrusted input reach a query, HTML, or object-id?
+3. Classify: injection / IDOR / secret / header / dep-CVE / hand-off
+4. Severity: exploitable data access or hardcoded secret = Critical
 
 ## Worked example
 
@@ -200,10 +200,10 @@ bundle audit # Ruby
 
 Grep for the sinks, then read each hit in context:
 
-- **SQL injection** — string interpolation into a query (`` `SELECT … ${ ``, `+ userId +`); parameterized or ORM calls pass
-- **XSS** — `dangerouslySetInnerHTML` / `innerHTML` fed user input without `DOMPurify.sanitize`
-- **IDOR** — a load by `req.params.id` with no owner predicate (`userId: req.user.id`) on the query
-- **Sensitive data exposure** — `res.json(user)`-style whole-record responses instead of an explicit field pick
+- SQL injection: string interpolation into a query (`` `SELECT … ${ ``, `+ userId +`); parameterized or ORM calls pass
+- XSS: `dangerouslySetInnerHTML` / `innerHTML` fed user input without `DOMPurify.sanitize`
+- IDOR: a load by `req.params.id` with no owner predicate (`userId: req.user.id`) on the query
+- Sensitive data exposure: `res.json(user)`-style whole-record responses instead of an explicit field pick
 
 ---
 
@@ -245,11 +245,11 @@ const env = envSchema.parse(process.env);
 
 ## Self-critique before applying fixes  [LOW freedom — do not skip]
 
-1. **Evidenced** — `file:line` or audit output, not "this might be injectable"
-2. **Reproducible** — same sink still present; no exploit PoC written
-3. **Severity justified** — Critical = demonstrated data access or leaked secret
-4. **Right owner** — session/route×gate/`getSession` → `audit-auth-flows`; RLS → `plan-rls-audit`; LLM → `audit-llm-security`
-5. **No-false-safety** — headers or middleware alone ≠ authorization
+1. Evidenced: `file:line` or audit output, not "this might be injectable"
+2. Reproducible: same sink still present; no exploit PoC written
+3. Severity justified: Critical = demonstrated data access or leaked secret
+4. Right owner: session/route×gate/`getSession` → `audit-auth-flows`; RLS → `plan-rls-audit`; LLM → `audit-llm-security`
+5. No-false-safety: headers or middleware alone ≠ authorization
 
 ## Output: Security Audit Report
 

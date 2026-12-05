@@ -30,10 +30,10 @@ Neighbors: `enhance-web-web3d`, `thirdparty-emil-design-eng`.
 
 ## How to reason
 
-1. **Inventory** — libraries, easings, durations, reduced-motion coverage
-2. **Right-size** — lightest tier that fits; prefer what's already installed
-3. **Tokenize** — one motion-token SSOT; no magic numbers
-4. **Gate** — reduced-motion degrades; transform/opacity only; 60fps
+1. Inventory: libraries, easings, durations, reduced-motion coverage
+2. Right-size: lightest tier that fits; prefer what's already installed
+3. Tokenize: one motion-token SSOT; no magic numbers
+4. Gate: reduced-motion degrades; transform/opacity only; 60fps
 
 ## Worked example
 
@@ -44,10 +44,10 @@ Neighbors: `enhance-web-web3d`, `thirdparty-emil-design-eng`.
 
 ## Self-critique before reporting
 
-- **Coherent** — same interaction shares one duration/easing
-- **Reduced-motion** — spatial movement drops; essential opacity stays
-- **GPU-only** — no width/height/top/left animation
-- **Right owner** — one isolated new animation → `design-motion`; perf-only triage → `audit-performance`
+- Coherent: same interaction shares one duration/easing
+- Reduced-motion: spatial movement drops; essential opacity stays
+- GPU-only: no width/height/top/left animation
+- Right owner: one isolated new animation → `design-motion`; perf-only triage → `audit-performance`
 
 ---
 

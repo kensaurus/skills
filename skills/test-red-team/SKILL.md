@@ -32,10 +32,10 @@ Neighbors: `test-qa`, `test-playwright`, `audit-llm-security`, `test-load`, `aud
 
 ## How to reason (every cell / finding)
 
-1. **Observe** — screenshot + console + network + DB (for mutations)
-2. **Interpret** — reachable defect vs expected deny vs untested (N-A)
-3. **Classify** — PASS / DEFECT / N-A; chain if two cells combine
-4. **Severity** — Critical/High/Medium/Low/Info by impact × likelihood
+1. Observe: screenshot + console + network + DB (for mutations)
+2. Interpret: reachable defect vs expected deny vs untested (N-A)
+3. Classify: PASS / DEFECT / N-A; chain if two cells combine
+4. Severity: Critical/High/Medium/Low/Info by impact × likelihood
 
 ## Worked example
 
@@ -342,32 +342,32 @@ Same columns. Group by severity.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **No exploit PoC** — benign confirm only; nothing committed to the repo
-2. **Every DEFECT evidenced** — screenshot + console + network (+ DB for mutations)
-3. **Untested ≠ PASS** — untested cells are N-A with why
-4. **Right owner** — guest wander → `test-exploratory`; LLM inject →
+1. No exploit PoC: benign confirm only; nothing committed to the repo
+2. Every DEFECT evidenced: screenshot + console + network (+ DB for mutations)
+3. Untested ≠ PASS: untested cells are N-A with why
+4. Right owner: guest wander → `test-exploratory`; LLM inject →
    `audit-llm-security`; load → `test-load`
-5. **Report first** — fix only after the user picks Critical/High
+5. Report first: fix only after the user picks Critical/High
 
 ---
 
 ## Guardrails
 
-1. **Manual & headed, never scripted** — attack through the visible UI;
+1. Manual & headed, never scripted: attack through the visible UI;
    code execution is condition-setup/inspection only; no `*.spec.ts`, no
    `npx playwright test`.
-2. **Anti-stall always** — never block >3 s; max 4 attempts; `[TIMEOUT]` and move on.
-3. **Evidence for every DEFECT** — screenshot + console + network + DB.
+2. Anti-stall always: never block >3 s; max 4 attempts; `[TIMEOUT]` and move on.
+3. Evidence for every DEFECT: screenshot + console + network + DB.
    "It looked broken" is not a defect.
-4. **No destructive PoCs** — benign payloads only; never `DROP TABLE` or
+4. No destructive PoCs: benign payloads only; never `DROP TABLE` or
    real exfil; do not write exploit PoCs into the repo.
-5. **Ask before mutating production rows** — requested DDL may ship;
+5. Ask before mutating production rows: requested DDL may ship;
    `DELETE`/`UPDATE`/`TRUNCATE` on real prod data asks first.
 6. **Secrets by name only.**
-7. **Honest verdict** — untested cells are N-A, not PASS.
-8. **Offer to fix after the report** — then `test-playwright` PDCA.
-9. **MCP schemas first** — read the server's tool schema before any MCP call.
-10. **Pure-native iOS/Android out of scope** — say so in the report.
+7. Honest verdict: untested cells are N-A, not PASS.
+8. Offer to fix after the report: then `test-playwright` PDCA.
+9. MCP schemas first: read the server's tool schema before any MCP call.
+10. Pure-native iOS/Android out of scope: say so in the report.
 
 ## Related
 

@@ -19,10 +19,10 @@ at 1440, stretched buttons). That is `audit-responsive`.
 
 ## How to reason
 
-1. **Survey** — breakpoints, viewport, existing mobile hooks
-2. **Base** — mobile styles first (44px, safe-area)
-3. **Enhance** — `sm:`/`md:`/`lg:` add up; they do not replace the base
-4. **Device-check** — real phone, not only a resized desktop window
+1. Survey: breakpoints, viewport, existing mobile hooks
+2. Base: mobile styles first (44px, safe-area)
+3. Enhance: `sm:`/`md:`/`lg:` add up; they do not replace the base
+4. Device-check: real phone, not only a resized desktop window
 
 ## Worked example
 
@@ -33,11 +33,11 @@ at 1440, stretched buttons). That is `audit-responsive`.
 
 ## Self-critique before reporting
 
-- **Base is mobile** — primary layout is not `lg:`-only
-- **44px + safe-area** — tap targets and notches were measured
-- **No drag-only action** — every swipe or drag has a tap alternative (WCAG 2.5.7)
-- **Real device** — not emulator-or-resize only
-- **Right owner** — linearized 1440 desktop → `audit-responsive`; an existing app that feels like a website → `enhance-mobile-native-feel`; hybrid web + native axes → `enhance-capacitor-ui`
+- Base is mobile: primary layout is not `lg:`-only
+- 44px + safe-area: tap targets and notches were measured
+- No drag-only action: every swipe or drag has a tap alternative (WCAG 2.5.7)
+- Real device: not emulator-or-resize only
+- Right owner: linearized 1440 desktop → `audit-responsive`; an existing app that feels like a website → `enhance-mobile-native-feel`; hybrid web + native axes → `enhance-capacitor-ui`
 
 ## Check existing first  [LOW freedom — run exactly]
 
@@ -142,24 +142,24 @@ Auto-fit variant (`grid-cols-[repeat(auto-fit,minmax(280px,1fr))]`): [references
 
 ## Touch Gestures  [HIGH freedom]
 
-- **Swipe to delete** — `drag="x"` with `dragConstraints={{ left: -100, right: 0 }}`; background interpolates to red via `useTransform`; delete when `offset.x < -100`
-- **Pull to refresh** — `drag="y"`, `dragElastic={0.5}`; indicator opacity/scale follow `y` over 0–60px; refresh when `y > 60`
-- **Single-pointer alternative** — WCAG 2.2 SC 2.5.7 (AA): a swipe-to-delete row also has a delete button or menu item; pull-to-refresh also has a refresh control; a drag-to-dismiss sheet also has a visible close button
-- **Reduced motion** — under `@media (prefers-reduced-motion: reduce)` drop the travel and keep the state change (fade, color)
+- Swipe to delete: `drag="x"` with `dragConstraints={{ left: -100, right: 0 }}`; background interpolates to red via `useTransform`; delete when `offset.x < -100`
+- Pull to refresh: `drag="y"`, `dragElastic={0.5}`; indicator opacity/scale follow `y` over 0–60px; refresh when `y > 60`
+- Single-pointer alternative: WCAG 2.2 SC 2.5.7 (AA): a swipe-to-delete row also has a delete button or menu item; pull-to-refresh also has a refresh control; a drag-to-dismiss sheet also has a visible close button
+- Reduced motion: under `@media (prefers-reduced-motion: reduce)` drop the travel and keep the state change (fade, color)
 
 Full components: [references/components.md](references/components.md) §Swipe to Delete, §Pull to Refresh.
 
 ## Mobile-Specific Components  [HIGH freedom]
 
-- **Bottom sheet** — backdrop + `y: '100%' → 0` panel, `rounded-t-xl max-h-[90dvh]` (`vh` ignores the mobile browser toolbar), drag handle via `useDragControls`; close on `velocity.y > 500` or `offset.y > 200`, plus a visible close button; `pb-safe` content
-- **Forms** — stack fields, `sm:grid-cols-2` up; inputs `h-12` with `fontSize: '16px'` to prevent iOS focus-zoom; `w-full sm:w-auto h-12` submit
+- Bottom sheet: backdrop + `y: '100%' → 0` panel, `rounded-t-xl max-h-[90dvh]` (`vh` ignores the mobile browser toolbar), drag handle via `useDragControls`; close on `velocity.y > 500` or `offset.y > 200`, plus a visible close button; `pb-safe` content
+- Forms: stack fields, `sm:grid-cols-2` up; inputs `h-12` with `fontSize: '16px'` to prevent iOS focus-zoom; `w-full sm:w-auto h-12` submit
 
 Full components: [references/components.md](references/components.md) §Bottom Sheet, §Mobile-Optimized Forms.
 
 ## PWA Features  [HIGH freedom]
 
-- **Viewport** — `width: 'device-width', initialScale: 1, viewportFit: 'cover'`; no `maximumScale` / `userScalable: false` (the 16px inputs already stop iOS focus-zoom, and disabling pinch-zoom fails WCAG 1.4.4); `appleWebApp` capable + title
-- **Install prompt** — capture `beforeinstallprompt`, `preventDefault`, show a card with Install / Not now; call `prompt()` and read `userChoice`
+- Viewport: `width: 'device-width', initialScale: 1, viewportFit: 'cover'`; no `maximumScale` / `userScalable: false` (the 16px inputs already stop iOS focus-zoom, and disabling pinch-zoom fails WCAG 1.4.4); `appleWebApp` capable + title
+- Install prompt: capture `beforeinstallprompt`, `preventDefault`, show a card with Install / Not now; call `prompt()` and read `userChoice`
 
 Code: [references/pwa.md](references/pwa.md).
 

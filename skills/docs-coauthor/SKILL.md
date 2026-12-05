@@ -21,10 +21,10 @@ Neighbors: `docs-writer`.
 
 ## How to reason
 
-1. **Observe** — doc type, audience, desired impact, template or existing draft
-2. **Interpret** — what the next reader will lack that the authors already know
-3. **Classify** — offer the workflow / work freeform / start at the highest-unknown section
-4. **Test** — predict reader questions; a fresh instance must answer them from the doc alone
+1. Observe: doc type, audience, desired impact, template or existing draft
+2. Interpret: what the next reader will lack that the authors already know
+3. Classify: offer the workflow / work freeform / start at the highest-unknown section
+4. Test: predict reader questions; a fresh instance must answer them from the doc alone
 
 ## Worked example
 
@@ -35,9 +35,9 @@ Neighbors: `docs-writer`.
 
 ## Self-critique before reporting
 
-- **Reader-first open** — what / why / who before mechanism
-- **Fresh-instance test ran** — an author reread is not Reader Testing
-- **User owns the doc** — they confirm impact; you do not ship unreviewed
+- Reader-first open: what / why / who before mechanism
+- Fresh-instance test ran: an author reread is not Reader Testing
+- User owns the doc: they confirm impact; you do not ship unreviewed
 
 ## When to Offer This Workflow  [HIGH freedom]
 
@@ -49,9 +49,9 @@ Neighbors: `docs-writer`.
 **Initial offer:**
 Offer the user a structured workflow for co-authoring the document. Explain the three stages:
 
-1. **Context Gathering**: User provides all relevant context while Claude asks clarifying questions
-2. **Refinement & Structure**: Iteratively build each section through brainstorming and editing
-3. **Reader Testing**: Test the doc with a fresh Claude (no context) to catch blind spots before others read it
+1. Context Gathering: User provides all relevant context while Claude asks clarifying questions
+2. Refinement & Structure: Iteratively build each section through brainstorming and editing
+3. Reader Testing: Test the doc with a fresh Claude (no context) to catch blind spots before others read it
 
 Explain that this approach helps ensure the doc works well when others read it (including when they paste it into Claude). Ask if they want to try this workflow or prefer to work freeform.
 

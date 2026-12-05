@@ -17,10 +17,10 @@ discovery `[LOW freedom — run exactly]`.
 
 ## How to reason
 
-1. **Discover** — tokens, `components/ui`, forbidden patterns
-2. **Reuse** — extend existing components; do not fork a second Button
-3. **Compose** — new surface on those tokens
-4. **Check** — type mins, 44px targets, reduced-motion, none of the named defaults in the Anti-Generic list
+1. Discover: tokens, `components/ui`, forbidden patterns
+2. Reuse: extend existing components; do not fork a second Button
+3. Compose: new surface on those tokens
+4. Check: type mins, 44px targets, reduced-motion, none of the named defaults in the Anti-Generic list
 
 ## Worked example
 
@@ -31,9 +31,9 @@ discovery `[LOW freedom — run exactly]`.
 
 ## Self-critique before reporting
 
-- **Discovery stated** — token file, radius, and forbidden list were spoken before JSX
-- **Reuse first** — no duplicate primitive next to `components/ui`
-- **Mins held** — readable type ≥ `text-xs`; tap targets ≥44px
+- Discovery stated: token file, radius, and forbidden list were spoken before JSX
+- Reuse first: no duplicate primitive next to `components/ui`
+- Mins held: readable type ≥ `text-xs`; tap targets ≥44px
 
 ---
 

@@ -37,47 +37,42 @@ Neighbors: `housekeep-gates`, `enhance-arch-boundaries`, `housekeep-design`, `do
 
 A custom rule/axis is sound only if all hold:
 
-1. **Has a remedy** — states the sanctioned alternative by name; a
+1. Has a remedy: states the sanctioned alternative by name; a
    rule that only says "don't" is measuring taste.
-2. **Sanctioned form is reachable** — the approved pattern exists as a
+2. Sanctioned form is reachable: the approved pattern exists as a
    named token/class, not folklore the developer must reverse-engineer.
-3. **Teaches on failure** — the failure output prints the remedy AND
+3. Teaches on failure: the failure output prints the remedy AND
    the offending `file:line`, not just a codemod list.
-4. **Agrees with Tier-D reference practice** — where the rule
+4. Agrees with Tier-D reference practice: where the rule
    disagrees with how Stripe / Linear / GitHub / Docusaurus actually
    ship, the burden of proof is on the rule.
-5. **Exceptions expire; baselines only shrink** — no permanent
+5. Exceptions expire; baselines only shrink: no permanent
    grandfather; the baseline cannot silently regrow (ratchet integrity
    still belongs to `audit-gate-logic`).
 
 ## How to reason (every axis)
 
-1. **Observe** — what does the detector actually measure? Read the
+1. Observe: what does the detector actually measure? Read the
    detector, not its name — the name may over-claim (e.g. "no bordered
    cards" that really counts rounded+border without overflow-clip).
-2. **Interpret** — what real pattern does it catch, and what
+2. Interpret: what real pattern does it catch, and what
    *legitimate* pattern does it also reject?
-3. **Reference-check** — do top products ship the rejected pattern?
-4. **Contract-check** — run the five clauses.
-5. **Verdict** — sound / taste-measuring / false-positive /
+3. Reference-check: do top products ship the rejected pattern?
+4. Contract-check: run the five clauses.
+5. Verdict: sound / taste-measuring / false-positive /
    folklore-token / missing-remedy, with the fix.
 
 ## Worked example
 
-> **Observe:** a `nested-rounded-box` axis counts rounded + border
-> lines without overflow-clip.
-> **Interpret:** it rejects bordered 前の章／次の章 chapter-link cards
-> — but the doctrine's own shell recipe passes it, so the sanctioned
-> form exists.
-> **Reference-check:** bordered chaptered-nav cards are standard —
-> Docusaurus `pagination-nav`, Stripe docs ship the same pattern.
-> **Contract-check:** remedy missing; reachable token missing (the
-> passing form was never named); failure printed only a codemod list.
+> **Observe:** a `nested-rounded-box` axis rejects bordered 前の章／次の章
+> chapter-link cards, yet the doctrine's own shell recipe passes it.
+> **Reference-check:** Docusaurus `pagination-nav` and Stripe docs ship the
+> same bordered cards.
+> **Contract-check:** no remedy; the passing form was never named.
 > **Verdict:** false-positive + missing-remedy + folklore-token.
-> **Fix:** name the sanctioned form (e.g. `PAGE_LINK_CARD_CLASS` —
-> bordered, clipped, hover-tiered); print remedy + file:line. Baseline
-> unchanged — the token already equals the baseline, proving the ban
-> was never real.
+> **Fix:** name the sanctioned form (`PAGE_LINK_CARD_CLASS`: bordered,
+> clipped, hover-tiered) and print remedy + file:line. The baseline stays
+> unchanged, which proves the ban was never real.
 
 ---
 
@@ -94,10 +89,10 @@ un-remedied axes is the common state.
 
 For each axis, classify:
 
-- **Correctness** — catches a real bug / a11y / perf / security issue
+- Correctness: catches a real bug / a11y / perf / security issue
   (missing focus, contrast fail, unclipped overflow that actually
   breaks layout). These may be stricter with less explanation.
-- **Taste** — enforces a stylistic preference (radius scale, border
+- Taste: enforces a stylistic preference (radius scale, border
   style, card nesting). Not illegitimate, but they carry a higher
   burden: they **must** have a remedy and a reachable token, or they
   generate the appease-the-regex incident.
@@ -139,14 +134,14 @@ fix decays.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-- **Evidence, not opinion** — every "false positive" cites a specific
+- Evidence, not opinion: every "false positive" cites a specific
   Tier-D reference that ships the pattern. No reference →
   needs-reference, not a finding.
-- **Right axis** — content problem (this skill) vs enforcement
+- Right axis: content problem (this skill) vs enforcement
   problem (`audit-gate-logic`). Do not claim a bypass finding.
-- **Remedy is real** — a proposed remedy names an existing or addable
+- Remedy is real: a proposed remedy names an existing or addable
   token, not "use the right style".
-- **Baseline honesty** — confirm the sanctioned form actually passes
+- Baseline honesty: confirm the sanctioned form actually passes
   at the current baseline before claiming the ban was illusory.
 
 ## Definition of Done
@@ -167,13 +162,13 @@ fix decays.
 
 ## Output format
 
-1. **Axis inventory** — axis | detects | correctness/taste | remedy?
+1. Axis inventory: axis | detects | correctness/taste | remedy?
    | reachable token? | teaches? | baseline-shrink-only?
-2. **False-positive findings** — axis | legitimate pattern rejected |
+2. False-positive findings: axis | legitimate pattern rejected |
    Tier-D reference | proposed remedy + token
-3. **Governance gaps** — remedy-coverage (N/M), folklore tokens,
+3. Governance gaps: remedy-coverage (N/M), folklore tokens,
    non-teaching outputs, exception/baseline integrity
-4. **Backfill burndown** — un-remedied long-tail axes as tracked
+4. Backfill burndown: un-remedied long-tail axes as tracked
    items (→ `housekeep-backlog` `BL-` rows)
-5. **Handoffs** — enforcement/bypass → `audit-gate-logic`; token
+5. Handoffs: enforcement/bypass → `audit-gate-logic`; token
    SSOT → `housekeep-design`; justified divergence → `docs-adr`

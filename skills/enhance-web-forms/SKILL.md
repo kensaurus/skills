@@ -24,10 +24,10 @@ fails. This skill fixes all of that on real forms in the repo.
 
 ## How to reason
 
-1. **Inventory** — forms, library, schema; bow out if none
-2. **Structure** — programmatic labels, types, error association
-3. **Parity** — one schema both sides; blur + submit, not every keystroke
-4. **States** — submitting / success / error / unsaved; recover on failure
+1. Inventory: forms, library, schema; bow out if none
+2. Structure: programmatic labels, types, error association
+3. Parity: one schema both sides; blur + submit, not every keystroke
+4. States: submitting / success / error / unsaved; recover on failure
 
 ## Worked example
 
@@ -38,10 +38,10 @@ fails. This skill fixes all of that on real forms in the repo.
 
 ## Self-critique before reporting
 
-- **Labeled** — placeholder is never the only name
-- **Both sides** — client and server rules match; error shapes map to fields
-- **Walked** — empty, invalid, valid, and server-error paths in the browser
-- **Right owner** — page/flow UX beyond the form → `enhance-web-ux`; WCAG sweep → `audit-accessibility`
+- Labeled: placeholder is never the only name
+- Both sides: client and server rules match; error shapes map to fields
+- Walked: empty, invalid, valid, and server-error paths in the browser
+- Right owner: page/flow UX beyond the form → `enhance-web-ux`; WCAG sweep → `audit-accessibility`
 
 ---
 
@@ -70,14 +70,14 @@ risk (auth, payment, destructive actions first).
 
 For each form, verify/fix:
 
-- **Every input has a programmatic label** — `<label htmlFor>` or `aria-label`; placeholder
+- Every input has a programmatic label: `<label htmlFor>` or `aria-label`; placeholder
   is **not** a label.
-- **Correct input types + `autocomplete`** — `type="email|tel|url|number"`, `inputmode`,
+- Correct input types + `autocomplete`: `type="email|tel|url|number"`, `inputmode`,
   `autocomplete="email|current-password|cc-number|..."` for autofill.
-- **Grouping** — related inputs in `<fieldset>` + `<legend>` (radio groups, address blocks).
-- **Required + optional** — marked in text, not color alone; `required` / `aria-required`.
-- **Keyboard + focus** — logical tab order, visible focus ring, Enter submits, no keyboard traps.
-- **Error association** — each field error linked via `aria-describedby`; invalid fields get
+- Grouping: related inputs in `<fieldset>` + `<legend>` (radio groups, address blocks).
+- Required + optional: marked in text, not color alone; `required` / `aria-required`.
+- Keyboard + focus: logical tab order, visible focus ring, Enter submits, no keyboard traps.
+- Error association: each field error linked via `aria-describedby`; invalid fields get
   `aria-invalid="true"`; a form-level error **summary** with links to fields on submit failure.
 
 ```bash
@@ -89,13 +89,13 @@ rg -n "aria-describedby|aria-invalid|htmlFor|aria-label" -g "*.{tsx,jsx}" -c
 
 ## Phase 3 — Validation (schema-driven, both sides)  [HIGH freedom]
 
-- **Single schema as SSOT** — define validation once (zod/yup/valibot) and share it
+- Single schema as SSOT: define validation once (zod/yup/valibot) and share it
   between client and server so rules can't drift. If the backend validates separately,
   reconcile the two so error shapes match.
-- **Timing** — validate on **blur** and on **submit**, not on every keystroke; re-validate a
+- Timing: validate on **blur** and on **submit**, not on every keystroke; re-validate a
   field on change **after** it has errored once (so users see fixes immediately).
-- **Messages** — specific and actionable ("Password needs 8+ characters", not "Invalid").
-- **Server errors** — map field-level server errors back onto the right inputs; show
+- Messages: specific and actionable ("Password needs 8+ characters", not "Invalid").
+- Server errors: map field-level server errors back onto the right inputs; show
   form-level errors (e.g. "Email already registered") in the summary.
 
 ---
@@ -114,11 +114,11 @@ Wire the full state machine for each form and submit:
 | Empty/optional | Sensible defaults; empty state for dependent selects |
 
 Also handle:
-- **Multi-step** — progress indicator, per-step validation, back/forward preserves data,
+- Multi-step: progress indicator, per-step validation, back/forward preserves data,
   final review before submit.
-- **Unsaved-changes guard** — warn on navigation away from a dirty form.
-- **Autosave / draft** — for long forms, if the app already has a persistence pattern.
-- **Micro-feedback** — subtle transitions on error/success via `design-motion` conventions
+- Unsaved-changes guard: warn on navigation away from a dirty form.
+- Autosave / draft: for long forms, if the app already has a persistence pattern.
+- Micro-feedback: subtle transitions on error/success via `design-motion` conventions
   (reduced-motion safe). Don't animate layout in a way that shifts fields.
 
 ---

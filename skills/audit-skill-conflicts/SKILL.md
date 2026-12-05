@@ -37,10 +37,10 @@ Do **not** fire for "audit my app's UI" → `audit-ux` / `audit-responsive` /
 
 ## How to reason
 
-1. **Observe** — quote both descriptions (or rule vs skill) that appear to collide
-2. **Interpret** — can one user phrase honor both, or do they contradict / steal routing?
-3. **Classify** — contradiction / trigger overlap / stale ref / bloat / correct carve-out
-4. **Severity** — opposite stance on the same situation, or a greedy description, first
+1. Observe: quote both descriptions (or rule vs skill) that appear to collide
+2. Interpret: can one user phrase honor both, or do they contradict / steal routing?
+3. Classify: contradiction / trigger overlap / stale ref / bloat / correct carve-out
+4. Severity: opposite stance on the same situation, or a greedy description, first
 
 ## Worked example
 
@@ -142,22 +142,22 @@ dry-run ran.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Quoted pair** — every contradiction cites both texts
-2. **Dry-run honesty** — skipped if no harness; do not pretend it ran
-3. **Name hygiene** — retired `audit-responsive-layout` and bare
+1. Quoted pair: every contradiction cites both texts
+2. Dry-run honesty: skipped if no harness; do not pretend it ran
+3. Name hygiene: retired `audit-responsive-layout` and bare
    `responsive-audit` skill handoffs listed; `/responsive-audit` command kept
-4. **Right owner** — how to *write* a skill → `meta-skill-creator`; how to
+4. Right owner: how to *write* a skill → `meta-skill-creator`; how to
    upgrade prompts → `enhance-skill-prompts`
 5. **Nothing rewritten** until approved; description fixes first (routing)
 
 ## Output format
 
-1. **Conflict table** — A | B (or rule) | type | why they can't coexist | severity
-2. **Trigger-overlap clusters** — phrase | skills | who should win | description fix
-3. **Dangling references** — skill | broken ref | correct target
-4. **Coverage map** — double-coverage + gaps
-5. **Bloat / convention** — item | issue | fix
-6. **Fix plan** — description rewrites first, then dedupe/extraction, then
+1. Conflict table: A | B (or rule) | type | why they can't coexist | severity
+2. Trigger-overlap clusters: phrase | skills | who should win | description fix
+3. Dangling references: skill | broken ref | correct target
+4. Coverage map: double-coverage + gaps
+5. Bloat / convention: item | issue | fix
+6. Fix plan: description rewrites first, then dedupe/extraction, then
    convention. Propose only.
 
 ## Related

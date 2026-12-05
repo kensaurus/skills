@@ -27,10 +27,10 @@ Neighbors: `audit-security`, `test-red-team`, `audit-db-schema`.
 
 ## How to reason (every plan item)
 
-1. **Propose** — RLS, secret rotation, auth enforcement, dep bump, or header/CSP
-2. **Risk** — data exposure, auth bypass, or a leaked key that bypasses RLS
-3. **Keep-working** — controls that already enforce server-side
-4. **Phase** — Critical → High → Med-Low (do not execute)
+1. Propose: RLS, secret rotation, auth enforcement, dep bump, or header/CSP
+2. Risk: data exposure, auth bypass, or a leaked key that bypasses RLS
+3. Keep-working: controls that already enforce server-side
+4. Phase: Critical → High → Med-Low (do not execute)
 
 ## Worked example
 
@@ -129,11 +129,11 @@ Re-scan proposed after fixes (second pass).
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — every finding cites file:line or scan output; unconfirmed → `[NEEDS VERIFICATION]`
-2. **plan-only** — no patches, no live/destructive exploit testing
-3. **severity/phase justified** — RLS-off + anon key and client `service_role` are Critical
-4. **right-owner** — table-by-table RLS → `plan-rls-audit`; key rotation → `plan-secrets-audit`; app-layer auth flows → `audit-auth-flows`; LLM attacks → `audit-llm-security`
-5. **no-false-safety** — never paste secret values; never fabricate CVEs; confirmed vuln ≠ hardening suggestion
+1. evidenced-not-assumed: every finding cites file:line or scan output; unconfirmed → `[NEEDS VERIFICATION]`
+2. plan-only: no patches, no live/destructive exploit testing
+3. severity/phase justified: RLS-off + anon key and client `service_role` are Critical
+4. right-owner: table-by-table RLS → `plan-rls-audit`; key rotation → `plan-secrets-audit`; app-layer auth flows → `audit-auth-flows`; LLM attacks → `audit-llm-security`
+5. no-false-safety: never paste secret values; never fabricate CVEs; confirmed vuln ≠ hardening suggestion
 
 ---
 

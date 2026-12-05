@@ -43,23 +43,21 @@ exposed.** There is no "low severity" for a double-charge.
 
 ## How to reason — Observe → Interpret → Classify → Severity
 
-1. **Observe** — quote the mutation/webhook/ledger `file:line` (or "searched, none found")
-2. **Interpret** — what money or liability path breaks if that control is missing?
-3. **Classify** — Implemented / Partial / Missing / N/A (tier reason); control id (A1–G4)
-4. **Severity** — double-charge, lost money, or PAN/CVV exposure = Critical; P2-only rows are N/A on P0
+1. Observe: quote the mutation/webhook/ledger `file:line` (or "searched, none found")
+2. Interpret: what money or liability path breaks if that control is missing?
+3. Classify: Implemented / Partial / Missing / N/A (tier reason); control id (A1–G4)
+4. Severity: double-charge, lost money, or PAN/CVV exposure = Critical; P2-only rows are N/A on P0
 
 ## Worked example
 
-> **Observe:** P0 Stripe Checkout. `POST /api/checkout` calls
-> `paymentIntents.create` with no idempotency key and no unique business-intent
-> constraint (`app/api/checkout/route.ts`). Webhook handler updates order status
-> from the parsed body without `constructEvent` / signature verification
-> (`app/api/stripe/route.ts`).
-> **Interpret:** a network retry can create two PaymentIntents for one checkout;
-> an unverified webhook is not a trusted state change.
-> **Classify:** Missing A1 + Missing C2. Ledger rows B* are N/A (P0).
-> **Severity:** Critical — double-charge and untrusted "paid" are in-scope.
-> **Finding:** A1+C2 | checkout + webhook routes | Critical | add intent-scoped
+> **Observe:** P0 Stripe Checkout. `app/api/checkout/route.ts` calls
+> `paymentIntents.create` with no idempotency key. The webhook route sets
+> order status without `constructEvent` signature verification.
+> **Interpret:** a retry can create two PaymentIntents; an unverified webhook
+> is not a trusted state change.
+> **Classify:** Missing A1 + C2. Ledger rows B* are N/A (P0).
+> **Severity:** Critical: double-charge and untrusted "paid".
+> **Finding:** A1+C2 | checkout + webhook routes | Critical | intent-scoped
 > idempotency + verify-then-process. Do not demonstrate a replay or spoof.
 
 ---
@@ -133,20 +131,20 @@ detection commands, good-vs-red-flag signals, and fix targets are in
 applicable groups.
 
 Groups and the tier that owns them:
-- **A. Money-movement correctness (P0+)** — A1 idempotency on every mutation, A2 dedup / stored result, A3 payment state machine, A4 money as integer minor units, A5 multi-currency & FX
+- A. Money-movement correctness (P0+): A1 idempotency on every mutation, A2 dedup / stored result, A3 payment state machine, A4 money as integer minor units, A5 multi-currency & FX
 - **B. Ledger & data integrity (P1 internal balances · P2 full ledger)** — B1 double-entry, B2 append-only / immutable, B3 balance derived & snapshotted separately, B4 auditability, B5 schema for scale
-- **C. Async orchestration & webhook delivery (P0+)** — C1 sync-auth vs async-everything, C2 webhook signature verified, C3 event-id dedup + 200-then-process, C4 atomic state+ledger+outbox, C5 pull-based recovery for stuck payments, C6 refund/dispute/payout as saga
-- **D. Reconciliation & settlement (P1/P2)** — D1 automated daily reconciliation, D2 3-way match + break report, D3 discrepancy handling, D4 safety brake
-- **E. Fraud, risk & SCA (P0 delegate · P1/P2 in-house)** — E1 risk scoring pre-auth, E2 3DS2 / SCA step-up, E3 fraud-service failure policy, E4 chargeback / dispute monitoring, E5 AML / sanctions
-- **F. Compliance & security — PCI DSS v4.0.1 (all tiers)** — F1 never store/log PAN or CVV, F2 tokenization, F3 key rotation & secret handling, F4 access audit
-- **G. Error handling & resilience (P0+)** — G1 PSP/bank API timeout + retry + circuit breaker, G2 bulkhead / pool isolation, G3 partial-write safety, G4 graceful degradation
+- C. Async orchestration & webhook delivery (P0+): C1 sync-auth vs async-everything, C2 webhook signature verified, C3 event-id dedup + 200-then-process, C4 atomic state+ledger+outbox, C5 pull-based recovery for stuck payments, C6 refund/dispute/payout as saga
+- D. Reconciliation & settlement (P1/P2): D1 automated daily reconciliation, D2 3-way match + break report, D3 discrepancy handling, D4 safety brake
+- E. Fraud, risk & SCA (P0 delegate · P1/P2 in-house): E1 risk scoring pre-auth, E2 3DS2 / SCA step-up, E3 fraud-service failure policy, E4 chargeback / dispute monitoring, E5 AML / sanctions
+- F. Compliance & security — PCI DSS v4.0.1 (all tiers): F1 never store/log PAN or CVV, F2 tokenization, F3 key rotation & secret handling, F4 access audit
+- G. Error handling & resilience (P0+): G1 PSP/bank API timeout + retry + circuit breaker, G2 bulkhead / pool isolation, G3 partial-write safety, G4 graceful degradation
 Full matrix (control | bites in prod if missing | fix via): [references/matrix.md](references/matrix.md).
 
 Rules:
-- **Evidence or it didn't happen** — every verdict cites `file:line` or "searched, none found".
-- **N/A is first-class** — record *why* (scope tier), don't drop the row.
-- **No double-counting** — link per-call resilience to `audit-resilience`, PCI to `audit-security`.
-- **No PoCs** — do not write replay, spoof, or card-testing procedures.
+- Evidence or it didn't happen: every verdict cites `file:line` or "searched, none found".
+- N/A is first-class: record *why* (scope tier), don't drop the row.
+- No double-counting: link per-call resilience to `audit-resilience`, PCI to `audit-security`.
+- No PoCs: do not write replay, spoof, or card-testing procedures.
 
 ---
 
@@ -166,12 +164,12 @@ remediation is human-reviewed, runs at high effort, and keeps the `approved-plan
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — `file:line` or "searched, none found", not "webhooks are probably signed"
-2. **No PoC** — finding names the missing control; no replay, spoof, or card-testing steps
-3. **Tier respected** — P2 ledger / 3-way match are N/A on P0, with why
-4. **Severity justified** — double-charge, lost money, or PAN/CVV = Critical
-5. **Right owner** — IAP / StoreKit → `audit-monetization-iap`; per-call retry → `audit-resilience`
-6. **Nothing edited** — STOP-and-confirm; human-reviewed remediation only
+1. Evidenced: `file:line` or "searched, none found", not "webhooks are probably signed"
+2. No PoC: finding names the missing control; no replay, spoof, or card-testing steps
+3. Tier respected: P2 ledger / 3-way match are N/A on P0, with why
+4. Severity justified: double-charge, lost money, or PAN/CVV = Critical
+5. Right owner: IAP / StoreKit → `audit-monetization-iap`; per-call retry → `audit-resilience`
+6. Nothing edited: STOP-and-confirm; human-reviewed remediation only
 
 ## Related
 - `audit-resilience` — per-call idempotency keys, timeouts, retry+backoff+jitter, circuit breaker, cancellation

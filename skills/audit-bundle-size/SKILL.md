@@ -34,10 +34,10 @@ Neighbors: `workflow-quality-gate`, `workflow-launch-ready`.
 
 ## How to reason — Observe → Interpret → Classify → Severity
 
-1. **Observe** — quote First Load JS / chunk gzip and the treemap contributor (`file` + package)
-2. **Interpret** — is this unused code on the critical path, a duplicate, or a missing split?
-3. **Classify** — giant-vendor / full-library import / missing-lazy / unused-dep / dev-in-prod / duplicate
-4. **Severity** — by gzip on the initial route: >250 KB First Load JS = review; do not delete a feature to save KB
+1. Observe: quote First Load JS / chunk gzip and the treemap contributor (`file` + package)
+2. Interpret: is this unused code on the critical path, a duplicate, or a missing split?
+3. Classify: giant-vendor / full-library import / missing-lazy / unused-dep / dev-in-prod / duplicate
+4. Severity: by gzip on the initial route: >250 KB First Load JS = review; do not delete a feature to save KB
 
 ## Worked example
 
@@ -62,10 +62,10 @@ astro.config.*               → Astro (islands, Vite underneath)
 ```
 
 Identify:
-- **Bundler**: Vite / Webpack / Rollup / esbuild / Turbopack / Next.js built-in
-- **Analyser available**: `rollup-plugin-visualizer`, `webpack-bundle-analyzer`,
+- Bundler: Vite / Webpack / Rollup / esbuild / Turbopack / Next.js built-in
+- Analyser available: `rollup-plugin-visualizer`, `webpack-bundle-analyzer`,
   `@next/bundle-analyzer`, `source-map-explorer`
-- **Framework**: Next.js (App / Pages), SvelteKit, Astro, Remix, Nuxt, Vite SPA
+- Framework: Next.js (App / Pages), SvelteKit, Astro, Remix, Nuxt, Vite SPA
 
 ---
 
@@ -180,11 +180,11 @@ Common swaps (research to confirm current state):
 
 ## Self-critique before applying  [LOW freedom — do not skip]
 
-1. **Measured** — First Load JS / gzip from a production build, not "looks big"
-2. **Behavior preserved** — dynamic import has a loading state; do not delete a feature to save KB
-3. **Right owner** — runtime slowness without payload evidence → `audit-performance`
-4. **Analyzer honest** — if the analyser was skipped, say what you used
-5. **Remeasure after each fix class** — no save claimed from inspection alone
+1. Measured: First Load JS / gzip from a production build, not "looks big"
+2. Behavior preserved: dynamic import has a loading state; do not delete a feature to save KB
+3. Right owner: runtime slowness without payload evidence → `audit-performance`
+4. Analyzer honest: if the analyser was skipped, say what you used
+5. Remeasure after each fix class: no save claimed from inspection alone
 
 ---
 

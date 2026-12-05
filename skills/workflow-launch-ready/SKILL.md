@@ -34,10 +34,10 @@ Copy this checklist and tick items as you go:
 
 ## How to reason
 
-1. **Scope** — new app / major release, not a dirty-tree PR
-2. **Sweep** — which steps apply; which are honest skips
-3. **Verdict** — LAUNCH-READY / WITH CONDITIONS / NOT READY
-4. **Handoff** — day-1 loop scheduled; blockers named
+1. Scope: new app / major release, not a dirty-tree PR
+2. Sweep: which steps apply; which are honest skips
+3. Verdict: LAUNCH-READY / WITH CONDITIONS / NOT READY
+4. Handoff: day-1 loop scheduled; blockers named
 
 ## Worked example
 
@@ -48,10 +48,10 @@ Copy this checklist and tick items as you go:
 
 ## Self-critique before reporting
 
-- **Not a PR-prep** — local dirty tree was not routed here
-- **Skips named** — PWA/i18n skipped only when inapplicable, in the table
-- **NO-GO blocks launch** — quality-gate NO-GO is NOT READY, not "with conditions"
-- **Right owner** — merge-ready PR → `workflow-release-prep`; npm package → `deploy-npm`
+- Not a PR-prep: local dirty tree was not routed here
+- Skips named: PWA/i18n skipped only when inapplicable, in the table
+- NO-GO blocks launch: quality-gate NO-GO is NOT READY, not "with conditions"
+- Right owner: merge-ready PR → `workflow-release-prep`; npm package → `deploy-npm`
 
 ---
 
@@ -71,9 +71,16 @@ Skip steps 2 (PWA) and 4 (i18n) if not applicable — note the skip in the check
 
 ---
 
+## Running the chain  [LOW freedom — run exactly]
+
+- Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
+- End each phase with one short result: what it produced, the evidence, and the next phase. That line is what carries the chain through a compaction.
+- If this sequence is no longer in view after a compaction, load this skill again and resume at the first unfinished phase.
+- A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
+
 ## Step 1: SEO (read enhance-web-seo)  [HIGH freedom]
 
-> Read the `enhance-web-seo` skill and follow it.
+> Load the `enhance-web-seo` skill now and follow it.
 
 Every public page needs: `<title>`, `meta description`, OG tags, canonical URL,
 structured data (JSON-LD), and a sitemap entry.
@@ -82,7 +89,7 @@ structured data (JSON-LD), and a sitemap entry.
 
 ## Step 2: PWA (read enhance-pwa)  [HIGH freedom]
 
-> Read the `enhance-pwa` skill and follow it.
+> Load the `enhance-pwa` skill now and follow it.
 
 Required: Web App Manifest + service worker with offline fallback, and no
 installability errors in Chrome DevTools → Application → Manifest (Lighthouse 12
@@ -92,7 +99,7 @@ removed its PWA score).
 
 ## Step 3: Bundle size (read audit-bundle-size)  [HIGH freedom]
 
-> Read the `audit-bundle-size` skill and follow it.
+> Load the `audit-bundle-size` skill now and follow it.
 
 Target: first-load JS ≤ 200 KB gzip. All routes lazy-loaded.
 
@@ -100,7 +107,7 @@ Target: first-load JS ≤ 200 KB gzip. All routes lazy-loaded.
 
 ## Step 4: i18n (read audit-i18n — skip if single locale)  [HIGH freedom]
 
-> Read the `audit-i18n` skill and follow it.
+> Load the `audit-i18n` skill now and follow it.
 
 Priority: no hardcoded user-facing strings, natural copy in all supported
 locales, correct date/number/currency formatting.
@@ -109,7 +116,7 @@ locales, correct date/number/currency formatting.
 
 ## Step 5: Quality gate (read workflow-quality-gate)  [LOW freedom — hand off]
 
-> Read the `workflow-quality-gate` skill and follow it.
+> Load the `workflow-quality-gate` skill now and follow it.
 
 This step runs test-red-team, audit-security, audit-performance, and test-unit
 internally. A NO-GO verdict from this step blocks launch.
@@ -118,7 +125,7 @@ internally. A NO-GO verdict from this step blocks launch.
 
 ## Step 6: Deploy & smoke (read deploy-verify)  [LOW freedom — hand off]
 
-> Read the `deploy-verify` skill and follow it.
+> Load the `deploy-verify` skill now and follow it.
 
 Run immediately after the production deploy. Confirm no new Sentry errors,
 schema is healthy, and critical flows work.
@@ -127,7 +134,7 @@ schema is healthy, and critical flows work.
 
 ## Step 7: Day-1 iteration loop (read iterate-post-launch)  [LOW freedom — hand off]
 
-> Read the `iterate-post-launch` skill and follow it.
+> Load the `iterate-post-launch` skill now and follow it.
 
 Schedule this 24–48 hours after launch. Pull first real-user signals and
 prioritize the first fix pass.

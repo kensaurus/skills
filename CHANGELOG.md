@@ -6,6 +6,43 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.9.0] — 2026-12-06
+
+Shorter, plainer skills that survive compaction (ADR-0018).
+
+### Changed
+
+- **Routing is said once.** The description names the neighbors that
+  matter, and one `Neighbors:` line lists the rest by name. The 136
+  neighbors tables are gone (32 only repeated the description), and so are
+  30 "Right owner" self-critique lines that repeated both. 57 that name a
+  skill found nowhere else stay.
+- **Plainer list labels.** `- **Label** — text` is now `- Label: text`
+  in 2,306 lines. A prompt's formatting shapes the reply's.
+- **Worked examples are short.** At most 600 characters and 5 labeled
+  steps; 31 were condensed to one case each.
+- **Every skill fits the compaction budget.** Claude Code re-attaches the
+  first 5,000 tokens of a skill after a compaction, so `SKILL.md` is capped
+  at 18,000 bytes. Four skills moved sections to `references/`:
+  `audit-ux`, `enhance-capacitor-ui`, `enhance-web-web3d`,
+  `mobile-rn-screen`.
+- **Workflow chains load one phase at a time.** The seven chained
+  `workflow-*` skills say when to load each skill, write a one-line result
+  per phase, reload after a compaction, and may hand a read-heavy phase to
+  a subagent.
+- **Direct coding defaults.** `workflow-coding-discipline` and
+  `senior-engineer.mdc` agree: act on the repo's pattern, name the
+  assumption in one line, and ask only when a wrong guess is costly.
+
+### Added
+
+- `validate-skills` gates: the 18,000-byte cap, the worked-example cap, and
+  a ratchet on bold spans and em dashes across `skills/`.
+- Three task evals (`evals/task-*`) that check what a trimmed skill makes
+  Claude do, not only that it fires.
+- ADR-0018; ADR-0015 decision 2 (neighbors tables) is superseded.
+
+
 ### Changed
 
 - **The animations now replay real output.** The three mock session

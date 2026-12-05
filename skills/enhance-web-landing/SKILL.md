@@ -21,10 +21,10 @@ Neighbors: `design-frontend`, `enhance-web-conversion`.
 
 ## How to reason
 
-1. **Read** — page kind, vibe words, audience, existing brand, quiet constraints
-2. **Dial** — VARIANCE / MOTION / DENSITY from the read (not the LLM default)
-3. **System** — official package if the brief is a system; one system per project
-4. **Preflight** — hero-in-viewport, contrast, no slop defaults, real images
+1. Read: page kind, vibe words, audience, existing brand, quiet constraints
+2. Dial: VARIANCE / MOTION / DENSITY from the read (not the LLM default)
+3. System: official package if the brief is a system; one system per project
+4. Preflight: hero-in-viewport, contrast, no slop defaults, real images
 
 ## Worked example
 
@@ -35,10 +35,10 @@ Neighbors: `design-frontend`, `enhance-web-conversion`.
 
 ## Self-critique before reporting
 
-- **Design read stated** — one line before code; no silent default aesthetic
-- **Anti-default** — no Inter + purple gradient + three equal cards unless the read asks
-- **Hard rules** — hero fits first viewport; button contrast AA; one CTA intent
-- **Right owner** — dashboards/product UI → `enhance-web-ui`; existing-app polish → `enhance-web-redesign`
+- Design read stated: one line before code; no silent default aesthetic
+- Anti-default: no Inter + purple gradient + three equal cards unless the read asks
+- Hard rules: hero fits first viewport; button contrast AA; one CTA intent
+- Right owner: dashboards/product UI → `enhance-web-ui`; existing-app polish → `enhance-web-redesign`
 
 ---
 

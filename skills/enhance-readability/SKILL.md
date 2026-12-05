@@ -30,11 +30,11 @@ Neighbors: `enhance-web-ui`, `enhance-web-ux`.
 
 ## How to reason
 
-1. **Observe** — what makes this effortful? (dense text / no hierarchy / wall of prose / no whitespace / wrong register)
-2. **Diagnose** — which of the six channels, and which Gestalt / CLT principle
-3. **Classify load** — extraneous (bad presentation — always cut) vs intrinsic (inherent complexity — restructure / chunk) vs germane (productive — keep)
-4. **Lever** — cheapest channel that removes that load
-5. **Severity** — how much it blocks understanding on the primary path
+1. Observe: what makes this effortful? (dense text / no hierarchy / wall of prose / no whitespace / wrong register)
+2. Diagnose: which of the six channels, and which Gestalt / CLT principle
+3. Classify load: extraneous (bad presentation — always cut) vs intrinsic (inherent complexity — restructure / chunk) vs germane (productive — keep)
+4. Lever: cheapest channel that removes that load
+5. Severity: how much it blocks understanding on the primary path
 
 ## Worked example
 
@@ -46,20 +46,20 @@ Neighbors: `enhance-web-ui`, `enhance-web-ux`.
 
 ## Self-critique before reporting
 
-- **Load reduced** — each change names extraneous vs intrinsic; "looks cleaner" is not the test
-- **Right owner** — breakpoints → `audit-responsive`; personality → `enhance-web-ui`; WCAG floor → `audit-accessibility`; voice authenticity → `plan-antislop`; tokens → `audit-uiux-design-system`
-- **Language-correct** — CJK judged at 40 CPL (WCAG 2.2 SC 1.4.8)
-- **Visuals earn their place** — generated graphic reduces load vs the text it replaces
-- **Voice intact** — tone lowers effort without flattening the author
+- Load reduced: each change names extraneous vs intrinsic; "looks cleaner" is not the test
+- Right owner: breakpoints → `audit-responsive`; personality → `enhance-web-ui`; WCAG floor → `audit-accessibility`; voice authenticity → `plan-antislop`; tokens → `audit-uiux-design-system`
+- Language-correct: CJK judged at 40 CPL (WCAG 2.2 SC 1.4.8)
+- Visuals earn their place: generated graphic reduces load vs the text it replaces
+- Voice intact: tone lowers effort without flattening the author
 
 ## The six channels (one goal: lower cognitive load)
 
-1. **Text** — legibility and reading level (measurable).
-2. **Separation** — Gestalt figure-ground + similarity (weight / color / rule).
-3. **Layout** — proximity + chunking (~4 working-memory units) + hierarchy.
-4. **Iconography & graphics** — icons paired with text; generate a visual only if load drops.
-5. **Deadspace** — negative space that directs focus. "Is space aiding understanding," not "fix the 1440px grid."
-6. **Tone & accent** — register/rhythm for the audience. Authenticity / AI-tells → `plan-antislop`.
+1. Text: legibility and reading level (measurable).
+2. Separation: Gestalt figure-ground + similarity (weight / color / rule).
+3. Layout: proximity + chunking (~4 working-memory units) + hierarchy.
+4. Iconography & graphics: icons paired with text; generate a visual only if load drops.
+5. Deadspace: negative space that directs focus. "Is space aiding understanding," not "fix the 1440px grid."
+6. Tone & accent: register/rhythm for the audience. Authenticity / AI-tells → `plan-antislop`.
 
 Each is sized per form factor as *comprehension judgment*, not breakpoint CSS.
 
@@ -81,11 +81,11 @@ House targets, measured not eyeballed. CPL/CJK and line-height come from
 [WCAG 2.2 SC 1.4.8 Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)
 (AAA *mechanism* criterion; we use the numbers as authoring targets):
 
-- **CPL / measure**: 50–75, ~66 sweet spot; hard limit **80 Latin**, **40 CJK** (日本語).
-- **Line-height**: 1.5–1.8 body. **Font**: body ≥16px (16–18 optimal). **Paragraphs**: 2–4 lines.
-- **Contrast**: WCAG AA floor is the minimum, not the goal — flag pale secondary text.
-- **Alignment**: left-align *running text* (do not justify). Opposite of `audit-responsive`'s left-stacked-*layout* anti-pattern.
-- **Reading level**: Flesch-Kincaid ≤8 for general UI (plain-language house target, not WCAG); sentences <~20 words; front-load; chunk.
+- CPL / measure: 50–75, ~66 sweet spot; hard limit **80 Latin**, **40 CJK** (日本語).
+- Line-height: 1.5–1.8 body. **Font**: body ≥16px (16–18 optimal). **Paragraphs**: 2–4 lines.
+- Contrast: WCAG AA floor is the minimum, not the goal — flag pale secondary text.
+- Alignment: left-align *running text* (do not justify). Opposite of `audit-responsive`'s left-stacked-*layout* anti-pattern.
+- Reading level: Flesch-Kincaid ≤8 for general UI (plain-language house target, not WCAG); sentences <~20 words; front-load; chunk.
 
 ## Phase 0 — Scope the content surfaces  [HIGH freedom]
 
@@ -134,11 +134,11 @@ Generated visuals follow the design system. Keep diffs to comprehension.
 
 ## Output format
 
-1. **Text measurement table** — surface | CPL | line-height | px | paragraph | contrast | align | reading level | vs threshold
-2. **Channel findings** — surface | channel (1–6) | Gestalt/CLT principle | load type | severity | fix
-3. **Proposed/generated visuals** — load-reduction rationale
-4. **Fixes applied** — token CSS + regrouping + visuals + copy/tone, before/after
-5. **Handoffs** — breakpoints / personality / WCAG / voice / tokens
+1. Text measurement table: surface | CPL | line-height | px | paragraph | contrast | align | reading level | vs threshold
+2. Channel findings: surface | channel (1–6) | Gestalt/CLT principle | load type | severity | fix
+3. Proposed/generated visuals: load-reduction rationale
+4. Fixes applied: token CSS + regrouping + visuals + copy/tone, before/after
+5. Handoffs: breakpoints / personality / WCAG / voice / tokens
 
 ## Related
 

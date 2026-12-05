@@ -17,10 +17,10 @@ Build scalable, maintainable design systems with consistent tokens, variants, an
 
 ## How to reason
 
-1. **Inventory** — `components/ui`, tokens, `cva`, shadcn/Radix
-2. **Tokenize** — semantic tokens, not raw hex in components
-3. **Variant** — `cva` covers real states (default/destructive/disabled)
-4. **Document** — JSDoc, keyboard/focus, dark mode
+1. Inventory: `components/ui`, tokens, `cva`, shadcn/Radix
+2. Tokenize: semantic tokens, not raw hex in components
+3. Variant: `cva` covers real states (default/destructive/disabled)
+4. Document: JSDoc, keyboard/focus, dark mode
 
 ## Worked example
 
@@ -31,9 +31,9 @@ Build scalable, maintainable design systems with consistent tokens, variants, an
 
 ## Self-critique before reporting
 
-- **Did not fork** — existing primitives were extended, not recreated
-- **Semantic tokens** — components reference tokens, not primitives or hex
-- **A11y + dark** — focus, disabled, and dark variants exist
+- Did not fork: existing primitives were extended, not recreated
+- Semantic tokens: components reference tokens, not primitives or hex
+- A11y + dark: focus, disabled, and dark variants exist
 
 ## Check existing first  [LOW freedom — run exactly]
 

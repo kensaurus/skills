@@ -26,10 +26,10 @@ Neighbors: `test-playwright`, `test-red-team`, `plan-stub-checker`.
 
 ## How to reason (every finding)
 
-1. **Observe** — screenshot + console + network (+ DB if available)
-2. **Interpret** — persist fail, dead control, UX defect, or expected empty?
-3. **Classify** — PASS / FAIL / BLOCKED (auth) — never "sort of works"
-4. **Severity** — Critical (blocks ship) / Major (bad UX) / Minor (polish)
+1. Observe: screenshot + console + network (+ DB if available)
+2. Interpret: persist fail, dead control, UX defect, or expected empty?
+3. Classify: PASS / FAIL / BLOCKED (auth) — never "sort of works"
+4. Severity: Critical (blocks ship) / Major (bad UX) / Minor (polish)
 
 ## Worked example
 
@@ -150,7 +150,7 @@ Follow `protocol-browser-anti-stall/references/playwright-session-coordination.m
    `--persistent --profile` directory).
 3. If still logged out:
    - Email/password: credentials from `.env.test` / README (never paste secrets).
-   - **OAuth / SSO**: sign in in the visible window; incremental snapshots;
+   - OAuth / SSO: sign in in the visible window; incremental snapshots;
      then `state-save .playwright-mcp/auth/<host>.json`.
    - **Google** cannot sign in from a Playwright-launched browser — use the
      one-time real-Chrome profile in the coordination reference.
@@ -273,20 +273,20 @@ list → detail URL is 404 or redirect.
 ### 4e. Validation Testing
 
 1. **Empty submission** → inline validation
-2. **Invalid data** — wrong format, text in number field → specific errors
-3. **Boundary** — 500+ chars, zero, negative, past dates
-4. **Special characters** — `<script>alert('xss')</script>`, `'; DROP TABLE`,
+2. Invalid data: wrong format, text in number field → specific errors
+3. Boundary: 500+ chars, zero, negative, past dates
+4. Special characters: `<script>alert('xss')</script>`, `'; DROP TABLE`,
    emoji, Unicode
-5. **Duplicate** — create the same item twice → duplicate handling
+5. Duplicate: create the same item twice → duplicate handling
 
 ### 4f. Data Pipeline Verification
 
 After each mutation:
 
-1. **Network** — `requests`: call made? status?
-2. **Response** — body has expected data?
-3. **UI** — reflects mutation without a manual refresh?
-4. **Refresh** — after `goto` same page, still visible?
+1. Network: `requests`: call made? status?
+2. Response: body has expected data?
+3. UI: reflects mutation without a manual refresh?
+4. Refresh: after `goto` same page, still visible?
 5. **DB** (if Supabase MCP or DB access):
 
 ```json
@@ -343,12 +343,12 @@ Assess each page. Layout breakage → `audit-responsive`. Empty/error chrome →
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **CRUD E2E** — create/update/delete proven after refresh (+ DB if available)
-2. **Evidence** — every FAIL has screenshot + console + network + repro
-3. **Cleanup** — `QA-TEST-` rows gone; auth session left intact
-4. **Right owner** — guest/authed wander → `test-exploratory`; pixel →
+1. CRUD E2E: create/update/delete proven after refresh (+ DB if available)
+2. Evidence: every FAIL has screenshot + console + network + repro
+3. Cleanup: `QA-TEST-` rows gone; auth session left intact
+4. Right owner: guest/authed wander → `test-exploratory`; pixel →
    `test-visual-regression`; hostile → `test-red-team`
-5. **Binary** — no "sort of works"
+5. Binary: no "sort of works"
 
 ## Further reading
 

@@ -109,6 +109,13 @@ over-explain.
 
 - **Trap:** justifying a cut by length alone, or trading a fragile step's
   exactness for brevity. Low-freedom steps stay verbatim.
+- **Routing once (ADR-0018):** the description names the neighbors that
+  matter; a `Neighbors:` line lists any others by name. No neighbors table,
+  and no "Right owner" self-critique line that repeats either.
+- **Size (ADR-0018):** SKILL.md stays under 18,000 bytes and the worked
+  example under 600 characters and 5 labeled steps; `validate-skills`
+  fails above either. Plain list labels (`- Label: text`), not bold plus
+  an em dash; the tone ratchet counts both.
 
 ### T7 — Declare effort  *(Opus 5.5: effort is the only thinking control)*
 

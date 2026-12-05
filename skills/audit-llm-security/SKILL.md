@@ -32,10 +32,10 @@ Do **not** fire for "cap my AI bill" → `plan-llm-cost-guardrails`.
 
 ## How to reason
 
-1. **Observe** — quote the prompt assembly, tool definition, or probe response
-2. **Interpret** — can untrusted content override policy or call a privileged tool?
-3. **Classify** — real exposure / defense-in-depth-gap / correct-as-is / needs-a-probe
-4. **Severity** — demonstrated leak or unscoped tool = Critical
+1. Observe: quote the prompt assembly, tool definition, or probe response
+2. Interpret: can untrusted content override policy or call a privileged tool?
+3. Classify: real exposure / defense-in-depth-gap / correct-as-is / needs-a-probe
+4. Severity: demonstrated leak or unscoped tool = Critical
 
 ## Worked example
 
@@ -115,18 +115,18 @@ If the app runs and the user wants a live pass:
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — quoted line or probe, not "the model might…"
-2. **No jailbreak kit** — evidence only; no weaponized chain in the repo
-3. **Severity justified** — Critical = demonstrated leak or unscoped tool
-4. **Right owner** — quality/cost → `audit-langfuse-llm` / `plan-llm-cost-guardrails`
-5. **No secrets in the report** — no full system prompt, keys, or PII
+1. Evidenced: quoted line or probe, not "the model might…"
+2. No jailbreak kit: evidence only; no weaponized chain in the repo
+3. Severity justified: Critical = demonstrated leak or unscoped tool
+4. Right owner: quality/cost → `audit-langfuse-llm` / `plan-llm-cost-guardrails`
+5. No secrets in the report: no full system prompt, keys, or PII
 
 ## Output format
 
-1. **Surface map** — feature | model | tools | data in context
-2. **Findings** — LLM-id | severity | evidence | fix shape | execute-via skill
-3. **Agency table** — tool | privilege | confirm required?
-4. **Handoff** — cost → `plan-llm-cost-guardrails`; input → `plan-input-validation`; quality → `audit-langfuse-llm`
+1. Surface map: feature | model | tools | data in context
+2. Findings: LLM-id | severity | evidence | fix shape | execute-via skill
+3. Agency table: tool | privilege | confirm required?
+4. Handoff: cost → `plan-llm-cost-guardrails`; input → `plan-input-validation`; quality → `audit-langfuse-llm`
 
 ## Related
 

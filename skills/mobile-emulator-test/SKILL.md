@@ -24,10 +24,10 @@ Neighbors: `mobile-emulator-start`, `test-qa`, `workflow-mobile-native-uiux`.
 
 ## How to reason
 
-1. **Discover** — stack, tabs, MCP, signed-in test account
-2. **Freshness** — source + Metro bundle + device (Phase 1.5)
-3. **Walk** — guest AND signed-in; every tab
-4. **Three-layer** — UI success + DB row + cold refetch; evidence per finding
+1. Discover: stack, tabs, MCP, signed-in test account
+2. Freshness: source + Metro bundle + device (Phase 1.5)
+3. Walk: guest AND signed-in; every tab
+4. Three-layer: UI success + DB row + cold refetch; evidence per finding
 
 ## Worked example
 
@@ -38,10 +38,10 @@ Neighbors: `mobile-emulator-start`, `test-qa`, `workflow-mobile-native-uiux`.
 
 ## Self-critique before reporting
 
-- **Fresh build** — source, bundle, and screencap all show the patched string
-- **Both identities** — guest and signed-in walks ran; empty-state is not the only path
-- **Three layers** — no mutation called "tested" on UI toast alone
-- **Right owner** — bring-up only → `mobile-emulator-start`; store/plugins/OTA → `mobile-capacitor-platform`
+- Fresh build: source, bundle, and screencap all show the patched string
+- Both identities: guest and signed-in walks ran; empty-state is not the only path
+- Three layers: no mutation called "tested" on UI toast alone
+- Right owner: bring-up only → `mobile-emulator-start`; store/plugins/OTA → `mobile-capacitor-platform`
 
 ## Rules
 

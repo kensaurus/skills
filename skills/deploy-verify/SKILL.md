@@ -21,10 +21,10 @@ Neighbors: `workflow-launch-ready`.
 
 ## How to reason
 
-1. **Observe** — what did each probe actually return (counts, logs, screenshots)?
-2. **Interpret** — new-since-deploy vs pre-existing; skip-missing vs real fail
-3. **Classify** — PASS / MONITOR / FAIL per phase
-4. **Severity** — auth/data-loss/5xx on the main path outranks a Langfuse quiet window
+1. Observe: what did each probe actually return (counts, logs, screenshots)?
+2. Interpret: new-since-deploy vs pre-existing; skip-missing vs real fail
+3. Classify: PASS / MONITOR / FAIL per phase
+4. Severity: auth/data-loss/5xx on the main path outranks a Langfuse quiet window
 
 ## Worked example
 
@@ -35,10 +35,10 @@ Neighbors: `workflow-launch-ready`.
 
 ## Self-critique before reporting
 
-- **Evidence** — every row cites a probe result, not "looks fine"
-- **Binary verdict** — SHIP / MONITOR / HOTFIX / ROLLBACK with a next action
-- **Skip honesty** — missing Sentry/Supabase/Langfuse is SKIP, not PASS
-- **Right owner** — npm publish → `deploy-npm`; observe window → `workflow-ship-and-observe`
+- Evidence: every row cites a probe result, not "looks fine"
+- Binary verdict: SHIP / MONITOR / HOTFIX / ROLLBACK with a next action
+- Skip honesty: missing Sentry/Supabase/Langfuse is SKIP, not PASS
+- Right owner: npm publish → `deploy-npm`; observe window → `workflow-ship-and-observe`
 
 ## Rules
 

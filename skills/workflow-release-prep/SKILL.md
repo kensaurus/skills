@@ -38,10 +38,10 @@ Pre-release trio: `housekeep-backlog` (what's parked) → this skill
 
 ## How to reason
 
-1. **Observe** — unstaged + staged + untracked + unpushed as one unit
-2. **Interpret** — one reviewable concern, or several tangled together?
-3. **Classify** — GO / SPLIT / BLOCKED
-4. **Severity** — a secret or broken test blocks; formatting churn does not
+1. Observe: unstaged + staged + untracked + unpushed as one unit
+2. Interpret: one reviewable concern, or several tangled together?
+3. Classify: GO / SPLIT / BLOCKED
+4. Severity: a secret or broken test blocks; formatting churn does not
 
 ## Worked example
 
@@ -51,6 +51,13 @@ Pre-release trio: `housekeep-backlog` (what's parked) → this skill
 > **Gate:** do not open a PR around the leftover debug print.
 
 ---
+
+## Running the chain  [LOW freedom — run exactly]
+
+- Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
+- End each phase with one short result: what it produced, the evidence, and the next phase. That line is what carries the chain through a compaction.
+- If this sequence is no longer in view after a compaction, load this skill again and resume at the first unfinished phase.
+- A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
 
 ## Phase 0 — Snapshot the working tree  [LOW freedom — run exactly]
 
@@ -79,17 +86,17 @@ duplicate its quality / security / maintainability logic.
 
 Then add the release lens a single-diff review misses:
 
-- **Coherence** — one logical unit, or several unrelated ones tangled
+- Coherence: one logical unit, or several unrelated ones tangled
   together? If several → Phase 2 splits them.
-- **Completeness** — half-finished work about to ship? Cross-check the
+- Completeness: half-finished work about to ship? Cross-check the
   markers `housekeep-backlog` / `plan-stub-checker` hunt: new
   `TODO` / `FIXME`, `console.log` / debug prints, commented-out code,
   `.skip`ed tests, stubbed handlers. Release prep is when these must not
   slip through.
-- **Accidental inclusions** — secrets or keys (→ `plan-secrets-audit` if
+- Accidental inclusions: secrets or keys (→ `plan-secrets-audit` if
   suspected; **never commit them**), `.env` files, large binaries,
   editor / OS cruft, debug config, unrelated formatting churn.
-- **Migration / flag safety** — if the diff touches schema or flags, is
+- Migration / flag safety: if the diff touches schema or flags, is
   it backward-compatible for the deploy window? Unsure →
   `plan-data-integrity` / `workflow-feature-flag`.
 
@@ -99,14 +106,14 @@ Then add the release lens a single-diff review misses:
 
 Run this chain before proceeding:
 
-1. **Observe** — what does the aggregate contain, across how many concerns?
-2. **Interpret** — one reviewable PR, or unrelated changes a reviewer
+1. Observe: what does the aggregate contain, across how many concerns?
+2. Interpret: one reviewable PR, or unrelated changes a reviewer
    cannot evaluate together?
-3. **Decide** — single PR, or split? If it spans multiple unrelated
+3. Decide: single PR, or split? If it spans multiple unrelated
    concerns or is large enough to be unreviewable, hand to
    **`split-to-prs`** and prepare each separately. A 2000-line PR mixing
    a feature, a refactor, and a dependency bump is three PRs.
-4. **Gate** — is anything blocking release (secret, broken test,
+4. Gate: is anything blocking release (secret, broken test,
    half-finished feature)? If yes, surface it and **stop before
    committing** — do not prepare a PR around a known problem.
 
@@ -115,14 +122,14 @@ Run this chain before proceeding:
 Challenge the change against this rubric. If any item fails, fix or
 surface it before Phase 3:
 
-- **Complete** — nothing half-implemented, no debug residue, no
+- Complete: nothing half-implemented, no debug residue, no
   stubbed-and-forgotten path.
-- **Clean** — no secrets, no accidental files, no unrelated churn
+- Clean: no secrets, no accidental files, no unrelated churn
   padding the diff.
-- **Coherent** — one logical unit per PR (or split decided).
-- **Tested** — the change is covered, or the coverage gap is named
+- Coherent: one logical unit per PR (or split decided).
+- Tested: the change is covered, or the coverage gap is named
   (→ `plan-test-coverage`). Existing tests are not broken.
-- **Safe** — migrations backward-compatible; flags default off; no
+- Safe: migrations backward-compatible; flags default off; no
   breaking API change to a live consumer without a note.
 
 ---
@@ -182,13 +189,13 @@ green and reviewed. **Stop at merge-ready — do not merge.** The human
 
 ## Output format
 
-1. **Pending scope** — files by state; what's included
-2. **Review summary** — `audit-code-review` findings + release-lens
+1. Pending scope: files by state; what's included
+2. Review summary: `audit-code-review` findings + release-lens
    findings, severity-ordered
-3. **Readiness verdict** — GO / SPLIT / BLOCKED, with the self-critique
+3. Readiness verdict: GO / SPLIT / BLOCKED, with the self-critique
    rubric result
-4. **Actions taken** — commits made, branch pushed, PR link
-5. **Merge-ready status** — CI state, outstanding review items, what
+4. Actions taken: commits made, branch pushed, PR link
+5. Merge-ready status: CI state, outstanding review items, what
    remains before the human merges
 
 Stop at merge-ready. Handoffs: `audit-code-review`, `split-to-prs`,

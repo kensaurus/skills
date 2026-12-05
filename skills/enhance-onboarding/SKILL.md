@@ -25,30 +25,30 @@ Do **not** fire for "add a product tour" as stated — tours are a last resort h
 
 ## How to reason
 
-1. **Define** — the activation event is the first outcome the user came for, not signup or tour-end
-2. **Measure** — current steps and drop-off from landing to that event (instrument first if blind)
-3. **Cut** — every field, screen, or decision before the event that can wait
-4. **Guide** — what remains gets a template, sample data, a ≤5-item checklist, or one contextual hint
-5. **Verify** — a fresh user reaches the event in fewer steps; events fire; nothing else regressed
+1. Define: the activation event is the first outcome the user came for, not signup or tour-end
+2. Measure: current steps and drop-off from landing to that event (instrument first if blind)
+3. Cut: every field, screen, or decision before the event that can wait
+4. Guide: what remains gets a template, sample data, a ≤5-item checklist, or one contextual hint
+5. Verify: a fresh user reaches the event in fewer steps; events fire; nothing else regressed
 
 ## Worked example
 
-> **Define:** a kakeibo app — `activated` = first transaction categorized, not
+> **Define:** a kakeibo app: `activated` = first transaction categorized, not
 > account created.
 > **Measure:** landing → 6-field signup → email verify → empty dashboard →
-> "Add account" → "Add transaction" = 9 steps, verification email lost on mobile.
+> add account → add transaction = 9 steps; the verify email gets lost on mobile.
 > **Cut:** OAuth + magic link; name/currency inferred from locale; verify later.
-> **Guide:** empty dashboard becomes "Start with sample month" + "Add your first
-> expense"; 3-item checklist ends at the activation event.
-> **Verify:** 9 → 4 steps; `activated` fires on first categorized row; Playwright
-> new-user path green; existing password login untouched.
+> **Guide:** the empty dashboard offers "Start with sample month"; a 3-item
+> checklist ends at the activation event.
+> **Verify:** 9 → 4 steps; `activated` fires on the first categorized row;
+> Playwright new-user path green; password login untouched.
 
 ## Self-critique before reporting
 
-- **Event is value** — `activated` fires on an outcome, never on `signup_completed` or tour end
-- **Steps counted** — before/after step counts are in the report from a real walkthrough
-- **Nothing removed** — every auth provider, setting, and route still exists; fields were deferred, not deleted
-- **Consent-gated** — no event fires before the consent state the app already uses
+- Event is value: `activated` fires on an outcome, never on `signup_completed` or tour end
+- Steps counted: before/after step counts are in the report from a real walkthrough
+- Nothing removed: every auth provider, setting, and route still exists; fields were deferred, not deleted
+- Consent-gated: no event fires before the consent state the app already uses
 
 ---
 
@@ -122,10 +122,10 @@ nothing before consent.
 
 ## Guardrails
 
-- **No dark patterns** — no fake progress, forced card, hidden skip, or pre-checked upsell.
-- **Defer, never delete** — collected data the business needs moves later in the journey.
-- **Do not invent numbers** — funnel cells stay "unmeasured" until events exist.
-- **One journey** — landing to first value; the rest of the app is another skill's.
+- No dark patterns: no fake progress, forced card, hidden skip, or pre-checked upsell.
+- Defer, never delete: collected data the business needs moves later in the journey.
+- Do not invent numbers: funnel cells stay "unmeasured" until events exist.
+- One journey: landing to first value; the rest of the app is another skill's.
 
 ## Chains with
 

@@ -30,10 +30,10 @@ Neighbors: `enhance-web-redesign`, `design-frontend`, `plan-antislop`.
 
 ## How to reason
 
-1. **Recon** — primitives, tokens, real data contracts
-2. **Rank** — primary / secondary / metadata / actions / ambient
-3. **Compose** — subtract → group → pin → stage before decorating
-4. **Verify** — 1440/1024/800 + two squints + rect uniformity
+1. Recon: primitives, tokens, real data contracts
+2. Rank: primary / secondary / metadata / actions / ambient
+3. Compose: subtract → group → pin → stage before decorating
+4. Verify: 1440/1024/800 + two squints + rect uniformity
 
 ## Worked example
 
@@ -44,10 +44,10 @@ Neighbors: `enhance-web-redesign`, `design-frontend`, `plan-antislop`.
 
 ## Self-critique before reporting
 
-- **Compose first** — decoration was not the first edit
-- **Real data** — no mocked status/count; primitive patched if the bug repeats
-- **Three viewports** — no wrapped CTAs; dead slots collapse when empty
-- **Right owner** — flow/IA → `enhance-web-ux`; breakpoints-only → `audit-responsive`
+- Compose first: decoration was not the first edit
+- Real data: no mocked status/count; primitive patched if the bug repeats
+- Three viewports: no wrapped CTAs; dead slots collapse when empty
+- Right owner: flow/IA → `enhance-web-ux`; breakpoints-only → `audit-responsive`
 
 ---
 
@@ -231,10 +231,10 @@ Use the squint test: mentally blur the screenshot. The page should still reveal
 its main regions through scale, contrast, grouping, and whitespace.
 
 Then run the four sub-passes:
-- **3a Two squint passes** — hierarchy ("where is my eye pulled first?") and category ("can I tell related items apart by colour/shape alone?"); tier A/B tiles must blur to distinct hues, tier D to near-uniform.
-- **3b DOM uniformity gate** — query rects of repeated elements; a width span > 1px under a shared `grid-cols-N` parent is wrapper collapse. Fix at the wrapper.
-- **3c Conditional-slot zero-state pass** — render each optional slot with its smallest realistic content; a kept `min-h` / `aspect-ratio` floor is a dead slot.
-- **3d Information-duplication scan** — list every datum that appears more than once per fold; keep one canonical home.
+- 3a Two squint passes: hierarchy ("where is my eye pulled first?") and category ("can I tell related items apart by colour/shape alone?"); tier A/B tiles must blur to distinct hues, tier D to near-uniform.
+- 3b DOM uniformity gate: query rects of repeated elements; a width span > 1px under a shared `grid-cols-N` parent is wrapper collapse. Fix at the wrapper.
+- 3c Conditional-slot zero-state pass: render each optional slot with its smallest realistic content; a kept `min-h` / `aspect-ratio` floor is a dead slot.
+- 3d Information-duplication scan: list every datum that appears more than once per fold; keep one canonical home.
 Rect script, wrapper-collapse causes, and the fold-scan example: [references/live-read.md](references/live-read.md) §Step 3.
 
 ---
@@ -243,19 +243,19 @@ Rect script, wrapper-collapse causes, and the fold-scan example: [references/liv
 
 Prefer these moves, in order:
 
-1. **Subtract**: remove repeated hints, duplicate labels, low-value icons, noisy
+1. Subtract: remove repeated hints, duplicate labels, low-value icons, noisy
  chrome, and "just in case" metadata.
-2. **Group**: use proximity and common region to make related pieces read as one
+2. Group: use proximity and common region to make related pieces read as one
  unit. Increase spacing between groups; decrease spacing inside groups.
-3. **Pin**: move stats, code metadata, timestamps, or progress to a card footer,
+3. Pin: move stats, code metadata, timestamps, or progress to a card footer,
  side rail, bottom band, sticky summary, or column.
-4. **Stage**: reveal secondary content through hover, focus, tabs, accordions,
+4. Stage: reveal secondary content through hover, focus, tabs, accordions,
  drawers, details panels, or "show more" only when it helps.
-5. **Rebalance**: change card spans, grid density, aspect ratio, order, or
+5. Rebalance: change card spans, grid density, aspect ratio, order, or
  alignment so important items get room and empty space feels intentional.
-6. **Soften**: replace hard clipping with fades, masks, scroll shadows, curtains,
+6. Soften: replace hard clipping with fades, masks, scroll shadows, curtains,
  sticky gradients, or viewport-aware edge treatments.
-7. **Animate**: add microinteractions only after the static composition works.
+7. Animate: add microinteractions only after the static composition works.
 
 ---
 

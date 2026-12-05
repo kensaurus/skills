@@ -32,10 +32,10 @@ Neighbors: `audit-ux-journeys`, `audit-ux`, `audit-uiux-design-system`, `plan-ui
 
 ## How to reason
 
-1. **Observe** — quote the container/grid and the 375 / 768 / 1440 screenshots
-2. **Interpret** — did groups reflow, or is 1440 a stretched phone?
-3. **Classify** — anti-pattern # (1–10) / present-and-correct
-4. **Severity** — stretched-phone 1440 = blocker for that page
+1. Observe: quote the container/grid and the 375 / 768 / 1440 screenshots
+2. Interpret: did groups reflow, or is 1440 a stretched phone?
+3. Classify: anti-pattern # (1–10) / present-and-correct
+4. Severity: stretched-phone 1440 = blocker for that page
 
 ## Worked example
 
@@ -180,19 +180,19 @@ Hand off leftover polish (motion, microcopy, token drift) — do not absorb it.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Three viewports** — no "done" from code inspection alone
-2. **Repo tokens first** — do not invent a second scale
-3. **Wireframe before CSS** — Phase 3 is the contract
-4. **Right owner** — touch/gestures → `design-mobile-first`; empty states → `audit-ui-states`
+1. Three viewports: no "done" from code inspection alone
+2. Repo tokens first: do not invent a second scale
+3. Wireframe before CSS: Phase 3 is the contract
+4. Right owner: touch/gestures → `design-mobile-first`; empty states → `audit-ui-states`
 
 ---
 
 ## Output format
 
-1. **Findings table** — `file:line` | anti-pattern | severity | one-line fix
-2. **Token sheet** — extracted or proposed (mark which)
-3. **Per-screen wireframes** — 375 / 768 / 1440, ASCII
-4. **Fix plan** — severity order, PR-sized chunks
+1. Findings table: `file:line` | anti-pattern | severity | one-line fix
+2. Token sheet: extracted or proposed (mark which)
+3. Per-screen wireframes: 375 / 768 / 1440, ASCII
+4. Fix plan: severity order, PR-sized chunks
 5. Then implement chunk by chunk (or wait if the user is reviewing 1–4)
 
 **Forbidden:** inventing a new design system when one exists; stacking a

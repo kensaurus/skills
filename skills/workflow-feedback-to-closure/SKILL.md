@@ -25,10 +25,10 @@ Neighbors: `workflow-fix-and-ship`.
 
 ## How to reason
 
-1. **Normalize** — every signal into the common shape
-2. **Dedupe** — one defect, one ticket; search tracker first
-3. **Ticket** — another engineer could repro from the card
-4. **Close** — verified where the user hit it, not at merge
+1. Normalize: every signal into the common shape
+2. Dedupe: one defect, one ticket; search tracker first
+3. Ticket: another engineer could repro from the card
+4. Close: verified where the user hit it, not at merge
 
 ## Worked example
 
@@ -39,10 +39,10 @@ Neighbors: `workflow-fix-and-ship`.
 
 ## Self-critique before reporting
 
-- **No silent drop** — every signal is done, deduped, tracked, or won't-fix
-- **Dedupe first** — no second ticket for a known defect
-- **Close ≠ merge** — `verified` only after live proof
-- **Right owner** — one isolated bug already scoped → `workflow-fix-and-ship`; release+watch → `workflow-ship-and-observe`
+- No silent drop: every signal is done, deduped, tracked, or won't-fix
+- Dedupe first: no second ticket for a known defect
+- Close ≠ merge: `verified` only after live proof
+- Right owner: one isolated bug already scoped → `workflow-fix-and-ship`; release+watch → `workflow-ship-and-observe`
 
 ## Phase 0 — Gather and normalize  [LOW freedom — run exactly]
 

@@ -25,11 +25,11 @@ Do **not** fire for "write the referral email" alone → `design-email`.
 
 ## How to reason
 
-1. **Loop** — what user output can carry the product to a stranger, and who sees it?
-2. **Exposure** — how many strangers per active user per month, realistically?
-3. **Conversion** — of those, how many can reach value without talking to anyone?
-4. **Reinvest** — what does the new user produce that feeds the same loop?
-5. **Measure** — K = exposures × conversion per user; one K per loop, never blended
+1. Loop: what user output can carry the product to a stranger, and who sees it?
+2. Exposure: how many strangers per active user per month, realistically?
+3. Conversion: of those, how many can reach value without talking to anyone?
+4. Reinvest: what does the new user produce that feeds the same loop?
+5. Measure: K = exposures × conversion per user; one K per loop, never blended
 
 ## Worked example
 
@@ -41,10 +41,10 @@ Do **not** fire for "write the referral email" alone → `design-email`.
 
 ## Self-critique before reporting
 
-- **One K per loop** — badge, share, and invite each have their own exposure and conversion events
-- **Consent** — invites are user-initiated, single-send, with the recipient's opt-out; no contact-list scraping
-- **Badge honest** — removable on paid plans; links to a page that says what the product did
-- **Value before signup** — the landing side of every loop shows the artifact before asking for an account
+- One K per loop: badge, share, and invite each have their own exposure and conversion events
+- Consent: invites are user-initiated, single-send, with the recipient's opt-out; no contact-list scraping
+- Badge honest: removable on paid plans; links to a page that says what the product did
+- Value before signup: the landing side of every loop shows the artifact before asking for an account
 
 ---
 
@@ -98,10 +98,10 @@ Consent-gated; no recipient PII in properties. Reconcile with `audit-analytics`.
 
 ## Guardrails
 
-- **No dark patterns** — no pre-checked "invite all", no fake "3 friends joined", no unremovable badge on paid.
-- **Anti-spam** — rate limits on invites and shares; report/opt-out link on every invite.
-- **Rewards on activation, not signup** — signup rewards get farmed.
-- **One K per loop** — never blend loops into one "viral coefficient".
+- No dark patterns: no pre-checked "invite all", no fake "3 friends joined", no unremovable badge on paid.
+- Anti-spam: rate limits on invites and shares; report/opt-out link on every invite.
+- Rewards on activation, not signup: signup rewards get farmed.
+- One K per loop: never blend loops into one "viral coefficient".
 
 ## Chains with
 

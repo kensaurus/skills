@@ -29,10 +29,10 @@ Neighbors: `test-playwright`, `audit-auth-flows`, `audit-ux-journeys`, `audit-ac
 
 ## How to reason (before a finding)
 
-1. **Observe** — captured console/network event + identity + snapshot ref
-2. **Interpret** — guest-in-protected, guest-only throw, leakage, or expected deny?
-3. **Classify** — Real bug / UX defect / Flaky / Out of scope (Phase 3 table)
-4. **Severity** — blast radius: auth/money first
+1. Observe: captured console/network event + identity + snapshot ref
+2. Interpret: guest-in-protected, guest-only throw, leakage, or expected deny?
+3. Classify: Real bug / UX defect / Flaky / Out of scope (Phase 3 table)
+4. Severity: blast radius: auth/money first
 
 ## Worked example
 
@@ -74,7 +74,7 @@ Neighbors: `test-playwright`, `audit-auth-flows`, `audit-ux-journeys`, `audit-ac
   **secondary** modality for layout/grouping (web.dev 2026), not the driver.
   Vision/coordinates only for canvas or unnamed icons
   ([vision mode](https://playwright.dev/agent-cli/vision-mode)).
-- **SBTM charters** — copy `references/charter-template.md`. Time-box each
+- SBTM charters: copy `references/charter-template.md`. Time-box each
   identity (30–45 min). Stop when the box ends; record leftovers.
 
 ## Phase 1 — Map, then wander (per identity)  [HIGH freedom]
@@ -85,7 +85,7 @@ Neighbors: `test-playwright`, `audit-auth-flows`, `audit-ux-journeys`, `audit-ac
    forms three ways (**valid / empty-required / junk** — huge strings, emoji,
    `<script>`, SQL-ish, negatives, wrong types, whitespace); **double-submit**;
    dismiss modals three ways (X, Escape, click-outside).
-3. **Abuse navigation** — back/forward after mutations, refresh mid-flow,
+3. Abuse navigation: back/forward after mutations, refresh mid-flow,
    deep-link inner routes, Back after logout (on the post-logout session).
 4. **One mobile-width pass** on key pages. Layout breakage →
    `audit-responsive`. Empty/error chrome → `audit-ui-states`. Do not re-audit.
@@ -100,16 +100,16 @@ Run Phase 1 fully as **GUEST**, then fully as **LOGGED-IN**, then
 **POST-LOGOUT**. Compare. File these in a dedicated table — nothing else in
 the pack produces it:
 
-- **Guest reaches protected things** — route/API/UI that should require auth
+- Guest reaches protected things: route/API/UI that should require auth
   (live complement to `audit-auth-flows`).
-- **Guest-only breakage** — 500/404/throw for guests, works when authed
+- Guest-only breakage: 500/404/throw for guests, works when authed
   (null-user). Auth-looking UI that renders for guests then errors on click.
-- **Login/logout transitions** — redirect loops, broken return-to, session
+- Login/logout transitions: redirect loops, broken return-to, session
   not cleared.
-- **State leakage** — cookies, `localStorage`, **`sessionStorage`** (Playwright
+- State leakage: cookies, `localStorage`, **`sessionStorage`** (Playwright
   `storageState` does **not** persist sessionStorage — inspect it explicitly),
   bfcache/Back showing private data after logout.
-- **Divergent errors** — same action, different failure per identity.
+- Divergent errors: same action, different failure per identity.
 
 ## Phase 3 — Triage (this IS the work)  [LOW freedom — T4; do not skip]
 
@@ -127,10 +127,10 @@ spec dump and call the app "covered" — that is shallow comprehensive coverage.
 
 ## Self-critique before reporting
 
-- **Identity + evidence** — every row names who and shows the artifact
-- **Flakes** — re-run once before filing
-- **Handoff** — WCAG / pixel / load were not filed here
-- **Guest** — never used `--profile`
+- Identity + evidence: every row names who and shows the artifact
+- Flakes: re-run once before filing
+- Handoff: WCAG / pixel / load were not filed here
+- Guest: never used `--profile`
 
 ## Definition of Done
 
@@ -146,10 +146,10 @@ spec dump and call the app "covered" — that is shallow comprehensive coverage.
 
 ## Output format
 
-1. **Run summary** — target, charters, routes per identity, skips
-2. **Findings table** — id | identity (guest/authed/both) | area | type | severity | repro | evidence
-3. **Guest-vs-logged-in diff** — protected-reachable, guest-only breakage, transitions, leakage
-4. **Console/network** — recurring errors, ≥400, hangs
-5. **Handoffs** — `audit-responsive` · `audit-ui-states` · `audit-auth-flows` · each bug → `workflow-feedback-to-closure` → later `test-playwright`
+1. Run summary: target, charters, routes per identity, skips
+2. Findings table: id | identity (guest/authed/both) | area | type | severity | repro | evidence
+3. Guest-vs-logged-in diff: protected-reachable, guest-only breakage, transitions, leakage
+4. Console/network: recurring errors, ≥400, hangs
+5. Handoffs: `audit-responsive` · `audit-ui-states` · `audit-auth-flows` · each bug → `workflow-feedback-to-closure` → later `test-playwright`
 
 Present the report. Do not fix in this pass.

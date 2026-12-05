@@ -20,10 +20,10 @@ Neighbors: `workflow-release-prep`.
 
 ## How to reason
 
-1. **Observe** — quote the hunk and the surrounding file (not the line alone)
-2. **Interpret** — what breaks, leaks, or duplicates if this merges?
-3. **Classify** — blocking / suggestion / nit / praise
-4. **Severity** — security, data-loss, or break-existing = blocking
+1. Observe: quote the hunk and the surrounding file (not the line alone)
+2. Interpret: what breaks, leaks, or duplicates if this merges?
+3. Classify: blocking / suggestion / nit / praise
+4. Severity: security, data-loss, or break-existing = blocking
 
 ## Worked example
 
@@ -248,11 +248,11 @@ SELECT * FROM users -- select only needed columns
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — `File:Line` from the diff, not "this could be better"
-2. **Reproducible** — read the full file, not only the hunk
-3. **Severity justified** — blocking = security / data-loss / break / missing critical handling
-4. **Right owner** — repo-wide smells → `audit-code-quality`; bulk transform → `audit-codemod-safety`
-5. **No-false-safety** — linter-covered style is not blocking
+1. Evidenced: `File:Line` from the diff, not "this could be better"
+2. Reproducible: read the full file, not only the hunk
+3. Severity justified: blocking = security / data-loss / break / missing critical handling
+4. Right owner: repo-wide smells → `audit-code-quality`; bulk transform → `audit-codemod-safety`
+5. No-false-safety: linter-covered style is not blocking
 
 ## Review Response Template
 

@@ -20,10 +20,10 @@ Neighbors: `debug-error`, `backend-error-handling`, `backend-observability`.
 
 ## How to reason
 
-1. **Observe** — issue type, frames, users, first-seen, release
-2. **Interpret** — app frame vs extension noise; new vs regression
-3. **Classify** — Noise / Code Bug / Data Bug / Performance / Regression / Config Gap
-4. **Severity** — regressions and multi-user crashes first; never resolve Performance
+1. Observe: issue type, frames, users, first-seen, release
+2. Interpret: app frame vs extension noise; new vs regression
+3. Classify: Noise / Code Bug / Data Bug / Performance / Regression / Config Gap
+4. Severity: regressions and multi-user crashes first; never resolve Performance
 
 ## Worked example
 
@@ -34,9 +34,9 @@ Neighbors: `debug-error`, `backend-error-handling`, `backend-observability`.
 
 ## Self-critique before reporting
 
-- **No resolve without proof** — issue stays unresolved if the fix is unverified
-- **No band-aid** — `?.` / swallowed catch is not the sole fix
-- **Bucket is one** — Noise is not used to mute an app-frame crash
+- No resolve without proof: issue stays unresolved if the fix is unverified
+- No band-aid: `?.` / swallowed catch is not the sole fix
+- Bucket is one: Noise is not used to mute an app-frame crash
 
 ## Rules
 
@@ -278,12 +278,12 @@ Seer provides:
 ### 4a. Read the Full Error Context
 
 From the Sentry issue details, extract:
-- **Exception type and message** — the exact error
-- **Full stacktrace** — every frame, not just the top
-- **Breadcrumbs** — what happened leading up to the error
-- **Tags** — browser, OS, URL, user, environment, release
-- **Additional data / context** — request payload, state snapshots
-- **Event frequency pattern** — when did it start? Does it correlate with a deploy?
+- Exception type and message: the exact error
+- Full stacktrace: every frame, not just the top
+- Breadcrumbs: what happened leading up to the error
+- Tags: browser, OS, URL, user, environment, release
+- Additional data / context: request payload, state snapshots
+- Event frequency pattern: when did it start? Does it correlate with a deploy?
 
 ### 4b. Check Release Correlation
 
@@ -335,9 +335,9 @@ firecrawl:firecrawl_scrape
 ### 4e. Formulate the Root Cause
 
 Before writing any fix, state:
-1. **What happened**: The specific runtime state that caused the error
-2. **Why it happened**: The upstream reason that state was possible
-3. **Where to fix it**: The correct layer — usually NOT the crash site, but where bad state originates
+1. What happened: The specific runtime state that caused the error
+2. Why it happened: The upstream reason that state was possible
+3. Where to fix it: The correct layer — usually NOT the crash site, but where bad state originates
 
 ### 4f. Validate Against Anti-Patterns
 

@@ -147,12 +147,12 @@ infer it from `.env` or a linked project ref.
   surface immediately, the data is intact, and rollback is another rename.
   Migration 2 drops, one release cycle later. A rename is reversible; a drop
   destroys data.
-- **Functions / Edge Functions** — direct drop or directory delete. Cheap to
+- Functions / Edge Functions: direct drop or directory delete. Cheap to
   restore from git.
-- **Indexes** — `drop index concurrently`. Never a PK or unique index.
-- **Policies** — never dropped here. A table that stays needs RLS →
+- Indexes: `drop index concurrently`. Never a PK or unique index.
+- Policies: never dropped here. A table that stays needs RLS →
   `plan-rls-audit`.
-- **Buckets holding objects** — never here. Retention is a product decision.
+- Buckets holding objects: never here. Retention is a product decision.
 
 Every migration: `supabase db reset` green locally, `supabase db lint` clean,
 types regenerated in the same commit. Then stop.

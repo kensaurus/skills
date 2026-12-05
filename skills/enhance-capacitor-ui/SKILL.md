@@ -40,10 +40,10 @@ Neighbors: `mobile-capacitor-platform`, `enhance-mobile-native-feel`, `audit-res
 
 ## How to reason
 
-1. **Inventory** — which surfaces ship; how the code answers "is mobile?"
-2. **Separate** — form factor vs platform vs pointer (never one boolean)
-3. **Allow-list** — viewport queries only in chrome; containers elsewhere
-4. **Verify** — six-cell matrix + SSR first-paint + live `data-*` on `<html>`
+1. Inventory: which surfaces ship; how the code answers "is mobile?"
+2. Separate: form factor vs platform vs pointer (never one boolean)
+3. Allow-list: viewport queries only in chrome; containers elsewhere
+4. Verify: six-cell matrix + SSR first-paint + live `data-*` on `<html>`
 
 ## Worked example
 
@@ -54,10 +54,10 @@ Neighbors: `mobile-capacitor-platform`, `enhance-mobile-native-feel`, `audit-res
 
 ## Self-critique before reporting
 
-- **Three axes** — no leftover `useIsMobile` answering platform or hover
-- **SSR** — chrome visibility is CSS-gated; no JS-only first paint
-- **Six cells** — compact/medium/expanded × web/iOS/Android viewed
-- **Right owner** — one-surface polish → `enhance-web-ui`; bars/insets/keyboard → `mobile-capacitor-platform`; native SwiftUI/Compose is out of scope
+- Three axes: no leftover `useIsMobile` answering platform or hover
+- SSR: chrome visibility is CSS-gated; no JS-only first paint
+- Six cells: compact/medium/expanded × web/iOS/Android viewed
+- Right owner: one-surface polish → `enhance-web-ui`; bars/insets/keyboard → `mobile-capacitor-platform`; native SwiftUI/Compose is out of scope
 
 ---
 
@@ -335,134 +335,9 @@ console.table(cards.map(c => ({
 
 ## Hidden Failure Modes (the cross-surface ones)
 
-Parallel to `enhance-web-ui` H1–H16 but specific to multi-surface
-contracts. Each entry has a **detection probe** and a **fix shape**.
-Generic across stacks.
-
-### M1. Axis conflation in a single boolean
-
-**Symptom:** "Mobile sheet renders on iPad landscape", "desktop side
-panel renders on touch laptop", "iOS-style overlay shows on Android".
-
-**Detection:** `rg -n 'useIsMobile|isMobile' --type ts | wc -l` returns
-> 5. Read each call site and ask: "is this asking about screen size,
-about platform, about pointer capability, or about the *combination*?"
-
-**Fix shape:** Replace the single boolean with three answers from
-`useViewportContext()` (or equivalent). Update each call site
-explicitly:
-
-```ts
-// before
-if (isMobile) return <Sheet>{children}</Sheet>;
-return <Popover>{children}</Popover>;
-
-// after — three axes addressed independently
-const { formFactor, canHover } = useViewportContext();
-if (formFactor === "compact") return <Sheet>{children}</Sheet>;
-if (!canHover) return <Sheet>{children}</Sheet>;
-return <Popover>{children}</Popover>;
-```
-
-Most "mobile" branches are actually "compact form factor OR coarse
-pointer", which is *not* the same as `viewport < 768`.
-
-### M2. Tier-A heuristics applied to expanded form factor (or vice versa)
-
-**Symptom:** "Phone looks like a B2B dashboard", "desktop looks like a
-toy". Result of running a single UIUX sweep that picked one saturation
-tier and applied it across all form factors.
-
-**Detection:** Take the desktop screenshot, take the phone screenshot,
-side by side. If both surfaces use the same `/8` background tint and
-the same primary CTA chrome, you've ignored form factor. Tier-A on
-phone (`/15–/25` tints, solid CTAs, semantic hue per category) and
-tier-C on desktop (`/6–/12` tints, one accent, achromatic chrome) is
-*correct* for a learning / consumer / lifestyle app — not a bug.
-
-**Fix shape:** Document the per-form-factor tier in your `HEURISTICS.md`.
-Pick the tier per `data-form-factor` selector at the token layer:
-
-```css
-:root[data-form-factor="compact"] {
- --surface-tier-mix: 0.20; /* tier-A vibrant */
- --cta-bg: var(--color-cta); /* solid */
-}
-:root[data-form-factor="expanded"] {
- --surface-tier-mix: 0.08; /* tier-C restrained */
- --cta-bg: transparent; /* outline */
- --cta-border: var(--color-cta);
-}
-```
-
-Then primitives consume `--surface-tier-mix` and `--cta-bg` once;
-the form factor decides which tier paints.
-
-### M3. No `data-platform` on `<html>` (token forks living in components)
-
-**Symptom:** Buttons forked per platform inside JSX
-(`if (platform === "ios") rounded-2xl else rounded-md`). Five
-components do this; the sixth forgets and the bug ships to one shell.
-
-**Detection:** `rg -n 'getPlatform\(\)|isNativePlatform' --type tsx`
-returns > 3 hits in component code (not in the context hook itself).
-
-**Fix shape:** Detect platform once, write `<html data-platform>`,
-declare per-platform token overrides in CSS:
-
-```css
-:root[data-platform="ios"] {
- --radius-overlay: 1.25rem;
- --press-scale: 0.96;
- --tap-highlight: transparent;
- -webkit-tap-highlight-color: transparent;
-}
-:root[data-platform="android"] {
- --radius-overlay: 1.75rem; /* M3 corner-extra-large */
- --press-scale: 1; /* Android uses ripple, not scale */
- --tap-highlight: rgba(0, 0, 0, 0.08);
- -webkit-tap-highlight-color: rgba(0, 0, 0, 0.08);
-}
-```
-
-Components reference `var(--radius-overlay)` once; the platform layer
-picks which value paints. Delete the JSX forks.
-
-### M4. Bare `md:` for component micro-layout
-
-**Symptom:** A card that flips to two columns at viewport-`lg:` looks
-broken when dropped into a 400 px side panel on a 1920 px monitor —
-the card is narrow but the viewport says "go two-column", so the
-content overflows.
-
-**Detection:** Grep for `md:grid-cols-2` / `lg:flex-row` /
-`xl:items-center` inside `design-system/primitives/**` or
-`features/**/components/**`. Anything outside the chrome allow-list
-is a candidate.
-
-**Fix shape:** Make the primitive a `@container` and convert
-`md:` → `@md:`, `lg:` → `@lg:`. Pick the container-query breakpoint
-that matches the *effective slot width*, not the viewport:
-
-```tsx
-// before — viewport-coupled, breaks in side panels
-<Card className="grid lg:grid-cols-[1fr_2fr]">…</Card>
-
-// after — slot-coupled, works anywhere
-<Card className="@container grid @4xl:grid-cols-[1fr_2fr]">…</Card>
-// ^^^^^^^^^^^ ^^^^^^
-// container root container threshold
-```
-
-Picking the threshold: if the previous viewport `lg:` (1024 px) worked
-because the main column was ~896 px wide at that viewport, the new
-container threshold is `@4xl:` (~896 px). Container queries don't
-inherit Tailwind's viewport scale; they have their own (`@xs` 320, `@sm`
-384, `@md` 448, `@lg` 512, `@xl` 576, `@2xl` 672, `@3xl` 768,
-`@4xl` 896, `@5xl` 1024, `@6xl` 1152, `@7xl` 1280). Choose the one that
-matches the slot's typical width, not the viewport's.
+Read [references/details.md](references/details.md) before Step 4 (gap map): M1–M12, each with symptom, detection probe and fix shape. M1 axis conflation in one boolean, M2 one saturation tier across form factors, M3 no `data-platform` on `<html>`, M4 bare `md:` in component micro-layout, then M5–M12.
 
 ## Further reading
 
-- [M5. `(hover: hover)` media queries copy-pasted across components and more](references/details.md)
+- [Three-layer architecture, six-step rollout, squint-test matrix, pattern library, and sanity checks](references/details.md)
 - `enhance-mobile-native-feel` — once the surfaces are separated, make the compact native surface feel native (chrome, sheets, haptics, motion)

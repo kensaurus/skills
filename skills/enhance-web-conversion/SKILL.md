@@ -25,32 +25,30 @@ Do **not** fire for "make the pricing page prettier" alone → `enhance-web-land
 
 ## How to reason
 
-1. **Message** — does the hero state who it is for, what it does, why not the alternative — in five seconds?
-2. **Offer** — does the packaging match the monetization model and make one tier the obvious pick?
-3. **Proof** — is every claim backed by a named person, a number, or a screenshot?
-4. **Prompt** — does the upgrade ask appear where value was just felt, and say what unlocks?
-5. **Measure** — does each of the above fire an event so the change can be judged?
+1. Message: does the hero state who it is for, what it does, why not the alternative — in five seconds?
+2. Offer: does the packaging match the monetization model and make one tier the obvious pick?
+3. Proof: is every claim backed by a named person, a number, or a screenshot?
+4. Prompt: does the upgrade ask appear where value was just felt, and say what unlocks?
+5. Measure: does each of the above fire an event so the change can be judged?
 
 ## Worked example
 
-> **Message:** hero reads "145 skills · 57 commands"; the positioning says
-> "refuses done while unchecked work remains". Rewrite: *"Coding agents call it
-> done when it compiles. These playbooks don't."* CTA "Install in 30 seconds".
-> **Offer:** free forever — so the only ask is the install; remove the second CTA.
-> **Proof:** replace "used by developers" with the skills.sh install badge (live
-> number) and one named quote from an issue thread.
-> **Prompt:** none — no paid tier; add a "star if this saved you a rework" line
-> after the first successful run (in-app, not on the landing page).
-> **Measure:** `cta_clicked { location }`, `install_copied`; before/after
-> visit→install unmeasured → measured.
+> **Message:** the hero reads "145 skills · 57 commands"; the positioning says
+> "refuses done while unchecked work remains". Rewrite: "Coding agents call it
+> done when it compiles. These playbooks don't." CTA "Install in 30 seconds".
+> **Offer:** free forever, so the only ask is the install; remove the second CTA.
+> **Proof:** replace "used by developers" with the live skills.sh install badge
+> and one named quote from an issue thread.
+> **Measure:** `cta_clicked { location }`, `install_copied`; visit→install goes
+> from unmeasured to measured.
 
 ## Self-critique before reporting
 
-- **Five-second pass** — a stranger reading only the hero can say who/what/why-different
-- **One primary CTA per screen** — its verb matches the model ("Start free" / "Start 14-day trial" / "Book a demo")
-- **Every proof is real** — names, logos, numbers, and quotes exist in the repo or were supplied
-- **No dark patterns** — cancel path visible; no fake timers, confirm-shaming, or pre-checked add-ons
-- **Events added** — pricing and upgrade events listed with where they fire
+- Five-second pass: a stranger reading only the hero can say who/what/why-different
+- One primary CTA per screen: its verb matches the model ("Start free" / "Start 14-day trial" / "Book a demo")
+- Every proof is real: names, logos, numbers, and quotes exist in the repo or were supplied
+- No dark patterns: cancel path visible; no fake timers, confirm-shaming, or pre-checked add-ons
+- Events added: pricing and upgrade events listed with where they fire
 
 ---
 
@@ -79,10 +77,10 @@ outcome. Model-matched CTA copy:
   anchor and hurts middle-tier conversion.
 - **Same CTA verb on every column**; "No credit card required" under the
   button when true.
-- **Annual toggle** — default monthly for self-serve products with a free
+- Annual toggle: default monthly for self-serve products with a free
   tier; state the saving as "2 months free", not "save 17%" (norm 15–25%).
-- **Free tier limits explicit** — what runs out (seats, rows, runs), never vague "basic".
-- **Usage / credits** — if the model meters, show the unit, the included
+- Free tier limits explicit: what runs out (seats, rows, runs), never vague "basic".
+- Usage / credits: if the model meters, show the unit, the included
   amount, and a live estimate; bill shock is the top objection.
 - **Feature table** lists outcomes people search for; hide internals.
 - **FAQ** answers cancel, refund, data export, security — the objections that stall checkout.
@@ -129,10 +127,10 @@ Reconcile with `audit-analytics`; consent-gated; no PII.
 
 ## Guardrails
 
-- **No dark patterns** — no fake countdowns or scarcity, hidden cancel, confirm-shaming, pre-checked upsells, or bait pricing.
-- **Claims need evidence** — a number or a name; otherwise cut the claim.
-- **Model is not yours to change** — packaging follows the `plan-gtm` decision.
-- **Voice** — if it reads like every other SaaS page, hand the copy to `plan-antislop`.
+- No dark patterns: no fake countdowns or scarcity, hidden cancel, confirm-shaming, pre-checked upsells, or bait pricing.
+- Claims need evidence: a number or a name; otherwise cut the claim.
+- Model is not yours to change: packaging follows the `plan-gtm` decision.
+- Voice: if it reads like every other SaaS page, hand the copy to `plan-antislop`.
 
 ## Chains with
 

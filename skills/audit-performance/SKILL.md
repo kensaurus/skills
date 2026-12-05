@@ -21,10 +21,10 @@ Neighbors: `plan-perf-audit`, `audit-agent-speed`, `workflow-quality-gate`.
 
 ## How to reason
 
-1. **Observe** — quote LCP/INP/CLS, p95, or `EXPLAIN` / N+1 loop (`file:line`)
-2. **Interpret** — is the user waiting on bytes, a query, or main-thread work?
-3. **Classify** — vital-miss / N+1 / missing-index / bundle / image / re-render
-4. **Severity** — poor LCP/INP or p95 >> target on a live path = Critical
+1. Observe: quote LCP/INP/CLS, p95, or `EXPLAIN` / N+1 loop (`file:line`)
+2. Interpret: is the user waiting on bytes, a query, or main-thread work?
+3. Classify: vital-miss / N+1 / missing-index / bundle / image / re-render
+4. Severity: poor LCP/INP or p95 >> target on a live path = Critical
 
 ## Worked example
 
@@ -131,11 +131,11 @@ curl -sv https://example.com/ 2>&1 | grep -E "< HTTP/.* 103"
 
 ### Other Key Metrics
 
-- **TTFB**: <800ms field p75 (Google threshold); aim <200ms at the edge
-- **FCP**: <1.8s
-- **Long tasks**: none >50ms on the critical interaction path (INP driver)
-- **LCP resource load delay**: <100ms (gap between TTFB and the LCP image request starting — usually "image not discoverable / not preloaded")
-- **bfcache**: eligible on every content page (DevTools → Application → Back/forward cache)
+- TTFB: <800ms field p75 (Google threshold); aim <200ms at the edge
+- FCP: <1.8s
+- Long tasks: none >50ms on the critical interaction path (INP driver)
+- LCP resource load delay: <100ms (gap between TTFB and the LCP image request starting — usually "image not discoverable / not preloaded")
+- bfcache: eligible on every content page (DevTools → Application → Back/forward cache)
 
 ---
 
@@ -346,12 +346,12 @@ context7:resolve-library-id
 
 ## Self-critique before applying fixes  [LOW freedom — do not skip]
 
-1. **Evidenced** — a measured vital, p95, or `EXPLAIN`, not "this looks slow"
-2. **Reproducible** — same path still exceeds the target table
-3. **Severity justified** — Critical = poor vital or live-path p95
-4. **Right owner** — JS payload → `audit-bundle-size`; breaking point → `test-load`; timeouts → `audit-resilience`
-5. **No-false-safety** — no `memo`/`useMemo` without a measured re-render; measure again after the fix
-6. **LCP named** — prove which element is LCP before recommending image fixes (no attribution data = guess, not audit)
+1. Evidenced: a measured vital, p95, or `EXPLAIN`, not "this looks slow"
+2. Reproducible: same path still exceeds the target table
+3. Severity justified: Critical = poor vital or live-path p95
+4. Right owner: JS payload → `audit-bundle-size`; breaking point → `test-load`; timeouts → `audit-resilience`
+5. No-false-safety: no `memo`/`useMemo` without a measured re-render; measure again after the fix
+6. LCP named: prove which element is LCP before recommending image fixes (no attribution data = guess, not audit)
 
 ## Output: Performance Audit Report
 

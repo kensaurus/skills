@@ -26,32 +26,30 @@ Neighbors: `workflow-mobile-native-uiux`, `mobile-capacitor-platform`, `mobile-r
 
 ## How to reason
 
-1. **Observe** — stack and versions from the manifest; one screenshot per top-level screen
-2. **Score** — ten native-feel checks, pass/fail with evidence (`references/native-feel-scorecard.md`)
-3. **Fix in order** — chrome → IA → lists → motion → haptics → type/icon/color
-4. **Verify** — emulator or device screenshots, reduced motion, targets, contrast, fling
+1. Observe: stack and versions from the manifest; one screenshot per top-level screen
+2. Score: ten native-feel checks, pass/fail with evidence (`references/native-feel-scorecard.md`)
+3. Fix in order: chrome → IA → lists → motion → haptics → type/icon/color
+4. Verify: emulator or device screenshots, reduced motion, targets, contrast, fling
 
 ## Worked example
 
-> **Observe:** Expo SDK 54, Reanimated 4, Expo Router with a custom `View`-based tab
-> bar; Capacitor absent. Home = one `ScrollView` with 14 cards; "Orders" = 600-row
-> `FlatList`; buttons are `TouchableOpacity`; no `expo-haptics`; six accent colors.
-> **Score:** 2/10 (safe areas and dark mode pass).
-> **Fix:** `NativeTabs` with 4 destinations + Search; home cut to 4 cards and a sheet
-> for the rest; Orders → FlashList v2 with `getItemType`; `Pressable` + `withSpring`
-> scale 0.97; `Haptics.selectionAsync` on tab change, `notificationAsync(Success)` on
-> order placed; two accent roles; body 16sp with Dynamic Type.
-> **Verify:** 9/10 (Android nav-bar tint still pending); fling has no blank cells;
+> **Observe:** Expo SDK 54, Reanimated 4, custom `View` tab bar. Home is one
+> `ScrollView` with 14 cards; Orders is a 600-row `FlatList`; buttons are
+> `TouchableOpacity`; no `expo-haptics`; six accent colors. Score 2/10.
+> **Fix:** `NativeTabs` with 4 destinations + Search; home cut to 4 cards and
+> a sheet; Orders → FlashList v2 with `getItemType`; `Pressable` + `withSpring`
+> scale 0.97; `Haptics.selectionAsync` on tab change; two accent roles.
+> **Verify:** 9/10 (Android nav-bar tint pending); fling has no blank cells;
 > reduced motion removes travel; every target ≥ 44pt.
 
 ## Self-critique before reporting
 
-- **Chrome is native** — tab bar / sheets come from the platform where the SDK allows it; no JS tab bar on iOS 26+
-- **Back behaves** — Android back closes the open sheet, then pops the route, then leaves the app; probed, not assumed
-- **IA shrank** — the home screen answers one question; secondary flows moved to sheets
-- **Lists virtualize** — nothing over ~300 rows is a `ScrollView` or `FlatList` with blank cells on fling
-- **Feedback is consistent** — each haptic keeps its documented meaning; none on routine taps
-- **Reduced motion honored** — spatial motion drops, opacity feedback stays
+- Chrome is native: tab bar / sheets come from the platform where the SDK allows it; no JS tab bar on iOS 26+
+- Back behaves: Android back closes the open sheet, then pops the route, then leaves the app; probed, not assumed
+- IA shrank: the home screen answers one question; secondary flows moved to sheets
+- Lists virtualize: nothing over ~300 rows is a `ScrollView` or `FlatList` with blank cells on fling
+- Feedback is consistent: each haptic keeps its documented meaning; none on routine taps
+- Reduced motion honored: spatial motion drops, opacity feedback stays
 
 ---
 

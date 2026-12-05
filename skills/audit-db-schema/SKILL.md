@@ -17,10 +17,10 @@ Neighbors: `backend-db-performance`.
 
 ## How to reason
 
-1. **Observe** — quote the column, constraint, advisor row, or query result
-2. **Interpret** — what fails at write-time, read-time, or migrate-time?
-3. **Classify** — naming / type / constraint / index / RLS / migration / correct
-4. **Severity** — missing FK/RLS on public data = P0; type/index drift = P1; naming = P2
+1. Observe: quote the column, constraint, advisor row, or query result
+2. Interpret: what fails at write-time, read-time, or migrate-time?
+3. Classify: naming / type / constraint / index / RLS / migration / correct
+4. Severity: missing FK/RLS on public data = P0; type/index drift = P1; naming = P2
 
 ## Worked example
 
@@ -32,11 +32,11 @@ Neighbors: `backend-db-performance`.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — query result or advisor URL, not "Postgres usually…"
-2. **Reproducible** — same SQL twice; do not cite a stale `list_tables`
-3. **Severity justified** — P0 = data loss, leak, or unconstrained money type
-4. **Right owner** — who-can-read-what → `plan-rls-audit`; DELETE/TRUNCATE → `plan-data-integrity`; RPO → `plan-backup-dr`
-5. **No migrations applied** — findings only
+1. Evidenced: query result or advisor URL, not "Postgres usually…"
+2. Reproducible: same SQL twice; do not cite a stale `list_tables`
+3. Severity justified: P0 = data loss, leak, or unconstrained money type
+4. Right owner: who-can-read-what → `plan-rls-audit`; DELETE/TRUNCATE → `plan-data-integrity`; RPO → `plan-backup-dr`
+5. No migrations applied: findings only
 
 ---
 

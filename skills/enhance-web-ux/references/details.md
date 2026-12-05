@@ -359,18 +359,18 @@ For complete before/after enhancement examples, read `examples.md`.
 
 ## Research Anchors (for the new failure-mode rules)
 
-- **Linear — A calmer interface for a product in motion (2025)**: the
+- Linear — A calmer interface for a product in motion (2025): the
   canonical reference for the *Calm Chrome* rule. Names the principle
   "structure should be felt, not seen"; chrome recedes, content
   takes precedence. <https://linear.app/now/behind-the-latest-design-refresh>
-- **Material 3 — NavigationBar spec**: active indicator is a 64×32
+- Material 3 — NavigationBar spec: active indicator is a 64×32
   `cornerFull` pill in `SecondaryContainer` color wrapping the **icon**,
   not the cell. Reference for the *Heavy Active State* fix shape (S12).
   <https://m3.material.io/components/navigation-bar/overview>
-- **NN/g — Navigation: You Are Here**: prominence (color, weight, offset)
+- NN/g — Navigation: You Are Here: prominence (color, weight, offset)
   must be present, but not so loud it competes with content. Reference
   for active-state tuning. <https://www.nngroup.com/articles/navigation-you-are-here/>
-- **NN/g — Visual Hierarchy in UX**: contrast/scale/grouping create rank;
+- NN/g — Visual Hierarchy in UX: contrast/scale/grouping create rank;
   the squint test reveals real (vs intended) hierarchy. Reference for the
   brand-color-budget audit (S16).
   <https://www.nngroup.com/articles/visual-hierarchy-ux-definition/>
@@ -385,22 +385,22 @@ For complete before/after enhancement examples, read `examples.md`.
   `repeat(N, minmax(0, 1fr))` recipe for grid/flex children that won't
   shrink or fill evenly. Canonical reference for S19 (wrapper-collapsed
   tiles).  <https://nerdy.dev/3-unintuitive-layout-solutions>
-- **Playwright — Locator boundingBox / evaluateAll**: programmatic API
+- Playwright — Locator boundingBox / evaluateAll: programmatic API
   for measuring rendered widths across repeated elements (the DOM
   uniformity gate in §2.5a). Same pattern works in DevTools console
   with `getBoundingClientRect()`.
   <https://playwright.dev/docs/locators>
-- **YOOtheme Pro — Collapsing Layouts**: explicit "collapsing cascade"
+- YOOtheme Pro — Collapsing Layouts: explicit "collapsing cascade"
   contract for editorial layouts — element collapses if empty → column
   collapses if all elements collapsed → row collapses → section
   collapses. Reference for S20 (dead conditional slot).
   <https://yootheme.com/support/yootheme-pro/wordpress/collapsing-layouts>
-- **NN/g — Defer Secondary Content for Mobile**: first screen ruthlessly
+- NN/g — Defer Secondary Content for Mobile: first screen ruthlessly
   focused on the minimum information needed; duplication is a
   wall-of-text by another name. Reference for S21 (information
   duplication per fold).
   <https://www.nngroup.com/articles/defer-secondary-content-for-mobile>
-- **NN/g — Content Dispersion (design-mobile-first on desktop)**: stretching
+- NN/g — Content Dispersion (design-mobile-first on desktop): stretching
   design-mobile-first patterns wastes space on wide viewports; the inverse
   failure is dense conditional slots wasting space on narrow viewports.
   Reference for S20.
@@ -411,13 +411,13 @@ For complete before/after enhancement examples, read `examples.md`.
   carries a system meaning; muted palettes undermine the playful tone.
   Reference for S22 (monochromatic surface).
   <https://blog.duolingo.com/core-tabs-redesign/>
-- **Stripe / Vitality / ColorArchive — SaaS Dashboard Color**: reference
+- Stripe / Vitality / ColorArchive — SaaS Dashboard Color: reference
   for tier-D restraint — 60-30-10 rule, semantic colour reserved for
   status, achromatic chrome. The other end of the same axis as
   Duolingo. Use to diagnose whether you're applying tier-D tints to a
   tier-A product (the "monochromatic" failure).
   <https://vitalitydesignsystem.com/foundations/colour/>
-- **Figma — 2026 Web Design Trends**: vibrant maximalist palettes
+- Figma — 2026 Web Design Trends: vibrant maximalist palettes
   returning, especially for lifestyle / youth / learning brands.
   Validates the *Domain Colour Tier* framing in `enhance-web-ui`.
   <https://www.figma.com/resource-library/web-design-trends/>
