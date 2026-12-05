@@ -52,7 +52,7 @@ The skills are written for any current Claude model (Fable 5.2, Opus 5.5, Sonnet
 - [Skin Analysis](https://kensaur.us/skin-analysis/): Skin scores and care tips from one selfie
 - [ProjectFlow](https://kensaur.us/project-flow/): Projects, estimates, invoices and delivery in one place
 - [glot.it](https://kensaur.us/glot-it/): A Thai learning app with an AI tutor
-- [help her take photo](https://kensaur.us/help-her-take-photo/): Every guest gets a disposable camera
+- [Cheezu](https://kensaur.us/help-her-take-photo/): Every guest gets a disposable camera
 - [yen-yen](https://kensaur.us/yen-yen/): A shared household money book, no bank login
 - [Konte](https://kensaur.us/konte/): Plan and make an 8-second AI video, step by step (prototype)
 - [the wanting mind](https://kensaur.us/the-wanting-mind/): A book about why we want, free to read online

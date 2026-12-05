@@ -666,7 +666,7 @@ This pack ships skills, slash commands, subagents, rules, and MCP templates in o
     </td>
     <td valign="top">
       <img src="https://kensaur.us/help-her-take-photo/assets/apple-touch-icon.png" width="56" height="56" alt="" align="left" style="margin-right:12px">
-      <b>help her take photo</b> · Every guest gets a disposable camera.<br>
+      <b>Cheezu</b> · Every guest gets a disposable camera.<br>
       <sub><a href="https://kensaur.us/help-her-take-photo/guides/partner-photos?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=kensaurus-family">Better photos of your partner</a> · <a href="https://apps.apple.com/app/help-her-take-photo/id6762513666">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.kensaurus.helphertakephoto">Google Play</a> · <a href="https://kensaur.us/help-her-take-photo/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=kensaurus-family">Web</a> · <a href="https://kensaur.us/notes/help-her-take-photo/en/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=kensaurus-family">Story</a></sub>
     </td>
   </tr>
