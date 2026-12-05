@@ -34,7 +34,9 @@ Counts in the hero and OG image come from `package.json`'s description, so run `
 | `capture-gate.svg` | The completion gate blocking a stop, then allowing it |
 | `capture-kenji.svg` | `/kenji` with no job |
 | `capture-profiles.svg` | `--list-profiles` |
+| `capture-evals.svg` | The task evals: the same request with the pack and without it |
 | `gate-diagram-en.svg`, `gate-diagram-ja.svg` | The three parts of the gate |
+| `sizes-chart-en.svg`, `sizes-chart-ja.svg` | Six skills shrinking below the 18,000-byte compaction line (2.8.1 → 2.9.0). Bytes come from `git show <ref>:skills/<name>/SKILL.md \| wc -c` and live in `SIZES` in the script |
 
 The captures replay real command output. The run date for each is in the script, next to the scene. Lines are wrapped to fit and temp paths are shortened; the one added line is the `agent` line in the gate capture. When the output of a command changes, run the command again and copy the new lines into the scene.
 
@@ -42,5 +44,5 @@ The captures replay real command output. The run date for each is in the script,
 
 1. `node scripts/render-walkthrough.mjs --frames <dir>` writes one static SVG per step and a `frames.txt` per scene.
 2. Screenshot each frame SVG to a PNG of the same name at its own width and height (any headless browser).
-3. In each scene folder: `ffmpeg -f concat -safe 0 -i frames.txt -vf "split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=none" -loop 0 capture-<name>.gif`.
-4. Copy the GIFs and the two diagram PNGs to `docs/screenshots/` and `site/`.
+3. In each scene folder: `ffmpeg -f concat -safe 0 -i frames.txt -vf "split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=none" -loop 0 capture-<name>.gif`. The `sizes-en` and `sizes-ja` folders make `sizes-chart-<lang>.gif`; their `f01.png` (the after frame) is also `sizes-chart-<lang>.png`. Without a system ffmpeg, the `ffmpeg-static` npm package works with the same arguments.
+4. Copy the GIFs, the two gate-diagram PNGs and the two size-chart PNGs to `docs/screenshots/` and `site/`.

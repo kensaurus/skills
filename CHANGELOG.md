@@ -6,6 +6,16 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+### Added
+
+- **Proof, not promises.** A README section and a landing-page section with
+  two new animations: the task evals as real output (the debugging case
+  fails without the pack and passes with it), and a chart of the six skills
+  that shrank below the 18,000-byte compaction line, in English and
+  Japanese. GIF and PNG copies for sites that do not take SVG.
+- **An article on the 2.9.0 cuts**, in English and Japanese
+  (`docs/articles/lean-skills.md`, `lean-skills.ja.md`), with X post drafts.
+
 ## [2.9.0] — 2026-12-06
 
 Shorter, plainer skills that survive compaction (ADR-0018).
@@ -34,6 +44,10 @@ Shorter, plainer skills that survive compaction (ADR-0018).
 - **Direct coding defaults.** `workflow-coding-discipline` and
   `senior-engineer.mdc` agree: act on the repo's pattern, name the
   assumption in one line, and ask only when a wrong guess is costly.
+- **The animations now replay real output.** The three mock session
+  animations are replaced by captures of actual command output (the
+  completion gate, `/kenji`, `--list-profiles`), with GIF copies for sites
+  that do not take SVG.
 
 ### Added
 
@@ -42,17 +56,6 @@ Shorter, plainer skills that survive compaction (ADR-0018).
 - Three task evals (`evals/task-*`) that check what a trimmed skill makes
   Claude do, not only that it fires.
 - ADR-0018; ADR-0015 decision 2 (neighbors tables) is superseded.
-
-
-### Changed
-
-- **The animations now replay real output.** The three mock session
-  animations are replaced by captures of actual command output (the
-  completion gate, `/kenji`, `--list-profiles`), with GIF copies for sites
-  that do not take SVG.
-
-### Added
-
 - **A diagram of the completion gate**, in English and Japanese.
 - **An article on the gate**, in English and Japanese
   (`docs/articles/completion-gate.md`, `completion-gate.ja.md`).
