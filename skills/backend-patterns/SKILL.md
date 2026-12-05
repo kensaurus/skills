@@ -13,19 +13,12 @@ license: MIT
 **Degree of freedom: MIXED.** Which pattern to apply `[HIGH freedom]`;
 existing-architecture probes and the validation list `[LOW freedom — run exactly]`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **backend-patterns** (this) | Apply queues, caching, rate limits, and serverless/edge patterns |
-| `audit-backend-architecture` | Read-only architecture audit and pattern advisor: which pattern to pick |
-
 ## How to reason
 
-1. **Observe** — existing server/api/actions, ORM, queues, cache
-2. **Interpret** — missing pattern vs duplicate vs wrong layer
-3. **Classify** — reuse / add-queue / add-cache / add-rate-limit / edge-fn
-4. **Severity** — unauthenticated mutation outranks a missing cache
+1. Observe: existing server/api/actions, ORM, queues, cache
+2. Interpret: missing pattern vs duplicate vs wrong layer
+3. Classify: reuse / add-queue / add-cache / add-rate-limit / edge-fn
+4. Severity: unauthenticated mutation outranks a missing cache
 
 ## Worked example
 
@@ -36,10 +29,9 @@ existing-architecture probes and the validation list `[LOW freedom — run exact
 
 ## Self-critique before reporting
 
-- **Existing first** — searched server/api/actions before adding a second pattern
-- **Auth + validate** — every mutation checks session and Zod
-- **Idempotent** — retries on the new path do not double-apply
-- **Right owner** — which architecture to pick → `audit-backend-architecture`
+- Existing first: searched server/api/actions before adding a second pattern
+- Auth + validate: every mutation checks session and Zod
+- Idempotent: retries on the new path do not double-apply
 
 Design scalable, maintainable backend architectures using modern patterns and best practices.
 
@@ -117,9 +109,9 @@ Full `process-webhook` function: [references/request-patterns.md](references/req
 
 ## Database Patterns  [HIGH freedom]
 
-- **Optimistic locking** — `version INT` column; `UPDATE ... WHERE id = $1 AND version = $2` and treat 0 rows as a concurrent update.
-- **Soft deletes** — nullable `deletedAt` with an index; every read filters `deletedAt: null`; delete sets the timestamp.
-- **Audit logging** — `audit_logs(table_name, record_id, action, old_data, new_data, user_id)` filled by a `SECURITY DEFINER` trigger using `TG_OP`, `row_to_json`, `auth.uid()`.
+- Optimistic locking: `version INT` column; `UPDATE ... WHERE id = $1 AND version = $2` and treat 0 rows as a concurrent update.
+- Soft deletes: nullable `deletedAt` with an index; every read filters `deletedAt: null`; delete sets the timestamp.
+- Audit logging: `audit_logs(table_name, record_id, action, old_data, new_data, user_id)` filled by a `SECURITY DEFINER` trigger using `TG_OP`, `row_to_json`, `auth.uid()`.
 
 ```sql
 UPDATE orders SET status = 'shipped', version = version + 1

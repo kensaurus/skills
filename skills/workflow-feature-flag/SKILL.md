@@ -14,10 +14,10 @@ license: MIT
 
 ## How to reason
 
-1. **Observe** — existing flag infra, default, targeting, metrics
-2. **Interpret** — deploy vs enable; who can be hurt if this is wrong
-3. **Classify** — dark launch / percent rollout / kill / promote / cleanup
-4. **Severity** — a default-on flag in prod is a failed gate
+1. Observe: existing flag infra, default, targeting, metrics
+2. Interpret: deploy vs enable; who can be hurt if this is wrong
+3. Classify: dark launch / percent rollout / kill / promote / cleanup
+4. Severity: a default-on flag in prod is a failed gate
 
 ## Worked example
 
@@ -28,10 +28,10 @@ license: MIT
 
 ## Self-critique before reporting
 
-- **Default off** — merge does not enable the feature
-- **Kill exists** — one switch turns it off without a rollback deploy
-- **Cleanup named** — flag removal is a tracked follow-through, not forgotten
-- **Right owner** — npm package publish → `deploy-npm`; observe window → `workflow-ship-and-observe`
+- Default off: merge does not enable the feature
+- Kill exists: one switch turns it off without a rollback deploy
+- Cleanup named: flag removal is a tracked follow-through, not forgotten
+- Right owner: npm package publish → `deploy-npm`; observe window → `workflow-ship-and-observe`
 
 **Shipping code and switching it on are two separate acts.** A feature flag
 lets you deploy on your schedule, enable for specific users or a percentage of

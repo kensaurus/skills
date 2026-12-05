@@ -14,22 +14,14 @@ effort: high
 research JSON and every playwright step `[LOW freedom — run exactly]`.
 Read `protocol-browser-anti-stall` before any browser interaction.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-ux** (this) | Per-page UX audit: NN/g heuristics, microcopy review, Google HEART |
-| `audit-ux-journeys` | Cross-page UX audit of user stories, task completion, and IA |
-| `enhance-web-ux` | NN/g-grounded fix of one existing page's flows |
-| `audit-uiux-design-system` | Visual-system coherence: tokens, variants, color, type, spacing, dark mode |
-| `thirdparty-ui-ux-pro-max` | Third-party style catalog: palettes, typography, UX guidelines via scripts |
+Neighbors: `enhance-web-ux`, `audit-uiux-design-system`, `thirdparty-ui-ux-pro-max`.
 
 ## How to reason
 
-1. **Observe** — quote the screenshot, copy, or code line
-2. **Interpret** — what does this do to the human in this moment of the pipeline?
-3. **Classify** — heuristic fail / law violation / microcopy / correct-as-is
-4. **Severity** — blocks the success moment = P0; recoverable friction = P1; nit = P2
+1. Observe: quote the screenshot, copy, or code line
+2. Interpret: what does this do to the human in this moment of the pipeline?
+3. Classify: heuristic fail / law violation / microcopy / correct-as-is
+4. Severity: blocks the success moment = P0; recoverable friction = P1; nit = P2
 
 ## Worked example
 
@@ -41,11 +33,11 @@ Read `protocol-browser-anti-stall` before any browser interaction.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — screenshot or quoted copy, not "feels confusing"
-2. **Per-page** — cross-page IA/stories → `audit-ux-journeys`
-3. **Severity justified** — P0 blocks the recorded success moment
-4. **Right owner** — breakpoints → `audit-responsive`; empty/error → `audit-ui-states`
-5. **Context first** — no finding without Step 0 human + pipeline
+1. Evidenced: screenshot or quoted copy, not "feels confusing"
+2. Per-page: cross-page IA/stories → `audit-ux-journeys`
+3. Severity justified: P0 blocks the recorded success moment
+4. Right owner: breakpoints → `audit-responsive`; empty/error → `audit-ui-states`
+5. Context first: no finding without Step 0 human + pipeline
 
 ## Context-First
 
@@ -329,49 +321,7 @@ On a native mobile app also score: primary action in the thumb zone, targets ≥
 
 ## Step 4: Content and Microcopy Audit (Intuit Content Design Principles)
 
-### 4a. Voice and Tone
-
-| Principle | Pass | Fail |
-|-----------|------|------|
-| Conversational | Reads like talking to a friend | Reads like a legal document or robot |
-| Active voice | "We saved your changes" | "Your changes have been saved by the system" |
-| Second person | "You" for the user, "We" for the product | Third person, passive constructions |
-| Contractions | Natural contractions used ("don't", "we'll") | Stilted formal language ("do not", "we will") |
-
-### 4b. Clarity and Precision
-
-| Principle | Pass | Fail |
-|-----------|------|------|
-| Specific language | "We can't connect to Square right now" | "Something went wrong. Try again later" |
-| Consistent terms | Same word for same concept throughout | "Save" / "Submit" / "Confirm" / "Apply" used interchangeably |
-| Simple verbs | Present/past/future simple tense | Progressive, perfect, complex tenses |
-| Short sentences | ≤20 words per sentence | Run-on sentences with multiple clauses |
-
-### 4c. Microcopy Quality
-
-**Check these locations in the browser:**
-
-| Location | What to Evaluate |
-|----------|-----------------|
-| Button labels | Action-oriented, specific ("Save invoice" not just "Submit") |
-| Error messages | Plain language, specific cause, recovery action |
-| Empty states | Helpful, guides next action, not just "No data" |
-| Confirmations | Clear consequence ("Delete this invoice? This can't be undone") |
-| Tooltips | Concise, answers one question, not paragraphs |
-| Placeholders | Format hints ("e.g., john@example.com"), not labels |
-| Loading text | Informative when possible ("Loading your invoices...") |
-| Success messages | Confirms what happened ("Invoice sent to John") |
-
-### 4d. Internationalization Readiness
-
-| Check | Pass | Fail |
-|-------|------|------|
-| Hardcoded strings | All strings in i18n files | Strings inline in components |
-| Cultural idioms | Neutral metaphors | Culture-specific slang or humor |
-| Text expansion | UI handles 40% longer translated text | Layout breaks with longer strings |
-| RTL readiness | Logical properties (`margin-inline-start`) | Physical properties (`margin-left`) |
-
-**Find violations:** search `*.tsx` for `>([\w\s]{3,})<` to surface hardcoded visible text strings that may be i18n misses.
+Read [references/microcopy.md](references/microcopy.md) when you reach this step: the pass/fail tables for voice and tone, clarity and precision, the eight microcopy locations to check in the browser, i18n readiness, and the hardcoded-string search.
 
 ---
 

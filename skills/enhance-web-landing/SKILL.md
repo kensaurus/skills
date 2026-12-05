@@ -17,20 +17,14 @@ license: MIT
 > Landing pages, portfolios, and redesigns. Not dashboards, not data tables, not multi-step product UI.
 > Every rule below is **contextual**. None of it fires automatically. First read the brief, then pull only what fits.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-web-landing** (this) | Landing pages, portfolios, marketing sites with a point of view |
-| `design-frontend` | New production-grade UI from scratch, not a polish pass |
-| `enhance-web-conversion` | Conversion pass: positioned hero, one CTA, proof, anchored tiers |
+Neighbors: `design-frontend`, `enhance-web-conversion`.
 
 ## How to reason
 
-1. **Read** — page kind, vibe words, audience, existing brand, quiet constraints
-2. **Dial** — VARIANCE / MOTION / DENSITY from the read (not the LLM default)
-3. **System** — official package if the brief is a system; one system per project
-4. **Preflight** — hero-in-viewport, contrast, no slop defaults, real images
+1. Read: page kind, vibe words, audience, existing brand, quiet constraints
+2. Dial: VARIANCE / MOTION / DENSITY from the read (not the LLM default)
+3. System: official package if the brief is a system; one system per project
+4. Preflight: hero-in-viewport, contrast, no slop defaults, real images
 
 ## Worked example
 
@@ -41,10 +35,10 @@ license: MIT
 
 ## Self-critique before reporting
 
-- **Design read stated** — one line before code; no silent default aesthetic
-- **Anti-default** — no Inter + purple gradient + three equal cards unless the read asks
-- **Hard rules** — hero fits first viewport; button contrast AA; one CTA intent
-- **Right owner** — dashboards/product UI → `enhance-web-ui`; existing-app polish → `enhance-web-redesign`
+- Design read stated: one line before code; no silent default aesthetic
+- Anti-default: no Inter + purple gradient + three equal cards unless the read asks
+- Hard rules: hero fits first viewport; button contrast AA; one CTA intent
+- Right owner: dashboards/product UI → `enhance-web-ui`; existing-app polish → `enhance-web-redesign`
 
 ---
 

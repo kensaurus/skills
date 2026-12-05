@@ -14,7 +14,8 @@ paths:
 - Scan `README.md`, `package.json`, and existing code first; reuse existing
   `@/components/ui` primitives; match established naming and structure.
   Where the codebase does not answer a question, use the stack defaults
-  below and note the assumption rather than stopping to ask.
+  below and note the assumption rather than stopping to ask. Ask only when
+  a wrong guess is costly (public API, data model, money, auth, deletion).
 - State/data routing: server/async → TanStack Query · client UI → Zustand ·
   URL params → nuqs · forms → React Hook Form + Zod. Simple mutations →
   Server Actions; webhooks/external APIs → Route Handlers.

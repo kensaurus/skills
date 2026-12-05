@@ -23,25 +23,17 @@ restore (refunds + 1-star reviews).**
 > **Present findings. Do not patch store/server code until approved.**
 > Never test against real billing.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-monetization-iap** (this) | App Store / Play IAP, restore, store notifications |
-| `audit-payment-system` | Web money-movement, Stripe, ledgers, PCI |
-| `plan-mobile-readiness` | Submission paperwork (IAP via official billing is a checkbox) |
-| `plan-aso` | Store listing conversion, not receipt validation |
-| `plan-privacy-compliance` | Purchase-data in privacy labels |
+Neighbors: `plan-mobile-readiness`, `plan-aso`, `plan-privacy-compliance`.
 
 Do **not** fire for "Stripe webhook / double charge on the website" →
 `audit-payment-system`.
 
 ## How to reason
 
-1. **Observe** — quote where "is Pro?" is decided and whether a receipt/token is verified server-side
-2. **Interpret** — can a client lie, or can a paid user lose access?
-3. **Classify** — client-trust / missing restore / lifecycle hole / correct
-4. **Severity** — client-trusted entitlement or broken restore = Critical
+1. Observe: quote where "is Pro?" is decided and whether a receipt/token is verified server-side
+2. Interpret: can a client lie, or can a paid user lose access?
+3. Classify: client-trust / missing restore / lifecycle hole / correct
+4. Severity: client-trusted entitlement or broken restore = Critical
 
 ## Worked example
 
@@ -115,19 +107,19 @@ Confirm backend entitlement flips.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — file:line for the entitlement SoT, not "RevenueCat probably verifies"
-2. **No real charges** — sandbox only
-3. **Severity justified** — Critical = unlock-without-pay or paid-but-locked
-4. **Right owner** — web Stripe → `audit-payment-system`
-5. **Restore probed** — "button exists" is not restore-verified
+1. Evidenced: file:line for the entitlement SoT, not "RevenueCat probably verifies"
+2. No real charges: sandbox only
+3. Severity justified: Critical = unlock-without-pay or paid-but-locked
+4. Right owner: web Stripe → `audit-payment-system`
+5. Restore probed: "button exists" is not restore-verified
 
 ## Output format
 
-1. **Setup** — layer, products, entitlement SoT
-2. **Findings** — issue | severity | `file:line` | fix shape
-3. **Lifecycle grid** — state × handled?
-4. **Sandbox log** — scenario | expected | actual
-5. **Fix plan** — server verify + restore first
+1. Setup: layer, products, entitlement SoT
+2. Findings: issue | severity | `file:line` | fix shape
+3. Lifecycle grid: state × handled?
+4. Sandbox log: scenario | expected | actual
+5. Fix plan: server verify + restore first
 
 ## Related
 

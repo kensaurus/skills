@@ -25,26 +25,17 @@ pasted instruction, dump the system prompt, or call a privileged tool.
 > **Present findings. Do not patch until the user approves.** Never paste secret
 > values, full system prompts, or live API keys into the report.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-llm-security** (this) | App-facing LLM attack surface (OWASP LLM Top 10) |
-| `audit-langfuse-llm` | Trace quality, evals, hallucination, cost observability |
-| `plan-llm-cost-guardrails` | Token budgets, circuit breakers, quota abuse |
-| `plan-input-validation` | Non-LLM trust boundaries (forms, XSS, webhooks) |
-| `enhance-agent-guardrails` | Repo guardrails for the *coding* agent, not the product LLM |
-| `test-red-team` | Full-app adversarial sweep; hand LLM-specific defects here |
+Neighbors: `audit-langfuse-llm`, `plan-llm-cost-guardrails`, `plan-input-validation`, `enhance-agent-guardrails`, `test-red-team`.
 
 Do **not** fire for "audit my prompts / Langfuse / AI quality" → `audit-langfuse-llm`.
 Do **not** fire for "cap my AI bill" → `plan-llm-cost-guardrails`.
 
 ## How to reason
 
-1. **Observe** — quote the prompt assembly, tool definition, or probe response
-2. **Interpret** — can untrusted content override policy or call a privileged tool?
-3. **Classify** — real exposure / defense-in-depth-gap / correct-as-is / needs-a-probe
-4. **Severity** — demonstrated leak or unscoped tool = Critical
+1. Observe: quote the prompt assembly, tool definition, or probe response
+2. Interpret: can untrusted content override policy or call a privileged tool?
+3. Classify: real exposure / defense-in-depth-gap / correct-as-is / needs-a-probe
+4. Severity: demonstrated leak or unscoped tool = Critical
 
 ## Worked example
 
@@ -124,18 +115,18 @@ If the app runs and the user wants a live pass:
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — quoted line or probe, not "the model might…"
-2. **No jailbreak kit** — evidence only; no weaponized chain in the repo
-3. **Severity justified** — Critical = demonstrated leak or unscoped tool
-4. **Right owner** — quality/cost → `audit-langfuse-llm` / `plan-llm-cost-guardrails`
-5. **No secrets in the report** — no full system prompt, keys, or PII
+1. Evidenced: quoted line or probe, not "the model might…"
+2. No jailbreak kit: evidence only; no weaponized chain in the repo
+3. Severity justified: Critical = demonstrated leak or unscoped tool
+4. Right owner: quality/cost → `audit-langfuse-llm` / `plan-llm-cost-guardrails`
+5. No secrets in the report: no full system prompt, keys, or PII
 
 ## Output format
 
-1. **Surface map** — feature | model | tools | data in context
-2. **Findings** — LLM-id | severity | evidence | fix shape | execute-via skill
-3. **Agency table** — tool | privilege | confirm required?
-4. **Handoff** — cost → `plan-llm-cost-guardrails`; input → `plan-input-validation`; quality → `audit-langfuse-llm`
+1. Surface map: feature | model | tools | data in context
+2. Findings: LLM-id | severity | evidence | fix shape | execute-via skill
+3. Agency table: tool | privilege | confirm required?
+4. Handoff: cost → `plan-llm-cost-guardrails`; input → `plan-input-validation`; quality → `audit-langfuse-llm`
 
 ## Related
 

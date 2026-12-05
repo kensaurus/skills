@@ -15,19 +15,12 @@ pipeline inventory and seed reproducibility `[LOW freedom — run exactly]`.
 
 Create generative, procedural, and mathematical art using code. Transform algorithms into visual experiences.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **design-generative-art** (this) | Algorithmic visuals with p5.js, Canvas, or SVG; seeded randomness, controls |
-| `data-visualization` | Interactive, accessible charts and dashboards with Recharts, D3, or Victory |
-
 ## How to reason
 
-1. **Inventory** — existing p5 / canvas / noise utilities
-2. **Seed** — deterministic RNG; same seed = same pixels
-3. **Parameterize** — density, palette, scale, complexity
-4. **Validate** — resolution-independent; reduced-motion on loops
+1. Inventory: existing p5 / canvas / noise utilities
+2. Seed: deterministic RNG; same seed = same pixels
+3. Parameterize: density, palette, scale, complexity
+4. Validate: resolution-independent; reduced-motion on loops
 
 ## Worked example
 
@@ -38,10 +31,10 @@ Create generative, procedural, and mathematical art using code. Transform algori
 
 ## Self-critique before reporting
 
-- **No pipeline clash** — did not overwrite an existing canvas/WebGL path
-- **Reproducible** — same seed paints identical output
-- **Controls matter** — each param changes the picture, not just a label
-- **Right owner** — data charts → `data-visualization`; UI illustration → `design-frontend`; WebGL/3D → `enhance-web-web3d`
+- No pipeline clash: did not overwrite an existing canvas/WebGL path
+- Reproducible: same seed paints identical output
+- Controls matter: each param changes the picture, not just a label
+- Right owner: data charts → `data-visualization`; UI illustration → `design-frontend`; WebGL/3D → `enhance-web-web3d`
 
 ## Check existing first  [LOW freedom — run exactly]
 
@@ -110,10 +103,10 @@ const py = ny * canvas.height
 
 ## Techniques  [HIGH freedom]
 
-- **Flow fields** — a grid of angles; particles follow it with low alpha for trails
-- **Recursive subdivision** — split a rect 30–70% until depth or a random stop, fill leaves
-- **Circle packing** — grow candidates until collision or bounds, keep those with r > 2
-- **L-systems** — rewrite an axiom by rules, then draw with a turtle stack
+- Flow fields: a grid of angles; particles follow it with low alpha for trails
+- Recursive subdivision: split a rect 30–70% until depth or a random stop, fill leaves
+- Circle packing: grow candidates until collision or bounds, keep those with r > 2
+- L-systems: rewrite an axiom by rules, then draw with a turtle stack
 
 ```typescript
 function generateLSystem(system: LSystem): string {

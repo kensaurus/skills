@@ -34,10 +34,10 @@ API spec, shared E2E suite, shared CSS theme, hosted API at
 
 ## How to reason — Observe → Interpret → Classify → Severity
 
-1. **Observe** — quote the spec contract (or pattern) and the repo's `file:line` (or suite result)
-2. **Interpret** — does this layer implement the contract, or only the UI/route?
-3. **Classify** — Implemented / Partial / Missing / Diverges — or Bow-out if the repo is not a web CRUD+auth app
-4. **Severity** — core Conduit / authz / list-contract gaps = High; production-omitted concerns are routed, not scored as RealWorld misses
+1. Observe: quote the spec contract (or pattern) and the repo's `file:line` (or suite result)
+2. Interpret: does this layer implement the contract, or only the UI/route?
+3. Classify: Implemented / Partial / Missing / Diverges — or Bow-out if the repo is not a web CRUD+auth app
+4. Severity: core Conduit / authz / list-contract gaps = High; production-omitted concerns are routed, not scored as RealWorld misses
 
 ## Worked example
 
@@ -267,11 +267,11 @@ silently skipping a layer (FE, BE, or DB).
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — `file:line` or suite pass/fail, not "looks like Conduit"
-2. **Mode honest** — Bow-out if no HTTP API + auth + owned resources; do not force a comparison
-3. **Suite honesty** — ran N/M or stated exactly how to run; never invent conformance
-4. **All three layers** — FE, BE, and data; skipping one is a failed audit
-5. **Not production-ready** — RealWorld parity is never a security / perf / RLS pass
+1. Evidenced: `file:line` or suite pass/fail, not "looks like Conduit"
+2. Mode honest: Bow-out if no HTTP API + auth + owned resources; do not force a comparison
+3. Suite honesty: ran N/M or stated exactly how to run; never invent conformance
+4. All three layers: FE, BE, and data; skipping one is a failed audit
+5. Not production-ready: RealWorld parity is never a security / perf / RLS pass
 6. **Nothing changed** until approved
 
 ## Related

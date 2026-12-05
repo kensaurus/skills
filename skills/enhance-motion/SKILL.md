@@ -26,21 +26,14 @@ existing system to respect), use `design-motion`. For pure animation-perf triage
 
 **Before any browser interaction, read `protocol-browser-anti-stall` and apply it.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-motion** (this) | One coherent, reduced-motion-safe motion pass across an existing app |
-| `design-motion` | One new animation with Motion, CSS, or GSAP on a new surface |
-| `enhance-web-web3d` | Purposeful 3D/WebGL and scroll choreography with Three.js/R3F, GSAP, Motion |
-| `thirdparty-emil-design-eng` | Emil Kowalski's design-engineering notes: animation craft, Sonner-style components |
+Neighbors: `enhance-web-web3d`, `thirdparty-emil-design-eng`.
 
 ## How to reason
 
-1. **Inventory** — libraries, easings, durations, reduced-motion coverage
-2. **Right-size** — lightest tier that fits; prefer what's already installed
-3. **Tokenize** — one motion-token SSOT; no magic numbers
-4. **Gate** — reduced-motion degrades; transform/opacity only; 60fps
+1. Inventory: libraries, easings, durations, reduced-motion coverage
+2. Right-size: lightest tier that fits; prefer what's already installed
+3. Tokenize: one motion-token SSOT; no magic numbers
+4. Gate: reduced-motion degrades; transform/opacity only; 60fps
 
 ## Worked example
 
@@ -51,10 +44,10 @@ existing system to respect), use `design-motion`. For pure animation-perf triage
 
 ## Self-critique before reporting
 
-- **Coherent** — same interaction shares one duration/easing
-- **Reduced-motion** — spatial movement drops; essential opacity stays
-- **GPU-only** — no width/height/top/left animation
-- **Right owner** — one isolated new animation → `design-motion`; perf-only triage → `audit-performance`
+- Coherent: same interaction shares one duration/easing
+- Reduced-motion: spatial movement drops; essential opacity stays
+- GPU-only: no width/height/top/left animation
+- Right owner: one isolated new animation → `design-motion`; perf-only triage → `audit-performance`
 
 ---
 

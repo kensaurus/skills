@@ -15,10 +15,10 @@ existing-subscription probes and unmount cleanup `[LOW freedom — run exactly]`
 
 ## How to reason
 
-1. **Observe** — existing channels, sockets, hooks, cleanup
-2. **Interpret** — new subscription vs reuse vs transport mismatch
-3. **Classify** — postgres-changes / presence / broadcast / SSE / optimistic
-4. **Severity** — leaked or duplicate subscription outranks a missing typing indicator
+1. Observe: existing channels, sockets, hooks, cleanup
+2. Interpret: new subscription vs reuse vs transport mismatch
+3. Classify: postgres-changes / presence / broadcast / SSE / optimistic
+4. Severity: leaked or duplicate subscription outranks a missing typing indicator
 
 ## Worked example
 
@@ -29,10 +29,10 @@ existing-subscription probes and unmount cleanup `[LOW freedom — run exactly]`
 
 ## Self-critique before reporting
 
-- **Existing first** — grepped channels/sockets before adding a library
-- **Cleanup** — every subscribe has unmount `removeChannel` / `close`
-- **One listener** — no duplicate subscription for the same event
-- **Right owner** — FE↔BE payload mismatch → `debug-fe-be-integration`; queue/job instead of live push → `backend-patterns`
+- Existing first: grepped channels/sockets before adding a library
+- Cleanup: every subscribe has unmount `removeChannel` / `close`
+- One listener: no duplicate subscription for the same event
+- Right owner: FE↔BE payload mismatch → `debug-fe-be-integration`; queue/job instead of live push → `backend-patterns`
 
 Implement live, collaborative features using WebSockets, Supabase Realtime, and Server-Sent Events.
 

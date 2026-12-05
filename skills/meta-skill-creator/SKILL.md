@@ -16,13 +16,7 @@ house limits, frontmatter shape, and the T1–T8 checklist are
 
 Guidance for creating effective skills.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **meta-skill-creator** (this) | Create or update a pack SKILL.md: frontmatter, house limits, T1–T8 |
-| `enhance-skill-prompts` | Upgrade how an existing SKILL.md instructs, not what it does |
-| `audit-skill-conflicts` | Read-only pack audit: contradictory directives, overlapping triggers, stale cross-refs, bloat |
+Neighbors: `audit-skill-conflicts`.
 
 ## About Skills
 
@@ -81,7 +75,7 @@ Two modes, trading different costs:
 - **Model-invoked** (default): the description sits in context every turn so the
   agent can fire the skill autonomously. Pay this cost only when auto-triggering
   earns it.
-- **User-invoked**: set `disable-model-invocation: true`. The description leaves
+- User-invoked: set `disable-model-invocation: true`. The description leaves
   the agent's always-on context — zero token cost — but only the user typing its
   name can fire it. Right for compactors, wrappers, and rituals the user always
   initiates deliberately (e.g. `handoff`).
@@ -121,10 +115,10 @@ Never write the retired layout alias (use `audit-responsive`).
 
 ## How to reason
 
-1. **Observe** — the intended trigger, stance, and existing neighbor skills
-2. **Interpret** — new skill vs prompt-only upgrade of an existing one
-3. **Classify** — family, freedom register, effort tier, T1–T8 that must be born in the file
-4. **Severity** — a missing trigger or a wrong family is a routing bug
+1. Observe: the intended trigger, stance, and existing neighbor skills
+2. Interpret: new skill vs prompt-only upgrade of an existing one
+3. Classify: family, freedom register, effort tier, T1–T8 that must be born in the file
+4. Severity: a missing trigger or a wrong family is a routing bug
 
 ## Worked example
 
@@ -138,7 +132,6 @@ Never write the retired layout alias (use `audit-responsive`).
 - **Name matches dir** and the family-first convention
 - **T1–T4 present as headings/register**, not only mentioned in a table
 - **Description** carries distinct triggers; no clone of a neighbor
-- **Right owner** — prompt-only upgrade of an existing skill → `enhance-skill-prompts`
 
 ### Anatomy of a Skill
 
@@ -170,30 +163,30 @@ Every SKILL.md consists of:
 
 Executable code (Python/Bash/etc.) for tasks that require deterministic reliability or are repeatedly rewritten.
 
-- **When to include**: When the same code is being rewritten repeatedly or deterministic reliability is needed
-- **Example**: `scripts/rotate_pdf.py` for PDF rotation tasks
-- **Benefits**: Token efficient, deterministic, may be executed without loading into context
-- **Note**: Scripts may still need to be read by Claude for patching or environment-specific adjustments
+- When to include: When the same code is being rewritten repeatedly or deterministic reliability is needed
+- Example: `scripts/rotate_pdf.py` for PDF rotation tasks
+- Benefits: Token efficient, deterministic, may be executed without loading into context
+- Note: Scripts may still need to be read by Claude for patching or environment-specific adjustments
 
 ##### References (`references/`)
 
 Documentation and reference material intended to be loaded as needed into context to inform Claude's process and thinking.
 
-- **When to include**: For documentation that Claude should reference while working
-- **Examples**: `references/finance.md` for financial schemas, `references/mnda.md` for company NDA template, `references/policies.md` for company policies, `references/api_docs.md` for API specifications
-- **Use cases**: Database schemas, API documentation, domain knowledge, company policies, detailed workflow guides
-- **Benefits**: Keeps SKILL.md lean, loaded only when Claude determines it's needed
-- **Best practice**: If files are large (>10k words), include grep search patterns in SKILL.md
-- **Avoid duplication**: Information should live in either SKILL.md or references files, not both
+- When to include: For documentation that Claude should reference while working
+- Examples: `references/finance.md` for financial schemas, `references/mnda.md` for company NDA template, `references/policies.md` for company policies, `references/api_docs.md` for API specifications
+- Use cases: Database schemas, API documentation, domain knowledge, company policies, detailed workflow guides
+- Benefits: Keeps SKILL.md lean, loaded only when Claude determines it's needed
+- Best practice: If files are large (>10k words), include grep search patterns in SKILL.md
+- Avoid duplication: Information should live in either SKILL.md or references files, not both
 
 ##### Assets (`assets/`)
 
 Files not intended to be loaded into context, but rather used within the output Claude produces.
 
-- **When to include**: When the skill needs files that will be used in the final output
-- **Examples**: `assets/logo.png` for brand assets, `assets/slides.pptx` for PowerPoint templates, `assets/frontend-template/` for HTML/React boilerplate, `assets/font.ttf` for typography
-- **Use cases**: Templates, images, icons, boilerplate code, fonts, sample documents that get copied or modified
-- **Benefits**: Separates output resources from documentation, enables Claude to use files without loading them into context
+- When to include: When the skill needs files that will be used in the final output
+- Examples: `assets/logo.png` for brand assets, `assets/slides.pptx` for PowerPoint templates, `assets/frontend-template/` for HTML/React boilerplate, `assets/font.ttf` for typography
+- Use cases: Templates, images, icons, boilerplate code, fonts, sample documents that get copied or modified
+- Benefits: Separates output resources from documentation, enables Claude to use files without loading them into context
 
 #### What to Not Include in a Skill
 

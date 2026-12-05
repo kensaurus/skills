@@ -1,3 +1,145 @@
+## Contents
+
+- Hidden Failure Modes (the cross-surface ones)
+- Three-Layer Architecture (the deliverable shape)
+- Six-Step Rollout (the implementation sequence)
+- Squint-Test Matrix (the verification grid)
+- Pattern Library
+- Implementation Rules
+- Quick Sanity Checks Before You Stop
+- When Not To Use This Skill
+- Companion / Sibling Skills
+- Research Anchors
+
+## Hidden Failure Modes (the cross-surface ones)
+
+Parallel to `enhance-web-ui` H1–H16 but specific to multi-surface
+contracts. Each entry has a **detection probe** and a **fix shape**.
+Generic across stacks.
+
+### M1. Axis conflation in a single boolean
+
+**Symptom:** "Mobile sheet renders on iPad landscape", "desktop side
+panel renders on touch laptop", "iOS-style overlay shows on Android".
+
+**Detection:** `rg -n 'useIsMobile|isMobile' --type ts | wc -l` returns
+> 5. Read each call site and ask: "is this asking about screen size,
+about platform, about pointer capability, or about the *combination*?"
+
+**Fix shape:** Replace the single boolean with three answers from
+`useViewportContext()` (or equivalent). Update each call site
+explicitly:
+
+```ts
+// before
+if (isMobile) return <Sheet>{children}</Sheet>;
+return <Popover>{children}</Popover>;
+
+// after — three axes addressed independently
+const { formFactor, canHover } = useViewportContext();
+if (formFactor === "compact") return <Sheet>{children}</Sheet>;
+if (!canHover) return <Sheet>{children}</Sheet>;
+return <Popover>{children}</Popover>;
+```
+
+Most "mobile" branches are actually "compact form factor OR coarse
+pointer", which is *not* the same as `viewport < 768`.
+
+### M2. Tier-A heuristics applied to expanded form factor (or vice versa)
+
+**Symptom:** "Phone looks like a B2B dashboard", "desktop looks like a
+toy". Result of running a single UIUX sweep that picked one saturation
+tier and applied it across all form factors.
+
+**Detection:** Take the desktop screenshot, take the phone screenshot,
+side by side. If both surfaces use the same `/8` background tint and
+the same primary CTA chrome, you've ignored form factor. Tier-A on
+phone (`/15–/25` tints, solid CTAs, semantic hue per category) and
+tier-C on desktop (`/6–/12` tints, one accent, achromatic chrome) is
+*correct* for a learning / consumer / lifestyle app — not a bug.
+
+**Fix shape:** Document the per-form-factor tier in your `HEURISTICS.md`.
+Pick the tier per `data-form-factor` selector at the token layer:
+
+```css
+:root[data-form-factor="compact"] {
+ --surface-tier-mix: 0.20; /* tier-A vibrant */
+ --cta-bg: var(--color-cta); /* solid */
+}
+:root[data-form-factor="expanded"] {
+ --surface-tier-mix: 0.08; /* tier-C restrained */
+ --cta-bg: transparent; /* outline */
+ --cta-border: var(--color-cta);
+}
+```
+
+Then primitives consume `--surface-tier-mix` and `--cta-bg` once;
+the form factor decides which tier paints.
+
+### M3. No `data-platform` on `<html>` (token forks living in components)
+
+**Symptom:** Buttons forked per platform inside JSX
+(`if (platform === "ios") rounded-2xl else rounded-md`). Five
+components do this; the sixth forgets and the bug ships to one shell.
+
+**Detection:** `rg -n 'getPlatform\(\)|isNativePlatform' --type tsx`
+returns > 3 hits in component code (not in the context hook itself).
+
+**Fix shape:** Detect platform once, write `<html data-platform>`,
+declare per-platform token overrides in CSS:
+
+```css
+:root[data-platform="ios"] {
+ --radius-overlay: 1.25rem;
+ --press-scale: 0.96;
+ --tap-highlight: transparent;
+ -webkit-tap-highlight-color: transparent;
+}
+:root[data-platform="android"] {
+ --radius-overlay: 1.75rem; /* M3 corner-extra-large */
+ --press-scale: 1; /* Android uses ripple, not scale */
+ --tap-highlight: rgba(0, 0, 0, 0.08);
+ -webkit-tap-highlight-color: rgba(0, 0, 0, 0.08);
+}
+```
+
+Components reference `var(--radius-overlay)` once; the platform layer
+picks which value paints. Delete the JSX forks.
+
+### M4. Bare `md:` for component micro-layout
+
+**Symptom:** A card that flips to two columns at viewport-`lg:` looks
+broken when dropped into a 400 px side panel on a 1920 px monitor —
+the card is narrow but the viewport says "go two-column", so the
+content overflows.
+
+**Detection:** Grep for `md:grid-cols-2` / `lg:flex-row` /
+`xl:items-center` inside `design-system/primitives/**` or
+`features/**/components/**`. Anything outside the chrome allow-list
+is a candidate.
+
+**Fix shape:** Make the primitive a `@container` and convert
+`md:` → `@md:`, `lg:` → `@lg:`. Pick the container-query breakpoint
+that matches the *effective slot width*, not the viewport:
+
+```tsx
+// before — viewport-coupled, breaks in side panels
+<Card className="grid lg:grid-cols-[1fr_2fr]">…</Card>
+
+// after — slot-coupled, works anywhere
+<Card className="@container grid @4xl:grid-cols-[1fr_2fr]">…</Card>
+// ^^^^^^^^^^^ ^^^^^^
+// container root container threshold
+```
+
+Picking the threshold: if the previous viewport `lg:` (1024 px) worked
+because the main column was ~896 px wide at that viewport, the new
+container threshold is `@4xl:` (~896 px). Container queries don't
+inherit Tailwind's viewport scale; they have their own (`@xs` 320, `@sm`
+384, `@md` 448, `@lg` 512, `@xl` 576, `@2xl` 672, `@3xl` 768,
+`@4xl` 896, `@5xl` 1024, `@6xl` 1152, `@7xl` 1280). Choose the one that
+matches the slot's typical width, not the viewport's.
+
 ### M5. `(hover: hover)` media queries copy-pasted across components
 
 **Symptom:** Hover states on touch shells (the hover paint sticks
@@ -332,18 +474,18 @@ After each enhancement, view the surface at every cell. Any cell that
 
 Per-cell checks:
 
-- **Chrome** — correct nav pattern? (compact: bottom dock; medium:
+- Chrome: correct nav pattern? (compact: bottom dock; medium:
   side rail; expanded: persistent sidebar). Active state is a
   micro-indicator, not a full-cell wash (see `enhance-web-ui` H1).
-- **Hierarchy squint** — primary content obvious in 0.5 s? (see
+- Hierarchy squint: primary content obvious in 0.5 s? (see
   `enhance-web-ui` § 3a)
-- **Category squint** — color tier matches the form factor? (compact
+- Category squint: color tier matches the form factor? (compact
   vibrant for tier-A apps; expanded calmer)
-- **Hit targets** — touch targets ≥ 44 px on coarse-pointer cells; no
+- Hit targets: touch targets ≥ 44 px on coarse-pointer cells; no
   hover-only affordances on touch
-- **Safe area** — no content under status bar / Dynamic Island /
+- Safe area: no content under status bar / Dynamic Island /
   home indicator
-- **First-paint** — no FOUC; both chrome variants ship in SSR HTML;
+- First-paint: no FOUC; both chrome variants ship in SSR HTML;
   CSS resolves visibility before JS
 
 A passed matrix is a *prerequisite* for declaring the work done — not
@@ -475,22 +617,22 @@ typical width, not the viewport.
 
 A short markdown file the team treats as canon. Sections:
 
-- **Compact form factor** — vibrant tier, bottom dock, thumb targets,
+- Compact form factor: vibrant tier, bottom dock, thumb targets,
   one-handed reach map, full-bleed media, sheet over popover, haptics on.
-- **Medium form factor** — side rail, two-pane where it adds clarity,
+- Medium form factor: side rail, two-pane where it adds clarity,
   hover affordances allowed only with `can-hover:`, sheet remains
   default for transient surfaces.
-- **Expanded form factor** — persistent sidebar, hover-reveal allowed,
+- Expanded form factor: persistent sidebar, hover-reveal allowed,
   popover preferred over sheet, calmer tier, denser data tables ok,
   keyboard shortcuts surfaced.
-- **Platform iOS** — overlay radius `1.25rem`, press-scale `0.96`,
+- Platform iOS: overlay radius `1.25rem`, press-scale `0.96`,
   no tap-highlight, system font fallback `-apple-system`.
-- **Platform Android** — overlay radius `1.75rem` (M3 corner-XL),
+- Platform Android: overlay radius `1.75rem` (M3 corner-XL),
   ripple via `-webkit-tap-highlight-color`, no press-scale, Roboto
   fallback.
-- **Squint-test protocol** — six-cell matrix, what to look for per cell,
+- Squint-test protocol: six-cell matrix, what to look for per cell,
   what counts as pass.
-- **Adoption checklist** — "before adding a new primitive, can it use
+- Adoption checklist: "before adding a new primitive, can it use
   `@container`? Before adding `lg:` to a primitive, are you sure
   it's chrome?".
 
@@ -527,19 +669,6 @@ alwaysApply: true
 # Responsive Design Axes
 
 Use the right axis for the right question:
-
-## Contents
-
-- Three-Layer Architecture (the deliverable shape)
-- Six-Step Rollout (the implementation sequence)
-- Squint-Test Matrix (the verification grid)
-- Pattern Library
-- Implementation Rules
-- Quick Sanity Checks Before You Stop
-- When Not To Use This Skill
-- Companion / Sibling Skills
-- Research Anchors
-
 
 - **Container queries (`@md:`/`@lg:`/`@4xl:`)** — component micro-layout. The
   primitive doesn't know the viewport; it knows its slot.
@@ -707,7 +836,7 @@ adoption checklist.
 
 ## Research Anchors
 
-- **Material Design 3 — Window Size Classes** — canonical breakpoints
+- Material Design 3 — Window Size Classes: canonical breakpoints
   for compact (≤600 dp) / medium (600–840 dp) / expanded (≥840 dp)
   form factors and the navigation pattern (bottom bar / nav rail /
   nav drawer) that maps to each. Aligned with Tailwind's `md:`/`lg:`
@@ -718,11 +847,11 @@ adoption checklist.
   (32×16 wrapping the icon) referenced in `enhance-web-ui` H1.
   <https://m3.material.io/components/navigation-bar/overview>
   <https://m3.material.io/components/navigation-rail/overview>
-- **Apple Human Interface Guidelines — Adaptive Layouts** — iOS form
+- Apple Human Interface Guidelines — Adaptive Layouts: iOS form
   factor heuristics; reference for safe-area math, sheet vs popover,
   multitasking / split-view behaviour on iPad.
   <https://developer.apple.com/design/human-interface-guidelines/layout>
-- **Ionic — Modes** — canonical "platform tokens, not platform JSX"
+- Ionic — Modes: canonical "platform tokens, not platform JSX"
   pattern. Ionic ships separate iOS-mode and Android-mode CSS variable
   sets; components consume the variable. Reference for *Layer 2* and
   Hidden Failure Mode M3.
@@ -731,11 +860,11 @@ adoption checklist.
   React-native rendering of the Ionic mode pattern; useful as a
   reference implementation when Ionic itself is too heavy.
   <https://konstaui.com/react/>
-- **Tailwind CSS 4 — Container Queries** — built-in `@container` /
+- Tailwind CSS 4 — Container Queries: built-in `@container` /
   `@md:` / `@lg:` utilities (no plugin needed in v4). Reference for
   *Layer 3* and Hidden Failure Mode M4.
   <https://tailwindcss.com/docs/responsive-design#container-queries>
-- **MDN — `@media (hover)` and `@media (pointer)`** — pointer-axis
+- MDN — `@media (hover)` and `@media (pointer)`: pointer-axis
   detection. Reference for *Pointer capability* axis and the
   `can-hover:` variant.
   <https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover>
@@ -744,11 +873,11 @@ adoption checklist.
   safe-area handling on iOS / Android WebViews. Reference for Hidden
   Failure Mode M12.
   <https://developer.mozilla.org/en-US/docs/Web/CSS/env>
-- **Capacitor — Plugins / Keyboard / StatusBar / SafeArea** — runtime
+- Capacitor — Plugins / Keyboard / StatusBar / SafeArea: runtime
   primitives for native-shell wiring. Reference for capacitor-init
   patterns mentioned in Hidden Failure Mode M12.
   <https://capacitorjs.com/docs/plugins>
-- **Sec-CH-UA-Form-Factors / Sec-CH-UA-Platform** — Client Hints headers
+- Sec-CH-UA-Form-Factors / Sec-CH-UA-Platform: Client Hints headers
   that allow server-side form-factor / platform resolution; reference
   for Hidden Failure Mode M7 fix shape #2.
   <https://wicg.github.io/client-hints-infrastructure/>
@@ -756,7 +885,7 @@ adoption checklist.
   reference for chrome-as-recess across form factors; same principle
   applies whether the chrome is a desktop sidebar or a mobile dock.
   <https://linear.app/now/behind-the-latest-design-refresh>
-- **NN/g — Responsive Design and Adaptive Design** — distinguishes
+- NN/g — Responsive Design and Adaptive Design: distinguishes
   responsive (one layout that flexes) from adaptive (different layouts
   per breakpoint); this skill argues hybrid apps need *adaptive* chrome
   + *responsive* content, with axes orthogonal.

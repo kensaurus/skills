@@ -67,11 +67,11 @@ Read: the route file in full (not snippets)
 
 Extract:
 
-- **Workflow position**: where does this page sit in the user journey? (entry, processing,
+- Workflow position: where does this page sit in the user journey? (entry, processing,
  outcome, hub)
-- **Primary task**: what is the ONE thing a user comes here to do?
-- **Data domain**: what entities are displayed? (files / invoices / messages / tax forms / …)
-- **Adjacent screens**: what page do users come from / go to next?
+- Primary task: what is the ONE thing a user comes here to do?
+- Data domain: what entities are displayed? (files / invoices / messages / tax forms / …)
+- Adjacent screens: what page do users come from / go to next?
 
 ### 1b. Map the component tree
 

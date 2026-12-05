@@ -24,12 +24,7 @@ Live reference after the exemplar was applied:
 `skills/audit-auth-flows/SKILL.md`. New skill from scratch →
 `meta-skill-creator`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-skill-prompts** (this) | Upgrade how an existing SKILL.md instructs, never what it does |
-| `meta-skill-creator` | Create or update a pack SKILL.md: frontmatter, house limits, T1–T8 |
+Neighbors: `meta-skill-creator`.
 
 ## Phase 0 — Classify the skill  [HIGH freedom]
 
@@ -79,7 +74,9 @@ dominant term.
 
 **T6 — Conciseness.** Cut restated context the agent already has. Never
 trim a fragile step's exactness. Net tokens should usually drop even after
-T2+T3.
+T2+T3. Say routing once: description, then one `Neighbors:` line, no table
+(ADR-0018). Keep SKILL.md under 18,000 bytes and the worked example under
+600 characters.
 
 **T7 — Effort routing.** Declare `effort:` in frontmatter by family:
 audit / plan / judge / security / architecture → `high` (`xhigh` only for
@@ -111,10 +108,10 @@ that run unattended add one line saying when the turn may end.
 
 ## How to reason
 
-1. **Observe** — existing H1 register, phases, examples, body length
-2. **Interpret** — which of T1–T8 are missing vs already present as headings or keys
-3. **Classify** — apply / skip-with-reason / stop (would change behavior)
-4. **Severity** — a trigger or stance change is an invalid edit
+1. Observe: existing H1 register, phases, examples, body length
+2. Interpret: which of T1–T8 are missing vs already present as headings or keys
+3. Classify: apply / skip-with-reason / stop (would change behavior)
+4. Severity: a trigger or stance change is an invalid edit
 
 ## Worked example
 
@@ -125,10 +122,9 @@ that run unattended add one line saying when the turn may end.
 
 ## Self-critique before reporting
 
-- **Headings exist** — T3 is `## Worked example`, T4 is `## Self-critique…`, not a table cell
-- **Behavior same** — no phase-order, stance, or trigger change
-- **One example** — not a second tutorial
-- **Right owner** — new skill from scratch → `meta-skill-creator`
+- Headings exist: T3 is `## Worked example`, T4 is `## Self-critique…`, not a table cell
+- Behavior same: no phase-order, stance, or trigger change
+- One example: not a second tutorial
 
 ## Phase 2 — Preserve invariants  [LOW freedom — run exactly]
 
@@ -138,7 +134,7 @@ The edit is invalid if any of these break:
 - Same **behavior and stance** — read-only stays read-only; apply-now stays
   apply-now; plan-only stays plan-only; phase order and Definition-of-Done
   coverage unchanged in substance.
-- **House limits** — description ≤320 chars (same folding as
+- House limits: description ≤320 chars (same folding as
   `scripts/validate-skills.mjs`), body <500 lines, name matches dir.
 - **Frontmatter:** `name` and `description` untouched unless a within-budget
   description change is explicitly requested. Adding or adjusting `effort:`
@@ -153,10 +149,10 @@ If any invariant would break, revert that change and note it.
 
 Do not silently rewrite. Present, per skill:
 
-1. **Classification** — family | register | judgment points | fragile steps | has-example?
-2. **Technique table** — technique | applied? | where | why-skipped-if-not
-3. **Section diffs** — before/after for each change
-4. **Invariant check** — each invariant | holds?
+1. Classification: family | register | judgment points | fragile steps | has-example?
+2. Technique table: technique | applied? | where | why-skipped-if-not
+3. Section diffs: before/after for each change
+4. Invariant check: each invariant | holds?
 
 Apply on approval. For a batch, finish one skill as reference, get
 sign-off, then proceed.

@@ -24,9 +24,9 @@ Quantify: e.g. "3 tables without RLS, 1 service_role in bundle, 5 high CVE deps"
 
 ## Phased hardening plan
 
-1. **Critical** — RLS-off, exposed secrets, auth bypass
-2. **High** — injection, broken access control, CVE deps
-3. **Med/Low** — headers, logging, hardening
+1. Critical: RLS-off, exposed secrets, auth bypass
+2. High: injection, broken access control, CVE deps
+3. Med/Low: headers, logging, hardening
 
 Per finding: remediation + "what must keep working"
 

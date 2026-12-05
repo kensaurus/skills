@@ -20,21 +20,14 @@ unit tests and CI bundle builds miss: white screens, prototype-stripped
 cache rehydration, missing migrations, sync-disabled empty states, infinite
 refetch loops, and silent error swallows.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **mobile-emulator-test** (this) | Native Android or Expo build QA: UI, Supabase, Sentry per CRUD step |
-| `mobile-emulator-start` | Booting the emulator and Metro in order, killing stale ports |
-| `test-qa` | Web-app CRUD and story QA, not native |
-| `workflow-mobile-native-uiux` | Full native UI/UX run: plumbing, native feel, a11y, device QA, PR |
+Neighbors: `mobile-emulator-start`, `test-qa`, `workflow-mobile-native-uiux`.
 
 ## How to reason
 
-1. **Discover** — stack, tabs, MCP, signed-in test account
-2. **Freshness** — source + Metro bundle + device (Phase 1.5)
-3. **Walk** — guest AND signed-in; every tab
-4. **Three-layer** — UI success + DB row + cold refetch; evidence per finding
+1. Discover: stack, tabs, MCP, signed-in test account
+2. Freshness: source + Metro bundle + device (Phase 1.5)
+3. Walk: guest AND signed-in; every tab
+4. Three-layer: UI success + DB row + cold refetch; evidence per finding
 
 ## Worked example
 
@@ -45,10 +38,10 @@ refetch loops, and silent error swallows.
 
 ## Self-critique before reporting
 
-- **Fresh build** — source, bundle, and screencap all show the patched string
-- **Both identities** — guest and signed-in walks ran; empty-state is not the only path
-- **Three layers** — no mutation called "tested" on UI toast alone
-- **Right owner** — bring-up only → `mobile-emulator-start`; store/plugins/OTA → `mobile-capacitor-platform`
+- Fresh build: source, bundle, and screencap all show the patched string
+- Both identities: guest and signed-in walks ran; empty-state is not the only path
+- Three layers: no mutation called "tested" on UI toast alone
+- Right owner: bring-up only → `mobile-emulator-start`; store/plugins/OTA → `mobile-capacitor-platform`
 
 ## Rules
 

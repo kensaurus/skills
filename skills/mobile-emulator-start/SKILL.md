@@ -20,19 +20,12 @@ without burning time on duplicate Metros, stale caches, or racing the dev client
 
 > Pair with **`mobile-emulator-test`** for full QA; this skill focuses on **bring-up + terminal hygiene**.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **mobile-emulator-start** (this) | Emulator and Metro bring-up in order; port and terminal hygiene |
-| `mobile-emulator-test` | QA of the native build: UI, Supabase, Sentry per CRUD step |
-
 ## How to reason
 
-1. **Inspect** — existing terminals, `curl /status`, `adb devices`
-2. **Decide** — reuse a healthy Metro vs one explicit fresh wipe
-3. **Order** — free ports → boot AVD → reverse → Metro → wait `/status`
-4. **Launch** — intent only after `packager-status:running`
+1. Inspect: existing terminals, `curl /status`, `adb devices`
+2. Decide: reuse a healthy Metro vs one explicit fresh wipe
+3. Order: free ports → boot AVD → reverse → Metro → wait `/status`
+4. Launch: intent only after `packager-status:running`
 
 ## Worked example
 
@@ -43,10 +36,10 @@ without burning time on duplicate Metros, stale caches, or racing the dev client
 
 ## Self-critique before reporting
 
-- **One Metro** — no second cwd serving the wrong graph
-- **Order held** — emulator in `adb devices` before reverse; `/status` before intent
-- **Size expected** — `wm size` is 1080×2400 unless scroll-QA was requested
-- **Right owner** — guest/signed-in QA walk → `mobile-emulator-test`; crash after start → `debug-error`
+- One Metro: no second cwd serving the wrong graph
+- Order held: emulator in `adb devices` before reverse; `/status` before intent
+- Size expected: `wm size` is 1080×2400 unless scroll-QA was requested
+- Right owner: guest/signed-in QA walk → `mobile-emulator-test`; crash after start → `debug-error`
 
 ---
 
@@ -66,9 +59,9 @@ Before spawning duplicate processes, **inspect what is already running**.
 
 If the workspace exposes a `terminals/` folder (often under the project’s `.cursor/projects/.../terminals/` or similar), read **`*.txt` headers**:
 
-- **`command:`** — already running `expo start`, `metro`, `emulator`, `gradle`?
+- `command:`: already running `expo start`, `metro`, `emulator`, `gradle`?
 - **`pid:`**, **`cwd:`** — avoid second Metro from the wrong package root.
-- **Output tail** — bundle errors, port-in-use, `ENOENT`, `SyntaxError` in the app (fix code before restarting blindly).
+- Output tail: bundle errors, port-in-use, `ENOENT`, `SyntaxError` in the app (fix code before restarting blindly).
 
 Prefer **reusing** a healthy Metro session when the user wants speed; only **kill + restart** when stuck, on wrong port, or after selecting the **fresh** path (Phase C).
 
@@ -299,5 +292,5 @@ If such a script **polls `/status`** and sets **`adb reverse`**, prefer it **aft
 
 ## Cross-links
 
-- **`mobile-emulator-test`** — AVD **`layout`** template, guest/sign-in walks, DB/Sentry loops.
-- **`debug-error`** — systematic JS/native failure isolation if the bundle crashes after start.
+- `mobile-emulator-test`: AVD **`layout`** template, guest/sign-in walks, DB/Sentry loops.
+- `debug-error`: systematic JS/native failure isolation if the bundle crashes after start.

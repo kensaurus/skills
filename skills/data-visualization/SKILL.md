@@ -12,19 +12,14 @@ license: MIT
 **Degree of freedom: MIXED.** Chart type and encoding `[HIGH freedom]`;
 existing-library/token probes and a11y fallback `[LOW freedom — run exactly]`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **data-visualization** (this) | Interactive, accessible charts and dashboards with Recharts, D3, or Victory |
-| `design-generative-art` | Algorithmic visuals with seeded randomness and interactive controls |
+Neighbors: `design-generative-art`.
 
 ## How to reason
 
-1. **Observe** — existing chart library, tokens, data shape
-2. **Interpret** — reuse a component vs new chart type
-3. **Classify** — line / bar / area / donut / sparkline / table-fallback
-4. **Severity** — inaccessible or empty-state-less chart outranks a missing gradient
+1. Observe: existing chart library, tokens, data shape
+2. Interpret: reuse a component vs new chart type
+3. Classify: line / bar / area / donut / sparkline / table-fallback
+4. Severity: inaccessible or empty-state-less chart outranks a missing gradient
 
 ## Worked example
 
@@ -35,10 +30,10 @@ existing-library/token probes and a11y fallback `[LOW freedom — run exactly]`.
 
 ## Self-critique before reporting
 
-- **Existing lib** — grepped `package.json`; did not add a second chart library
-- **Accessible** — sr-only table or text alternative present
-- **States** — loading + empty handled
-- **Right owner** — event taxonomy → `audit-analytics`; empty/loading frames → `audit-ui-states`
+- Existing lib: grepped `package.json`; did not add a second chart library
+- Accessible: sr-only table or text alternative present
+- States: loading + empty handled
+- Right owner: event taxonomy → `audit-analytics`; empty/loading frames → `audit-ui-states`
 
 Create beautiful, accessible, and interactive data visualizations for dashboards and reports.
 

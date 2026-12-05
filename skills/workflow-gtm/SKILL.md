@@ -36,24 +36,12 @@ Copy this checklist and tick items as you go:
 - [ ] Step 7: Loop weekly; fill the scorecard with every skip named
 ```
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-gtm** (this) | Full GTM sequence: plan, approval, measure, message, activate, be found, launch, loop |
-| `plan-gtm` | Plan-only GTM audit: monetization, positioning, activation funnel, SEO/AEO, distribution, founder interview |
-| `iterate-gtm-weekly` | Weekly GTM review: funnel by source, one experiment, one post, scorecard row |
-| `docs-launch-kit` | Versioned launch kit: Show HN, Product Hunt, posts, release notes, UTM calendar |
-| `enhance-growth-loops` | Growth loops: powered-by badge, shareable artifacts, invites, referral credit, K-factor events |
-| `enhance-web-conversion` | Conversion pass for landing, pricing, and upgrade paths |
-| `enhance-onboarding` | Activation pass: activation event, fewer steps to first value, signup-to-activated events |
-
 ## How to reason
 
-1. **Scope** — shipped product, real users possible today; not a PRD
-2. **Gate** — `plan-gtm.md` approved phase by phase; nothing applied before
-3. **Sweep** — which steps apply this quarter; honest skips named
-4. **Scorecard** — funnel table before and after; weekly loop scheduled
+1. Scope: shipped product, real users possible today; not a PRD
+2. Gate: `plan-gtm.md` approved phase by phase; nothing applied before
+3. Sweep: which steps apply this quarter; honest skips named
+4. Scorecard: funnel table before and after; weekly loop scheduled
 
 ## Worked example
 
@@ -64,11 +52,11 @@ Copy this checklist and tick items as you go:
 
 ## Self-critique before reporting
 
-- **Plan approved** — no Step 2+ skill ran before the founder approved its phase
-- **Measured first** — the funnel table had real cells (or `audit-analytics` added events) before copy or UX changed
-- **Skips named** — every skipped step has a one-line reason in the scorecard
-- **No promised outcomes** — the scorecard reports numbers, not "should grow"
-- **Right owner** — PRD → `design-prd`; technical launch sweep → `workflow-launch-ready`
+- Plan approved: no Step 2+ skill ran before the founder approved its phase
+- Measured first: the funnel table had real cells (or `audit-analytics` added events) before copy or UX changed
+- Skips named: every skipped step has a one-line reason in the scorecard
+- No promised outcomes: the scorecard reports numbers, not "should grow"
+- Right owner: PRD → `design-prd`; technical launch sweep → `workflow-launch-ready`
 
 ---
 
@@ -96,29 +84,36 @@ Steps 3–6 run only for phases the founder approved. Mobile store products add
 
 ---
 
+## Running the chain  [LOW freedom — run exactly]
+
+- Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
+- End each phase with one short result: what it produced, the evidence, and the next phase. That line is what carries the chain through a compaction.
+- If this sequence is no longer in view after a compaction, load this skill again and resume at the first unfinished phase.
+- A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
+
 ## Step 1: Plan (read plan-gtm)  [LOW freedom — hand off, then stop]
 
-> Read the `plan-gtm` skill and follow it.
+> Load the `plan-gtm` skill now and follow it.
 
 Ends the turn with `plan-gtm.md`. Wait for phase approval.
 
 ## Step 2: Measure (read audit-analytics)  [HIGH freedom]
 
-> Read the `audit-analytics` skill and follow it.
+> Load the `audit-analytics` skill now and follow it.
 
 Goal: every funnel cell measurable, consent-gated, one taxonomy. Include the
 `activated` event `plan-gtm` defined.
 
 ## Step 3: Message (read enhance-web-conversion, enhance-readme)  [HIGH freedom]
 
-> Read the `enhance-web-conversion` skill and follow it. For repo-as-product,
+> Load the `enhance-web-conversion` skill now and follow it. For repo-as-product,
 > run `audit-registry-listing` for findings, then `enhance-readme`.
 
 Hero carries the positioning statement; one CTA; real proof.
 
 ## Step 4: Activate (read enhance-onboarding, enhance-lifecycle-email)  [HIGH freedom]
 
-> Read the `enhance-onboarding` skill and follow it. Then read
+> Load the `enhance-onboarding` skill now and follow it. Then read
 > `enhance-lifecycle-email` for the activation nudges keyed to the same events.
 
 Report steps before/after and the `activated` event firing.
@@ -131,14 +126,14 @@ Report steps before/after and the `activated` event firing.
 
 ## Step 6: Launch (read docs-launch-kit, enhance-growth-loops)  [LOW freedom — hand off]
 
-> Read the `docs-launch-kit` skill and follow it. If the plan named a loop,
+> Load the `docs-launch-kit` skill now and follow it. If the plan named a loop,
 > read `enhance-growth-loops`.
 
 One kit per release; UTMs on every link; one K per loop.
 
 ## Step 7: Loop (read iterate-gtm-weekly)  [LOW freedom — hand off]
 
-> Read the `iterate-gtm-weekly` skill and follow it.
+> Load the `iterate-gtm-weekly` skill now and follow it.
 
 Weekly review, five lines: funnel by source · activation cohort · top
 drop-off step · one experiment shipped · one launch or post. Production

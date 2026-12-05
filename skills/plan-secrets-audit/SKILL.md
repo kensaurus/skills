@@ -13,21 +13,14 @@ effort: high
 **Degree of freedom: MIXED** — prefix scan is exact; rotate-vs-relocate
 is judgment. Stay **plan-only**. Never print secret values.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-secrets-audit** (this) | Rotate vs relocate leaked keys |
-| `plan-security-audit` | OWASP umbrella (not the first secrets match) |
-| `plan-rls-audit` | Table access control |
-| `audit-env-parity` | Env/config drift |
+Neighbors: `plan-security-audit`, `plan-rls-audit`, `audit-env-parity`.
 
 ## How to reason (every plan item)
 
-1. **Propose** — rotate, relocate, or hygiene — say which, never print the value
-2. **Risk** — who can use the key if it stays live (history counts)
-3. **Keep-working** — keys that are scoped correctly and not in history
-4. **Phase** — rotate → relocate → hygiene → optional scrub (do not execute)
+1. Propose: rotate, relocate, or hygiene — say which, never print the value
+2. Risk: who can use the key if it stays live (history counts)
+3. Keep-working: keys that are scoped correctly and not in history
+4. Phase: rotate → relocate → hygiene → optional scrub (do not execute)
 
 ## Worked example
 
@@ -36,6 +29,8 @@ is judgment. Stay **plan-only**. Never print secret values.
 > **Keep-working:** Stripe `pk_` in the client is publishable by design (still note the protector).
 > **Phase:** Phase 1 — rotate exposed never-client secrets.
 > **Redaction:** type + path + last 4 — never the secret.
+
+---
 
 **Role:** Senior security engineer (credential exposure + key scoping).
 
@@ -86,7 +81,7 @@ Search outside `.env*` and server-only contexts for:
   analytics keys — note the protector dependency (RLS, Stripe design).
 - **Never client-side (Critical if exposed):** **service_role**, Stripe **secret**
   (`sk_`), **webhook secret** (`whsec_`), AWS secrets, DB URLs.
-- **`NEXT_PUBLIC_` / `VITE_` / `EXPO_PUBLIC_` trap** — bundled into client.
+- `NEXT_PUBLIC_` / `VITE_` / `EXPO_PUBLIC_` trap: bundled into client.
 
 ### C · Git history (rotate vs relocate)  [HIGH freedom]
 - Ever in committed history → **rotate** (relocation is theater).
@@ -123,11 +118,11 @@ Search outside `.env*` and server-only contexts for:
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — type + location + last 4; never the secret value
-2. **plan-only** — no rotation, scrub, or env edit this pass
-3. **phase justified** — history → rotate is Phase 1, not "move to `.env`"
-4. **right-owner** — anon-key + no-RLS → `plan-rls-audit`; generic OWASP → `plan-security-audit`
-5. **no-false-safety** — relocate-without-rotate is theater; safe-client still needs its protector
+1. evidenced-not-assumed: type + location + last 4; never the secret value
+2. plan-only: no rotation, scrub, or env edit this pass
+3. phase justified: history → rotate is Phase 1, not "move to `.env`"
+4. right-owner: anon-key + no-RLS → `plan-rls-audit`; generic OWASP → `plan-security-audit`
+5. no-false-safety: relocate-without-rotate is theater; safe-client still needs its protector
 
 ---
 
@@ -172,9 +167,9 @@ Add a pre-commit secret scanner (`create-hook`) so this can't regress.
 
 ## Chains with
 
-- **Security spine** — credentials layer (**this skill**); cross-hand to
+- Security spine: credentials layer (**this skill**); cross-hand to
   `plan-rls-audit` for anon-key safety.
-- **`create-hook`** — pre-commit secret-scanning hook as regression guard.
+- `create-hook`: pre-commit secret-scanning hook as regression guard.
 - **Execution:** provider dashboards, Vercel/AWS env, `audit-security`.
 - **Verify:** re-scan working tree + history; confirm rotated keys are dead.
 

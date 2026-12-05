@@ -16,21 +16,14 @@ license: MIT
 
 Add a theme-aware hero image and a tour grid to a project's README so the repo advertises itself visually instead of being a wall of text.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-readme** (this) | Theme-aware hero, feature tour, screenshots, accurate badges, synced content |
-| `docs-writer` | README prose, API references, code comments, changelog entries |
-| `audit-registry-listing` | Read-only audit of README first screen, npm/PyPI metadata, topics |
-| `workflow-gtm` | Taking a shipped repo to market: measure, message, launch, weekly loop |
+Neighbors: `audit-registry-listing`, `workflow-gtm`.
 
 ## How to reason
 
-1. **Detect** — live URL vs local, theme toggle, login
-2. **Capture** — dark and light at 1600×1000; promote to `docs/screenshots/`
-3. **Weave** — name + tagline + `<picture>` hero + tour under badges
-4. **Sync** — badges match `package.json`; first screen answers what/why/who
+1. Detect: live URL vs local, theme toggle, login
+2. Capture: dark and light at 1600×1000; promote to `docs/screenshots/`
+3. Weave: name + tagline + `<picture>` hero + tour under badges
+4. Sync: badges match `package.json`; first screen answers what/why/who
 
 ## Worked example
 
@@ -41,10 +34,10 @@ Add a theme-aware hero image and a tour grid to a project's README so the repo a
 
 ## Self-critique before reporting
 
-- **Both themes** — GitHub dark and light both readable
-- **Camo-safe** — overwritten images were renamed, not just replaced
-- **Artifact hygiene** — keepers in `docs/screenshots/`; scratch never committed
-- **Right owner** — content-only docs → `docs-writer`; drift plan → `plan-docs-sync`
+- Both themes: GitHub dark and light both readable
+- Camo-safe: overwritten images were renamed, not just replaced
+- Artifact hygiene: keepers in `docs/screenshots/`; scratch never committed
+- Right owner: content-only docs → `docs-writer`; drift plan → `plan-docs-sync`
 
 ## The words matter as much as the pixels
 
@@ -56,10 +49,10 @@ A gorgeous hero on top of a jargon wall still loses the reader. This skill owns 
 
 The finished top of the README should read, in this order:
 
-1. **Name + one plain-English tagline** — what it does, no jargon
+1. Name + one plain-English tagline: what it does, no jargon
 2. **Visual hero** (`<picture>`, theme-aware) — the screenshot or GIF
-3. **Why it exists / who it's for** — one line each, so a wrong-fit visitor leaves early
-4. **Shortest path to a first win** — install → one command → result
+3. Why it exists / who it's for: one line each, so a wrong-fit visitor leaves early
+4. Shortest path to a first win: install → one command → result
 5. Reference depth (features, config, API) below the fold
 
 If the project is novel or leans on 3+ domain terms, add `docs-writer`'s plain-language **building-blocks glossary** just under the hero — it's the decoder ring for everything below.
@@ -227,7 +220,7 @@ The skill is done when:
 - `.playwright-mcp/` is in `.gitignore`
 - Tech badges + Tech Stack table reflect actual `package.json` versions
 - One conventional-commits commit ships the README, screenshots, and badge sync; the optional GIF goes in its own commit (7d)
-- **Optional**: an animated `tour.gif` lives at `docs/screenshots/tour.gif`, autoplays under the static hero, and weighs less than 8 MB
+- Optional: an animated `tour.gif` lives at `docs/screenshots/tour.gif`, autoplays under the static hero, and weighs less than 8 MB
 
 ## Further reading
 

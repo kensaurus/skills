@@ -20,43 +20,33 @@ event, exits the moment the user does the thing, and reports its own
 open/click/conversion. Templates come from `design-email`; inbox placement
 from `enhance-email-deliverability`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-lifecycle-email** (this) | Which email fires on which event, exits, cadence, measurement |
-| `design-email` | Template design and copy craft for each message |
-| `enhance-email-deliverability` | SPF/DKIM/DMARC, bounces, list hygiene |
-| `enhance-onboarding` | The in-app path the emails point back to |
-| `data-pipeline` | Idempotent scheduling / cron correctness for sends |
-| `plan-privacy-compliance` | Consent basis and retention for marketing mail |
+Neighbors: `enhance-email-deliverability`, `enhance-onboarding`, `data-pipeline`, `plan-privacy-compliance`.
 
 Do **not** fire for "design the welcome email" alone → `design-email`.
 
 ## How to reason
 
-1. **Signal** — which product event (or its absence for N hours) says this user needs this email?
-2. **Exit** — which event ends the sequence because the goal was reached?
-3. **Track** — activated vs stalled users get different messages at the same calendar point
-4. **Cadence** — spacing follows the product's time-to-value, not a default day-0/3/7
-5. **Measure** — each send has delivered / opened / clicked / converted events tied to the trigger
+1. Signal: which product event (or its absence for N hours) says this user needs this email?
+2. Exit: which event ends the sequence because the goal was reached?
+3. Track: activated vs stalled users get different messages at the same calendar point
+4. Cadence: spacing follows the product's time-to-value, not a default day-0/3/7
+5. Measure: each send has delivered / opened / clicked / converted events tied to the trigger
 
 ## Worked example
 
-> **Signal:** `signup_completed` with no `activated` after 24 h → "the one thing to try" email with a deep link to the sample-data path.
+> **Signal:** `signup_completed` with no `activated` after 24 h → "the one thing to try" email, deep-linked to the sample-data path.
 > **Exit:** `activated` fires → the activation track stops; the habit track starts.
-> **Track:** trial day 11 — activated users get "here is what you built and what happens to it"; stalled users get "let us set it up with you" — no discount for an empty account.
-> **Cadence:** TTV median for this product is ~2 h, so the fallback nudge is at 24 h, not day 3.
-> **Measure:** `email_sent { sequence, step, trigger }` … `email_converted { goal }`; activation nudge → 14% of stalled users activate within 48 h.
+> **Track:** trial day 11: activated users get "here is what you built"; stalled users get "let us set it up with you". No discount for an empty account.
+> **Cadence:** median TTV is ~2 h, so the fallback nudge is at 24 h, not day 3.
+> **Measure:** `email_sent { sequence, step, trigger }` → `email_converted { goal }`; 14% of stalled users activate within 48 h.
 
 ## Self-critique before reporting
 
-- **Trigger first** — every email names its product-event trigger; timers appear only as "no signal after N h" fallbacks
-- **Exits present** — every sequence lists the event that stops it
-- **Two tracks at expiry** — activated and stalled users receive different messages
-- **Consent and unsubscribe** — transactional vs marketing classification stated; one-click unsubscribe on marketing; suppression list respected
-- **Idempotent** — a retried job cannot send twice (`data-pipeline` pattern)
-- **Right owner** — template craft → `design-email`; deliverability → `enhance-email-deliverability`
+- Trigger first: every email names its product-event trigger; timers appear only as "no signal after N h" fallbacks
+- Exits present: every sequence lists the event that stops it
+- Two tracks at expiry: activated and stalled users receive different messages
+- Consent and unsubscribe: transactional vs marketing classification stated; one-click unsubscribe on marketing; suppression list respected
+- Idempotent: a retried job cannot send twice (`data-pipeline` pattern)
 
 ---
 
