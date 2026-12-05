@@ -8,7 +8,7 @@ Supersedes: ADR-0015 decision 2 (neighbors table where routing overlaps)
 Measured on 2026-12-05 over the 162 first-party skills (1.52 MB of
 `SKILL.md`):
 
-- Five fixed sections made up about 305 KB (20%): the neighbors table
+- Five fixed sections made up about 305 KB (about 20%): the neighbors table
   (65 KB), How to reason (54 KB), Worked example (80 KB), Self-critique
   (80 KB), and the Degree of freedom line (26 KB).
 - Routing was said up to three times per skill: in the description, in a
@@ -31,10 +31,12 @@ Measured on 2026-12-05 over the 162 first-party skills (1.52 MB of
 ## Decision
 
 1. **Routing is said once.** The description names the neighbors that
-   matter. Any other neighbor gets one line, `Neighbors: \`a\`, \`b\`.`, by
+   matter. Any other neighbor gets one line, `Neighbors: a, b.`, by
    name only: its own description is already in the skill listing. No
-   neighbors table. A "Right owner" self-critique line stays only when it
-   names a skill found nowhere else in the file.
+   neighbors table. A bulleted "Right owner" self-critique line is removed when every
+   skill it names is already named by the description or the `Neighbors:`
+   line, and stays otherwise. Mentions in numbered steps or prose are left
+   alone.
 2. **How to reason stays.** It was tried as repetition and reverted: most
    sections carry a real taxonomy or severity rule (debug-error,
    audit-security, enhance-web-ui) that the worked example does not.
@@ -63,16 +65,22 @@ Measured on 2026-12-05 over the 162 first-party skills (1.52 MB of
 
 ## Result
 
-Measured after the change (2026-12-06):
+Measured after the change (2026-12-06) from git blobs, origin/main →
+HEAD, over the 159 first-party `skills/*/SKILL.md` (the three
+`thirdparty-*` excluded):
 
-- `SKILL.md` total: 1,521,227 → 1,440,182 bytes. The largest is now
-  17,571 bytes (`mobile-emulator-test`); four skills moved sections to
-  `references/`.
-- Routing repetition: 65 KB of neighbors tables → 8.5 KB of `Neighbors:`
-  lines. The five fixed sections fell from 20.1% to 16.3% of the pack. The
-  research estimate of about 5% assumed How to reason was repetition; it
-  is not (decision 2), so the rest stays.
-- Tone: bold spans 5,678 → 3,460, em dashes 4,926 → 2,874 (`TONE_MAX`).
+- Total: 1,518,708 → 1,433,142 bytes. The largest was 23,448 bytes
+  (`mobile-rn-screen`) and is now 17,673 (`mobile-emulator-test`); four
+  skills moved sections to `references/`.
+- Neighbors tables: 136 → 0, replaced by 104 `Neighbors:` lines (about
+  8.5 KB). Bulleted "Right owner" lines: 87 → 57; another 36 lines mention
+  "Right owner" in other shapes and were not changed.
+- The fixed sections (decision-free scaffold plus `Neighbors:` lines) fell
+  from 20.5% to 16.5% of the bytes. The research estimate of about 5%
+  assumed How to reason was repetition; it is not (decision 2), so the
+  rest stays.
+- Tone: bold spans 5,678 → 3,460, em dashes 4,926 → 2,874 (`TONE_MAX`,
+  counted over first-party `SKILL.md` only, not `references/`).
 - Task evals (`evals/task-*`, one run each with a no-plugin baseline,
   $0.77): all three pass with the pack; `task-debug-root-cause` fails
   without it.

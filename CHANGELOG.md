@@ -14,16 +14,17 @@ Shorter, plainer skills that survive compaction (ADR-0018).
 
 - **Routing is said once.** The description names the neighbors that
   matter, and one `Neighbors:` line lists the rest by name. The 136
-  neighbors tables are gone (32 only repeated the description), and so are
-  30 "Right owner" self-critique lines that repeated both. 57 that name a
-  skill found nowhere else stay.
+  neighbors tables are gone (32 only repeated the description). Bulleted
+  "Right owner" self-critique lines go from 87 to 57: a line is dropped when
+  the description or the `Neighbors:` line already names every skill in it.
 - **Plainer list labels.** `- **Label** — text` is now `- Label: text`
   in 2,306 lines. A prompt's formatting shapes the reply's.
 - **Worked examples are short.** At most 600 characters and 5 labeled
   steps; 31 were condensed to one case each.
 - **Every skill fits the compaction budget.** Claude Code re-attaches the
   first 5,000 tokens of a skill after a compaction, so `SKILL.md` is capped
-  at 18,000 bytes. Four skills moved sections to `references/`:
+  at 18,000 bytes. First-party skills total 1,433,142 bytes, down from
+  1,518,708. Four skills moved sections to `references/`:
   `audit-ux`, `enhance-capacitor-ui`, `enhance-web-web3d`,
   `mobile-rn-screen`.
 - **Workflow chains load one phase at a time.** The seven chained

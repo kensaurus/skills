@@ -286,7 +286,7 @@ for (const group of groups) {
     if (group === "skills" && !dir.startsWith("thirdparty-")) {
       const bytes = Buffer.byteLength(raw, "utf8");
       if (bytes > BODY_MAX_BYTES) errors.push(`${id}: SKILL.md is ${bytes} bytes > ${BODY_MAX_BYTES}; compaction would cut it — move a section to references/ (ADR-0018)`);
-      const worked = body.match(/^## Worked example[^\n]*\n([\s\S]*?)(?=^## |^---$)/m);
+      const worked = body.match(/^## Worked example[^\n]*\n([\s\S]*?)(?=^## |^---$|(?![\s\S]))/m);
       if (worked) {
         const text = worked[1].trim();
         const steps = (text.match(/^>\s*\*\*[^*]+\*\*/gm) || []).length;
