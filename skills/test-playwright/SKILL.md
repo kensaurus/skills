@@ -27,22 +27,14 @@ Read `protocol-browser-anti-stall` before any browser action — Rule 0
 state change, max-4-attempts-per-goal, tab discipline, and persisted auth
 (`references/playwright-session-coordination.md`).
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|:------|:-----|
-| **test-playwright** (this) | This-diff + blast radius; **fix as you go** |
-| `test-qa` | Full-app story/CRUD smoke — not this session's diff |
-| `test-exploratory` | Unscripted **guest vs authed** wander (do not reclaim) |
-| `test-red-team` | Hostile feature×dimension matrix; report first |
-| `test-visual-regression` | Pixel baselines |
+Neighbors: `test-red-team`.
 
 ## How to reason (each surface)
 
-1. **Observe** — screenshot + console + network vs this session's diff
-2. **Interpret** — broken / data-wrong / pipeline / friction / visual / a11y
-3. **Classify** — PASS / PAIN (fix now) / BLOCKED (needs decision)
-4. **Severity** — ship-blocker vs polish; Act now unless risky/out-of-scope
+1. Observe: screenshot + console + network vs this session's diff
+2. Interpret: broken / data-wrong / pipeline / friction / visual / a11y
+3. Classify: PASS / PAIN (fix now) / BLOCKED (needs decision)
+4. Severity: ship-blocker vs polish; Act now unless risky/out-of-scope
 
 ## Worked example
 
@@ -190,7 +182,7 @@ changed. Prefix test data `QA-TEST-` and clean it up.
 
 Fix the root cause before moving on.
 
-1. **Diagnose to root cause** — don't patch symptoms.
+1. Diagnose to root cause: don't patch symptoms.
    - Frontend → component/hook/state.
    - 4xx/5xx → payload + backend log; controller/service/validation.
      FE↔BE mismatch → `debug-fe-be-integration` mindset.
@@ -202,7 +194,7 @@ Fix the root cause before moving on.
      fix policy, re-verify.
    - Config/env/CORS → fix and note other environments.
 2. **Apply** surgically — change the lines the fix needs, not whole files. Run diagnostics on the files you edited (`ReadLints` in Cursor; the repo's lint/typecheck in Claude Code).
-3. **Re-drive the same flow** — green console, 2xx, correct UI, persisted
+3. Re-drive the same flow: green console, 2xx, correct UI, persisted
    data. A fix is not done until re-tested live.
 4. Genuinely out of scope or risky → STOP and surface it; don't silently
    ship a broken flow.
@@ -305,11 +297,11 @@ Console clean: [Y/N] · All flows green on re-test: [Y/N] · Test data cleaned: 
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Scope** — this-diff + blast radius, not full-app (`test-qa`) or guest wander
-2. **Driver** — playwright-cli, headed, named session; never Playwright MCP
-3. **Act** — every PAIN fixed or explicitly blocked; live re-test after each fix
-4. **Evidence** — finding = screenshot+console+network; fix = green re-drive
-5. **Honest verdict** — red console or unfixed PAIN ≠ Ship
+1. Scope: this-diff + blast radius, not full-app (`test-qa`) or guest wander
+2. Driver: playwright-cli, headed, named session; never Playwright MCP
+3. Act: every PAIN fixed or explicitly blocked; live re-test after each fix
+4. Evidence: finding = screenshot+console+network; fix = green re-drive
+5. Honest verdict: red console or unfixed PAIN ≠ Ship
 
 ---
 
@@ -337,18 +329,18 @@ Old MCP → CLI map: `protocol-browser-anti-stall/references/mcp-to-cli-map.md`.
 
 ## Guardrails
 
-1. **Manual & headed, never scripted** — visible browser; no `*.spec.ts`,
+1. Manual & headed, never scripted: visible browser; no `*.spec.ts`,
    no `npx playwright test`. Anti-stall Rule 0.
-2. **Scope discipline** — session changes + blast radius. Full-app → `test-qa`.
-3. **Own your session** — every command `-s=<task>`; never `close-all` /
+2. Scope discipline: session changes + blast radius. Full-app → `test-qa`.
+3. Own your session: every command `-s=<task>`; never `close-all` /
    `kill-all` sessions you didn't open.
-4. **Auth reuse** — log in once into `--persistent --profile`; don't log out
+4. Auth reuse: log in once into `--persistent --profile`; don't log out
    unless testing logout.
-5. **Anti-stall always** — never block >3s; max 4 attempts; `[TIMEOUT]` and skip.
-6. **Fix the root cause, full-stack** — UI, API, DB, config; re-test live.
-7. **Schema in sync** — MCP changes get a versioned migration file; verify remote.
-8. **Ask before mutating real data** — requested DDL ships; prod row
+5. Anti-stall always: never block >3s; max 4 attempts; `[TIMEOUT]` and skip.
+6. Fix the root cause, full-stack: UI, API, DB, config; re-test live.
+7. Schema in sync: MCP changes get a versioned migration file; verify remote.
+8. Ask before mutating real data: requested DDL ships; prod row
    `DELETE`/`UPDATE`/`TRUNCATE` asks first.
-9. **No secrets in chat** — `.env*` by name only.
-10. **Evidence** — screenshot + console + network + a green re-test.
-11. **Honest verdict** — don't declare done with a red console or unfixed PAIN.
+9. No secrets in chat: `.env*` by name only.
+10. Evidence: screenshot + console + network + a green re-test.
+11. Honest verdict: don't declare done with a red console or unfixed PAIN.

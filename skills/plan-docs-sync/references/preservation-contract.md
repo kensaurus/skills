@@ -13,5 +13,5 @@ Applies to **every phase**.
 
 ## Buckets
 
-- **Factual drift** — doc ≠ code
-- **Subjective wording improvement** — accurate but could be clearer (lower priority)
+- Factual drift: doc ≠ code
+- Subjective wording improvement: accurate but could be clearer (lower priority)

@@ -16,21 +16,12 @@ feedback loop and verify-green re-run `[LOW freedom — run exactly]`.
 
 Systematic approach to debugging errors and unexpected behavior. Works with any project.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **debug-error** (this) | Diagnose one bug with hypotheses and runtime evidence before fixing |
-| `debug-fe-be-integration` | Frontend-backend contract failures traced on both sides: 4xx/5xx, mismatched payloads |
-| `workflow-fix-and-ship` | One bug-fix lifecycle: triage, reproduce, debug, regression test, fix, PR |
-| `debug-sentry-monitor` | Operate Sentry: triage unresolved issues, cut noise, monitor after deploy |
-
 ## How to reason
 
-1. **Observe** — exact symptom, stack, environment, first-seen
-2. **Interpret** — crash site vs producer; FE / BE / integration / data
-3. **Classify** — null-access / contract / env / race / unknown
-4. **Severity** — prod-wide auth break outranks a single-user edge
+1. Observe: exact symptom, stack, environment, first-seen
+2. Interpret: crash site vs producer; FE / BE / integration / data
+3. Classify: null-access / contract / env / race / unknown
+4. Severity: prod-wide auth break outranks a single-user edge
 
 ## Worked example
 
@@ -41,10 +32,9 @@ Systematic approach to debugging errors and unexpected behavior. Works with any 
 
 ## Self-critique before reporting
 
-- **Red loop first** — a failing command existed before the hypothesis
-- **Root, not symptom** — no `?.` / swallowed catch as the sole fix
-- **Green loop** — the same command was re-run and passed
-- **Right owner** — FE↔BE mismatch → `debug-fe-be-integration`; Sentry backlog → `debug-sentry-monitor`
+- Red loop first: a failing command existed before the hypothesis
+- Root, not symptom: no `?.` / swallowed catch as the sole fix
+- Green loop: the same command was re-run and passed
 
 ## Pre-debug checks
 
@@ -234,9 +224,9 @@ context7:resolve-library-id
 ### Root Cause Formulation
 
 Before writing any fix, state:
-1. **What happened**: The specific runtime state that caused the error
-2. **Why it happened**: The upstream reason that state was possible
-3. **Where to fix it**: The correct layer — usually NOT the crash site
+1. What happened: The specific runtime state that caused the error
+2. Why it happened: The upstream reason that state was possible
+3. Where to fix it: The correct layer — usually NOT the crash site
 
 ---
 

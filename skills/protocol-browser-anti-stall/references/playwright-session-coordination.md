@@ -137,7 +137,7 @@ Goal: sign in once, by hand, and reuse it across `test-playwright`, `test-qa`, `
    `snapshot`. Already signed in? Skip the rest.
 2. **Log in like a user** in the headed window — click, type, submit. Credentials come from
    `.env.test` / README; never paste secrets into chat.
-3. **Persist it** — with `--persistent --profile` you are already done. Otherwise `state-save` to
+3. Persist it: with `--persistent --profile` you are already done. Otherwise `state-save` to
    `.playwright-mcp/auth/<host>.json`.
 4. **Do not log out** at the end of a QA/audit run unless logout is the flow under test.
 

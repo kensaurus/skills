@@ -25,22 +25,14 @@ Copy this checklist and tick items as you go:
 - [ ] Step 7: Summary report from the Housekeep Report template
 ```
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-housekeep** (this) | README sync, confirmed dead artifacts removed, safe dependency updates |
-| `housekeep-dead-code` | Remove dead code by category, one commit each, then a Knip ratchet |
-| `plan-dead-code` | Plan-only Knip audit of unused files, exports, deps; deletes nothing |
-| `housekeep-backlog` | Inventory parked work into a living BACKLOG.md |
-| `housekeep-files` | Copy-not-move organizer for document trees, not repos |
+Neighbors: `housekeep-dead-code`, `housekeep-files`.
 
 ## How to reason
 
-1. **Observe** — README drift, unused files, outdated deps
-2. **Interpret** — unused by search, or only unused in this package?
-3. **Classify** — sync docs / delete / bump / leave
-4. **Severity** — deleting a file still imported is a break
+1. Observe: README drift, unused files, outdated deps
+2. Interpret: unused by search, or only unused in this package?
+3. Classify: sync docs / delete / bump / leave
+4. Severity: deleting a file still imported is a break
 
 ## Worked example
 
@@ -51,10 +43,10 @@ Copy this checklist and tick items as you go:
 
 ## Self-critique before reporting
 
-- **Proven unused** — imports, refs, config, git history checked
-- **README matches** — scripts and paths in the README actually exist
-- **Tests after bump** — dependency update was not a silent break
-- **Right owner** — unused files/exports/deps → `plan-dead-code`; parked work → `housekeep-backlog`; token SSOT → `housekeep-design`; CI gates → `housekeep-gates`
+- Proven unused: imports, refs, config, git history checked
+- README matches: scripts and paths in the README actually exist
+- Tests after bump: dependency update was not a silent break
+- Right owner: unused files/exports/deps → `plan-dead-code`; parked work → `housekeep-backlog`; token SSOT → `housekeep-design`; CI gates → `housekeep-gates`
 
 Full-cycle repository maintenance: documentation sync, dead file removal, dependency updates, and research-driven cleanup.
 Works with **any project** — auto-detects tech stack, package manager, and structure.
@@ -172,10 +164,10 @@ For each section in the existing README, verify:
 ### 1c. Rewrite Stale Sections
 
 For each discrepancy found:
-- **Missing feature in README**: Add it with accurate description
-- **Removed feature still in README**: Delete the section
-- **Outdated instructions**: Update to match current setup
-- **Missing sections**: Add standard sections (see template below)
+- Missing feature in README: Add it with accurate description
+- Removed feature still in README: Delete the section
+- Outdated instructions: Update to match current setup
+- Missing sections: Add standard sections (see template below)
 
 ### 1d. README Template (adapt to project)
 
@@ -258,13 +250,13 @@ Glob("**/.env.production") (check if contains secrets)
 
 For each candidate file:
 
-1. **Check git blame**: When was it last modified? By whom?
-2. **Check imports/references**: Is any code importing or referencing this file?
+1. Check git blame: When was it last modified? By whom?
+2. Check imports/references: Is any code importing or referencing this file?
  ```
  Grep for the filename across the codebase
  ```
-3. **Check .gitignore**: Should this file type already be ignored?
-4. **Check CI/CD**: Does any workflow reference this file?
+3. Check .gitignore: Should this file type already be ignored?
+4. Check CI/CD: Does any workflow reference this file?
 
 **Classification:**
 

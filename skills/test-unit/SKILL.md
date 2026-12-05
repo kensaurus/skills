@@ -17,22 +17,14 @@ detect-then-match existing harness `[LOW freedom — run exactly]`. This skill
 Write effective, maintainable unit tests from the project's actual
 framework, production error data, and current best practices.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|:------|:-----|
-| **test-unit** (this) | **Write** the tests |
-| `test-mutation` | Survivors / assertion theater — hand off the score |
-| `plan-test-coverage` | What *should* be tested — plan only, no harness |
-| `test-playwright` | Live this-diff PDCA, not unit files |
-| `test-qa` | Story/CRUD QA in a headed browser |
+Neighbors: `test-qa`.
 
 ## How to reason (each test you add)
 
-1. **Observe** — target function, existing pattern, Sentry gap if any
-2. **Interpret** — behavior under test vs implementation detail
-3. **Classify** — write (public/edge/error) / skip (trivial/third-party/markup)
-4. **Severity** — prod-error gap and money/auth paths first
+1. Observe: target function, existing pattern, Sentry gap if any
+2. Interpret: behavior under test vs implementation detail
+3. Classify: write (public/edge/error) / skip (trivial/third-party/markup)
+4. Severity: prod-error gap and money/auth paths first
 
 ## Worked example
 
@@ -248,11 +240,11 @@ const user = { name: 'Jane Doe', email: 'jane@example.com', role: 'admin' };
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Wrote tests** — this skill does not stop at a plan
-2. **Behavior not markup** — no className / private internals
-3. **Matched harness** — same runner, naming, mock style as existing files
-4. **Isolated + deterministic** — factories, no shared mutable
-5. **Mutation theater not claimed** — score → `test-mutation`
+1. Wrote tests: this skill does not stop at a plan
+2. Behavior not markup: no className / private internals
+3. Matched harness: same runner, naming, mock style as existing files
+4. Isolated + deterministic: factories, no shared mutable
+5. Mutation theater not claimed: score → `test-mutation`
 
 ## Further reading
 

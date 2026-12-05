@@ -36,10 +36,10 @@ Copy this checklist and tick items as you go:
 
 ## How to reason
 
-1. **Surface** — what decision or vague term is actually in play?
-2. **Depend** — which upstream choice must land before this one?
-3. **Recommend** — your answer and why, in one sentence
-4. **Confirm** — wait; log the user's words, not yours
+1. Surface: what decision or vague term is actually in play?
+2. Depend: which upstream choice must land before this one?
+3. Recommend: your answer and why, in one sentence
+4. Confirm: wait; log the user's words, not yours
 
 ## Worked example
 
@@ -50,10 +50,10 @@ Copy this checklist and tick items as you go:
 
 ## Self-critique before reporting
 
-- **One question** — the last turn asked exactly one thing
-- **Recommendation present** — every question included a default the user can accept
-- **Facts looked up** — nothing askable from the repo was asked
-- **Right owner** — session over → `design-prd` / `workflow-spec-tdd` / a `plan-*`; do not start building here
+- One question: the last turn asked exactly one thing
+- Recommendation present: every question included a default the user can accept
+- Facts looked up: nothing askable from the repo was asked
+- Right owner: session over → `design-prd` / `workflow-spec-tdd` / a `plan-*`; do not start building here
 
 ## Rules of the session  [LOW freedom — run exactly]
 

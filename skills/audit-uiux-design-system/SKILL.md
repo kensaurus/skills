@@ -16,20 +16,12 @@ playwright captures `[LOW freedom — run exactly]`. Read
 `protocol-browser-anti-stall` before any browser step. Breakpoints-only →
 `audit-responsive`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-uiux-design-system** (this) | Visual-system coherence: tokens, variants, color, type, spacing, dark mode |
-| `audit-ux` | Per-page UX audit with NN/g heuristics, microcopy, Google HEART |
-| `plan-uiux-unification` | Plan-only UI/UX and design-system audit emitting a unification burndown |
-
 ## How to reason
 
-1. **Observe** — quote the token file, raw hex, or screenshot
-2. **Interpret** — is this the system token, a one-off, or an AI-tell?
-3. **Classify** — token leak / duplicate component / missing state / template / correct
-4. **Severity** — raw color on a core primitive = P0; missing hover = P1; radius nit = P2
+1. Observe: quote the token file, raw hex, or screenshot
+2. Interpret: is this the system token, a one-off, or an AI-tell?
+3. Classify: token leak / duplicate component / missing state / template / correct
+4. Severity: raw color on a core primitive = P0; missing hover = P1; radius nit = P2
 
 ## Worked example
 
@@ -41,11 +33,11 @@ playwright captures `[LOW freedom — run exactly]`. Read
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Tokens first** — do not invent a second scale
-2. **Evidenced** — screenshot under `.playwright-mcp/` or quoted class
-3. **Severity justified** — P0 = core primitive off-token or unusable contrast
-4. **Right owner** — linearized desktop → `audit-responsive`; WCAG keyboard → `audit-accessibility`
-5. **Hand-crafted** — no recommendation that increases template sameness
+1. Tokens first: do not invent a second scale
+2. Evidenced: screenshot under `.playwright-mcp/` or quoted class
+3. Severity justified: P0 = core primitive off-token or unusable contrast
+4. Right owner: linearized desktop → `audit-responsive`; WCAG keyboard → `audit-accessibility`
+5. Hand-crafted: no recommendation that increases template sameness
 
 ## Anti-template
 

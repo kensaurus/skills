@@ -25,10 +25,10 @@ first command — session naming, persistent logins (incl. the Google/CDP block)
 
 ## How to reason
 
-1. **Observe** — snapshot, screenshot, console, requests, and the session name
-2. **Interpret** — stale ref, SPA hydration, pending request, or a real blocker
-3. **Classify** — one new-hypothesis retry / 2s sleep-cycle / BLOCKER report
-4. **Recover** — one real user action, then look; never `eval` to click
+1. Observe: snapshot, screenshot, console, requests, and the session name
+2. Interpret: stale ref, SPA hydration, pending request, or a real blocker
+3. Classify: one new-hypothesis retry / 2s sleep-cycle / BLOCKER report
+4. Recover: one real user action, then look; never `eval` to click
 
 ## Worked example
 
@@ -39,10 +39,9 @@ first command — session naming, persistent logins (incl. the Google/CDP block)
 
 ## Self-critique before reporting
 
-- **Headed + `-s=`** — every call; never a shared session name
-- **Inspection-only eval** — `eval` / `run-code` never click, type, or submit
-- **Evidence before retry** — max 4 attempts, then BLOCKER
-- **Right owner** — product QA behavior stays with the calling test/audit skill
+- Headed + `-s=`: every call; never a shared session name
+- Inspection-only eval: `eval` / `run-code` never click, type, or submit
+- Evidence before retry: max 4 attempts, then BLOCKER
 
 ---
 

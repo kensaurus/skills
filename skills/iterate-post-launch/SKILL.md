@@ -24,20 +24,14 @@ a ranked, actionable improvement plan and then implements it.
 
 **Before ANY browser action, read `protocol-browser-anti-stall`.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **iterate-post-launch** (this) | Production signals ranked, fixed, and verified live in a loop |
-| `iterate-gtm-weekly` | Weekly growth review: funnel, drop-off, one experiment, one post |
-| `workflow-launch-ready` | Launch-preparation sweep before going live |
+Neighbors: `iterate-gtm-weekly`, `workflow-launch-ready`.
 
 ## How to reason
 
-1. **Observe** — Sentry, Supabase logs/advisors, and a headed walkthrough in parallel
-2. **Interpret** — impact × effort from those signals, not a guessed redesign
-3. **Classify** — Critical / High / Medium / Low; present the sprint before editing
-4. **Verify** — live Playwright (or the failing query) before resolving the Sentry issue
+1. Observe: Sentry, Supabase logs/advisors, and a headed walkthrough in parallel
+2. Interpret: impact × effort from those signals, not a guessed redesign
+3. Classify: Critical / High / Medium / Low; present the sprint before editing
+4. Verify: live Playwright (or the failing query) before resolving the Sentry issue
 
 ## Worked example
 
@@ -48,10 +42,10 @@ a ranked, actionable improvement plan and then implements it.
 
 ## Self-critique before reporting
 
-- **Signal-backed** — every fix traces to Sentry, logs, advisors, or the walkthrough
-- **Live before resolve** — Playwright or the query, then Sentry resolved
-- **Rows ask first** — asked-for schema ships; DELETE/UPDATE on real rows waits
-- **Right owner** — one named bug → `workflow-fix-and-ship`
+- Signal-backed: every fix traces to Sentry, logs, advisors, or the walkthrough
+- Live before resolve: Playwright or the query, then Sentry resolved
+- Rows ask first: asked-for schema ships; DELETE/UPDATE on real rows waits
+- Right owner: one named bug → `workflow-fix-and-ship`
 
 ---
 
@@ -288,10 +282,10 @@ is missing, resolve the issue in the Sentry UI instead.
 
 ## Guardrails
 
-- **No speculative improvements** — only act on signal from production data.
-- **Ask before deleting or restructuring** — fixes should be surgical.
+- No speculative improvements: only act on signal from production data.
+- Ask before deleting or restructuring: fixes should be surgical.
 - **Schema the user asked for ships; DELETE/UPDATE on real rows asks first.**
-- **Re-test every fix live** — a fix is not done until Playwright confirms it.
+- Re-test every fix live: a fix is not done until Playwright confirms it.
 
 ## Related
 

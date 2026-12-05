@@ -31,45 +31,35 @@ the person using the screen:
 Fix by default. When the request is for a review only, stop after the
 findings table.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-ux-laws** (this) | Measured fix of one screen against seven Laws of UX |
-| `enhance-web-ux` | NN/g-grounded fix of one existing page's flows |
-
 ## How to reason
 
-1. **Scope** — one screen or flow, its primary task, who uses it (first-time or daily), pointer type per layout
-2. **Measure** — probe at phone and desktop widths, then the flow walk for what the DOM cannot show
-3. **Diagnose** — each finding = law + measured value + threshold + why the law's precondition holds here
-4. **Resolve** — where two laws pull apart, pick by the conflict table and say so
-5. **Fix** — repair a broken flow first, then the smallest change at the shared component or token, driven by real product state
-6. **Verify** — re-run the probe and the flow walk; report before → after per metric
+1. Scope: one screen or flow, its primary task, who uses it (first-time or daily), pointer type per layout
+2. Measure: probe at phone and desktop widths, then the flow walk for what the DOM cannot show
+3. Diagnose: each finding = law + measured value + threshold + why the law's precondition holds here
+4. Resolve: where two laws pull apart, pick by the conflict table and say so
+5. Fix: repair a broken flow first, then the smallest change at the shared component or token, driven by real product state
+6. Verify: re-run the probe and the flow walk; report before → after per metric
 
 ## Worked example
 
-Illustrative. Probe values are from a real run against a test booking page.
+Illustrative, from a real probe run on a test booking page.
 
-> **Scope:** `/book`, phone (touch) and desktop. Primary task: pick a site type and pay. First-time visitors.
-> **Measure @390×844:** `under24` 17 of 38 targets; Edit/Delete 23×14 and 39×14, 2px apart; `accentsInFold` 8 filled blue; `repeatedActions` Choose ×6; nav 14 flat links; form 11 fields, 0 groups, 8 `placeholderOnly`, 3 `unlabeled`; `longCodes` one 16-digit reference; `stepButtons` Back/Next with 0 `indicators`; `fakeControls` `div:Pay now`; `homeLink` false. Flow walk: reload at step 2 empties the form; Next does nothing; a pasted card number with spaces is cut short.
-> **Diagnose:** Jakob — "Pay now" is a `div` that submits nothing and the keyboard cannot reach (blocker). Zeigarnik — reload wipes the form (blocker). Fitts — Delete is 14px tall, 2px from Edit: destructive mis-tap (blocker). Von Restorff + Hick — 8 equal accents, six equally weighted plans (major). Miller — labels vanish on typing; reference must be retyped by hand (major). Goal-Gradient — no position in a 3-step flow (major).
-> **Not a finding:** the prefecture select has 21 options, but people look up a known answer in a conventional order, so Hick does not apply. Left as is.
-> **Resolve:** hiding three plans under "More site types" adds a tap (Hick vs Fitts); accepted because those three are 8% of bookings.
-> **Fix:** `<button type="submit">` and working steps first; `Button` primitive gets a 44px min height and 8px gap; Delete moves away from Edit, behind a confirm; three plans visible, one preselected "Most booked"; one filled CTA per view, the rest outline; persistent labels in three fieldsets; reference rendered `8842 0193 7745 1206` with Copy; "Step 2 of 3" from the real step index; draft saved per field, card number excluded.
-> **Verify:** `under24` 17 → 0, `accentsInFold` 8 → 1, `placeholderOnly` 8 → 0, `fakeControls` 1 → 0, `indicators` 0 → 1; reload at step 2 restores input; the pasted card number is kept whole.
-> **Contract change:** `/book` now receives a `plan` field; the plan was never submitted before.
+> **Scope:** `/book` at 390×844. Task: pick a site type and pay.
+> **Measure:** `under24` 17 of 38 targets; Delete is 39×14, 2px from Edit; `fakeControls` `div:Pay now`.
+> **Diagnose:** Fitts: a 14px-tall Delete beside Edit invites destructive mis-taps. Jakob: "Pay now" is a `div` that submits nothing. Both block.
+> **Not a finding:** a 21-option prefecture select. People look up a known answer, so Hick does not apply.
+> **Fix:** 44px min height, 8px gap; Delete behind a confirm; `<button type="submit">`. `under24` 17 → 0.
 
 ## Self-critique before reporting
 
-- **Measured** — every finding carries a probe value or a flow-walk observation, and its after-value from a re-run
-- **Precondition stated** — each finding says why the law applies here (Hick: the options need evaluating; Miller: the user must hold the item in memory)
-- **Real state** — every progress, draft, or completeness cue reads product data; the report names the field
-- **Nothing sensitive stored** — drafts exclude card numbers, security codes, passwords, and one-time codes; the report lists what is persisted and for how long
-- **One accent** — `accentsInFold` shows one filled accent action per view at both widths
-- **Primitive-first** — a finding that repeats is fixed in the shared component or token, with the call sites listed
-- **Conflicts named** — where two laws disagreed, the report says which won and why
-- **Right owner** — full WCAG sweep → `audit-accessibility`; breakpoints → `audit-responsive`; NN/g page pass → `enhance-web-ux`
+- Measured: every finding carries a probe value or a flow-walk observation, and its after-value from a re-run
+- Precondition stated: each finding says why the law applies here (Hick: the options need evaluating; Miller: the user must hold the item in memory)
+- Real state: every progress, draft, or completeness cue reads product data; the report names the field
+- Nothing sensitive stored: drafts exclude card numbers, security codes, passwords, and one-time codes; the report lists what is persisted and for how long
+- One accent: `accentsInFold` shows one filled accent action per view at both widths
+- Primitive-first: a finding that repeats is fixed in the shared component or token, with the call sites listed
+- Conflicts named: where two laws disagreed, the report says which won and why
+- Right owner: full WCAG sweep → `audit-accessibility`; breakpoints → `audit-responsive`; NN/g page pass → `enhance-web-ux`
 
 ## What each law claims, and what it does not
 
@@ -79,12 +69,12 @@ Most damage done in the name of these laws comes from applying one outside its p
 
 Read the route file and its top-level components. Record:
 
-- **Primary task** — the one thing a person comes to this screen to do, and the action that completes it
-- **Users** — first-time, occasional, or daily. Daily users tolerate density and want speed; first-time users need conventions and guidance
-- **Pointer** — touch, mouse, or both per layout. Touch thresholds apply to every layout a phone or tablet will see
-- **Flow** — steps before and after this screen, and whether the task can span sessions
-- **Primitives and tokens** — the shared `Button`, `Input`, `Field`, `Badge`, progress component, colour tokens
-- **Real state available** — step index, completion flags, timestamps, draft storage, usage counts per option. Progress and resume cues are built from these
+- Primary task: the one thing a person comes to this screen to do, and the action that completes it
+- Users: first-time, occasional, or daily. Daily users tolerate density and want speed; first-time users need conventions and guidance
+- Pointer: touch, mouse, or both per layout. Touch thresholds apply to every layout a phone or tablet will see
+- Flow: steps before and after this screen, and whether the task can span sessions
+- Primitives and tokens: the shared `Button`, `Input`, `Field`, `Badge`, progress component, colour tokens
+- Real state available: step index, completion flags, timestamps, draft storage, usage counts per option. Progress and resume cues are built from these
 
 ## Step 2 — Measure  [LOW freedom — run exactly]
 
@@ -97,14 +87,14 @@ Run loop, probe script, and the candidate-confirmation notes (what the probe can
 
 Eight checks the DOM cannot answer. Record one line each.
 
-1. **Leave and return** — fill half the flow, reload, press Back, close and reopen. What survives? Is there a cue on return that work is waiting?
-2. **Promise vs delivery** — count the steps the flow announces and the steps it takes. Note any step that appears after the announced last one
-3. **Carry-over** — at each step, list what the user needs from an earlier screen: a code, a price, an instruction, a selection
-4. **Travel** — trace the pointer or thumb through the primary task. Note long jumps between consecutive actions (last field bottom-left, submit top-right)
-5. **Keyboard** — Tab through. Every target reachable, in visual order, with Enter and Esc doing what they do elsewhere
-6. **Evaluate or look up** — for each choice set over 4, does the user weigh options or find a known one?
-7. **Dead controls** — press every button and link on the primary path. Note any that does nothing, and any choice that never reaches the submitted data
-8. **Type and paste** — in each long numeric field, type a value and paste one with spaces (`4242 4242 4242 4242`). Is it kept whole and grouped?
+1. Leave and return: fill half the flow, reload, press Back, close and reopen. What survives? Is there a cue on return that work is waiting?
+2. Promise vs delivery: count the steps the flow announces and the steps it takes. Note any step that appears after the announced last one
+3. Carry-over: at each step, list what the user needs from an earlier screen: a code, a price, an instruction, a selection
+4. Travel: trace the pointer or thumb through the primary task. Note long jumps between consecutive actions (last field bottom-left, submit top-right)
+5. Keyboard: Tab through. Every target reachable, in visual order, with Enter and Esc doing what they do elsewhere
+6. Evaluate or look up: for each choice set over 4, does the user weigh options or find a known one?
+7. Dead controls: press every button and link on the primary path. Note any that does nothing, and any choice that never reaches the submitted data
+8. Type and paste: in each long numeric field, type a value and paste one with spaces (`4242 4242 4242 4242`). Is it kept whole and grouped?
 
 ## Step 3 — Diagnose  [LOW freedom thresholds, HIGH freedom judgment]
 
@@ -166,19 +156,19 @@ credibility.
 
 ## Output format
 
-1. **Scope** — route, primary task, users, pointer types, widths and states measured
-2. **Measurements** — law | metric | threshold | before (phone / desktop) | after (phone / desktop)
-3. **Flow walk** — check | before | after
-4. **Findings** — # | law | evidence | precondition | severity | fix | file
-5. **Not findings** — probe candidates dismissed, with the precondition that failed
-6. **Conflicts** — which laws disagreed, which won, why
-7. **Changes** — files touched, primitive-level changes first; then contract changes: fields the backend now receives differently, new required or optional decisions, what is persisted and for how long
-8. **Open items** — metrics still over threshold with the reason; state or data that must exist before a cue can be built; handoffs
+1. Scope: route, primary task, users, pointer types, widths and states measured
+2. Measurements: law | metric | threshold | before (phone / desktop) | after (phone / desktop)
+3. Flow walk: check | before | after
+4. Findings: # | law | evidence | precondition | severity | fix | file
+5. Not findings: probe candidates dismissed, with the precondition that failed
+6. Conflicts: which laws disagreed, which won, why
+7. Changes: files touched, primitive-level changes first; then contract changes: fields the backend now receives differently, new required or optional decisions, what is persisted and for how long
+8. Open items: metrics still over threshold with the reason; state or data that must exist before a cue can be built; handoffs
 
 ## Other surfaces
 
-- **Native (React Native, SwiftUI, Compose)** — the probe is web-only. Measure with layout callbacks or the inspector; thresholds are 44pt on iOS and 48dp on Android. With the pack installed, `mobile-rn-screen` owns the screen
-- **Mockup or screenshot only** — run the same pass by estimating from the image, and mark every value "estimated"
+- Native (React Native, SwiftUI, Compose): the probe is web-only. Measure with layout callbacks or the inspector; thresholds are 44pt on iOS and 48dp on Android. With the pack installed, `mobile-rn-screen` owns the screen
+- Mockup or screenshot only: run the same pass by estimating from the image, and mark every value "estimated"
 
 ## Related
 

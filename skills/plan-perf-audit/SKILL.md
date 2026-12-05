@@ -19,24 +19,16 @@ effort: high
 **Task:** Profile the app, find performance issues across layers, plan fixes. **Measure, don't
 guess. Audit & plan only — do not optimize in this pass.**
 
-## This skill vs neighbors
-
-| Skill | Does |
-|-------|------|
-| **plan-perf-audit** (this) | Plan with measured baselines |
-| `audit-performance` | Audit + may optimize |
-| `audit-bundle-size` | JS bundle focus + reduction |
-| `backend-db-performance` | Query/index fixes (execution) |
-| `mobile-rn-performance` | RN perf fixes (execution) |
+Neighbors: `audit-bundle-size`, `backend-db-performance`, `mobile-rn-performance`.
 
 **Loop:** see `docs/PLAN-LOOPS.md` — after `plan-test-coverage`, parallel with `plan-security-audit`, before `plan-docs-sync`
 
 ## How to reason (every plan item)
 
-1. **Propose** — an optimization tied to a measured baseline
-2. **Risk** — user-visible stall, cost, or timeout if left as-is
-3. **Keep-working** — paths already inside budget
-4. **Phase** — P0 hot-path → structural → polish (do not execute)
+1. Propose: an optimization tied to a measured baseline
+2. Risk: user-visible stall, cost, or timeout if left as-is
+3. Keep-working: paths already inside budget
+4. Phase: P0 hot-path → structural → polish (do not execute)
 
 ## Worked example
 
@@ -114,11 +106,11 @@ Phases: (1) P0 hot-path wins → (2) structural → (3) polish.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — every fix proposal has a measured baseline or `[NEEDS PROFILING]`
-2. **plan-only** — do not optimize this pass
-3. **phase justified** — P0 hot-path before polish; no fabricated numbers
-4. **right-owner** — bundle-only trim → `audit-bundle-size`; apply-now optimize → `audit-performance`
-5. **no-false-safety** — symptom without root-cause is not a plan item
+1. evidenced-not-assumed: every fix proposal has a measured baseline or `[NEEDS PROFILING]`
+2. plan-only: do not optimize this pass
+3. phase justified: P0 hot-path before polish; no fabricated numbers
+4. right-owner: bundle-only trim → `audit-bundle-size`; apply-now optimize → `audit-performance`
+5. no-false-safety: symptom without root-cause is not a plan item
 
 ---
 

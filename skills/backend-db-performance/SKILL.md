@@ -12,20 +12,12 @@ license: MIT
 **Degree of freedom: MIXED.** Which query/index/N+1 to fix `[HIGH freedom]`;
 existing-index probes and EXPLAIN ANALYZE `[LOW freedom — run exactly]`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **backend-db-performance** (this) | Optimize slow queries, indexes, and N+1s |
-| `audit-db-schema` | Schema consistency, constraints, naming, indexes, and migrations review |
-| `plan-rls-audit` | Plan-only Supabase/Postgres RLS and access-control audit |
-
 ## How to reason
 
-1. **Observe** — EXPLAIN ANALYZE / `pg_stat_statements` / existing `pg_indexes`
-2. **Interpret** — seq scan vs N+1 vs over-fetch vs missing pagination
-3. **Classify** — add-index / eager-load / narrow-select / paginate / leave-alone
-4. **Severity** — write-path timeout outranks a 200ms list page
+1. Observe: EXPLAIN ANALYZE / `pg_stat_statements` / existing `pg_indexes`
+2. Interpret: seq scan vs N+1 vs over-fetch vs missing pagination
+3. Classify: add-index / eager-load / narrow-select / paginate / leave-alone
+4. Severity: write-path timeout outranks a 200ms list page
 
 ## Worked example
 
@@ -36,10 +28,9 @@ existing-index probes and EXPLAIN ANALYZE `[LOW freedom — run exactly]`.
 
 ## Self-critique before reporting
 
-- **Existing first** — listed `pg_indexes` / migrations before `CREATE INDEX`
-- **EXPLAIN** — the claimed winner has ANALYZE output, not intuition
-- **No duplicate index** — the proposed name was queried and absent
-- **Right owner** — schema consistency → `audit-db-schema`; RLS access → `plan-rls-audit`
+- Existing first: listed `pg_indexes` / migrations before `CREATE INDEX`
+- EXPLAIN: the claimed winner has ANALYZE output, not intuition
+- No duplicate index: the proposed name was queried and absent
 
 Systematic approach to identifying and fixing database performance issues.
 
@@ -143,10 +134,10 @@ All six index forms and the Prisma model: [references/schema-and-indexes.md](ref
 
 ## Query Optimization Patterns  [HIGH freedom]
 
-- **Select only needed fields** — `select: { id, name, email }` instead of the whole row.
-- **Pagination** — offset (`skip`/`take`) is fine for small pages; cursor (`cursor: { id }`, `skip: 1`) for large or infinite lists; return `nextCursor` from the last row.
-- **Batch** — `createMany({ skipDuplicates })` instead of a create loop; `$transaction([...])` for related writes.
-- **Count** — `db.post.count({ where })`; pair it with the page query inside one `$transaction`.
+- Select only needed fields: `select: { id, name, email }` instead of the whole row.
+- Pagination: offset (`skip`/`take`) is fine for small pages; cursor (`cursor: { id }`, `skip: 1`) for large or infinite lists; return `nextCursor` from the last row.
+- Batch: `createMany({ skipDuplicates })` instead of a create loop; `$transaction([...])` for related writes.
+- Count: `db.post.count({ where })`; pair it with the page query inside one `$transaction`.
 
 ```typescript
 const posts = await db.post.findMany({
@@ -175,15 +166,15 @@ Select, both pagination styles, batching and count: [references/queries.md](refe
 - Complex joins are slow
 
 - Normalized: a `post_stats(post_id PK → posts, view_count, like_count)` table; denormalized: counters as columns on `posts`.
-- **Data types** — `UUID` ids, `VARCHAR(n)` for bounded strings, `DECIMAL(10,2)` for money, `TIMESTAMPTZ` always, `ENUM` for fixed sets.
-- **Soft deletes** — nullable `deletedAt` with `@@index([deletedAt])`; every read filters `deletedAt: null`.
+- Data types: `UUID` ids, `VARCHAR(n)` for bounded strings, `DECIMAL(10,2)` for money, `TIMESTAMPTZ` always, `ENUM` for fixed sets.
+- Soft deletes: nullable `deletedAt` with `@@index([deletedAt])`; every read filters `deletedAt: null`.
 
 SQL for both shapes, the data-type list and the soft-delete model: [references/schema-and-indexes.md](references/schema-and-indexes.md) §Normalization, §Efficient data types, §Soft deletes.
 
 ## Supabase-Specific Optimizations  [HIGH freedom]
 
-- **RLS** — a function call or sub-select per row (`get_user_team()`) is slow; prefer `user_id = auth.uid()`, or an `EXISTS` join against the membership table when the rule needs it.
-- **Edge Functions** — move multi-query aggregations into one `supabase.rpc('get_dashboard_stats')` call behind `Deno.serve` instead of several client round trips.
+- RLS: a function call or sub-select per row (`get_user_team()`) is slow; prefer `user_id = auth.uid()`, or an `EXISTS` join against the membership table when the rule needs it.
+- Edge Functions: move multi-query aggregations into one `supabase.rpc('get_dashboard_stats')` call behind `Deno.serve` instead of several client round trips.
 
 ```sql
 CREATE POLICY "fast_policy" ON posts FOR SELECT USING (user_id = auth.uid());

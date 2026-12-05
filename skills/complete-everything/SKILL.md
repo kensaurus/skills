@@ -13,19 +13,14 @@ description: >
 state-file ticks, verification ladder, and completion-judge
 `[LOW freedom — run exactly]`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **complete-everything** (this) | Closure of one approved plan: every open item, deferral, acceptance criterion |
-| `burndown-full` | Driving a planned mechanical change to 100% repo coverage |
+Neighbors: `burndown-full`.
 
 ## How to reason
 
-1. **Observe** — plan items, parked quotes, git diff, baseline failures
-2. **Interpret** — connected to the approved goal vs explicit non-goal
-3. **Classify** — plan / previously-parked / discovered / human-gate
-4. **Severity** — an unchecked acceptance criterion blocks the report
+1. Observe: plan items, parked quotes, git diff, baseline failures
+2. Interpret: connected to the approved goal vs explicit non-goal
+3. Classify: plan / previously-parked / discovered / human-gate
+4. Severity: an unchecked acceptance criterion blocks the report
 
 ## Worked example
 
@@ -36,10 +31,10 @@ state-file ticks, verification ladder, and completion-judge
 
 ## Self-critique before reporting
 
-- **Evidence** — every tick cites a fresh command/result
-- **No deferral language** — connected parked work was closed, not restated
-- **Judge** — `completion-judge` ran; CONTINUE loops back
-- **Right owner** — one mechanical pattern → `burndown-full`; dirty-tree PR → `workflow-release-prep`
+- Evidence: every tick cites a fresh command/result
+- No deferral language: connected parked work was closed, not restated
+- Judge: `completion-judge` ran; CONTINUE loops back
+- Right owner: one mechanical pattern → `burndown-full`; dirty-tree PR → `workflow-release-prep`
 
 ## Completion contract
 

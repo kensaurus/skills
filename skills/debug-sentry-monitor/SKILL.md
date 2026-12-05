@@ -16,23 +16,14 @@ resolve-only-after-verify `[LOW freedom — run exactly]`.
 
 Triage, fix, and audit Sentry on any project via the `sentry` MCP. Auto-detects config.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **debug-sentry-monitor** (this) | Operating Sentry: triage the backlog, cut noise, monitor after deploy |
-| `workflow-fix-and-ship` | One bug-fix lifecycle from triage to PR and deploy verify |
-| `debug-error` | Diagnosing one bug with hypotheses and runtime evidence |
-| `plan-error-handling` | Plan-only audit of silent failures and observability gaps |
-| `backend-error-handling` | Implementing error boundaries, toasts, and one API error shape |
-| `backend-observability` | Implementing correlated errors, traces, and structured logs with PII redaction |
+Neighbors: `debug-error`, `backend-error-handling`, `backend-observability`.
 
 ## How to reason
 
-1. **Observe** — issue type, frames, users, first-seen, release
-2. **Interpret** — app frame vs extension noise; new vs regression
-3. **Classify** — Noise / Code Bug / Data Bug / Performance / Regression / Config Gap
-4. **Severity** — regressions and multi-user crashes first; never resolve Performance
+1. Observe: issue type, frames, users, first-seen, release
+2. Interpret: app frame vs extension noise; new vs regression
+3. Classify: Noise / Code Bug / Data Bug / Performance / Regression / Config Gap
+4. Severity: regressions and multi-user crashes first; never resolve Performance
 
 ## Worked example
 
@@ -43,10 +34,9 @@ Triage, fix, and audit Sentry on any project via the `sentry` MCP. Auto-detects 
 
 ## Self-critique before reporting
 
-- **No resolve without proof** — issue stays unresolved if the fix is unverified
-- **No band-aid** — `?.` / swallowed catch is not the sole fix
-- **Bucket is one** — Noise is not used to mute an app-frame crash
-- **Right owner** — one named bug through PR → `workflow-fix-and-ship`
+- No resolve without proof: issue stays unresolved if the fix is unverified
+- No band-aid: `?.` / swallowed catch is not the sole fix
+- Bucket is one: Noise is not used to mute an app-frame crash
 
 ## Rules
 
@@ -288,12 +278,12 @@ Seer provides:
 ### 4a. Read the Full Error Context
 
 From the Sentry issue details, extract:
-- **Exception type and message** — the exact error
-- **Full stacktrace** — every frame, not just the top
-- **Breadcrumbs** — what happened leading up to the error
-- **Tags** — browser, OS, URL, user, environment, release
-- **Additional data / context** — request payload, state snapshots
-- **Event frequency pattern** — when did it start? Does it correlate with a deploy?
+- Exception type and message: the exact error
+- Full stacktrace: every frame, not just the top
+- Breadcrumbs: what happened leading up to the error
+- Tags: browser, OS, URL, user, environment, release
+- Additional data / context: request payload, state snapshots
+- Event frequency pattern: when did it start? Does it correlate with a deploy?
 
 ### 4b. Check Release Correlation
 
@@ -345,9 +335,9 @@ firecrawl:firecrawl_scrape
 ### 4e. Formulate the Root Cause
 
 Before writing any fix, state:
-1. **What happened**: The specific runtime state that caused the error
-2. **Why it happened**: The upstream reason that state was possible
-3. **Where to fix it**: The correct layer — usually NOT the crash site, but where bad state originates
+1. What happened: The specific runtime state that caused the error
+2. Why it happened: The upstream reason that state was possible
+3. Where to fix it: The correct layer — usually NOT the crash site, but where bad state originates
 
 ### 4f. Validate Against Anti-Patterns
 

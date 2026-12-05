@@ -25,24 +25,17 @@ major matching, `cap sync`, secrets, and store preflight
 > shell plumbing every other mobile skill points to: system bars and insets,
 > keyboard, splash, Android back, haptics defaults.
 
-## This skill vs neighbors
+Neighbors: `enhance-capacitor-ui`, `enhance-mobile-native-feel`, `plan-capacitor-hardening`, `plan-mobile-readiness`.
 
-| Skill | Owns |
-|---|---|
-| **mobile-capacitor-platform** (this) | Native config and plugins: system bars, keyboard, splash, back, push, deep links, OTA, CI, migrations |
-| `enhance-capacitor-ui` | One codebase on web + iOS + Android: form factor vs platform vs pointer |
-| `enhance-mobile-native-feel` | App-wide native-feel pass: chrome, IA, lists, motion, haptic meaning |
-| `plan-capacitor-hardening` | Native-layer security plan (plan-only) |
-| `plan-mobile-readiness` | Store submission audit (plan-only) |
 >
 > Distilled from [cap-go/capgo-skills](https://github.com/cap-go/capgo-skills) (MIT). For deep per-task playbooks, install the full pack: `npx skills add Cap-go/capgo-skills` or `claude plugin marketplace add Cap-go/capgo-skills`.
 
 ## How to reason
 
-1. **Version** — `@capacitor/core` major; plugin majors must match
-2. **Choose** — plugin, deep link, push, offline, OTA, CI, or store
-3. **Wire** — entitlements, config, and native files for that capability
-4. **Prove** — both platforms or CI iOS; secrets never in the JS bundle
+1. Version: `@capacitor/core` major; plugin majors must match
+2. Choose: plugin, deep link, push, offline, OTA, CI, or store
+3. Wire: entitlements, config, and native files for that capability
+4. Prove: both platforms or CI iOS; secrets never in the JS bundle
 
 ## Worked example
 
@@ -53,11 +46,11 @@ major matching, `cap sync`, secrets, and store preflight
 
 ## Self-critique before reporting
 
-- **Majors match** — every plugin major equals the Capacitor major
-- **Native config present** — entitlements / usage strings / plist-or-json for the capability
-- **Secrets out of band** — CI/Keychain only; never committed or bundled
-- **Plumbing proved** — each shell row touched has its probe result (screenshot or command output), iOS marked `not run` when no Mac was available
-- **Right owner** — form-factor layout → `enhance-capacitor-ui`; native-feel design → `enhance-mobile-native-feel`; listing ASO → `plan-aso`; native-security plan-only → `plan-capacitor-hardening`
+- Majors match: every plugin major equals the Capacitor major
+- Native config present: entitlements / usage strings / plist-or-json for the capability
+- Secrets out of band: CI/Keychain only; never committed or bundled
+- Plumbing proved: each shell row touched has its probe result (screenshot or command output), iOS marked `not run` when no Mac was available
+- Right owner: form-factor layout → `enhance-capacitor-ui`; native-feel design → `enhance-mobile-native-feel`; listing ASO → `plan-aso`; native-security plan-only → `plan-capacitor-hardening`
 
 ## Version discipline (do this first)  [LOW freedom — run exactly]
 - Read `package.json`: the Capacitor major (`@capacitor/core`) drives everything. Match plugin majors to it (Capacitor 8 → plugin v8).

@@ -24,16 +24,7 @@ funnel step was never instrumented, so every decision on it is guesswork.
 > **Present findings. Propose a canonical taxonomy. Do not rewrite events
 > until approved.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-analytics** (this) | Event coverage, naming, consent-gated *firing* |
-| `plan-privacy-compliance` | Legal data-flow + store labels; **run both** when consent is in play |
-| `data-visualization` | Charts/dashboards as UI — not whether events exist |
-| `iterate-post-launch` | What to fix next from *existing* prod signals |
-| `audit-ux-journeys` | Task completion / IA; may recommend this skill when funnels are blind |
-| `workflow-feature-flag` | Flag rollout; not event taxonomy |
+Neighbors: `plan-privacy-compliance`, `data-visualization`, `iterate-post-launch`, `audit-ux-journeys`, `workflow-feature-flag`.
 
 Do **not** fire for "build me a chart" → `data-visualization`.
 Do **not** fire for "GDPR / privacy labels" alone → `plan-privacy-compliance`
@@ -41,10 +32,10 @@ Do **not** fire for "GDPR / privacy labels" alone → `plan-privacy-compliance`
 
 ## How to reason
 
-1. **Observe** — quote the `track()` / schema name and where it fires
-2. **Interpret** — can the business answer the funnel question this event claims to answer?
-3. **Classify** — missing / dead / duplicate / phantom / PII / consent-before-init / correct
-4. **Severity** — key-funnel step never fired, or analytics before consent = P0
+1. Observe: quote the `track()` / schema name and where it fires
+2. Interpret: can the business answer the funnel question this event claims to answer?
+3. Classify: missing / dead / duplicate / phantom / PII / consent-before-init / correct
+4. Severity: key-funnel step never fired, or analytics before consent = P0
 
 ## Worked example
 
@@ -116,18 +107,18 @@ double-counts users.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — event name + file:line, not "we probably track signup"
-2. **Funnel first** — every finding maps to a step that must fire
-3. **No PII values** — report property *names*, never emails or user ids
-4. **Right owner** — legal inventory → `plan-privacy-compliance`
-5. **Nothing rewritten** — taxonomy proposed, not applied
+1. Evidenced: event name + file:line, not "we probably track signup"
+2. Funnel first: every finding maps to a step that must fire
+3. No PII values: report property *names*, never emails or user ids
+4. Right owner: legal inventory → `plan-privacy-compliance`
+5. Nothing rewritten: taxonomy proposed, not applied
 
 ## Output format
 
-1. **Funnel coverage** — step | required event | present? | notes
-2. **Taxonomy findings** — inconsistent/dead/duplicate/phantom | severity | fix
-3. **PII/consent** — event | problem | handoff to `plan-privacy-compliance`
-4. **Fix plan** — taxonomy → missing events → consent gate, severity-ordered
+1. Funnel coverage: step | required event | present? | notes
+2. Taxonomy findings: inconsistent/dead/duplicate/phantom | severity | fix
+3. PII/consent: event | problem | handoff to `plan-privacy-compliance`
+4. Fix plan: taxonomy → missing events → consent gate, severity-ordered
 
 ## Related
 

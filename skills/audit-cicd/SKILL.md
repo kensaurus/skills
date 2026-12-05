@@ -18,21 +18,14 @@ Systematic audit of GitHub Actions workflows to cut the Actions bill (minutes +
 storage) and speed up CI **without losing test coverage or deploy safety**.
 Uses the `gh` CLI for live billing, run history, and storage data.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-cicd** (this) | GitHub Actions CI/CD audit for cost, speed, and safety |
-| `audit-gate-logic` | Read-only CI gate logic: silent bypass, ratchet gaming, duplicate gates |
-| `housekeep-gates` | Consolidate accreted CI gates, ratchets, hooks into one aggregator check |
-| `audit-infra-cost` | Read-only hosting, database, storage, egress, and serverless spend audit |
+Neighbors: `housekeep-gates`, `audit-infra-cost`.
 
 ## How to reason
 
-1. **Observe** — quote the trigger, `runs-on`, `concurrency`, or `gh` minute/storage number
-2. **Interpret** — billed twice, doomed minutes, or a 10× runner on every push?
-3. **Classify** — double-bill / no-concurrency / expensive-runner / doomed-job / storage / correct
-4. **Severity** — by `$` × safety; never score a cut that drops coverage
+1. Observe: quote the trigger, `runs-on`, `concurrency`, or `gh` minute/storage number
+2. Interpret: billed twice, doomed minutes, or a 10× runner on every push?
+3. Classify: double-bill / no-concurrency / expensive-runner / doomed-job / storage / correct
+4. Severity: by `$` × safety; never score a cut that drops coverage
 
 ## Worked example
 
@@ -185,11 +178,11 @@ them before telling the user it is manual.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — workflow YAML or `gh` count, not "CI feels expensive"
-2. **Reproducible** — same trigger/`runs-on` still present
-3. **Severity justified** — ranked by `$` × runner multiplier
-4. **Right owner** — silent bypass / ratchet → `audit-gate-logic`; hosting bill → `audit-infra-cost`
-5. **No-false-safety** — no test deleted or skipped to save minutes; storage delete confirmed
+1. Evidenced: workflow YAML or `gh` count, not "CI feels expensive"
+2. Reproducible: same trigger/`runs-on` still present
+3. Severity justified: ranked by `$` × runner multiplier
+4. Right owner: silent bypass / ratchet → `audit-gate-logic`; hosting bill → `audit-infra-cost`
+5. No-false-safety: no test deleted or skipped to save minutes; storage delete confirmed
 
 ## Output: CI/CD Cost Audit Report
 

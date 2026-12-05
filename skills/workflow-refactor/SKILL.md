@@ -13,20 +13,12 @@ license: MIT
 **Degree of freedom: MIXED.** Structure target `[HIGH freedom]`;
 behavior-preserving checks and affected tests `[LOW freedom — run exactly]`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-refactor** (this) | Scoped, behavior-preserving structure change with affected tests run |
-| `audit-code-quality` | Repo-wide anti-patterns and consistency drift, detected and fixed |
-| `plan-dead-code` | Plan-only dead-code audit with Knip; deletes nothing |
-
 ## How to reason
 
-1. **Observe** — current structure, callers, tests
-2. **Interpret** — duplication vs needed variation
-3. **Classify** — extract / inline / rename / stop (behavior would change)
-4. **Severity** — a public API change is not this skill
+1. Observe: current structure, callers, tests
+2. Interpret: duplication vs needed variation
+3. Classify: extract / inline / rename / stop (behavior would change)
+4. Severity: a public API change is not this skill
 
 Everything here **preserves behavior**. Removing code is a different
 contract: `plan-dead-code` proves it unreachable and `housekeep-dead-code`
@@ -42,10 +34,10 @@ those skills; deletions do not leave from here.
 
 ## Self-critique before reporting
 
-- **Behavior same** — existing tests still pass; no silent product change
-- **Scoped** — not a repo-wide drive-by
-- **Tests first** — missing coverage added before the move when needed
-- **Right owner** — repo-wide anti-pattern → `audit-code-quality`; mechanical rename → `burndown-full`
+- Behavior same: existing tests still pass; no silent product change
+- Scoped: not a repo-wide drive-by
+- Tests first: missing coverage added before the move when needed
+- Right owner: repo-wide anti-pattern → `audit-code-quality`; mechanical rename → `burndown-full`
 
 Improve code quality without changing external behavior. Research-aware.
 
@@ -119,12 +111,12 @@ Before refactoring, state:
 
 ## Refactoring Principles  [HIGH freedom]
 
-1. **Behavior stays the same** — tests pass before and after
-2. **Small steps** — one change at a time, verify after each
-3. **Test frequently** — run tests after each change
-4. **Commit often** — easy to revert if something breaks
-5. **Research first** — don't replace old patterns with other old patterns
-6. **Scope holds** — a smell outside the named target is a note in the report, not part of this refactor; a bug you find is a follow-up. Tests added here cover the seam being moved or match what the repo already keeps; scratch checks stay out of the repo. Move code in place rather than rewriting whole files.
+1. Behavior stays the same: tests pass before and after
+2. Small steps: one change at a time, verify after each
+3. Test frequently: run tests after each change
+4. Commit often: easy to revert if something breaks
+5. Research first: don't replace old patterns with other old patterns
+6. Scope holds: a smell outside the named target is a note in the report, not part of this refactor; a bug you find is a follow-up. Tests added here cover the seam being moved or match what the repo already keeps; scratch checks stay out of the repo. Move code in place rather than rewriting whole files.
 
 ---
 

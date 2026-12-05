@@ -21,19 +21,14 @@ creep.
 > failures you happened to see.** Enumerate first, externalize the worklist,
 > fix root causes in batches, and re-run until zero.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-green-repo** (this) | Whole repo to green: typecheck, lint, tests, build from clean checkout |
-| `workflow-environment-ready` | Proving tools, installs, services, and verify commands work first |
+Neighbors: `workflow-environment-ready`.
 
 ## How to reason
 
-1. **Authorize** — whole-repo green was explicitly asked
-2. **Enumerate** — real commands + baseline failures, not assumed
-3. **Fix-root** — no skip, narrow, or ignore
-4. **Prove** — fresh from-scratch run of every gate
+1. Authorize: whole-repo green was explicitly asked
+2. Enumerate: real commands + baseline failures, not assumed
+3. Fix-root: no skip, narrow, or ignore
+4. Prove: fresh from-scratch run of every gate
 
 ## Worked example
 
@@ -44,10 +39,10 @@ creep.
 
 ## Self-critique before reporting
 
-- **Authorized** — this was not a silent rewrite of unrelated debt
-- **No fake-green** — no `.skip`, `@ts-ignore`, or weakened assertion
-- **Fresh prove** — green is a new full run, not the last batch
-- **Right owner** — one plan's leftovers → `complete-everything`; one pattern → `burndown-full`; ratchet gaming → `audit-gate-logic`
+- Authorized: this was not a silent rewrite of unrelated debt
+- No fake-green: no `.skip`, `@ts-ignore`, or weakened assertion
+- Fresh prove: green is a new full run, not the last batch
+- Right owner: one plan's leftovers → `complete-everything`; one pattern → `burndown-full`; ratchet gaming → `audit-gate-logic`
 
 ## When NOT to use this  [LOW freedom — do not skip]
 

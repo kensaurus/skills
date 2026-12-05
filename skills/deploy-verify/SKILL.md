@@ -17,20 +17,14 @@ probe sequences and the report table `[LOW freedom — run exactly]`.
 Automated post-deploy health check across all services. Run after every deploy to catch
 regressions before users do. Works with **any project** — auto-detects configuration.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **deploy-verify** (this) | Post-deploy smoke test across browser, Sentry, Supabase, Langfuse, public web |
-| `workflow-ship-and-observe` | Taking merged, green code to a verified, monitored production release |
-| `workflow-launch-ready` | Launch-preparation sweep before a new app or major release goes live |
+Neighbors: `workflow-launch-ready`.
 
 ## How to reason
 
-1. **Observe** — what did each probe actually return (counts, logs, screenshots)?
-2. **Interpret** — new-since-deploy vs pre-existing; skip-missing vs real fail
-3. **Classify** — PASS / MONITOR / FAIL per phase
-4. **Severity** — auth/data-loss/5xx on the main path outranks a Langfuse quiet window
+1. Observe: what did each probe actually return (counts, logs, screenshots)?
+2. Interpret: new-since-deploy vs pre-existing; skip-missing vs real fail
+3. Classify: PASS / MONITOR / FAIL per phase
+4. Severity: auth/data-loss/5xx on the main path outranks a Langfuse quiet window
 
 ## Worked example
 
@@ -41,10 +35,10 @@ regressions before users do. Works with **any project** — auto-detects configu
 
 ## Self-critique before reporting
 
-- **Evidence** — every row cites a probe result, not "looks fine"
-- **Binary verdict** — SHIP / MONITOR / HOTFIX / ROLLBACK with a next action
-- **Skip honesty** — missing Sentry/Supabase/Langfuse is SKIP, not PASS
-- **Right owner** — npm publish → `deploy-npm`; observe window → `workflow-ship-and-observe`
+- Evidence: every row cites a probe result, not "looks fine"
+- Binary verdict: SHIP / MONITOR / HOTFIX / ROLLBACK with a next action
+- Skip honesty: missing Sentry/Supabase/Langfuse is SKIP, not PASS
+- Right owner: npm publish → `deploy-npm`; observe window → `workflow-ship-and-observe`
 
 ## Rules
 

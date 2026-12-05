@@ -469,8 +469,8 @@ Then leave the app on the home tab so the next session starts clean.
 
 ## Important rules
 
-1. **Read the codebase first** — Phase 0 is mandatory. Never test blindly.
-2. **Emulator/skin/`wm size` first** — Phase 0.5. If AVD exits instantly (`_no_skin`),
+1. Read the codebase first: Phase 0 is mandatory. Never test blindly.
+2. Emulator/skin/`wm size` first: Phase 0.5. If AVD exits instantly (`_no_skin`),
 wrong **`Physical size`** (stock skin overriding `hw.lcd`), or adb never sees a device,
 fix that loop before blaming Metro / JS.
 3. **Verify the build is fresh — Phase 1.5 is mandatory.** Confirm the
@@ -482,14 +482,14 @@ fix that loop before blaming Metro / JS.
    the other. Always exercise both, plus the migration path between them.
 5. **Prefer `am start -W`** for intents / activities — **`monkey -p` is unreliable**
    and silently no-ops on some dev-client configurations.
-6. **Always pair UI screencap with logcat** — a screen can lie, a
+6. Always pair UI screencap with logcat: a screen can lie, a
    stack-trace cannot.
 7. **Verify mutations against the DB**, not just the UI cache.
 8. **Bump the persister buster** whenever you change what gets persisted,
    so existing devices wipe corrupted blobs on first cold boot.
 9. **Resolve Sentry only what you actually fixed.** Auto-reopens are
    louder than over-eager closures.
-10. **Clean up server state at the end** — leave the workspace exactly as
+10. Clean up server state at the end: leave the workspace exactly as
    you found it, minus the bugs you patched.
 
 ## Native-feel probes

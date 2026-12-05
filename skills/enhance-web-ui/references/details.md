@@ -521,15 +521,15 @@ at.
 
 Use these as design justifications:
 
-- **NN/g visual hierarchy**: use contrast, scale, and grouping to guide the eye.
-- **NN/g heuristic #8**: maximize signal, minimize noise; clarity beats flourish.
-- **Progressive disclosure**: defer secondary or advanced detail until needed.
-- **Fitts's Law**: make important targets large, close, and stable.
-- **Hick's Law**: reduce visible choices or stage them.
-- **Proximity/Common Region**: group related elements with spacing or containers.
-- **Aesthetic-usability effect**: polish can increase perceived trust, but only
+- NN/g visual hierarchy: use contrast, scale, and grouping to guide the eye.
+- NN/g heuristic #8: maximize signal, minimize noise; clarity beats flourish.
+- Progressive disclosure: defer secondary or advanced detail until needed.
+- Fitts's Law: make important targets large, close, and stable.
+- Hick's Law: reduce visible choices or stage them.
+- Proximity/Common Region: group related elements with spacing or containers.
+- Aesthetic-usability effect: polish can increase perceived trust, but only
   when the UI remains clear.
-- **Change blindness**: subtle motion can confirm state changes users might miss.
+- Change blindness: subtle motion can confirm state changes users might miss.
 
 ---
 
@@ -693,21 +693,21 @@ Verification:
 
 ## Research Anchors
 
-- **NN/g — Visual Hierarchy**: contrast, scale, grouping, and whitespace
+- NN/g — Visual Hierarchy: contrast, scale, grouping, and whitespace
   guide focus; squint with 5–10px blur to verify intended hierarchy.
   <https://www.nngroup.com/articles/visual-hierarchy-ux-definition/>
-- **NN/g — Defer Secondary Content for Mobile**: first screen ruthlessly
+- NN/g — Defer Secondary Content for Mobile: first screen ruthlessly
   focused on the minimum information needed to communicate the top point;
   duplication = wall-of-text by another name.
   <https://www.nngroup.com/articles/defer-secondary-content-for-mobile>
-- **NN/g — Content Dispersion (Mobile-First on Desktop)**: stretching
+- NN/g — Content Dispersion (Mobile-First on Desktop): stretching
   design-mobile-first patterns to wide viewports fragments related content;
   same logic applies in reverse to dense conditional slots on mobile.
   <https://www.nngroup.com/articles/content-dispersion/>
-- **NN/g — 5 Principles of Visual Design**: scale, hierarchy, balance,
+- NN/g — 5 Principles of Visual Design: scale, hierarchy, balance,
   contrast, Gestalt — and why "no more than 3 different sizes".
   <https://www.nngroup.com/articles/principles-visual-design/>
-- **MDN — `min-content` / `auto` sizing**: grid/flex children have
+- MDN — `min-content` / `auto` sizing: grid/flex children have
   intrinsic `min-width: auto`; explicitly set `min-width: 0` to release
   it. The canonical fix for "tiles won't shrink/fill evenly".
 - **Adam Argyle (Chrome DevRel) — Unintuitive CSS Layout Solutions**:
@@ -719,35 +719,35 @@ Verification:
   red=hearts, orange=streak…). Each colour carries a system meaning;
   muted palettes undermine the tone.
   <https://blog.duolingo.com/core-tabs-redesign/>
-- **Stripe / Vitality / ColorArchive on SaaS dashboards**: reference for
+- Stripe / Vitality / ColorArchive on SaaS dashboards: reference for
   tier-D restraint — 60-30-10 rule, semantic colour reserved for status,
   achromatic chrome.
   <https://vitalitydesignsystem.com/foundations/colour/>
-- **Figma — 2026 Web Design Trends**: vibrant maximalist returning,
+- Figma — 2026 Web Design Trends: vibrant maximalist returning,
   especially for lifestyle / youth / learning brands; supports the
   domain-tier framing.
   <https://www.figma.com/resource-library/web-design-trends/>
-- **Linear — A calmer interface for a product in motion (2025)**: "structure
+- Linear — A calmer interface for a product in motion (2025): "structure
   should be felt, not seen" — chrome recedes so content takes precedence;
   borders softened, sidebars dimmed, icon backgrounds removed. Canonical
   reference for the *Calm Chrome* critical rule and Hidden Failure Mode H2.
   <https://linear.app/now/behind-the-latest-design-refresh>
-- **Linear — How we redesigned the Linear UI part II**: tonal recess on the
+- Linear — How we redesigned the Linear UI part II: tonal recess on the
   inverted-L app chrome; harmonized header bars; LCH-based theme generation
   to enforce consistent elevations. Reference for chrome calm-down work.
   <https://linear.app/now/how-we-redesigned-the-linear-ui>
-- **Material 3 — NavigationBar spec**: active indicator is a 64×32
+- Material 3 — NavigationBar spec: active indicator is a 64×32
   `cornerFull` pill in `SecondaryContainer` color wrapping the icon — never
   a full-cell fill (`ActiveIndicatorWidth = 64dp`,
   `ActiveIndicatorHeight = 32dp`, `ActiveIndicatorShape = CornerFull`).
   Canonical reference for Hidden Failure Mode H1 and the *Heavy Active
   State* fix shape on bottom navigation.
   <https://m3.material.io/components/navigation-bar/overview>
-- **NN/g — Navigation: You Are Here**: prominence (color, weight, offset)
+- NN/g — Navigation: You Are Here: prominence (color, weight, offset)
   is how users locate themselves; many active-state designs are too
   subtle (missed) or too loud (clunky). Reference for active-state tuning.
   <https://www.nngroup.com/articles/navigation-you-are-here/>
-- **NN/g — Button States**: enabled / disabled / hover / focus / pressed
+- NN/g — Button States: enabled / disabled / hover / focus / pressed
   must each be visually distinct *without* changing layout dimensions.
   Reference for the active-mass-mismatch fix.
   <https://www.nngroup.com/articles/button-states-communicate-interaction/>
@@ -757,4 +757,4 @@ Verification:
   MUI DataGrid, Chakra DataTable, and most headless data-grid libraries.
   Canonical reference for Hidden Failure Mode H5 and H6.
   <https://tanstack.com/table/v8/docs/guide/column-sizing>
-- **MDN CSS masking**: gradient `mask-image` for soft edge fades.
+- MDN CSS masking: gradient `mask-image` for soft edge fades.

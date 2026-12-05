@@ -20,43 +20,32 @@ registry and the README's first ten lines are the hero. This skill checks
 every surface a stranger sees before the repo, reports gaps with evidence,
 and hands fixes to the owning skills.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-registry-listing** (this) | Findings on README hero, registry metadata, GitHub surface, manifests, install path |
-| `enhance-readme` | Hero image, tour grid, screenshots — the fix |
-| `docs-writer` | README prose, quickstart wording |
-| `deploy-npm` | The publish itself; `files`/`publishConfig` changes ship through it |
-| `plan-aso` | App Store / Play listings |
-| `enhance-web-seo` | The website, not the registry |
-| `plan-dependency-provenance` | Whether *dependencies* are real — not this package's listing |
+Neighbors: `docs-writer`, `deploy-npm`, `plan-aso`, `enhance-web-seo`, `plan-dependency-provenance`.
 
 Do **not** fire for "make the README prettier" → `enhance-readme`.
 
 ## How to reason
 
-1. **Surface** — which registry or page does a stranger hit first for this repo?
-2. **Ten lines** — can they say what it is, for whom, and how to install, before scrolling?
-3. **Metadata** — does the registry card (name, description, keywords, homepage, repo, license) say the same thing?
-4. **Tarball** — does the published artifact contain what the README promises and nothing it should not?
-5. **Path** — install to first success in under a minute, on a clean machine?
+1. Surface: which registry or page does a stranger hit first for this repo?
+2. Ten lines: can they say what it is, for whom, and how to install, before scrolling?
+3. Metadata: does the registry card (name, description, keywords, homepage, repo, license) say the same thing?
+4. Tarball: does the published artifact contain what the README promises and nothing it should not?
+5. Path: install to first success in under a minute, on a clean machine?
 
 ## Worked example
 
-> **Surface:** npm page + skills.sh card + GitHub repo.
-> **Ten lines:** README opens with a logo and a count ("145 skills · 57 commands"); the outcome appears in paragraph 3.
-> **Metadata:** npm description repeats the count; GitHub description empty; 4 topics; no social preview; `homepage` points at skills.sh (good).
-> **Tarball:** `npm pack --dry-run` shows `docs/screenshots/` (12 MB) shipping; `llms.txt` present.
-> **Path:** `npx @kensaurus/skills --all` works; first-run message tells the user to restart Cursor — good.
-> **Findings:** hero leads with counts (major → `enhance-readme`/`docs-writer`); GitHub description + preview missing (minor → repo settings); screenshots bloat the tarball (minor → `deploy-npm` `files`).
+> **Surface:** npm page, skills.sh card, GitHub repo.
+> **Ten lines:** README opens with a logo and a count ("145 skills · 57 commands"); the outcome waits until paragraph 3.
+> **Metadata:** npm description repeats the count; GitHub description empty; no social preview.
+> **Tarball:** `npm pack --dry-run` shows `docs/screenshots/` (12 MB) shipping.
+> **Findings:** hero leads with counts (major → `enhance-readme`); GitHub description and preview missing (minor → repo settings); screenshots bloat the tarball (minor → `deploy-npm` `files`).
 
 ## Self-critique before reporting
 
-- **Evidence** — every finding quotes the line, field, or `npm pack` output
-- **Stranger test** — the ten-line verdict comes from a fresh-context subagent given only the README's first ten lines and the registry card, nothing else from the repo; this is the one place delegation pays here, because once you have read the repo your own read is no longer a stranger's
-- **No fixes applied** — findings and owners only
-- **Right owner** — visuals → `enhance-readme`; prose → `docs-writer`; `files` → `deploy-npm`; store → `plan-aso`
+- Evidence: every finding quotes the line, field, or `npm pack` output
+- Stranger test: the ten-line verdict comes from a fresh-context subagent given only the README's first ten lines and the registry card, nothing else from the repo; this is the one place delegation pays here, because once you have read the repo your own read is no longer a stranger's
+- No fixes applied: findings and owners only
+- Right owner: visuals → `enhance-readme`; prose → `docs-writer`; `files` → `deploy-npm`; store → `plan-aso`
 
 ---
 

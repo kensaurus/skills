@@ -17,10 +17,10 @@ Stages 1–6 probes and DB verifies `[LOW freedom — run exactly]`.
 
 ## How to reason
 
-1. **Observe** — each stage's CLI output and DB row
-2. **Interpret** — stage failed vs still-pending vs expected-failure (test detected friction)
-3. **Classify** — capture / triage / map / gen / run / pdca
-4. **Severity** — `classify-report` down outranks optional Stage 7 dashboard drift
+1. Observe: each stage's CLI output and DB row
+2. Interpret: stage failed vs still-pending vs expected-failure (test detected friction)
+3. Classify: capture / triage / map / gen / run / pdca
+4. Severity: `classify-report` down outranks optional Stage 7 dashboard drift
 
 ## Worked example
 
@@ -31,10 +31,10 @@ Stages 1–6 probes and DB verifies `[LOW freedom — run exactly]`.
 
 ## Self-critique before reporting
 
-- **Health first** — `mushi doctor` green before Stage 1
-- **DB verify** — each stage checked the row, not only CLI text
-- **Expected fail ok** — Stage 5 `failed` still counts if the test executed
-- **Right owner** — component down → `mushi-health`; targeted diagnosis → `diagnose_setup`
+- Health first: `mushi doctor` green before Stage 1
+- DB verify: each stage checked the row, not only CLI text
+- Expected fail ok: Stage 5 `failed` still counts if the test executed
+- Right owner: component down → `mushi-health`; targeted diagnosis → `diagnose_setup`
 
 Exercises every stage of the Mushi pipeline end-to-end. Run after setup,
 after a deploy, or any time you need proof that the whole loop works.

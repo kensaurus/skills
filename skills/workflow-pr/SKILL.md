@@ -19,22 +19,14 @@ Uncommitted / staged / untracked working tree that still needs review,
 commit, and a merge-ready PR is **`workflow-release-prep`**. This skill
 does not own that sequence.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-pr** (this) | Existing PR lifecycle: review, bot feedback, conflicts, merge if asked |
-| `workflow-release-prep` | Uncommitted working tree to a merge-ready PR; never merges |
-| `workflow-build-feature` | Feature end to end: spec, TDD, tests, Playwright, then PR |
-| `workflow-fix-and-ship` | One bug-fix lifecycle: triage, debug, test, fix, then PR |
-| `workflow-mobile-native-uiux` | Full native UI/UX run on Capacitor, Expo, or RN to a PR |
+Neighbors: `workflow-build-feature`, `workflow-fix-and-ship`, `workflow-mobile-native-uiux`.
 
 ## How to reason
 
-1. **Validate** — repo commands green; no secrets in the branch
-2. **Open** — template + complete description
-3. **Drive** — poll checks; address every thread
-4. **Gate** — mergeable_state clean AND threads 0; merge only if asked
+1. Validate: repo commands green; no secrets in the branch
+2. Open: template + complete description
+3. Drive: poll checks; address every thread
+4. Gate: mergeable_state clean AND threads 0; merge only if asked
 
 ## Worked example
 
@@ -45,10 +37,10 @@ does not own that sequence.
 
 ## Self-critique before reporting
 
-- **Already committed** — dirty tree was routed to `workflow-release-prep`
-- **Both gates** — never treat `mergeable: true` as approval
-- **Merge gated** — no merge unless the user explicitly asked
-- **Right owner** — uncommitted pile → `workflow-release-prep`; keep-green loop after open → `babysit`
+- Already committed: dirty tree was routed to `workflow-release-prep`
+- Both gates: never treat `mergeable: true` as approval
+- Merge gated: no merge unless the user explicitly asked
+- Right owner: uncommitted pile → `workflow-release-prep`; keep-green loop after open → `babysit`
 
 ## Invocation boundary
 

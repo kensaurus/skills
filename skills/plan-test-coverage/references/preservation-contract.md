@@ -6,10 +6,10 @@
 - **Claim** a test exists or passes without reading it.
 - **Delete or weaken** existing tests — flawed tests get fix proposals; removal needs approval.
 - **Change app code** for testability in this pass — note refactor as proposal.
-- **Enshrine bugs** — wrong behavior flagged, not locked in tests.
+- Enshrine bugs: wrong behavior flagged, not locked in tests.
 - **Write tests** in this pass. Specs (given/when/then) on approval.
 
 ## Buckets
 
-- **True coverage gap** — story has no/partial test
-- **Test-quality issue** — fake-green, over-mocked, implementation-detail test
+- True coverage gap: story has no/partial test
+- Test-quality issue: fake-green, over-mocked, implementation-detail test

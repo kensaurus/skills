@@ -13,20 +13,14 @@ effort: high
 **Degree of freedom: HIGH** — native-layer inventory and plan. Stay
 **plan-only**. No config, manifest, or code edits until approved.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **plan-capacitor-hardening** (this) | Native-layer / WebView security plan |
-| `plan-mobile-readiness` | Store submission mechanics |
-| `enhance-capacitor-ui` | Hybrid shell UI |
+Neighbors: `enhance-capacitor-ui`.
 
 ## How to reason (every plan item)
 
-1. **Propose** — config, storage, deep-link, or WebView change
-2. **Risk** — what an extracted APK or hijacked scheme actually exposes
-3. **Keep-working** — native controls that already hold in production
-4. **Phase** — prod-config leaks → tokens → auth → WebView → OTA (do not execute)
+1. Propose: config, storage, deep-link, or WebView change
+2. Risk: what an extracted APK or hijacked scheme actually exposes
+3. Keep-working: native controls that already hold in production
+4. Phase: prod-config leaks → tokens → auth → WebView → OTA (do not execute)
 
 ## Worked example
 
@@ -34,6 +28,8 @@ effort: high
 > **Risk:** release APK allows remote WebView inspect + plaintext token backup exfil.
 > **Keep-working:** iOS ATS already blocks cleartext.
 > **Phase:** Phase 1 — strip dev config from prod.
+
+---
 
 **Role:** Senior mobile security engineer (Capacitor / hybrid WebView surface).
 
@@ -77,46 +73,46 @@ Keychain/Keystore. Hybrid-native gaps are invisible if you only review web code.
 ## The audit — four pillars (+ OTA)  [HIGH freedom]
 
 ### 1 · Data security
-- **Secrets in the bundle** — API keys, tokens hardcoded in JS or build-time env injection.
+- Secrets in the bundle: API keys, tokens hardcoded in JS or build-time env injection.
   Bundle is extractable; move secret-key ops server-side. → `plan-secrets-audit`
-- **Plaintext token storage** — auth tokens in `localStorage`, `@capacitor/preferences`,
+- Plaintext token storage: auth tokens in `localStorage`, `@capacitor/preferences`,
   IndexedDB, plain SQLite. Wrong. Use memory-only or **iOS Keychain / Android Keystore**
   (`@aparajita/capacitor-secure-storage`, `capacitor-secure-storage-plugin`; both fall back to
   plain `localStorage` on web). Ionic Identity Vault: no new sales since 2025-02.
 - **`allowBackup`** (Android) — `android:allowBackup="true"` exfiltrates app data via backups.
 
 ### 2 · Authentication & deep linking
-- **Custom URL scheme OAuth** — `myapp://` not globally owned; malicious app can intercept.
-- **No PKCE** — OAuth2 in native apps **must** use PKCE.
-- **Custom scheme vs App/Universal Links** — prefer Universal Links (iOS) / App Links
+- Custom URL scheme OAuth: `myapp://` not globally owned; malicious app can intercept.
+- No PKCE: OAuth2 in native apps **must** use PKCE.
+- Custom scheme vs App/Universal Links: prefer Universal Links (iOS) / App Links
   (Android) with `assetlinks.json` / AASA. Note silent verification fallback to browser.
-- **Exported Android components** — `exported=true` + `BROWSABLE` + no validation = common
+- Exported Android components: `exported=true` + `BROWSABLE` + no validation = common
   deep-link compromise. Audit every `<intent-filter>`.
-- **Deep-link input not validated** — URI params → `WebView.loadUrl`, file access, queries.
+- Deep-link input not validated: URI params → `WebView.loadUrl`, file access, queries.
   `startsWith` host checks inadequate.
 
 ### 3 · Network security
-- **Non-HTTPS** — any `http://` in plaintext.
+- Non-HTTPS: any `http://` in plaintext.
 - **`cleartext: true`** in `capacitor.config` — dev/live-reload only; never production.
 - **Missing `network_security_config`** (Android) — `usesCleartextTraffic="false"`; pinning
   for high-assurance (note bypass risks).
 
 ### 4 · WebView security
-- **No / weak CSP** — `Content-Security-Policy` meta tag scoping loads.
-- **Broad `allowNavigation`** — untrusted hosts load with native bridge attached; scope to
+- No / weak CSP: `Content-Security-Policy` meta tag scoping loads.
+- Broad `allowNavigation`: untrusted hosts load with native bridge attached; scope to
   trusted API origin(s). Note `getPlatform()` quirk on navigated URLs.
 - **`webContentsDebuggingEnabled: true`** in production — remote inspection; gate to dev.
-- **`addJavascriptInterface` / bridge exposure** — untrusted content + JS interface =
+- `addJavascriptInterface` / bridge exposure: untrusted content + JS interface =
   Critical RCE vector.
 - **`setAllowFileAccess*` / `file://`**, `eval` on user input, insecure `postMessage`.
-- **Stale system-bar config** — `StatusBar.setBackgroundColor`, `setOverlaysWebView`, and the `overlaysWebView` / `backgroundColor` config have no effect with `targetSdkVersion 36` (Capacitor 8 replaced them with core `SystemBars`); not a security hole, but flag it as dead config whose removal is owed to `mobile-capacitor-platform` § Native shell plumbing.
+- Stale system-bar config: `StatusBar.setBackgroundColor`, `setOverlaysWebView`, and the `overlaysWebView` / `backgroundColor` config have no effect with `targetSdkVersion 36` (Capacitor 8 replaced them with core `SystemBars`); not a security hole, but flag it as dead config whose removal is owed to `mobile-capacitor-platform` § Native shell plumbing.
 
 ### 5 · OTA / live-update governance
-- **Update channel integrity** — OTA bundles signed/encrypted; unauthenticated path = RCE.
-- **Store-policy** — Google permits WebView updates; **Apple Guideline 2.5.2: an app may
+- Update channel integrity: OTA bundles signed/encrypted; unauthenticated path = RCE.
+- Store-policy: Google permits WebView updates; **Apple Guideline 2.5.2: an app may
   not "download, install, or execute code which introduces or changes features or
   functionality"** (App Store violation independent of security).
-- **Rollback / kill switch** — can a bad update be reverted?
+- Rollback / kill switch: can a bad update be reverted?
 
 Severity aligned with Capsec (`@capgo/capgo-sec`) rules where applicable: CAP001–011,
 AND001–010, and the SEC, STO, NET, IOS, AUTH, WEB, CRY, LOG and DBG families.
@@ -134,7 +130,7 @@ For each finding: location, gap, exposure, severity, remediation *direction*.
    content, hardcoded signing key, plaintext secrets shipped), **High** (cleartext, broad
    `allowNavigation`, exported component, custom-scheme OAuth w/o PKCE, plaintext tokens),
    **Med** (debug flags, allowBackup, weak CSP), **Low** (logging nits).
-3. **Config-vs-production table** — dev-only settings live in prod build.
+3. Config-vs-production table: dev-only settings live in prod build.
 4. **Phase** burndown. Production-config leaks and token storage first.
 5. **Emit `plan-capacitor-hardening.md`, then end the turn** with a standalone recap in chat: the two or three highest-impact findings and the first phase to approve. The file is the deliverable — write it before the recap.
 
@@ -154,11 +150,11 @@ For each finding: location, gap, exposure, severity, remediation *direction*.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. **evidenced-not-assumed** — config/manifest path or storage API, not "hybrid apps are risky"
-2. **plan-only** — no config, manifest, or storage migration this pass
-3. **phase justified** — prod-config leaks and plaintext tokens before OTA polish
-4. **right-owner** — bundle secrets → `plan-secrets-audit`; store paperwork → `plan-mobile-readiness`
-5. **no-false-safety** — "works in the browser" hides this surface; custom-scheme OAuth is High even if it works
+1. evidenced-not-assumed: config/manifest path or storage API, not "hybrid apps are risky"
+2. plan-only: no config, manifest, or storage migration this pass
+3. phase justified: prod-config leaks and plaintext tokens before OTA polish
+4. right-owner: bundle secrets → `plan-secrets-audit`; store paperwork → `plan-mobile-readiness`
+5. no-false-safety: "works in the browser" hides this surface; custom-scheme OAuth is High even if it works
 
 ---
 
@@ -209,9 +205,9 @@ Re-audit native files after each phase; verify secure storage + deep-links on re
 
 ## Chains with
 
-- **Launch gates** — run with `plan-mobile-readiness` before store submit.
-- **`plan-secrets-audit`** — bundle secrets cross-hand.
-- **`plan-input-validation`** — deep-link / WebView input validation cross-hand.
+- Launch gates: run with `plan-mobile-readiness` before store submit.
+- `plan-secrets-audit`: bundle secrets cross-hand.
+- `plan-input-validation`: deep-link / WebView input validation cross-hand.
 - **Execution:** `mobile-capacitor-platform`, `backend-patterns`, `mobile-emulator-test`; native-feel chrome and design → `enhance-mobile-native-feel`.
 - **Verify:** real-device secure storage + deep-link test; no dev config in release build.
 

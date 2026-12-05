@@ -16,19 +16,12 @@ Sentry queries and schema SQL `[LOW freedom — run exactly]`.
 Read-only. Present findings; the Phase 6 snippets are the fix shape to
 recommend, not edits to make in this pass.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-fe-api** (this) | Read-only audit of frontend API calls against the backend contract |
-| `debug-fe-be-integration` | Diagnose and fix live frontend-backend contract failures: 4xx/5xx, payloads |
-
 ## How to reason
 
-1. **Observe** — quote the FE call site, BE route, and response/error
-2. **Interpret** — does the contract match (path, method, params, types)?
-3. **Classify** — missing route / mismatch / untyped / cache-gap / correct
-4. **Severity** — 404/401/type-mismatch in prod = Critical; cache/prefetch = opportunity
+1. Observe: quote the FE call site, BE route, and response/error
+2. Interpret: does the contract match (path, method, params, types)?
+3. Classify: missing route / mismatch / untyped / cache-gap / correct
+4. Severity: 404/401/type-mismatch in prod = Critical; cache/prefetch = opportunity
 
 ## Worked example
 
@@ -41,11 +34,11 @@ recommend, not edits to make in this pass.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Evidenced** — FE file + BE route or Sentry event, not "probably 500"
-2. **Contract, not taste** — staleTime advice needs a freshness reason
-3. **Severity justified** — Critical = broken contract in prod
-4. **Right owner** — live 4xx/5xx repro → `debug-fe-be-integration`; DB shape → `audit-db-schema`
-5. **Both sides named** — every mismatch lists FE file and BE path (or NOT FOUND)
+1. Evidenced: FE file + BE route or Sentry event, not "probably 500"
+2. Contract, not taste: staleTime advice needs a freshness reason
+3. Severity justified: Critical = broken contract in prod
+4. Right owner: live 4xx/5xx repro → `debug-fe-be-integration`; DB shape → `audit-db-schema`
+5. Both sides named: every mismatch lists FE file and BE path (or NOT FOUND)
 
 ---
 
@@ -66,7 +59,6 @@ recommend, not edits to make in this pass.
 | `openapi-fetch` or `openapi-typescript` | OpenAPI typed client |
 
 ### 0b. Detect Backend Stack
-
 
 ```
 Glob: **/app/api/**/route.ts → Next.js App Router API routes
@@ -182,7 +174,6 @@ Grep: pattern "createApi|injectEndpoints" glob "*.{ts,tsx}"
 ```
 
 ### 3b. Create API Call Inventory
-
 
 | File | Function/Hook | Method | Endpoint | Params | Used By |
 |------|---------------|--------|----------|--------|---------|

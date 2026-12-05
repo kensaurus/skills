@@ -23,23 +23,16 @@ one and placement collapses.
 **Audit first. Apply DNS/config on approval.** Template markup stays on
 `design-email`.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **enhance-email-deliverability** (this) | SPF/DKIM/DMARC, bounces, complaints, unsubscribe headers |
-| `design-email` | Template markup, copy, React Email / MJML |
-| `plan-privacy-compliance` | Consent to collect; this owns consent *to send* |
-| `audit-analytics` | Whether open/click events fire (not inbox placement) |
+Neighbors: `plan-privacy-compliance`, `audit-analytics`.
 
 "Build a welcome email" alone → `design-email`; this skill owns inbox placement, not templates.
 
 ## How to reason
 
-1. **Observe** — SPF/DKIM/DMARC records and a real message's Authentication-Results
-2. **Interpret** — pass raw SPF/DKIM but fail alignment? `+all`? DNS-only DKIM?
-3. **Classify** — auth fail / hygiene hole / compliance miss / template (hand off)
-4. **Severity** — no DMARC or `+all` blocks inbox placement
+1. Observe: SPF/DKIM/DMARC records and a real message's Authentication-Results
+2. Interpret: pass raw SPF/DKIM but fail alignment? `+all`? DNS-only DKIM?
+3. Classify: auth fail / hygiene hole / compliance miss / template (hand off)
+4. Severity: no DMARC or `+all` blocks inbox placement
 
 ## Worked example
 
@@ -121,18 +114,18 @@ plain-text → `design-email`.
 
 ## Self-critique before applying DNS  [LOW freedom — do not skip]
 
-1. **Real headers** — DKIM scored from a sent message, not DNS-only
-2. **Alignment** — From domain matches SPF/DKIM domains
-3. **Streams split** — marketing must not share the transactional domain
-4. **Right owner** — markup/copy → `design-email`
+1. Real headers: DKIM scored from a sent message, not DNS-only
+2. Alignment: From domain matches SPF/DKIM domains
+3. Streams split: marketing must not share the transactional domain
+4. Right owner: markup/copy → `design-email`
 5. **Apply only on approval**
 
 ## Output format
 
-1. **Auth table** — SPF / DKIM / DMARC / alignment — pass/fail + exact fix
-2. **Hygiene** — bounce / complaint / list / warming
-3. **Compliance** — unsubscribe / footer / law
-4. **Fix plan** — auth first, then hygiene, then compliance
+1. Auth table: SPF / DKIM / DMARC / alignment — pass/fail + exact fix
+2. Hygiene: bounce / complaint / list / warming
+3. Compliance: unsubscribe / footer / law
+4. Fix plan: auth first, then hygiene, then compliance
 5. Apply approved DNS/config; templates → `design-email`
 
 ## Related

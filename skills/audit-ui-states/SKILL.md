@@ -23,27 +23,17 @@ in the demo and falls apart the first time a list is empty or a request fails.
 
 > **Present the matrix first. Implement only on approval.**
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **audit-ui-states** (this) | Per-screen empty/loading/error/offline/overflow matrix |
-| `plan-stub-checker` | Dead buttons, fake data, unwired handlers |
-| `audit-resilience` | Backend timeouts/retries — not the front-end empty state |
-| `audit-responsive` | Breakpoint layout / linearized desktop |
-| `audit-ux` | Heuristics and microcopy voice |
-| `enhance-web-forms` | Form field/error/success patterns |
-| `test-visual-regression` | Lock the states this skill designs |
+Neighbors: `plan-stub-checker`, `audit-resilience`, `audit-responsive`, `audit-ux`, `enhance-web-forms`, `test-visual-regression`.
 
 Do **not** fire for "desktop looks like a phone" → `audit-responsive`.
 Do **not** fire for "this button does nothing" → `plan-stub-checker`.
 
 ## How to reason
 
-1. **Observe** — what renders when the list is empty / the request fails / the network drops?
-2. **Interpret** — is that a designed state or a void / spinner / raw error?
-3. **Classify** — present / missing / broken
-4. **Severity** — blank or raw-error on a core screen = major+
+1. Observe: what renders when the list is empty / the request fails / the network drops?
+2. Interpret: is that a designed state or a void / spinner / raw error?
+3. Classify: present / missing / broken
+4. Severity: blank or raw-error on a core screen = major+
 
 ## Worked example
 
@@ -122,18 +112,18 @@ Save evidence under `.playwright-mcp/`.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. **Forced, not inferred** — "exists in code" that throws is *broken*
-2. **Empty ≠ zero-results** — do not collapse those two states
-3. **Right owner** — dead button → `plan-stub-checker`; linearized desktop → `audit-responsive`
-4. **Evidence** — screenshot under `.playwright-mcp/`
+1. Forced, not inferred: "exists in code" that throws is *broken*
+2. Empty ≠ zero-results: do not collapse those two states
+3. Right owner: dead button → `plan-stub-checker`; linearized desktop → `audit-responsive`
+4. Evidence: screenshot under `.playwright-mcp/`
 5. **Nothing patched** until the matrix is approved
 
 ## Output format
 
-1. **State matrix** — screen × state → present / missing / broken
-2. **Findings** — screen | state | severity | renders now | should
-3. **Live log** — state forced | result | screenshot
-4. **Fix plan** — empty/error first, then loading/offline
+1. State matrix: screen × state → present / missing / broken
+2. Findings: screen | state | severity | renders now | should
+3. Live log: state forced | result | screenshot
+4. Fix plan: empty/error first, then loading/offline
 
 ## Related
 

@@ -83,7 +83,7 @@ SELECT * FROM <table> WHERE <name_column> LIKE 'QA-TEST-%';
 -- Should return 0 rows
 ```
 
-4. **Keep auth session** — do not log out; leave the session's `--profile` directory (or
+4. Keep auth session: do not log out; leave the session's `--profile` directory (or
    `state-save` file) intact for the next
    agent/skill unless you were testing logout explicitly.
 
@@ -231,11 +231,11 @@ The skill auto-adapts based on what Phase 0 discovers. Here are common patterns:
 When generating test data for CRUD operations:
 
 - **Prefix all test data** with `QA-TEST-` for easy identification and cleanup
-- **Use realistic but obviously fake values**: `QA-TEST-Widget-1712345678`, `qa-test@example.com`
+- Use realistic but obviously fake values: `QA-TEST-Widget-1712345678`, `qa-test@example.com`
 - **Never use real personal data** or production credentials
-- **Respect domain constraints**: if the app is financial, use realistic but fake numbers
-- **Cover multiple data types**: strings, numbers, dates, booleans, selections
-- **Test with the app's locale**: if the app is in Japanese, test with Japanese input too
+- Respect domain constraints: if the app is financial, use realistic but fake numbers
+- Cover multiple data types: strings, numbers, dates, booleans, selections
+- Test with the app's locale: if the app is in Japanese, test with Japanese input too
 
 ---
 

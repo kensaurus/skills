@@ -21,19 +21,14 @@ live-verified closure.
 > not when a PR merges.** No signal is dropped silently; each ends as done,
 > deduped, tracked, or explicitly won't-fix with a reason.
 
-## This skill vs neighbors
-
-| Skill | Owns |
-|---|---|
-| **workflow-feedback-to-closure** (this) | Raw feedback into deduplicated tickets, each driven to verified closure |
-| `workflow-fix-and-ship` | One bug-fix lifecycle: reproduce, regression test, fix, PR |
+Neighbors: `workflow-fix-and-ship`.
 
 ## How to reason
 
-1. **Normalize** — every signal into the common shape
-2. **Dedupe** — one defect, one ticket; search tracker first
-3. **Ticket** — another engineer could repro from the card
-4. **Close** — verified where the user hit it, not at merge
+1. Normalize: every signal into the common shape
+2. Dedupe: one defect, one ticket; search tracker first
+3. Ticket: another engineer could repro from the card
+4. Close: verified where the user hit it, not at merge
 
 ## Worked example
 
@@ -44,10 +39,10 @@ live-verified closure.
 
 ## Self-critique before reporting
 
-- **No silent drop** — every signal is done, deduped, tracked, or won't-fix
-- **Dedupe first** — no second ticket for a known defect
-- **Close ≠ merge** — `verified` only after live proof
-- **Right owner** — one isolated bug already scoped → `workflow-fix-and-ship`; release+watch → `workflow-ship-and-observe`
+- No silent drop: every signal is done, deduped, tracked, or won't-fix
+- Dedupe first: no second ticket for a known defect
+- Close ≠ merge: `verified` only after live proof
+- Right owner: one isolated bug already scoped → `workflow-fix-and-ship`; release+watch → `workflow-ship-and-observe`
 
 ## Phase 0 — Gather and normalize  [LOW freedom — run exactly]
 
