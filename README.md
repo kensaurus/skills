@@ -24,7 +24,7 @@
 
 <sub>After you install, describe the job in chat. The matching playbook runs, checks its own result, and opens the PR.</sub>
 
-<p><b>New in 2.9.0:</b> every skill now fits what Claude Code keeps after it compacts a long session, and a debugging request that fails without the pack passes with it. <a href="#proof-not-promises">See the proof</a>.</p>
+<p><b>New in 2.9.0:</b> every skill now fits what Claude Code keeps after it compacts a long session, and a debugging request that fails without the pack passes with it. <a href="#-proof-not-promises">See the proof</a>.</p>
 
 </div>
 
@@ -54,7 +54,7 @@ You do not need to learn the skill names. Remember one command:
 
 <img src="docs/screenshots/capture-kenji.svg" width="100%" alt="Animated capture of real output. The command /kenji with no job prints: What do you want to do? Say the job in your own words and I will pick the playbook and run it. Then a table of jobs and the skill for each, such as fix a bug and ship the fix: workflow-fix-and-ship.">
 
-You can also skip `/kenji` and describe the task, for example *"audit this repo for security problems"*. The agent picks the playbook from your words. Phrases that work are in [What should I say?](#what-should-i-say), and the [plain-language guide](docs/GETTING-STARTED.md) walks through a full session.
+You can also skip `/kenji` and describe the task, for example *"audit this repo for security problems"*. The agent picks the playbook from your words. Phrases that work are in [What should I say?](#-what-should-i-say), and the [plain-language guide](docs/GETTING-STARTED.md) walks through a full session.
 
 ### Install a profile
 
@@ -220,7 +220,7 @@ for f in /tmp/kenji/agents/*.md;   do rm -f ~/.cursor/agents/"$(basename "$f")" 
 ```
 
 Then remove what is left:
-- the global rules listed in [Rules](#commands-subagents-mcp-rules), from `~/.cursor/rules/` and `~/.claude/rules/`;
+- the global rules listed in [Rules](#-commands-subagents-mcp-rules), from `~/.cursor/rules/` and `~/.claude/rules/`;
 - the Stop hook, as described in [The Stop hook](#the-stop-hook), and the Claude Code Notification hook, `statusLine` and `skillListingBudgetFraction`, as described in [Notifications and the status line](#notifications-and-the-status-line);
 - `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md` (or restore a `.bak-` copy);
 - the `plan-mode`, `research`, and `fix-issue` files in `~/.codex/prompts/` and `~/.gemini/commands/`.
@@ -260,7 +260,7 @@ Codex lists skills within a budget: 2% of the model's context window, or 8,000 c
 <details>
 <summary><b>Codex: the <code>/prompts:</code> commands are missing</b></summary>
 
-Current Codex releases no longer load `~/.codex/prompts/` (see the links in [Which agents are supported](#which-agents-are-supported)). Use the skills instead: type `$` or run `/skills`.
+Current Codex releases no longer load `~/.codex/prompts/` (see the links in [Which agents are supported](#-which-agents-are-supported)). Use the skills instead: type `$` or run `/skills`.
 
 </details>
 

@@ -7,6 +7,8 @@
  *     same character and length. It cannot close that fence, so the next bare
  *     fence closes the OUTER block early and the rest renders as live markdown.
  *     Use a longer outer fence (````markdown) for examples that contain fences.
+ * Also fails a link into the root README whose #anchor matches no heading id
+ * as GitHub renders it (an icon heading's id starts with a dash).
  * Scans every shipped .md/.mdc file except vendored thirdparty-* skills.
  *
  * USAGE:
@@ -14,7 +16,7 @@
  *   node scripts/check-md-structure.mjs --self-test
  */
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -65,8 +67,70 @@ export function checkFences(rel, text) {
   return errors;
 }
 
+/**
+ * Heading ids as GitHub renders them: tags dropped, lowercase, punctuation
+ * removed, spaces to hyphens, a -1/-2 suffix on repeats. A heading that
+ * starts with an icon (`## <img …> Tour`) keeps the space, so its id is
+ * `-tour`, not `tour`.
+ */
+export function headingSlugs(text) {
+  const seen = new Map();
+  const slugs = new Set();
+  let fence = null;
+  for (const line of text.replace(/\r\n/g, "\n").split("\n")) {
+    const f = line.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (f) {
+      if (!fence) fence = f[1];
+      else if (f[1][0] === fence[0] && f[1].length >= fence.length) fence = null;
+      continue;
+    }
+    if (fence) continue;
+    const h = line.match(/^#{1,6} (.*)$/);
+    if (h) {
+      const base = h[1]
+        .replace(/<[^>]+>/g, "")
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N} _-]/gu, "")
+        .replace(/ /g, "-");
+      const n = seen.get(base) || 0;
+      seen.set(base, n + 1);
+      slugs.add(n ? `${base}-${n}` : base);
+    }
+    for (const a of line.matchAll(/\b(?:id|name)="([^"]+)"/g)) slugs.add(a[1]);
+  }
+  return slugs;
+}
+
+/** Links into the root README (`#x` inside it, `…README.md#x` elsewhere) that match no heading id. */
+export function checkReadmeAnchors(rel, text, slugs) {
+  const errors = [];
+  const isReadme = rel === "README.md";
+  const depth = rel.split("/").length - 1;
+  text.replace(/\r\n/g, "\n").split("\n").forEach((line, i) => {
+    const re = isReadme ? /(?:\]\(|href=")#([^)"\s]+)/g : /(?:\]\(|href=")((?:\.\.\/)*)README\.md#([^)"\s]+)/g;
+    for (const m of line.matchAll(re)) {
+      // From another file, only links that resolve to the root README count.
+      if (!isReadme && m[1].length / 3 !== depth) continue;
+      const id = isReadme ? m[1] : m[2];
+      if (!slugs.has(id)) {
+        const fix = slugs.has(`-${id}`) ? ` — use #-${id} (the heading starts with an icon)` : "";
+        errors.push(`${rel}:${i + 1}: README anchor #${id} matches no heading${fix}`);
+      }
+    }
+  });
+  return errors;
+}
+
 function selfTest() {
   const fail = [];
+  const slugs = headingSlugs('## <img src="i.png" alt=""> Tour\n## What\'s inside\n## FAQ\n## FAQ\n```\n## Not a heading\n```\n');
+  for (const want of ["-tour", "whats-inside", "faq", "faq-1"]) if (!slugs.has(want)) fail.push(`headingSlugs missed ${want}`);
+  if (slugs.has("not-a-heading")) fail.push("headingSlugs read a heading inside a fence");
+  if (!checkReadmeAnchors("README.md", "[t](#tour)", slugs).some((e) => e.includes("use #-tour"))) fail.push("missed a dashless icon-heading link");
+  if (checkReadmeAnchors("README.md", "[t](#-tour) [i](#whats-inside)", slugs).length) fail.push("flagged a correct README link");
+  if (!checkReadmeAnchors("docs/A.md", "[r](../README.md#tour)", slugs).length) fail.push("missed a broken link from docs/");
+  if (checkReadmeAnchors("docs/A.md", "[r](../README.md#-tour) [o](../skills/x/README.md#tour)", slugs).length) fail.push("flagged a correct link or another README");
   const nested = checkFences("t.md", "```markdown\n# T\n```json\n{}\n```\nafter\n```\n");
   if (!nested.some((e) => e.includes("lengthen the outer fence"))) fail.push("missed a nested fence");
   const longer = checkFences("t.md", "````markdown\n```json\n{}\n```\n````\n");
@@ -82,21 +146,27 @@ function selfTest() {
   console.log("✓ check-md-structure self-test passed");
 }
 
-if (process.argv.includes("--self-test")) {
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]);
+if (!isMain) {
+  // Imported for its functions; run nothing.
+} else if (process.argv.includes("--self-test")) {
   selfTest();
 } else {
   const files = DIRS.flatMap((d) => walk(join(repoRoot, d)));
   for (const f of FILES) if (existsSync(join(repoRoot, f))) files.push(join(repoRoot, f));
   const errors = [];
+  const readmeSlugs = headingSlugs(readFileSync(join(repoRoot, "README.md"), "utf8"));
   for (const file of files) {
     const rel = relative(repoRoot, file).replace(/\\/g, "/");
     if (rel.includes("/thirdparty-")) continue;
-    errors.push(...checkFences(rel, readFileSync(file, "utf8")));
+    const text = readFileSync(file, "utf8");
+    errors.push(...checkFences(rel, text));
+    errors.push(...checkReadmeAnchors(rel, text, readmeSlugs));
   }
   if (errors.length) {
     for (const e of errors) console.error(`✗ ${e}`);
-    console.error(`\n✗ ${errors.length} markdown fence error(s).`);
+    console.error(`\n✗ ${errors.length} markdown error(s).`);
     process.exit(1);
   }
-  console.log(`✓ Markdown fences balanced in ${files.length} files.`);
+  console.log(`✓ Markdown fences balanced and README anchors resolve in ${files.length} files.`);
 }
