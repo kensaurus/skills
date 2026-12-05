@@ -9,12 +9,23 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 ### Added
 
 - **Proof, not promises.** A README section and a landing-page section with
-  two new animations: the task evals as real output (the debugging case
-  fails without the pack and passes with it), and a chart of the six skills
-  that shrank below the 18,000-byte compaction line, in English and
+  two new animations: an excerpt of one task-eval run (the debugging case
+  failed without the pack and passed with it), and a chart of the six skills
+  that shrank below the 18,000-byte compaction safety line, in English and
   Japanese. GIF and PNG copies for sites that do not take SVG.
 - **An article on the 2.9.0 cuts**, in English and Japanese
   (`docs/articles/lean-skills.md`, `lean-skills.ja.md`), with X post drafts.
+
+### Fixed
+
+- **README links to icon headings work.** GitHub gives a heading that
+  starts with an icon an id with a leading dash (`#-tour`). Seven links used
+  the dashless form. `check-md-structure` now fails a README link that
+  matches no heading.
+- **The proof section claims only what one eval run shows.** The 18,000-byte
+  line is a safety margin (about 4,500 tokens), and only the three largest
+  skills were clearly past the 5,000-token cutoff. The run compares 2.9.0
+  with no pack, not with 2.8.1.
 
 ## [2.9.0] — 2026-12-06
 

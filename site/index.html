@@ -120,10 +120,10 @@
     <img class="hero" src="./gate-diagram-en.png" width="1200" height="470" alt="Diagram of the completion gate. 1, the state file holds the checklist on disk. 2, the Stop hook runs when the agent tries to stop and sends it back while items are open, giving up after three tries with no progress. 3, when every item is checked, a judge in a fresh context compares the request, the diff, and test evidence, and returns PASS, CONTINUE, or BLOCKED.">
     <img class="hero" src="./capture-gate.svg" width="920" height="550" alt="Animated capture of real output. The state file has two open items and the agent says it is done. The Stop hook returns decision: block and lists the two items. Once both are checked, the hook returns an empty object and the agent may stop.">
     <h2>PROOF, NOT PROMISES</h2>
-    <p class="cap">The same request, sent with the pack and without it. A judge model votes three times on each reply. Real output from 2026-12-05.</p>
+    <p class="cap">The same request, sent with the pack and without it. A judge model votes three times on each reply. An excerpt of real output from one run on 2026-12-05.</p>
     <img class="hero" src="./capture-evals.svg" width="920" height="470" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The auth audit and the direct-coding case score 1.00 both ways.">
-    <p class="cap">New in 2.9.0: every skill fits what Claude Code keeps after it compacts a long session.</p>
-    <img class="hero" src="./sizes-chart-en.svg" width="1200" height="582" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte line. The largest, mobile-rn-screen, goes from 23,448 to 16,530 bytes.">
+    <p class="cap">New in 2.9.0: every skill is under an 18,000-byte line, so it stays whole after Claude Code compacts a long session.</p>
+    <img class="hero" src="./sizes-chart-en.svg" width="1200" height="582" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte safety line. The largest, mobile-rn-screen, goes from 23,448 to 16,530 bytes.">
     <h2>OTHER WAYS TO INSTALL</h2>
     <ul>
       <li>A smaller install, the 31 skills of the daily loop: <code>npx @kensaurus/skills --auto --profile core</code></li>
