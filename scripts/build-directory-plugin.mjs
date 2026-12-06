@@ -20,7 +20,7 @@
  */
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, extname, join, relative } from "node:path";
+import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -28,7 +28,7 @@ const args = process.argv.slice(2);
 const checkOnly = args.includes("--check");
 const out = checkOnly
   ? join(mkdtempSync(join(tmpdir(), "kenji-directory-")), "kenji")
-  : join(root, args.find((a) => !a.startsWith("--")) || "dist/claude-directory/plugins/kenji");
+  : resolve(root, args.find((a) => !a.startsWith("--")) || "dist/claude-directory/plugins/kenji");
 
 // Community-tier limits (claude.com/docs/plugins/pre-submission-checklist and
 // the developer portal's non-Verified rules).
@@ -67,7 +67,7 @@ cpSync(join(root, "assets", "logo.png"), join(out, ".claude-plugin", "icon.png")
 
 const description =
   `The daily loop from the kenji skills pack: ${skills.length} playbooks to orient, plan, build, fix, review, test and ship, ` +
-  `plus ${agents.length} subagents. Each playbook asks first, tests first, and proves the result.`;
+  `plus ${agents.length} subagents.`;
 writeFileSync(
   join(out, ".claude-plugin", "plugin.json"),
   JSON.stringify(
@@ -76,7 +76,7 @@ writeFileSync(
       displayName: manifest.displayName,
       description,
       version: pkg.version,
-      author: { name: manifest.author.name, url: "https://kensaur.us/" },
+      author: { name: manifest.author.name, url: manifest.author.url },
       homepage: manifest.homepage,
       repository: manifest.repository,
       license: manifest.license,
@@ -86,6 +86,19 @@ writeFileSync(
     2,
   ) + "\n",
 );
+
+// What the playbooks can ask Claude to do, found in their text rather than
+// typed here: the README must disclose everything the plugin runs or sends.
+const ACTIONS = [
+  ["run `git push`", /\bgit push\b/],
+  ["run `npm publish`", /\bnpm publish\b/],
+  ["call deployed URLs with `curl`", /\bcurl\b/],
+  ["look up current docs (WebFetch, or the Context7 and Firecrawl MCP servers if you connected them)", /WebFetch|context7|firecrawl/i],
+];
+const actionLines = ACTIONS.map(([what, re]) => {
+  const users = skills.filter((s) => re.test(readFileSync(join(root, "skills", s, "SKILL.md"), "utf8")));
+  return users.length ? `- ${what}: ${users.map((u) => "`" + u + "`").join(", ")}` : null;
+}).filter(Boolean);
 
 const rows = skills.map((n) => `| \`${n}\` | ${frontmatter(join(root, "skills", n, "SKILL.md")).description.replace(/\|/g, "\\|")} |`);
 const agentRows = agents.map((f) => `| \`${f.replace(/\.md$/, "")}\` | ${frontmatter(join(root, "agents", f)).description.replace(/\|/g, "\\|")} |`);
@@ -99,7 +112,11 @@ You do not need to learn the names. Describe the job in your own words, for exam
 
 ## What it runs and sends
 
-This plugin is text only: playbooks (\`skills/\`) and subagent definitions (\`agents/\`). It has no hooks, no scripts, and no MCP servers, and it sends nothing anywhere. A playbook may ask Claude to run your repository's own commands (tests, typecheck, build) or to use tools you already connected; Claude asks for permission as usual.
+This plugin is text only: playbooks (\`skills/\`) and subagent definitions (\`agents/\`). It has no hooks, no scripts and no MCP servers, and the plugin itself sends nothing anywhere. The playbooks ask Claude to run your repository's own commands (tests, typecheck, build), and some ask it to do more:
+
+${actionLines.join("\n")}
+
+Claude asks for permission before each of these, as usual.
 
 ## Playbooks
 
@@ -143,7 +160,8 @@ const walk = (dir) => {
       for (const m of prose.matchAll(/\]\(([^)\s]+)\)/g)) {
         const target = m[1];
         if (/^(https?:|mailto:|#)/.test(target)) continue;
-        if (!existsSync(join(dirname(p), target.split("#")[0]))) problems.push(`${rel}: link ${target} does not resolve inside the plugin`);
+        const resolved = join(dirname(p), target.split("#")[0]);
+        if (relative(out, resolved).startsWith("..") || !existsSync(resolved)) problems.push(`${rel}: link ${target} does not resolve inside the plugin`);
       }
     }
   }

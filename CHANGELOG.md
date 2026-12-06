@@ -13,8 +13,8 @@ from them uses today's APIs.
 
 ### Fixed
 
-- **Over 100 outdated details corrected**, each checked against the
-  vendor's current docs and cited in the pull request. Examples: Postgres
+- **Outdated details corrected in 49 skills**, each checked against the
+  vendor's current docs. Examples: Postgres
   `pg_stat_statements` columns, Zod 4 APIs, Next.js 16 (`proxy.ts`,
   `revalidateTag`, `<Image preload>`), TanStack Query `gcTime`, web-vitals
   v5, Capacitor 9, Expo SDK 58, React Native Gesture Handler 3, Reanimated
@@ -44,6 +44,10 @@ from them uses today's APIs.
 
 ### Added
 
+- **A Claude directory build**: `npm run build:directory` builds
+  `plugins/kenji` (the core profile, agents, icon, a generated README) for
+  the `claude-directory` branch, and `npm test` and CI check that it fits the
+  limits for an organization without Verified status.
 - **Three code-writing evals**: `task-rls-policy`, `task-server-action`,
   `task-rn-list`. Results for 2.9.0 and 2.10.0, three runs per case, are in
   the README.

@@ -76,9 +76,8 @@ only if a tool asks for `organizationSlug`.
 Call `search_issues` with the project slug, query `is:unresolved`, period
 `14d`, sort `freq`, limit 25.
 
-For each top-5 issue whose details do not show the cause, call
-`analyze_issue_with_seer` with its short ID (for example `PROJECT-1Z43`); a
-new analysis takes minutes.
+For each top-5 issue, call `analyze_issue_with_seer` with its short ID (for
+example `PROJECT-1Z43`); a new analysis takes minutes.
 
 Record per issue: title, frequency (events/users), first/last seen, component.
 

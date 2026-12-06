@@ -42,7 +42,9 @@ Systematic approach to debugging errors and unexpected behavior. Works with any 
 
 ### 1. Read Relevant Documentation
 ```
+README.md (project overview)
 src/[domain]/@_[domain]-README.md (domain-specific behavior)
+docs/ (system documentation)
 ```
 
 ### 2. Check for Sentry Context (if production error)

@@ -65,7 +65,7 @@ End-of-list: `onEndReached` + `ListFooterComponent` spinner. Never a "Load more"
 | Press feedback | `Pressable` + `useAnimatedStyle` + `withSpring(pressed ? 0.97 : 1, { damping: 18, stiffness: 220 })` | Reanimated 3+ |
 | Spring vocabulary | two springs: **spatial** (position, size, radius; may overshoot) and **effects** (color, opacity; critically damped, no overshoot); three speeds fast/default/slow | Material 3 motion-physics system |
 | CSS-style transitions | Reanimated 4 `transitionProperty` / `transitionDuration` on `Animated.View`; `@keyframes`-style `animationName` | Reanimated 4 (`react-native-worklets` is a peer dependency; import worklet helpers from it) |
-| Gesture-driven motion | `react-native-gesture-handler` `usePanGesture()` + shared values; runs on the UI thread | RNGH 3 (on RNGH 2, `Gesture.Pan()`, deprecated in 3) |
+| Gesture-driven motion | `react-native-gesture-handler` `usePanGesture()` + shared values; runs on the UI thread | RNGH 3 (on RNGH 2, `Gesture.Pan()`; RNGH 3 keeps it as the legacy builder API) |
 | Zoom transition into detail | Expo Router `Link` zoom transition on iOS 26+ | SDK 55+ |
 | Reduced motion | `useReducedMotion()` from Reanimated, or `AccessibilityInfo.isReduceMotionEnabled()`; drop travel, keep opacity | — |
 

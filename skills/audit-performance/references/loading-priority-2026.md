@@ -10,7 +10,7 @@ The LCP resource must be in the first HTML. Failures:
 - `loading="lazy"` on the hero
 - CSS `background-image` (not a discoverable request)
 - Client-only `<img>` after hydration
-- Missing `fetchpriority="high"` / `<Image preload />` (`priority` before Next.js 16)
+- Missing `fetchpriority="high"` (Next.js 16: `<Image preload fetchPriority="high" />`, since `preload` alone sets no fetch priority; `priority` before 16)
 
 Preload responsive LCP images:
 

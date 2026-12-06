@@ -155,7 +155,7 @@ Deep syntax: `references/loading-priority-2026.md`. Instant-nav implementation �
 
 **LCP element (find it first with `web-vitals/attribution` or DevTools → Performance → LCP)**
 - [ ] LCP image is **not** `loading="lazy"` — lazy on the LCP image is an automatic Critical finding
-- [ ] LCP image has `fetchpriority="high"` (Next.js 16: `<Image preload />`, which injects the preload; `priority` is deprecated since 16 and still works on 15)
+- [ ] LCP image has `fetchpriority="high"` (Next.js 16: `<Image preload fetchPriority="high" />`, because `preload` adds the preload link but sets no fetch priority; `priority` set both, is deprecated since 16 and still works on 15)
 - [ ] LCP image is discoverable from HTML — not a CSS `background-image`, not injected by client JS, not behind a hydration boundary
 - [ ] `<link rel="preload" as="image" imagesrcset imagesizes>` when the LCP image is responsive and not already preloaded by the framework
 - [ ] Non-critical images: `loading="lazy" decoding="async"`; `<picture>` AVIF → WebP → JPEG fallback

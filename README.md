@@ -24,7 +24,7 @@
 
 <sub>After you install, describe the job in chat. The matching playbook runs, checks its own result, and opens the PR.</sub>
 
-<p><b>New in 2.10.0:</b> over 100 outdated API, CLI and tool-call details in the skills were checked against current docs and corrected, and every skill stays whole after Claude Code compacts a long session. <a href="#-proof-not-promises">See the evals and the size chart</a>.</p>
+<p><b>New in 2.10.0:</b> outdated API, CLI and tool-call details in 49 skills were checked against current docs and corrected, and every skill stays whole after Claude Code compacts a long session. <a href="#-proof-not-promises">See the evals and the size chart</a>.</p>
 
 </div>
 
@@ -384,7 +384,7 @@ One run is noise, so we ran each case three times on 2.9.0 and again on 2.10.0 (
 | Write a secure server action | 1 of 3 | 0 of 3 | 0 of 3 / 0 of 3 |
 | Auth audit, direct coding, RLS policy, React Native list | 3 of 3 each | 3 of 3 each | 3 of 3 each |
 
-Most cases pass with or without the pack: current models already handle them. The 2.9.0 miss on the debugging case had the right diagnosis but no way to reproduce it, so 2.10.0 tells the agent to write the reproduce and confirm steps even when it cannot run commands. The server-action case fails both ways: the agent throws errors where the form needs them returned, and in these runs it did not load a skill at all. Three runs per case is still a small sample. To run them yourself: `claude plugin eval . --case "task-*" --runs 3`. Each set makes real model calls; ours cost about $4.40.
+Most cases pass with or without the pack: current models already handle them. The 2.9.0 miss on the debugging case had the right diagnosis but no way to reproduce it, so 2.10.0 tells the agent to write the reproduce and confirm steps even when it cannot run commands. The run without the pack moved by the same amount the other way, so three runs cannot show that change caused the 3 of 3. The server-action case mostly fails (1 of 3 with 2.9.0, 0 of 3 with 2.10.0, none without the pack): the agent throws errors where the form needs them returned, and in two of the three 2.10.0 runs it made no tool call, so no skill loaded. Three runs per case is a small sample. To run them yourself: `claude plugin eval . --case "task-*" --runs 3`. Each set makes real model calls; ours cost about $4.40.
 
 ### Lean enough to stay whole
 

@@ -204,8 +204,8 @@ Only proceed when the health gates are green.
 If any health gate fails at any stage:
 
 1. Set the flag to 0% immediately (no deploy needed — this is the whole point)
-2. Capture the Sentry issue short IDs; where the issue details do not show the
-   cause, call `analyze_issue_with_seer` with the short ID for root-cause analysis.
+2. Capture the Sentry issue short IDs and call `analyze_issue_with_seer` with
+   each one for root-cause analysis.
 3. Fix the root cause (do not re-enable until fixed and re-tested internally)
 4. Document what happened in the flag's description
 
