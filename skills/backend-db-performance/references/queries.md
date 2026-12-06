@@ -37,14 +37,14 @@ db.$on('query', (e) => {
 -- Enable query stats
 CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
 
--- Find slow queries
+-- Find slow queries (Postgres 13+ column names; older versions use total_time / mean_time)
 SELECT
  query,
  calls,
- total_time / calls as avg_time_ms,
+ mean_exec_time as avg_time_ms,
  rows / calls as avg_rows
 FROM pg_stat_statements
-ORDER BY total_time DESC
+ORDER BY total_exec_time DESC
 LIMIT 20;
 ```
 

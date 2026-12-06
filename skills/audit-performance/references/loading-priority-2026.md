@@ -10,7 +10,7 @@ The LCP resource must be in the first HTML. Failures:
 - `loading="lazy"` on the hero
 - CSS `background-image` (not a discoverable request)
 - Client-only `<img>` after hydration
-- Missing `fetchpriority="high"` / `<Image priority />`
+- Missing `fetchpriority="high"` / `<Image preload />` (`priority` before Next.js 16)
 
 Preload responsive LCP images:
 
@@ -56,7 +56,11 @@ Field p75 (CrUX/PSI) is pass/fail. Lab is diagnosis.
 
 ## Budgets
 
-`budget.json` starter (fail the PR on regression):
+`budget.json` starter (fail the PR on regression). Lighthouse 12 removed its own
+budgets option (GoogleChrome/lighthouse v12.0.0 release notes), so load it through
+LHCI `assert.budgetsFile`, which cannot be combined with other `assert` options;
+otherwise write the same limits as LHCI assertions (sizes there are in bytes,
+in `budget.json` in KB).
 
 ```json
 [{

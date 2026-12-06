@@ -70,28 +70,15 @@ Run all signal sources in parallel, then synthesise.
 
 ### 1a. Sentry — errors and performance
 
-Look up the tool schemas first.
+Sentry tools default to the user's organization; call `find_organizations`
+only if a tool asks for `organizationSlug`.
 
-```json
-sentry:search_issues
-{
-  "organizationSlug": "<ORG>",
-  "query": "unresolved issues last 14 days sorted by frequency",
-  "projectSlugOrId": "<PROJECT>",
-  "regionUrl": "<REGION_URL>",
-  "limit": 25
-}
-```
+Call `search_issues` with the project slug, query `is:unresolved`, period
+`14d`, sort `freq`, limit 25.
 
-For each top-5 issue, get root-cause analysis:
-```json
-sentry:analyze_issue_with_seer
-{
-  "organizationSlug": "<ORG>",
-  "issueId": "<ISSUE_ID>",
-  "regionUrl": "<REGION_URL>"
-}
-```
+For each top-5 issue whose details do not show the cause, call
+`analyze_issue_with_seer` with its short ID (for example `PROJECT-1Z43`); a
+new analysis takes minutes.
 
 Record per issue: title, frequency (events/users), first/last seen, component.
 
@@ -233,16 +220,8 @@ For Supabase fixes, re-run the failing query with `execute_sql` and confirm
 the performance improvement or policy correction.
 
 For Sentry issues: mark as resolved only after live verification confirms the
-fix, not before:
-```json
-sentry:update_issue
-{
-  "organizationSlug": "<ORG>",
-  "issueId": "<ISSUE_ID>",
-  "status": "resolved",
-  "regionUrl": "<REGION_URL>"
-}
-```
+fix, not before: call `update_issue` with the issue short ID and status
+`resolved` (or `resolvedInNextRelease` when the fix is not deployed yet).
 
 `update_issue` needs the Triage skill on the Sentry MCP connection; if the tool
 is missing, resolve the issue in the Sentry UI instead.

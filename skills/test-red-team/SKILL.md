@@ -39,8 +39,8 @@ Neighbors: `test-qa`, `test-playwright`, `audit-llm-security`, `test-load`, `aud
 
 ## Worked example
 
-> **Observe:** User B `GET /api/docs/A-id` → 200 + A's body. `SET ROLE
-> authenticated` + `user_id != auth.uid()` also returns the row.
+> **Observe:** User B `GET /api/docs/A-id` → 200 + A's body. As B at the DB
+> (`authenticated` role + B's JWT `sub`), the query also returns A's row.
 > **Interpret:** IDOR; handler has no ownership check.
 > **Classify:** DEFECT (Security / A01). Chain with weak session = takeover.
 > **Severity:** Critical — cross-user data leak.
@@ -207,12 +207,14 @@ supabase:execute_sql
 }
 ```
 
-RLS (what the client can actually read/write):
+RLS (what the client can actually read/write), as User B. The role alone leaves
+`auth.uid()` null, so a `user_id != auth.uid()` filter returns no rows and hides
+the leak; set B's JWT `sub` in the same statement batch:
 
 ```json
 supabase:execute_sql
 {
-  "query": "SET ROLE authenticated; SELECT * FROM <table> WHERE user_id != auth.uid() LIMIT 5"
+  "query": "set local role authenticated; set local request.jwt.claims = '{\"sub\":\"<user_b_id>\",\"role\":\"authenticated\"}'; select * from <table> where user_id <> '<user_b_id>' limit 5"
 }
 ```
 
@@ -242,9 +244,9 @@ never real exfil, **never commit an exploit PoC**.
 
 Priority (highest real-world impact first):
 
-| # | Class (OWASP) | Key test |
+| # | Class (OWASP Top 10:2021) | Key test |
 |---|---------------|----------|
-| 1 | Authorization / IDOR (A01) | User B reads/mutates User A's resource by ID; verify at DB with `SET ROLE authenticated` |
+| 1 | Authorization / IDOR (A01) | User B reads/mutates User A's resource by ID; verify at DB as User B (role + JWT `sub`, Phase 3) |
 | 2 | Authentication (A07) | Reset-token reuse, session fixation, JWT tampering, missing lockout |
 | 3 | Injection (A03) | XSS / SQLi / path traversal in every input — benign confirm only |
 | 4 | Sensitive data (A02) | API leaks `password`/`token`/PII? Tokens in `localStorage`? Env in bundle? |

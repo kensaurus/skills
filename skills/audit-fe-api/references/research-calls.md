@@ -16,7 +16,7 @@ context7:resolve-library-id
 context7:query-docs
 {
  "libraryId": "<RESOLVED_ID>",
- "query": "staleTime cacheTime retry error handling optimistic updates"
+ "query": "staleTime gcTime retry error handling optimistic updates"
 }
 ```
 

@@ -64,7 +64,8 @@ export function useRealtimeMessages(roomId: string) {
  event: 'DELETE',
  schema: 'public',
  table: 'messages',
- filter: `room_id=eq.${roomId}`,
+ // no filter: Realtime cannot filter DELETE events, and with RLS
+ // payload.old holds only the primary key, so match on id
  },
  (payload) => {
  setMessages((prev) =>
@@ -137,7 +138,7 @@ export function usePresence(roomId: string, currentUser: UserPresence) {
 
 ```tsx
 'use client'
-import { useEffect, useCallback } from 'react'
+import { useEffect, useCallback, useRef } from 'react'
 import { createClient } from '@/lib/supabase/client'
 
 export function useBroadcast(channelName: string) {
@@ -231,7 +232,8 @@ export function useRealtimeQuery<T>(
  return () => {
  supabase.removeChannel(channel)
  }
- }, [table, filter, queryKey, queryClient, supabase])
+ // key by content: an inline ['products'] is a new array each render and would resubscribe every render
+ }, [table, filter, JSON.stringify(queryKey), queryClient, supabase])
 
  return query
 }
@@ -363,10 +365,12 @@ function useSSE(url: string) {
 function useTypingIndicator(channelName: string, userId: string) {
  const [typingUsers, setTypingUsers] = useState<string[]>([])
  const supabase = createClient()
- const timeoutRef = useRef<NodeJS.Timeout>()
+ const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined) // React 19 useRef needs an argument
+ const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null)
 
  useEffect(() => {
  const channel = supabase.channel(channelName)
+ channelRef.current = channel
 
  channel
  .on('broadcast', { event: 'typing' }, ({ payload }) => {
@@ -391,14 +395,16 @@ function useTypingIndicator(channelName: string, userId: string) {
  }, [channelName, userId, supabase])
 
  const sendTyping = useCallback(() => {
- clearTimeout(timeoutRef.current)
+ if (timeoutRef.current) return // debounce: at most one send per second
+ timeoutRef.current = setTimeout(() => { timeoutRef.current = undefined }, 1000)
 
- supabase.channel(channelName).send({
+ // send on the subscribed channel; supabase.channel(name) here would create a second one
+ channelRef.current?.send({
  type: 'broadcast',
  event: 'typing',
  payload: { userId },
  })
- }, [channelName, userId, supabase])
+ }, [userId])
 
  return { typingUsers, sendTyping }
 }

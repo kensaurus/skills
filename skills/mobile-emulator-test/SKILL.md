@@ -383,10 +383,10 @@ adb shell am force-stop <app.id>
 adb shell am start -n <app.id>/.MainActivity
 
 # Expo dev client
-npx expo run:android --variant debug --no-install # build only
+( cd android && ./gradlew assembleDebug ) # build only
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am force-stop <app.id>
-adb shell monkey -p <app.id> 1
+adb shell am start -W -n <app.id>/.MainActivity
 ```
 
 ### 1.5e. Verify-by-evidence

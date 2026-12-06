@@ -41,9 +41,11 @@ npx vitest run src/utils/discount.test.ts
 ### Phase GREEN — minimal code to pass
 
 Write the minimal code that makes these tests pass without modifying the tests.
+Re-run the same command as RED (`--watch` would keep the process open):
 
 ```bash
-npx vitest run --watch src/utils/discount.test.ts
+npx vitest run src/utils/discount.test.ts
+# Expected: all tests pass
 ```
 
 Commit when all tests pass with minimal implementation.
@@ -147,8 +149,11 @@ it('filters active users', () => {
 ### Mock at boundaries only
 ```typescript
 // Mock external dependencies (DB, APIs, third-party services)
+// vi.mock is hoisted above imports: share variables through vi.hoisted
+const { mockPrisma } = vi.hoisted(() => ({ mockPrisma: { user: { create: vi.fn() } } }))
 vi.mock('@/lib/db', () => ({ prisma: mockPrisma }))
-vi.mock('resend', () => ({ Resend: vi.fn(() => ({ emails: { send: vi.fn() } })) }))
+// called with `new`: use a class (or function), not an arrow function
+vi.mock('resend', () => ({ Resend: vi.fn(class { emails = { send: vi.fn() } }) }))
 
 // Don't mock your own pure functions — test them directly
 ```

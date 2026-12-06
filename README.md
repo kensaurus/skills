@@ -24,7 +24,7 @@
 
 <sub>After you install, describe the job in chat. The matching playbook runs, checks its own result, and opens the PR.</sub>
 
-<p><b>New in 2.9.0:</b> every skill is now short enough to stay whole after Claude Code compacts a long session. <a href="#-proof-not-promises">See the size chart and an eval run with and without the pack</a>.</p>
+<p><b>New in 2.10.0:</b> over 100 outdated API, CLI and tool-call details in the skills were checked against current docs and corrected, and every skill stays whole after Claude Code compacts a long session. <a href="#-proof-not-promises">See the evals and the size chart</a>.</p>
 
 </div>
 
@@ -372,11 +372,19 @@ Four more, as stills:
 
 ## <img src="docs/screenshots/icons/shield.png" width="28" height="28" alt="" align="absmiddle"> Proof, not promises
 
-A skill earns its place only if the agent does better with it than without it. Three task evals send the same request twice, once with the pack and once without it. A judge model reads each reply and votes three times. The capture is an excerpt of real output from one run on 2026-12-05.
+A skill earns its place only if the agent does better with it than without it. Six task evals send the same request with the pack and without it, and a judge model votes three times on each reply. The capture is an excerpt of real output from one run on 2026-12-05.
 
 <img src="docs/screenshots/capture-evals.svg" width="100%" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The summary table shows the auth audit and the direct-coding case at 1.00 both ways, and the debugging case at 1.00 with the pack and 0.00 without, a difference of plus 1.00. Three cases, mean difference plus 0.33, 49 seconds, 77 cents.">
 
-The request was a crash right after signup. Without the pack, the judge failed the diagnosis on all three votes. With it, the reply named the cause, a profile row that nothing creates, and fixed it where the row should be made. The other two cases pass with the pack and without it. This run compares 2.9.0 against no pack, not against 2.8.1, and one run is a smoke test, not a benchmark. To run them yourself: `claude plugin eval . --case "task-*" --runs 1`. That run makes real model calls; ours cost $0.77.
+One run is noise, so we ran each case three times on 2.9.0 and again on 2.10.0 (2026-12-06):
+
+| Case | 2.9.0 with the pack | 2.10.0 with the pack | Without the pack (2.9.0 set / 2.10.0 set) |
+|:--|:--|:--|:--|
+| Debug a crash after signup | 2 of 3 | 3 of 3 | 3 of 3 / 2 of 3 |
+| Write a secure server action | 1 of 3 | 0 of 3 | 0 of 3 / 0 of 3 |
+| Auth audit, direct coding, RLS policy, React Native list | 3 of 3 each | 3 of 3 each | 3 of 3 each |
+
+Most cases pass with or without the pack: current models already handle them. The 2.9.0 miss on the debugging case had the right diagnosis but no way to reproduce it, so 2.10.0 tells the agent to write the reproduce and confirm steps even when it cannot run commands. The server-action case fails both ways: the agent throws errors where the form needs them returned, and in these runs it did not load a skill at all. Three runs per case is still a small sample. To run them yourself: `claude plugin eval . --case "task-*" --runs 3`. Each set makes real model calls; ours cost about $4.40.
 
 ### Lean enough to stay whole
 

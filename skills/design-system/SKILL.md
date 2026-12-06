@@ -55,8 +55,8 @@ rg "var\(--" --type css | head -20
 
 3. **Check for existing patterns:**
 ```bash
-rg "cva\(|variants:" --type ts --type tsx | head -10
-rg "cn\(|clsx\(|twMerge" --type tsx | head -5
+rg "cva\(|variants:" --type ts --type ts | head -10
+rg "cn\(|clsx\(|twMerge" --type ts | head -5
 ```
 
 **Why:** Don't recreate existing primitives. Extend and enhance what exists.

@@ -205,7 +205,7 @@ cat src/styles/globals.css docs/THEME_GUIDE.md 2>/dev/null
 
 2. **Check for existing CSS variables:**
 ```bash
-rg "var\(--" --type css --type tsx | head -20
+rg "var\(--" --type css --type ts | head -20
 ```
 
 3. **Check for existing brand colors:**

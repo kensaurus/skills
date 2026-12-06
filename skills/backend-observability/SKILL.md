@@ -58,7 +58,7 @@ A prod incident is only debuggable if you can pivot **error ↔ trace ↔ log �
 ## Tracing / spans (what to wrap)  [HIGH freedom]
 - Wrap **boundaries and slow/fallible work**: inbound request, outbound HTTP/DB/queue calls, LLM calls, background jobs. Not every function.
 - Name spans by operation (`http.server`, `db.query`, `llm.generate`), add attributes (route, status, row count, model) — follow **OTel semantic conventions**, including the **GenAI conventions** for LLM spans (model, tokens in/out, cost, latency, temperature).
-- **Sampling:** you don't need 100%. Head-sample normal traffic (e.g. 10–20%), but **always keep errors and slow outliers**. Document the rate; it's a cost/visibility dial.
+- **Sampling:** you don't need 100%. Head-sample normal traffic (e.g. 10–20%), but **always keep errors and slow outliers**. A head sampler decides before the outcome is known, so keeping them needs tail sampling (OTel Collector `tail_sampling`) or a separate error stream (Sentry samples error events by `sampleRate`, default 1.0, apart from `tracesSampleRate`); see https://opentelemetry.io/docs/concepts/sampling/. Document the rate; it's a cost/visibility dial.
 
 ## LLM-specific (Langfuse)  [HIGH freedom]
 - Capture per generation: prompt, response, model, input/output tokens, cost, latency, and the eval/score if you run one. Group multi-step agents under one trace with nested spans.
@@ -78,6 +78,7 @@ A prod incident is only debuggable if you can pivot **error ↔ trace ↔ log �
 - [ ] Spans cover boundaries with OTel-conventional names/attributes; errors are never sampled out.
 - [ ] LLM generations record model/tokens/cost/latency and link back to the request id.
 - [ ] Alerts fire on user-felt symptoms with an owner, not on every error.
+- [ ] The repo's test command passes after the change, and a forced error in a non-prod run shows the same id on the Sentry event and the log line.
 
 ## Composes with
 - Sentry plugin (`sentry-sdk-setup`, `sentry-setup-ai-monitoring`, `sentry-create-alert`, `sentry-otel-exporter-setup`) — SDK + alert wiring.

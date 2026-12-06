@@ -61,7 +61,7 @@ firecrawl:firecrawl_scrape
 }
 ```
 
-Platform paths: `javascript/nextjs`, `javascript/react`, `javascript/vue`, `python/django`, `python/flask`, `node`, `go`, `java/spring-boot`, `ruby/rails`.
+Platform paths: `javascript/guides/nextjs`, `javascript/guides/react`, `javascript/guides/vue`, `javascript/guides/node`, `python/integrations/django`, `python/integrations/flask`, `go`, `java/guides/spring-boot`, `ruby/guides/rails`.
 
 ### 8d. Alerting Audit
 

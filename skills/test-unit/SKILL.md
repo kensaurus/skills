@@ -72,7 +72,7 @@ assertion library (`expect`, `assert`, `chai`).
 ### 0c. Detect Test Configuration
 
 Glob `vitest.config.*`, `jest.config.*`, `pytest.ini`, `conftest.py`,
-`setup.cfg`, `.nycrc*`, `c8.config.*`. Extract coverage thresholds, test
+`setup.cfg`, `.nycrc*`, `.c8rc*`. Extract coverage thresholds, test
 dirs, global setup, module aliases.
 
 ### 0d. Check Coverage Status
@@ -126,16 +126,7 @@ Library component testing patterns [current year]`.
 
 ## Step 2: Analyze Coverage Gaps (Sentry Integration)  [HIGH freedom]
 
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "query": "unresolved errors from the last 30 days",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "limit": 25
-}
-```
+Call `search_issues` with `query: "is:unresolved level:error"`, `period: "30d"`, the project as `projectSlugOrId` and `limit: 25`. The query is Sentry search syntax, run as written; the tools default to the user's organization.
 
 For each issue: stack-trace file → `Glob: **/<filename>.test.*` → does a
 test cover the failing path? No file, or happy-path-only → prioritize it.
@@ -245,6 +236,7 @@ const user = { name: 'Jane Doe', email: 'jane@example.com', role: 'admin' };
 3. Matched harness: same runner, naming, mock style as existing files
 4. Isolated + deterministic: factories, no shared mutable
 5. Mutation theater not claimed: score → `test-mutation`
+6. Ran: each new test file ran with the repo's own test script and the output is pasted; a test for a Sentry gap was seen failing on the buggy input first
 
 ## Further reading
 

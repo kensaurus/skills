@@ -65,18 +65,10 @@ Use `Grep` and `SemanticSearch` to verify:
 
 ### 4. Check Production Impact (Sentry)
 
-If the change touches error-prone code, check if related Sentry issues exist:
-
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "query": "issues related to <component or function being changed>",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "limit": 10
-}
-```
+If the change touches error-prone code, call `search_issues` with the project
+slug and query `is:unresolved <function or file name being changed>` (Sentry
+search syntax, run as written), limit 10. It defaults to the user's
+organization; call `find_organizations` only if it asks for `organizationSlug`.
 
 This reveals: does the code being changed have known production issues? Does this change fix or risk introducing them?
 

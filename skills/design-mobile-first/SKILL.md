@@ -46,12 +46,12 @@ at 1440, stretched buttons). That is `audit-responsive`.
 1. **Check existing breakpoints:**
 ```bash
 cat tailwind.config.* | grep -A10 "screens\|breakpoints"
-rg "sm:|md:|lg:|xl:" --type tsx | head -20
+rg "sm:|md:|lg:|xl:" --type ts | head -20
 ```
 
 2. **Check for existing mobile patterns:**
 ```bash
-rg "useMediaQuery|useBreakpoint|isMobile" --type ts --type tsx
+rg "useMediaQuery|useBreakpoint|isMobile" --type ts --type ts
 ls -la src/hooks/use*Mobile* src/hooks/use*Responsive* 2>/dev/null
 ```
 

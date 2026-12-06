@@ -45,6 +45,7 @@ Neighbors: `workflow-launch-ready`.
 > **Run within 15 minutes of deploy.** The sooner you check, the smaller the blast radius.
 
 > **Parallel where possible.** Sentry, Supabase, and Langfuse checks are independent — issue them in one message (or one subagent each) so they run in parallel. Time matters here: do not spend time that can be avoided.
+> Brief each subagent with its objective (one service's phase), the tools to use, the boundary (read-only, no fixes), and the output: the phase's PASS/MONITOR/FAIL rows with evidence, condensed to a summary of about 1,000–2,000 tokens.
 
 > **The verdict must be binary.** SHIP, ROLLBACK, or MONITOR (with clear criteria for when MONITOR escalates to ROLLBACK).
 
@@ -133,27 +134,15 @@ Record all detected values:
 
 ### 1a. Find Organization and Project
 
-```json
-sentry:find_organizations
-{}
-```
-
-Use the detected org slug and project slug from Phase 0c.
+Do not look up the organization first: Sentry tools default to the user's
+organization. Pass the project slug from Phase 0c; call `find_organizations`
+only if a tool asks for `organizationSlug`, then pass the slug and
+`regionUrl` it returns.
 
 ### 1b. Check Recent Releases
 
-`find_releases` is a catalog tool, not a direct one, so call it through `execute_sentry_tool`. If the call is rejected, run `search_sentry_tools` with `"find releases"` to get the current name and schema.
-
-```json
-sentry:execute_sentry_tool
-{
- "name": "find_releases",
- "arguments": {
-  "organizationSlug": "<ORG_SLUG>",
-  "projectSlug": "<PROJECT_SLUG>"
- }
-}
-```
+Call `find_releases` with the project slug (and `query` set to the deploy's
+commit SHA prefix or version when known).
 
 Verify:
 - [ ] Latest release matches the deploy (commit hash or version tag)
@@ -161,39 +150,17 @@ Verify:
 
 ### 1c. Search for New Issues Since Deploy
 
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "query": "is:unresolved firstSeen:-1h",
- "sort": "freq"
-}
-```
+Call `search_issues` with the project slug, query `is:unresolved firstSeen:-1h`,
+period `1h`, sort `freq`.
 
-Also check for regressions (previously resolved issues that re-opened):
-
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "query": "is:regressed",
- "sort": "freq"
-}
-```
+Also check for regressions (previously resolved issues that re-opened): call
+`search_issues` with query `is:regressed`, sort `freq`.
 
 ### 1d. Seer Analysis on P0 Issues
 
-For any new issue with high event count or critical severity, run Sentry's AI root-cause analysis:
-
-```json
-sentry:analyze_issue_with_seer
-{
- "organizationSlug": "<ORG_SLUG>",
- "issueId": "<ISSUE_ID>"
-}
-```
+For any new issue with high event count or critical severity, call
+`analyze_issue_with_seer` with the issue short ID (for example `PROJECT-1Z43`)
+for Sentry's AI root-cause analysis; a new analysis takes minutes.
 
 This provides:
 - Root cause explanation with code-level detail
@@ -326,7 +293,7 @@ Skip this phase if no Langfuse integration detected.
 ### 3a. Check Recent Traces
 
 ```bash
-npx langfuse-cli api traces list --limit 10
+npx @langfuse/cli api traces list --limit 10
 ```
 
 Verify:
@@ -344,7 +311,7 @@ From the trace list, examine:
 ### 3c. Verify Prompt Versions
 
 ```bash
-npx langfuse-cli api prompts list
+npx @langfuse/cli api prompts list
 ```
 
 Confirm that active prompt versions match what the deploy should be using (check the `production` label).

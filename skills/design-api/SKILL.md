@@ -177,15 +177,16 @@ Example URLs for each: [references/examples.md](references/examples.md) §Query 
 ## Versioning
 
 Default: URL path (`GET /v1/users`, `GET /v2/users`). Header versioning
-(`Accept: application/vnd.api+json;version=2`) is the alternative:
+(`Accept: application/vnd.example.v2+json`, your own vendor type; JSON:API's `application/vnd.api+json` rejects a `version` parameter, https://jsonapi.org/format/#content-negotiation-servers) is the alternative:
 [references/examples.md](references/examples.md) §Versioning.
 
 ---
 
 ## Authentication
 
-Default: `Authorization: Bearer <token>`. API key via `X-API-Key` header (or `?apiKey=`) is the
-alternative for server-to-server callers: [references/examples.md](references/examples.md) §Authentication.
+Default: `Authorization: Bearer <token>`. API key via `X-API-Key` header is the
+alternative for server-to-server callers; never in the query string, which lands in logs and `Referer` (https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html): [references/examples.md](references/examples.md) §Authentication.
+The server derives the caller from the verified token; a user id in the body or path is input to authorize, never identity.
 
 ---
 
@@ -206,6 +207,7 @@ Bodies for bulk and search: [references/examples.md](references/examples.md) §B
 - [ ] Consistent response format
 - [ ] Consistent error format
 - [ ] Consistent pagination
+- [ ] When endpoints get built: a failing request test per endpoint (status + error shape) comes first, run with the repo's test command
 
 ### Usability
 - [ ] Intuitive URLs

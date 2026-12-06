@@ -42,36 +42,12 @@ Systematic approach to debugging errors and unexpected behavior. Works with any 
 
 ### 1. Read Relevant Documentation
 ```
-README.md (project overview)
 src/[domain]/@_[domain]-README.md (domain-specific behavior)
-docs/ (system documentation)
 ```
 
 ### 2. Check for Sentry Context (if production error)
 
-If the error is from production and Sentry is configured, fetch the full context:
-
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "query": "<error message or description>",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "limit": 5
-}
-```
-
-Then get details for the matching issue:
-
-```json
-sentry:get_sentry_resource
-{
- "organizationSlug": "<ORG_SLUG>",
- "resourceType": "issue",
- "resourceId": "<ISSUE_ID>"
-}
-```
+If the error is from production and Sentry is configured, fetch the full context. Given a Sentry URL or issue ID, call `get_sentry_resource` with it. Otherwise call `search_issues` with a Sentry-syntax query built from the message (for example `is:unresolved "Cannot read properties of undefined"`) and `limit: 5`, then `get_sentry_resource` with `resourceType: "issue"` and the match's short ID. The tools default to the user's organization; call `find_organizations` only if a tool asks for `organizationSlug`.
 
 Extract: stacktrace, breadcrumbs, tags (browser, OS, URL, release), event frequency.
 
@@ -124,6 +100,8 @@ If you catch yourself forming a hypothesis before this command exists, stop —
 that is the exact failure this phase prevents. If you genuinely cannot build a
 loop, say so explicitly, list what you tried, and ask for a captured artifact
 (HAR, log dump, recording) instead of proceeding blind.
+
+If you cannot run commands yourself, still write the exact reproduce step (command, request, or click path) and the check that confirms the fix, so the user can run the red and green loop.
 
 ### Gather Information
 
@@ -263,7 +241,7 @@ Do NOT apply these as the sole fix:
 ### Regression Check
 
 ```bash
-# Run tests
+# Run the repo's own test script first (package.json scripts, Makefile, CI workflow)
 npm test
 # Or framework-specific
 pytest

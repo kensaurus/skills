@@ -121,7 +121,8 @@ firecrawl:firecrawl_scrape
 ```json
 context7:resolve-library-id
 {
- "libraryName": "<COMPONENT_LIB e.g. radix-ui or chakra-ui>"
+ "libraryName": "<COMPONENT_LIB e.g. radix-ui or chakra-ui>",
+ "query": "accessibility ARIA keyboard navigation focus management"
 }
 ```
 
@@ -207,7 +208,7 @@ $PW -s=a11y eval '() => ({ htmlLang: document.documentElement.lang, htmlDir: doc
 
 Verify: `<html>` has a valid `lang` attribute.
 
-**WCAG 2.2 additions (all Level AA; axe does not settle them):** run each at a
+**WCAG 2.2 Level AA additions (axe does not settle them):** run each at a
 phone viewport (`$PW -s=a11y resize 390 844`) and at desktop width.
 
 Target Size (2.5.8) — list controls under 24×24 CSS px:
@@ -242,6 +243,10 @@ $PW -s=a11y eval '() => [...document.querySelectorAll("input[type=password],inpu
 Pass: `autocomplete` is `current-password` / `new-password` / `one-time-code`, paste is
 not blocked (also `rg -n "onPaste.*preventDefault" src`), and any CAPTCHA has a
 non-puzzle alternative.
+
+The two Level A additions are manual too: Consistent Help (3.2.6), help
+mechanisms in the same relative order on every page; Redundant Entry (3.3.7),
+no re-asking in one flow for data already entered (w3.org/WAI/standards-guidelines/wcag/new-in-22/).
 
 Native shells (Capacitor, Expo, RN): the font-scale, reduced-motion, and back probes run
 on a device in `mobile-emulator-test`; record them here as their own rows.
@@ -317,43 +322,24 @@ Test that focus is managed correctly after dynamic updates:
 
 ## Phase 4: Cross-Check with Sentry
 
+Sentry tools default to the user's organization; call `find_organizations`
+only if a tool asks for `organizationSlug`. Issue search has no OR, so run one
+query per term.
+
 ### 4a. Search for Assistive Technology Errors
 
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "query": "is:unresolved aria OR screenreader OR voiceover OR talkback OR nvda OR jaws OR focus OR tabindex OR keyboard"
-}
-```
+Call `search_issues` with the project slug and query `is:unresolved <term>`,
+once per term: `aria`, `screenreader`, `voiceover`, `talkback`, `nvda`,
+`jaws`, `focus`, `tabindex`, `keyboard`.
 
 ### 4b. Check for JavaScript Errors on Keyboard Interaction
 
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "query": "is:unresolved keydown OR keyup OR keypress OR focusin OR focusout"
-}
-```
+Same call, one per term: `keydown`, `keyup`, `keypress`, `focusin`, `focusout`.
 
 ### 4c. Browser/Device Breakdown
 
-If errors cluster on AT-favored browsers, pull the browser distribution for the issue. `get_issue_tag_values` is a catalog tool, not a direct one, so call it through `execute_sentry_tool`. If the call is rejected, run `search_sentry_tools` with `"issue tag values"` to get the current name and schema.
-
-```json
-sentry:execute_sentry_tool
-{
- "name": "get_issue_tag_values",
- "arguments": {
-  "organizationSlug": "<ORG_SLUG>",
-  "issueId": "<ISSUE_ID>",
-  "tagKey": "browser"
- }
-}
-```
+If errors cluster on AT-favored browsers, call `get_issue_tag_values` with the
+issue short ID and `tagKey` `browser`.
 
 ---
 
@@ -362,9 +348,10 @@ sentry:execute_sentry_tool
 ### 5a. Missing ARIA Attributes
 
 ```
-Grep(pattern: "onClick(?!.*role=)(?!.*tabIndex)", glob: "*.{tsx,jsx}")
+Grep(pattern: "<(div|span)[^>]*onClick", glob: "*.{tsx,jsx}")
 ```
 
+Ripgrep has no lookahead by default, so read each hit for `role` and `tabIndex`.
 Flag `div` or `span` elements with click handlers but no `role` or `tabIndex` — these are invisible to keyboard and screen reader users.
 
 ### 5b. Inaccessible Custom Components

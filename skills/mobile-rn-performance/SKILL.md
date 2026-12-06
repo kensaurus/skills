@@ -89,12 +89,12 @@ Never optimize blind. Identify the symptom, then apply the matching category. Me
 
 ## 6. Animations (MEDIUM)
 - Use `react-native-reanimated` on the **UI thread** (`useSharedValue` / `useAnimatedStyle` / worklets). Never drive continuous animation through `setState` — it re-renders the tree every frame and collapses FPS.
-- Reanimated 4 moves worklets to `react-native-worklets` (peer dependency; import `runOnUI`/`runOnJS` from it) and adds CSS-style `transitionProperty` / `animationName` on `Animated.View`; shared-value code from 3.x keeps working. Gesture-linked motion stays in `react-native-gesture-handler` worklets.
+- Reanimated 4 moves worklets to `react-native-worklets` (peer dependency; import `scheduleOnUI`/`scheduleOnRN` from it, as `runOnUI`/`runOnJS` are deprecated) and adds CSS-style `transitionProperty` / `animationName` on `Animated.View`; shared-value code from 3.x keeps working. Gesture-linked motion stays in `react-native-gesture-handler` worklets.
 - Use the native driver for `Animated` when staying on the core API.
 
 ## React Native / Expo upgrades  [LOW freedom — run exactly]
 - Use the official **RN Upgrade Helper** diff for the exact version jump; apply native-side changes (`android/`, `ios/`, Podfile, Gradle) deliberately — these are where upgrades break.
-- Bump Expo SDK via `expo install --fix`; align all `expo-*` and third-party native deps to the SDK's supported ranges.
+- Bump Expo SDK with `npm install expo@^<N>.0.0` (or the repo's package manager), then `npx expo install --fix` to align all `expo-*` and third-party native deps to the SDK's supported ranges.
 - After upgrade: clean caches (`watchman watch-del`, Metro cache, Pods, Gradle), rebuild, and smoke-test on both platforms via `mobile-emulator-test`.
 - For Linux/Windows devs: iOS-affecting upgrade changes verify on **macOS CI**, not locally.
 
@@ -104,6 +104,7 @@ Never optimize blind. Identify the symptom, then apply the matching category. Me
 - [ ] No new re-render storms introduced (re-profile the changed screen).
 - [ ] Android 16KB alignment holds if native libs changed.
 - [ ] Both platforms still build and run.
+- [ ] The repo's typecheck and test scripts pass after the change.
 
 ## Composes with
 - `enhance-mobile-native-feel` — app-wide chrome, lists, motion, haptics when the UI itself is web-shaped.

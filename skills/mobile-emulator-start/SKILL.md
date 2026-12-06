@@ -92,7 +92,7 @@ If Metro responds and an **`emulator-* device`** exists, you may only need **`ad
 
 ### C.1 Ports (adjust to the repo’s Metro port)
 
-Common: **`8081`** (Metro), **`19000`–`19002`** (Expo). Discover from `package.json` scripts or prior terminal output.
+Common: **`8081`** (Metro, and the `npx expo start` default), **`19000`–`19002`** (legacy Expo CLI only). Discover from `package.json` scripts or prior terminal output.
 
 - **Windows:** `netstat -ano | findstr :8081` → `taskkill /PID <pid> /F`
 - **macOS/Linux:** `lsof -i :8081` → `kill -9 <pid>` (or `fuser -k 8081/tcp`)

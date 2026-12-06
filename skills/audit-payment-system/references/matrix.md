@@ -44,7 +44,7 @@ The Phase 2 matrix for `audit-payment-system`: each control, what bites in prod 
 | E1 | **Risk scoring pre-auth** — velocity, geolocation, amount, device fingerprint via rules engine (+ ML score where present) | Card-testing / stolen-card attacks; chargebacks | `backend-patterns` |
 | E2 | **3DS2 / SCA step-up** — high-risk/PSD2-region → 3D Secure challenge; low-risk → frictionless via exemptions | Non-compliant in EU (declines) or friction everywhere (lost conversion) | provider docs / `backend-patterns` |
 | E3 | **Fraud-service failure policy** — explicit fail-open vs fail-closed when the risk service is down (breaker) | Fraud service down → either block all revenue or wave through all fraud | `audit-resilience` |
-| E4 | **Chargeback / dispute monitoring** — track ratio, react before acquirer watchlist (VAMP/VDMP) thresholds | Program placement / fines; account termination | `backend-observability` |
+| E4 | **Chargeback / dispute monitoring** — track ratio, react before Visa VAMP thresholds (VAMP absorbed VDMP and VFMP in April 2025; corporate.visa.com) | Program placement / fines; account termination | `backend-observability` |
 | E5 | **AML / sanctions screening** (P2 / regulated) | Regulatory exposure for regulated flows | `/research` + human |
 
 ### F. Compliance & security — PCI DSS v4.0.1 (all tiers)

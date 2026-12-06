@@ -55,7 +55,7 @@ rg "ActionResult|ApiError" --type ts
 2. **Check for existing error boundaries:**
 ```bash
 ls -la app/error.tsx app/global-error.tsx
-rg "ErrorBoundary" --type tsx
+rg "ErrorBoundary" --type ts   # ripgrep has no tsx type; ts covers .tsx
 ```
 
 3. **Check for existing error utilities:**
@@ -98,8 +98,10 @@ Full `ErrorCode` constant: [references/server-patterns.md](references/server-pat
 
 ## Server Action Error Handling  [HIGH freedom]
 
-1. `safeParse` the `FormData`; return `VALIDATION_ERROR` with `flatten().fieldErrors` as `details`.
-2. Check the session; return `UNAUTHORIZED` with a "please sign in" message.
+Expected failures (validation, signed out, known conflicts) are return values the form reads through `useActionState`; throw only for unexpected errors, which reach `error.tsx` (https://nextjs.org/docs/app/getting-started/error-handling). Before writing the action, add a failing test for the signed-out and invalid-input results and run it with the repo's test command.
+
+1. `safeParse` the `FormData` on the server; return `VALIDATION_ERROR` with `z.flattenError(result.error).fieldErrors` as `details` (Zod 4; `.flatten()` is deprecated).
+2. Check the user inside the action with the server-side client (`supabase.auth.getUser()` or the repo's `auth()`); return `UNAUTHORIZED` with a "please sign in" message. Never trust a user id sent from the client.
 3. Run the mutation, `revalidatePath`, return `{ success: true, data }`.
 4. Map known errors (Prisma `P2002` → `CONFLICT` with a specific message).
 5. Log unknown errors server-side; return a generic `INTERNAL_ERROR` message, never the stack.
@@ -127,7 +129,7 @@ Full `UserForm` component: [references/ui-patterns.md](references/ui-patterns.md
 
 ## React Error Boundaries  [HIGH freedom]
 
-- `app/error.tsx` per page segment: `'use client'`, receives `{ error, reset }`, logs in `useEffect`, shows a "Try again" button.
+- `app/error.tsx` per page segment: `'use client'`, receives `{ error, reset }` (Next.js 16.3+ also passes `retry`, which re-fetches and is preferred over `reset`; `error` may be a non-`Error` value), logs in `useEffect`, shows a "Try again" button.
 - `app/global-error.tsx` for the root: must render its own `<html>` and `<body>`.
 - Boundaries catch render errors only; async and event errors go through `ActionResult` or TanStack Query.
 
@@ -158,7 +160,7 @@ Full `POST /api/products` handler: [references/server-patterns.md](references/se
 ## TanStack Query Error Handling  [HIGH freedom]
 
 - In `queryFn`/`mutationFn`, throw `new Error(body.error?.message ?? fallback)` when `!res.ok` so the UI gets the server message.
-- `retry`: no retry on 401/403; up to 3 attempts otherwise.
+- `retry`: no retry on 401/403; up to 3 attempts otherwise. Attach `res.status` to the thrown error and test that; the message carries the server text, not the status.
 - Mutations: `onSuccess` invalidates the query key and `toast.success`; `onError` → `toast.error(error.message)`.
 
 `useProducts` and `useCreateProduct` hooks: [references/ui-patterns.md](references/ui-patterns.md) §TanStack Query error handling.

@@ -43,8 +43,10 @@ deploy. This skill gives that discipline to any feature.
 ## Phase 0: Detect existing flag infrastructure  [LOW freedom — run exactly]
 
 ```
-package.json         → launchdarkly-node-server-sdk, @launchdarkly/js-client-sdk,
-                       flagsmith, growthbook, unleash-client, posthog-js
+package.json         → @launchdarkly/node-server-sdk (formerly launchdarkly-node-server-sdk),
+                       @launchdarkly/js-client-sdk, @launchdarkly/react-sdk,
+                       launchdarkly-react-client-sdk, flagsmith,
+                       @growthbook/growthbook, unleash-client, posthog-js
 .env.*               → LD_SDK_KEY, FLAGSMITH_ENV_KEY, GROWTHBOOK_API_HOST,
                        POSTHOG_KEY (reference by name only)
 src/lib/flags.*      → custom feature-flag utility
@@ -96,6 +98,12 @@ export const FLAGS = {
 export type FeatureFlag = keyof typeof FLAGS;
 ```
 
+Next.js inlines `NEXT_PUBLIC_*` values into the client bundle at build time
+(nextjs.org/docs/app/guides/environment-variables), so flipping one needs a
+rebuild and redeploy. For a kill switch that works without a deploy, read the
+flag at request time on the server (server-only env read after `connection()`,
+or a database row) or use a flag service.
+
 Usage:
 ```typescript
 import { FLAGS } from '@/lib/flags';
@@ -107,9 +115,11 @@ return <LegacyCheckoutFlow />;
 
 For server-side percentage rollout without a vendor, use a hash of the user ID:
 ```typescript
+import { createHash } from 'node:crypto';
+
 function isInRollout(userId: string, flagName: string, percentage: number): boolean {
   const hash = parseInt(
-    require('crypto').createHash('md5')
+    createHash('md5')
       .update(`${userId}:${flagName}`)
       .digest('hex').slice(0, 8),
     16,
@@ -144,6 +154,13 @@ import { useFlags } from 'launchdarkly-react-client-sdk';
 const { newCheckoutFlow } = useFlags();
 ```
 
+`useFlags` camel-cases flag keys by default. Repos on the newer
+`@launchdarkly/react-sdk` read flags through typed hooks such as
+`useBoolVariationDetail`; follow the installed SDK's docs.
+
+Before and after adding the gate, run the repo's typecheck and tests, and
+exercise both branches (flag on and flag off) so the old path still passes.
+
 ---
 
 ## Phase 3: Stage the rollout  [LOW freedom — run exactly]
@@ -153,17 +170,10 @@ const { newCheckoutFlow } = useFlags();
 Set the flag enabled only for internal team accounts / test emails.
 Verify the feature works end-to-end for the team.
 
-Check for errors in Sentry immediately after enabling:
-```json
-sentry:search_issues
-{
-  "organizationSlug": "<ORG>",
-  "query": "new issues in the last 1 hour",
-  "projectSlugOrId": "<PROJECT>",
-  "regionUrl": "<REGION_URL>",
-  "limit": 10
-}
-```
+Check for errors in Sentry immediately after enabling: call `search_issues`
+with the project slug, query `is:unresolved firstSeen:-1h`, sort `new`,
+limit 10. It defaults to the user's organization; call `find_organizations`
+only if it asks for `organizationSlug`.
 
 ### Step 2: 5% rollout
 
@@ -194,15 +204,8 @@ Only proceed when the health gates are green.
 If any health gate fails at any stage:
 
 1. Set the flag to 0% immediately (no deploy needed — this is the whole point)
-2. Capture the Sentry issue IDs and root-cause analysis:
-   ```json
-   sentry:analyze_issue_with_seer
-{
-     "organizationSlug": "<ORG>",
-     "issueId": "<ISSUE_ID>",
-     "regionUrl": "<REGION_URL>"
-   }
-   ```
+2. Capture the Sentry issue short IDs; where the issue details do not show the
+   cause, call `analyze_issue_with_seer` with the short ID for root-cause analysis.
 3. Fix the root cause (do not re-enable until fixed and re-tested internally)
 4. Document what happened in the flag's description
 

@@ -24,7 +24,7 @@ CLI traces and playwright `[LOW freedom — run exactly]`. Read
 
 ## Worked example
 
-> **Observe:** after Playwright chat, `langfuse-cli api traces list` shows no new
+> **Observe:** after Playwright chat, `npx @langfuse/cli api traces list` shows no new
 > row; `app/api/chat/route.ts` calls `openai.chat` with no Langfuse wrap.
 > **Interpret:** the live path is uninstrumented — the static map was wrong.
 > **Classify:** missing instrumentation (pipeline break).
@@ -145,7 +145,8 @@ firecrawl:firecrawl_search
 ```json
 context7:resolve-library-id
 {
- "libraryName": "<DETECTED_FRAMEWORK e.g. langchain or vercel-ai>"
+ "libraryName": "<DETECTED_FRAMEWORK e.g. langchain or vercel-ai>",
+ "query": "Langfuse integration tracing observability"
 }
 ```
 
@@ -166,7 +167,7 @@ Shell + Langfuse CLI. Require `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` in
 ### 2a. Trace Completeness
 
 ```bash
-npx langfuse-cli api traces list --limit 50
+npx @langfuse/cli api traces list --limit 50
 ```
 
 For each AI feature identified in Phase 0c, verify:
@@ -184,13 +185,13 @@ For each AI feature identified in Phase 0c, verify:
 ### 2b. Prompt Quality Audit
 
 ```bash
-npx langfuse-cli api prompts list
+npx @langfuse/cli api prompts list
 ```
 
 For each prompt:
 
 ```bash
-npx langfuse-cli api prompts get --name "<PROMPT_NAME>"
+npx @langfuse/cli api prompts get --name "<PROMPT_NAME>"
 ```
 
 Evaluate:
@@ -215,7 +216,7 @@ Flag hardcoded prompts as a finding — they should be migrated to Langfuse for 
 From trace data, analyze:
 
 ```bash
-npx langfuse-cli api traces list --limit 50
+npx @langfuse/cli api traces list --limit 50
 ```
 
 Build a cost table from generation details (model, tokens, latency, cost):
@@ -232,7 +233,7 @@ Build a cost table from generation details (model, tokens, latency, cost):
 ### 2d. Eval Score Health
 
 ```bash
-npx langfuse-cli api scores list --limit 50
+npx @langfuse/cli api scores list --limit 50
 ```
 
 Evaluate:
@@ -251,7 +252,7 @@ Evaluate:
 ### 2e. Session and User Attribution
 
 ```bash
-npx langfuse-cli api sessions list --limit 20
+npx @langfuse/cli api sessions list --limit 20
 ```
 
 Verify:
@@ -262,7 +263,7 @@ Verify:
 ### 2f. Dataset Health
 
 ```bash
-npx langfuse-cli api datasets list
+npx @langfuse/cli api datasets list
 ```
 
 Evaluate:
@@ -294,7 +295,7 @@ Navigate to the feature, interact with it (fill form, click button, send message
 After triggering each feature, wait 5-10 seconds, then verify the trace landed:
 
 ```bash
-npx langfuse-cli api traces list --limit 5
+npx @langfuse/cli api traces list --limit 5
 ```
 
 Check:
@@ -305,14 +306,10 @@ Check:
 
 ### 3c. Cross-Check with Sentry
 
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "query": "is:unresolved ai OR llm OR openai OR anthropic OR langfuse OR completion OR embedding"
-}
-```
+Call `search_issues` with the project slug and query `is:unresolved <term>`,
+once per term (`llm`, `openai`, `anthropic`, `langfuse`, `completion`,
+`embedding`); issue search has no OR. It defaults to the user's organization;
+call `find_organizations` only if it asks for `organizationSlug`.
 
 Check for:
 - LLM timeout errors

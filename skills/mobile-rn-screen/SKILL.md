@@ -55,8 +55,9 @@ iOS and Android without forking.
 > Failure Modes (N1–N15) in [references/details.md](references/details.md) — start there, not at decoration.**
 
 > Before taking any screenshots, follow `mobile-emulator-start` SKILL.md to
-> bring up a working dev loop on the Android emulator. For iOS, trigger
-> a CI build and install via TestFlight; the JS layer is verified on
+> bring up a working dev loop on the Android emulator. For iOS, a JS-only
+> change goes out on the repo's OTA preview channel where it has one; a
+> TestFlight build is for native changes only. The JS layer is verified on
 > Android first (90%+ of "iOS bugs" are platform-agnostic RN/JS bugs).
 
 ---
@@ -243,11 +244,12 @@ Rules:
 ### 3a. Three-device-config pass
 
 Use the `mobile-emulator-start` SKILL.md to bring up the Android emulator.
-Take screenshots at these three configs (change with `adb shell wm size`):
+Take screenshots at these three dp configs (change with `adb shell wm size <W>dpx<H>dp`;
+a bare `WxH` is read as pixels):
 
 ```
 360×800 compact phone (Android S, older iPhones at ~375pt)
-412×917 standard phone (Pixel 7 / iPhone 16 default) — PRIMARY test target
+412×917 standard phone (Pixel-class Android) — PRIMARY test target
 430×932 large phone (iPhone 16 Plus / large Android)
 ```
 
@@ -258,9 +260,9 @@ For tablet-relevant screens add:
 
 Screenshot commands:
 ```bash
-adb shell screencap -p /sdcard/sc.png && adb pull /sdcard/sc.png ./screenshot-360.png
-adb shell wm size 412x917 && adb shell screencap -p /sdcard/sc.png && adb pull /sdcard/sc.png ./screenshot-412.png
-adb shell wm size 430x932 && adb shell screencap -p /sdcard/sc.png && adb pull /sdcard/sc.png ./screenshot-430.png
+adb shell wm size 360dpx800dp && adb shell screencap -p /sdcard/sc.png && adb pull /sdcard/sc.png ./screenshot-360.png
+adb shell wm size 412dpx917dp && adb shell screencap -p /sdcard/sc.png && adb pull /sdcard/sc.png ./screenshot-412.png
+adb shell wm size 430dpx932dp && adb shell screencap -p /sdcard/sc.png && adb pull /sdcard/sc.png ./screenshot-430.png
 adb shell wm size reset
 ```
 

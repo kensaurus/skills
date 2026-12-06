@@ -50,7 +50,7 @@ export async function createUser(
  return {
  success: false,
  error: 'Invalid input',
- fieldErrors: result.error.flatten().fieldErrors,
+ fieldErrors: z.flattenError(result.error).fieldErrors, // Zod 4; Zod 3: result.error.flatten()
  }
  }
 
@@ -167,11 +167,12 @@ Deno.serve(async (req) => {
  try {
  // Verify webhook signature
  const signature = req.headers.get('x-webhook-signature')
- if (!verifySignature(signature, await req.text())) {
+ const rawBody = await req.text() // a body can be read once; parse this string, not req.json()
+ if (!verifySignature(signature, rawBody)) {
  return new Response('Invalid signature', { status: 401 })
  }
 
- const payload = await req.json()
+ const payload = JSON.parse(rawBody)
 
  // Create admin client (bypasses RLS)
  const supabase = createClient(
