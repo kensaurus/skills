@@ -62,6 +62,10 @@ Your Claude permission settings apply to each of these, as they do to anything e
 | `deploy-checker` | Pre-deploy validation. Use before push to main, before deployments, or when user mentions "deploy", "push to production", "ship it", or "go live". |
 | `perf-monitor` | Performance audit when code may affect speed or bundle size. Triggers on "slow", "laggy", "optimize", "bundle size", "fetchpriority", "prerender", "back button slow", or after perf-sensitive changes. |
 
+## Privacy
+
+This plugin collects no data, and kensaurus receives nothing from it: no telemetry, no analytics, no accounts. It is text that Claude reads. What you work on stays between you, Claude, and the services you choose to use, such as your git remote, npm, or the sites a playbook looks up. Those services' own privacy policies apply to them. Questions: kensaurus@gmail.com.
+
 ## The full pack
 
 This listing is the core set. The full pack (162 agent skills, slash commands, an opt-in completion hook, Cursor, Codex CLI and Gemini CLI support) installs with `npx @kensaurus/skills --auto`. Source and docs: https://github.com/kensaurus/skills.

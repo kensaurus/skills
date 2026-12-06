@@ -10,6 +10,7 @@
   "homepage": "https://github.com/kensaurus/skills#readme",
   "repository": "https://github.com/kensaurus/skills",
   "license": "MIT",
+  "privacyPolicyUrl": "https://github.com/kensaurus/skills/blob/claude-directory/plugins/kenji/README.md#privacy",
   "keywords": [
     "agent-skills",
     "claude-code",
