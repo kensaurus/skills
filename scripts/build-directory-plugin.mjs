@@ -29,6 +29,9 @@ const checkOnly = args.includes("--check");
 const out = checkOnly
   ? join(mkdtempSync(join(tmpdir(), "kenji-directory-")), "kenji")
   : resolve(root, args.find((a) => !a.startsWith("--")) || "dist/claude-directory/plugins/kenji");
+// Where the directory reads the listing from (the submission's source).
+const LISTING_BRANCH = "claude-directory";
+const LISTING_PATH = "plugins/kenji";
 
 // Community-tier limits (claude.com/docs/plugins/pre-submission-checklist and
 // the developer portal's non-Verified rules).
@@ -58,6 +61,14 @@ for (const name of skills) {
   const src = join(root, "skills", name);
   if (!existsSync(join(src, "SKILL.md"))) throw new Error(`profiles.json core lists ${name}, but skills/${name}/SKILL.md is missing`);
   cpSync(src, join(out, "skills", name), { recursive: true });
+  // Frontmatter keys only Verified organizations may ship (portal validation,
+  // 2026-12-06: `agent` blocked). `context: fork` needs `agent`, so the pair
+  // goes; the skill then runs inline, which is every host's default.
+  const skillFile = join(out, "skills", name, "SKILL.md");
+  const text = readFileSync(skillFile, "utf8").replace(/\r\n/g, "\n");
+  const end = text.indexOf("\n---", 4);
+  const front = text.slice(0, end).split("\n").filter((l) => !/^(agent|context):/.test(l)).join("\n");
+  writeFileSync(skillFile, front + text.slice(end));
 }
 const agents = readdirSync(join(root, "agents")).filter((f) => f.endsWith(".md")).sort();
 mkdirSync(join(out, "agents"), { recursive: true });
@@ -65,6 +76,9 @@ for (const f of agents) cpSync(join(root, "agents", f), join(out, "agents", f));
 cpSync(join(root, "LICENSE"), join(out, "LICENSE"));
 cpSync(join(root, "assets", "logo.png"), join(out, ".claude-plugin", "icon.png"));
 
+// "kenji core": the listing holds the core profile only, and the full pack's
+// display name is already taken by an older listing.
+const displayName = `${manifest.displayName.replace(/\s*skills$/i, "")} ${core.title.toLowerCase()}`;
 const description =
   `The daily loop from the kenji skills pack: ${skills.length} playbooks to orient, plan, build, fix, review, test and ship, ` +
   `plus ${agents.length} subagents.`;
@@ -73,13 +87,15 @@ writeFileSync(
   JSON.stringify(
     {
       name: manifest.name,
-      displayName: manifest.displayName,
+      displayName,
       description,
       version: pkg.version,
       author: { name: manifest.author.name, url: manifest.author.url },
       homepage: manifest.homepage,
       repository: manifest.repository,
       license: manifest.license,
+      // The plugin collects nothing; its privacy statement is the README's Privacy section.
+      privacyPolicyUrl: `${manifest.repository}/blob/${LISTING_BRANCH}/${LISTING_PATH}/README.md#privacy`,
       keywords: manifest.keywords.filter((k) => !/^(cursor|codex|gemini-cli|skills-sh|mcp)$/.test(k)),
     },
     null,
@@ -104,7 +120,7 @@ const rows = skills.map((n) => `| \`${n}\` | ${frontmatter(join(root, "skills", 
 const agentRows = agents.map((f) => `| \`${f.replace(/\.md$/, "")}\` | ${frontmatter(join(root, "agents", f)).description.replace(/\|/g, "\\|")} |`);
 writeFileSync(
   join(out, "README.md"),
-  `# ${manifest.displayName}
+  `# ${displayName}
 
 ${description}
 
@@ -116,7 +132,7 @@ This plugin is text only: playbooks (\`skills/\`) and subagent definitions (\`ag
 
 ${actionLines.join("\n")}
 
-Claude asks for permission before each of these, as usual.
+Your Claude permission settings apply to each of these, as they do to anything else Claude runs.
 
 ## Playbooks
 
@@ -129,6 +145,10 @@ ${rows.join("\n")}
 | Subagent | What it does |
 |:--|:--|
 ${agentRows.join("\n")}
+
+## Privacy
+
+This plugin collects no data, and kensaurus receives nothing from it: no telemetry, no analytics, no accounts. It is text that Claude reads. What you work on stays between you, Claude, and the services you choose to use, such as your git remote, npm, or the sites a playbook looks up. Those services' own privacy policies apply to them. Questions: ${manifest.author.email}.
 
 ## The full pack
 
