@@ -1,0 +1,21 @@
+{
+  "name": "kenji",
+  "displayName": "kenji skills",
+  "description": "The daily loop from the kenji skills pack: 31 playbooks to orient, plan, build, fix, review, test and ship, plus 6 subagents.",
+  "version": "2.10.0",
+  "author": {
+    "name": "kensaurus",
+    "url": "https://kensaur.us/"
+  },
+  "homepage": "https://github.com/kensaurus/skills#readme",
+  "repository": "https://github.com/kensaurus/skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "claude-code-plugin",
+    "vibe-coding",
+    "nextjs",
+    "supabase"
+  ]
+}
