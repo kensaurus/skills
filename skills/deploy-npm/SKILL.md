@@ -341,11 +341,11 @@ gh release edit "main-pkg@x.y.z" --latest
 
 ## OIDC Trusted-Publisher gotchas
 
-If `changeset publish` fails with `404 Not Found - "<pkg>@<version>" is not in this registry` and your provenance config is on, the issue is almost always:
+If `changeset publish` fails with `404 Not Found - "<pkg>@<version>" is not in this registry` or `ENEEDAUTH` ("Unable to authenticate") and your provenance config is on, the issue is almost always:
 
-1. Old npm CLI: `setup-node@v4` with `node-version: 22` ships npm 10, which has a broken OIDC handshake. **Bump `node-version: 24`** in the Release workflow — Node 24 ships npm 11.5+ with the fix.
-2. Missing Trusted Publisher rule: every publishable package needs a rule on `npmjs.com → Package → Settings → Trusted Publishers` pointing at exactly `<owner>/<repo>/.github/workflows/release.yml` on branch `master`.
-3. Branch mismatch: the workflow runs on `release/feature` but the Trusted Publisher rule pins `master`. Either restrict workflow to master or add a rule per branch.
+1. Old npm CLI: trusted publishing needs npm CLI 11.5.1+ and Node 22.14.0+ (docs.npmjs.com/trusted-publishers); npm 10 cannot do the OIDC exchange. Bump `node-version: 24` in the Release workflow and check `npm --version` in the log, or run `npm install -g npm@latest` before publishing.
+2. Missing or mismatched Trusted Publisher rule: every publishable package needs one on `npmjs.com → Package → Settings → Trusted Publisher` with the exact owner, repo, and workflow filename (`release.yml`, the filename only, not the path), plus the environment name if the job uses one. All fields are case-sensitive, and npm does not validate them on save. Its Allowed actions must permit `npm publish`; a stage-only publisher accepts only `npm stage publish`.
+3. Runner or permission: the job needs `permissions: id-token: write`, and npm supports GitHub-hosted runners only (no self-hosted). The rule has no branch field, so restrict the publishing branch in the workflow trigger or with a GitHub environment.
 
 ---
 

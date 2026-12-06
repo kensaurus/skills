@@ -145,14 +145,16 @@ export function useProducts() {
  queryFn: async () => {
  const res = await fetch('/api/products')
  if (!res.ok) {
- const error = await res.json()
- throw new Error(error.error?.message || 'Failed to fetch products')
+ const body = await res.json()
+ // Keep the status on the error; the message is the server's text, not the code
+ throw Object.assign(new Error(body.error?.message || 'Failed to fetch products'), { status: res.status })
  }
  return res.json()
  },
  retry: (failureCount, error) => {
- // Don't retry on 4xx errors
- if (error.message.includes('401') || error.message.includes('403')) {
+ // Don't retry on 401/403
+ const status = (error as Error & { status?: number }).status
+ if (status === 401 || status === 403) {
  return false
  }
  return failureCount < 3

@@ -77,6 +77,7 @@ When the ask is loosely specified, read the relevant routes, schema, tests, and 
 ## Phase 2: Build  [HIGH freedom]
 
 Implement against the spec. Rules:
+- Re-run the exact RED command from Phase 1 until it passes, and keep its output for the PR
 - One logical change per commit
 - Match the file patterns already in the repo — no new abstractions unless the spec calls for them
 - Full-stack: if the feature reads/writes data, verify the DB migration is applied before the frontend ships (see full-stack-ship-discipline rule)
@@ -117,7 +118,7 @@ Include in the PR description:
 
 ## Done criteria  [LOW freedom — do not skip]
 
-- [ ] Spec written and agreed
+- [ ] Spec written, its reading and assumptions named (user asked only where a wrong guess is costly)
 - [ ] RED test exists and was failing before implementation
 - [ ] Implementation makes test GREEN
 - [ ] Unit tests cover happy path + at least one error path

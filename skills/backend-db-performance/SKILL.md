@@ -74,7 +74,7 @@ SELECT 1 FROM pg_indexes WHERE indexname = 'your_proposed_index';
 ### 1. Identify Slow Queries
 
 - Prisma: `new PrismaClient({ log: [{ emit: 'event', level: 'query' }] })` and `db.$on('query', ...)`; log anything over 100 ms with its duration.
-- Postgres/Supabase: `CREATE EXTENSION IF NOT EXISTS pg_stat_statements`, then order by `total_time DESC`, reading `total_time / calls` and `rows / calls`.
+- Postgres/Supabase: `CREATE EXTENSION IF NOT EXISTS pg_stat_statements`, then order by `total_exec_time DESC`, reading `mean_exec_time` and `rows / calls` (Postgres 13 renamed `total_time` to `total_exec_time`).
 
 Logging snippet and the `pg_stat_statements` query: [references/queries.md](references/queries.md) §Identify slow queries.
 
@@ -173,11 +173,11 @@ SQL for both shapes, the data-type list and the soft-delete model: [references/s
 
 ## Supabase-Specific Optimizations  [HIGH freedom]
 
-- RLS: a function call or sub-select per row (`get_user_team()`) is slow; prefer `user_id = auth.uid()`, or an `EXISTS` join against the membership table when the rule needs it.
+- RLS: a function called per row (`auth.uid()`, `get_user_team()`) is slow; wrap it as `(select auth.uid())` so it runs once per statement, add `TO authenticated`, index the policy column, and replace a join back to the source table with `team_id IN (select team_id from team_members where user_id = (select auth.uid()))`.
 - Edge Functions: move multi-query aggregations into one `supabase.rpc('get_dashboard_stats')` call behind `Deno.serve` instead of several client round trips.
 
 ```sql
-CREATE POLICY "fast_policy" ON posts FOR SELECT USING (user_id = auth.uid());
+CREATE POLICY "fast_policy" ON posts FOR SELECT TO authenticated USING ((select auth.uid()) = user_id);
 ```
 
 Slow/fast/join policies and the Edge Function: [references/schema-and-indexes.md](references/schema-and-indexes.md) §RLS performance, §Edge Functions.
@@ -213,3 +213,4 @@ Look for: `Seq Scan` (bad on large tables), `Index Scan` (good), `Nested Loop` (
 - [ ] RLS policies optimized
 - [ ] EXPLAIN ANALYZE on slow queries
 - [ ] Appropriate data types used
+- [ ] The repo's test command passes after the change, and EXPLAIN ANALYZE re-run on the same query shows the new plan

@@ -13,10 +13,10 @@ Official: https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API
 
 | Value | When | Risk |
 |-------|------|------|
-| `conservative` | pointerdown | Lowest waste |
-| `moderate` | hover ~200 ms / viewport heuristics | Default |
-| `eager` | sooner | More waste |
-| `immediate` | as soon as parsed | List rules only |
+| `conservative` | pointerdown | Lowest waste; browser default for document rules |
+| `moderate` | hover ~200 ms / viewport heuristics | Recommended for document rules |
+| `eager` | desktop hover 10 ms; mobile 50 ms after entering the viewport (Chrome 143+) | More waste |
+| `immediate` | as soon as parsed | Browser default for list rules; on document rules, use with caution |
 
 ## Chrome limits (verify at implement time)
 

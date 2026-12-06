@@ -48,7 +48,7 @@ ls -la src/components/art/ src/components/generative/ 2>/dev/null
 
 2. **Check for existing canvas/WebGL usage:**
 ```bash
-rg "Canvas|useFrame|getContext.*2d|WebGL" --type tsx -l
+rg "Canvas|useFrame|getContext.*2d|WebGL" --type ts -l
 ```
 
 3. **Check for existing noise/random utilities:**

@@ -192,18 +192,7 @@ Produce the final QA report:
 ## Sentry Integration (optional)
 
 If the project has Sentry configured (detected in Phase 0), check for production errors
-related to tested features:
-
-```json
-sentry:search_issues
-{
-  "organizationSlug": "<ORG_SLUG>",
-  "query": "unresolved issues from the last 7 days",
-  "projectSlugOrId": "<PROJECT_SLUG>",
-  "regionUrl": "<REGION_URL>",
-  "limit": 30
-}
-```
+related to tested features: call `search_issues` with `query: "is:unresolved"`, `period: "7d"`, the project as `projectSlugOrId` and `limit: 30`. The query is Sentry search syntax, run as written; the tools default to the user's organization.
 
 Cross-reference Sentry issues with pages tested. If a page you tested has known production
 errors, note them in the report under a "Known Production Issues" section.

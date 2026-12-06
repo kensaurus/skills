@@ -69,7 +69,9 @@ cat supabase/config.toml 2>/dev/null
 Next.js 16: Turbopack default; `'use cache'` + `cacheComponents`; `reactCompiler: true`; `middleware.ts` → `proxy.ts` (grep both). Instant navigations → `enhance-web-instant-nav`.
 
 - Order inside every action: auth check → Zod `safeParse` → execute → map known errors (Prisma `P2002`) → generic failure message.
-- Return `ActionResult<T>`: `{ success: true, data }` or `{ success: false, error, fieldErrors? }`; never throw to the client.
+- Return `ActionResult<T>`: `{ success: true, data }` or `{ success: false, error, fieldErrors? }`; never throw to the client. Expected errors (validation, signed out, conflict) are return values read with `useActionState`; only unexpected failures throw to `error.tsx` (https://nextjs.org/docs/app/getting-started/error-handling).
+- Auth check uses the server-side user (`supabase.auth.getUser()` or the repo's `auth()`) inside the action; Zod runs on the server; never trust a user id sent by the client.
+- Before writing the action, add a failing test for the signed-out and invalid-input results; run it with the repo's test command.
 - `revalidatePath` after a successful write.
 - Post-response work (confirmation email, inventory, notifications) goes in `after()` from `next/server`, keeping the write transactional.
 
@@ -122,7 +124,7 @@ Soft-delete Prisma model and the full audit trigger: [references/data-and-jobs.m
 
 ## Caching Patterns  [HIGH freedom]
 
-- Next.js: `fetch(url, { next: { revalidate, tags } })`; `revalidateTag` on demand; `unstable_cache` around DB queries with tags.
+- Next.js: `fetch(url, { next: { revalidate, tags } })`; on demand, `revalidateTag(tag, 'max')` (Next.js 16 requires the profile argument) or `updateTag(tag)` inside a Server Action for read-your-own-writes; `unstable_cache` around DB queries with tags (with `cacheComponents` on, Next.js 16 prefers `'use cache'` + `cacheTag`).
 - Redis (Upstash): one `getCachedData(key, fetcher, ttl)` helper, cache-aside; key by entity and id (`user:${id}`).
 - Pick TTL by staleness tolerance, and always tag so a write can bust the cache.
 
@@ -138,13 +140,13 @@ Next.js cache calls and the Redis helper: [references/data-and-jobs.md](referenc
 
 ## Background Jobs  [HIGH freedom]
 
-- Default: **Inngest**. `inngest.createFunction({ id }, { event }, async ({ event, step }) => ...)`; each side effect in its own `step.run` so retries resume, not restart.
+- Default: **Inngest**. `inngest.createFunction({ id, triggers: [{ event }] }, async ({ event, step }) => ...)` (SDK v4; v3 took the trigger as a separate second argument); each side effect in its own `step.run` so retries resume, not restart.
 - Trigger with `inngest.send({ name: 'order/created', data })` from the Server Action after the write commits.
 - Early exit (out of stock) is a `step.run` + `return { status: 'cancelled' }`, not a throw.
 
 ```tsx
 export const processOrder = inngest.createFunction(
-  { id: 'process-order' }, { event: 'order/created' },
+  { id: 'process-order', triggers: [{ event: 'order/created' }] },
   async ({ event, step }) => {
     const payment = await step.run('charge-payment', () => chargeCustomer(event.data.paymentMethod))
     await step.run('send-confirmation', () => sendOrderConfirmation(event.data.orderId))

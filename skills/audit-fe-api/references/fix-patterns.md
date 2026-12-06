@@ -83,11 +83,12 @@ if (!data?.length) return <EmptyState message="No users found" />;
 ```typescript
 import { z } from 'zod';
 
+// Zod 4 top-level formats; on Zod 3 use z.string().uuid() / .email() / .datetime()
 const UserSchema = z.object({
- id: z.string().uuid(),
- email: z.string().email(),
+ id: z.uuid(),
+ email: z.email(),
  name: z.string(),
- createdAt: z.string().datetime(),
+ createdAt: z.iso.datetime(),
 });
 
 type User = z.infer<typeof UserSchema>;

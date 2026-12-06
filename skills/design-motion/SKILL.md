@@ -41,7 +41,7 @@ Create purposeful, performant animations that enhance UX without overwhelming us
 1. **Check for existing animation utilities:**
 ```bash
 cat package.json | grep -i "framer-motion\|gsap\|animat"
-rg "motion\.|animate\(|useSpring" --type tsx -l | head -10
+rg "motion\.|animate\(|useSpring" --type ts -l | head -10
 ```
 
 2. **Check for existing CSS animations:**
@@ -52,7 +52,7 @@ cat tailwind.config.* | grep -A20 "animation\|keyframes"
 
 3. **Check for animation preferences:**
 ```bash
-rg "prefers-reduced-motion" --type tsx --type css
+rg "prefers-reduced-motion" --type ts --type css
 ```
 
 **Why:** Maintain consistent animation language. Respect user motion preferences.

@@ -145,16 +145,7 @@ context7:resolve-library-id
 
 ### 2a. Check Sentry for Production Errors
 
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "query": "API integration errors 4xx 5xx validation from the last 7 days",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "limit": 25
-}
-```
+Call `search_issues` with `query: "is:unresolved"`, `period: "7d"`, `projectSlugOrId` set to the project and `limit: 25`; the query is Sentry search syntax, run as written. The tools default to the user's organization; call `find_organizations` only if a tool asks for `organizationSlug`.
 
 If the project has separate FE and BE Sentry projects, check both:
 - FE project: network errors, unhandled rejections from API calls
@@ -241,6 +232,8 @@ Check:
 
 ## Step 4: Generate Fix Recommendations
 
+Before changing either side, save the failing request as one command (for example `curl -i` with the method, path, body and auth header the FE sends) and record its status and error body. After the fix, re-run the same command and expect the 2xx.
+
 ### 4a. Frontend Fixes
 
 For each error, provide:
@@ -283,13 +276,11 @@ const schema = z.object({
  year: z.string(),
 });
 
-// After: defaults, coercion, clear errors
+// After: clear required error, coercion, defaults (Zod 4; Zod 3 uses required_error)
 const schema = z.object({
- year: z.string({
- required_error: "year is required (format: YYYY)"
- }).default(() => new Date().getFullYear().toString()),
- page: z.coerce.number().default(1).int().positive(),
- limit: z.coerce.number().default(10).int().max(100),
+ year: z.string({ error: "year is required (format: YYYY)" }),
+ page: z.coerce.number().int().positive().default(1),
+ limit: z.coerce.number().int().max(100).default(10),
 });
 ```
 

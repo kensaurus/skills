@@ -41,42 +41,19 @@ Before optimizing, measure. Collect data from multiple sources.
 
 ### Production Data (Sentry)
 
-If Sentry performance monitoring is enabled, fetch real production metrics:
+If Sentry performance monitoring is enabled, fetch real production metrics.
+Sentry tools default to the user's organization; call `find_organizations`
+only if a tool asks for `organizationSlug`.
 
-```json
-sentry:search_events
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlug": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "query": "slowest transactions by p95 duration in last 7 days",
- "limit": 20
-}
-```
-
-```json
-sentry:search_events
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlug": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "query": "web vitals LCP INP CLS performance scores in last 7 days",
- "limit": 20
-}
-```
-
-Check for performance-related issues:
-
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "query": "performance issues slow queries N+1 in last 30 days",
- "limit": 20
-}
-```
+- Slowest transactions: call `search_traces` with the project slug, query
+  `is_transaction:true`, period `7d`, fields `transaction` and
+  `p95(span.duration)`, sort `-p95(span.duration)`, limit 20.
+- Web vitals: call `search_traces` with period `7d` for p75 LCP, INP, and CLS
+  per `transaction`; if a field name is rejected, use the fix the tool suggests.
+- Performance issues: call `search_issues` with query
+  `is:unresolved issue.category:db_query` (N+1, consecutive queries), then
+  `issue.category:http_client` and `issue.category:frontend` (web vitals),
+  period `30d`, limit 20 each (docs.sentry.io/product/issues/issue-details/performance-issues).
 
 ### Research Current Benchmarks
 
@@ -114,7 +91,7 @@ npx @lhci/cli autorun --config=lighthouserc.json
 curl -sv https://example.com/ 2>&1 | grep -E "< HTTP/.* 103"
 # Speculation: DevTools → Application → Speculative loads
 # bfcache:     DevTools → Application → Back/forward cache → Test
-# LCP element: web-vitals/attribution → onLCP(({attribution}) => attribution.element)
+# LCP element: web-vitals/attribution → onLCP(({attribution}) => attribution.target)  (v5; `element` in v4)
 ```
 
 ---
@@ -125,9 +102,11 @@ curl -sv https://example.com/ 2>&1 | grep -E "< HTTP/.* 103"
 
 | Metric | Good | Needs Work | Poor |
 |--------|------|------------|------|
-| **LCP** (Largest Contentful Paint) | <2.5s | 2.5-4s | >4s |
-| **INP** (Interaction to Next Paint) | <200ms | 200-500ms | >500ms |
-| **CLS** (Cumulative Layout Shift) | <0.1 | 0.1-0.25 | >0.25 |
+| **LCP** (Largest Contentful Paint) | ≤2.5s | 2.5-4s | >4s |
+| **INP** (Interaction to Next Paint) | ≤200ms | 200-500ms | >500ms |
+| **CLS** (Cumulative Layout Shift) | ≤0.1 | 0.1-0.25 | >0.25 |
+
+Judged at the 75th percentile of page loads, mobile and desktop separately (web.dev/articles/vitals).
 
 ### Other Key Metrics
 
@@ -176,7 +155,7 @@ Deep syntax: `references/loading-priority-2026.md`. Instant-nav implementation �
 
 **LCP element (find it first with `web-vitals/attribution` or DevTools → Performance → LCP)**
 - [ ] LCP image is **not** `loading="lazy"` — lazy on the LCP image is an automatic Critical finding
-- [ ] LCP image has `fetchpriority="high"` (Next.js: `<Image priority />`, which also injects the preload)
+- [ ] LCP image has `fetchpriority="high"` (Next.js 16: `<Image preload fetchPriority="high" />`, because `preload` adds the preload link but sets no fetch priority; `priority` set both, is deprecated since 16 and still works on 15)
 - [ ] LCP image is discoverable from HTML — not a CSS `background-image`, not injected by client JS, not behind a hydration boundary
 - [ ] `<link rel="preload" as="image" imagesrcset imagesizes>` when the LCP image is responsive and not already preloaded by the framework
 - [ ] Non-critical images: `loading="lazy" decoding="async"`; `<picture>` AVIF → WebP → JPEG fallback
@@ -193,7 +172,7 @@ Deep syntax: `references/loading-priority-2026.md`. Instant-nav implementation �
 - [ ] `<script type="speculationrules">` present with `prefetch` document rules at `moderate` eagerness for in-site links
 - [ ] `prerender` only for high-probability next pages (pagination, "next article", product detail); eagerness `moderate`/`conservative`
 - [ ] Excluded from speculation: logout, cart/checkout, auth, anything with side effects on GET, URLs with `?` unless `expects_no_vary_search` is set
-- [ ] Server ignores side-effects when `Sec-Purpose: prefetch;prerender` is present; analytics/ads guarded by `document.prerendering` + `prerenderingchange`
+- [ ] Server ignores side-effects when `Sec-Purpose` contains `prefetch` (prefetch sends `prefetch`, prerender sends `prefetch;prerender`); analytics/ads guarded by `document.prerendering` + `prerenderingchange`
 - [ ] Full implementation → `enhance-web-instant-nav`
 
 **bfcache**

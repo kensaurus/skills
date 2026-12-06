@@ -21,7 +21,7 @@ For each fix, match an existing primitive or token:
 |---|-----|-------------------|------|
 | 1 | Remove double inset | ScreenContainer already applies insets; remove the extra `useSafeAreaInsets().top` from the child | ScreenName.tsx |
 | 2 | Delete duplicate streak display | Remove the footer strip; keep the hero badge (most actionable placement) | HomeScreen.tsx |
-| 3 | Add `contentInsetAdjustmentBehavior` or `contentInset` to FlatList | `FlatList` prop | ScreenName.tsx |
+| 3 | Add `contentContainerStyle={{ paddingBottom: tabBarHeight }}` to FlatList (`contentInset` is iOS-only) | `FlatList` prop | ScreenName.tsx |
 | 4 | Abbreviate CTA label or use `numberOfLines={1}` + icon | existing `Button` primitive | ScreenName.tsx |
 | 5 | Bump tile tint from `/8` to `/20` + ring | design-token constants from `@org/design-tokens` | tile component |
 

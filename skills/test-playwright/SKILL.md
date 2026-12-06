@@ -190,8 +190,11 @@ Fix the root cause before moving on.
      **Deploy via Supabase MCP** (`apply_migration` for DDL, `execute_sql`
      for data) AND keep the versioned file on disk. (`full-stack-ship-discipline`
      — requested schema ships; `DELETE`/`UPDATE`/`TRUNCATE` on real rows asks.)
-   - RLS → verify as the client's role (`SET ROLE anon;` / `authenticated;`),
-     fix policy, re-verify.
+   - RLS → verify as the client's role in one `execute_sql` call with the `select`
+     last (no begin/rollback): `set local role anon;`, or `set local role
+     authenticated;` plus `set local request.jwt.claims =
+     '{"sub":"<user_id>","role":"authenticated"}';` so `auth.uid()` is not null.
+     Fix policy, re-verify.
    - Config/env/CORS → fix and note other environments.
 2. **Apply** surgically — change the lines the fix needs, not whole files. Run diagnostics on the files you edited (`ReadLints` in Cursor; the repo's lint/typecheck in Claude Code).
 3. Re-drive the same flow: green console, 2xx, correct UI, persisted
@@ -210,15 +213,7 @@ FIX LOG:
 
 Don't trust the UI alone. Look up MCP schemas first.
 
-**Sentry** — new/related production errors on touched surfaces:
-
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG>", "query": "unresolved issues in the last 7 days",
- "projectSlugOrId": "<PROJECT>", "regionUrl": "<REGION_URL>", "limit": 25
-}
-```
+**Sentry** — new/related production errors on touched surfaces: `search_issues` with `query: "is:unresolved"`, `period: "7d"`, the project as `projectSlugOrId` and `limit: 25` (Sentry search syntax, run as written; the tools default to the user's organization).
 
 `analyze_issue_with_seer` on anything that maps to your change. Resolve
 (`update_issue`) only AFTER a verified fix; it needs the Triage skill on the

@@ -7,7 +7,7 @@ English:
 ```
 My longest agent skills were too long to survive context compaction. Claude Code keeps only the first 5,000 tokens of each loaded skill.
 
-kenji 2.9.0 fits every skill under it. In one eval run, a debug case failed without the pack and passed with it.
+kenji 2.9.0 fits every skill under it. 2.10.0 corrects outdated API, CLI and tool details in 49 skills.
 
 https://github.com/kensaurus/skills
 ```
@@ -25,11 +25,11 @@ Japanese:
 Reply with the eval capture (English):
 
 ```
-Shorter only counts if the agent still does the job. Same request, with and without the pack, one run: the debugging case failed without it (FAIL FAIL FAIL) and passed with it. The other two passed both ways.
+Shorter only counts if the agent still does the job. Six cases, three runs each: most pass with or without the pack. Three runs is too few to credit any one change, so the table shows both versions as they came out.
 ```
 
 Reply with the eval capture (Japanese):
 
 ```
-短くしても仕事ができなければ意味がありません。同じ依頼をスキル集あり・なしで1回ずつ比べると、デバッグのケースは、なしで不合格、ありで合格。ほかの2つはどちらでも合格でした。
+短くしても仕事ができなければ意味がありません。6ケースを3回ずつ流すと、ほとんどはスキル集があってもなくても合格。3回では個々の変更の効果までは言えないので、両バージョンの結果をそのまま表にしました。
 ```

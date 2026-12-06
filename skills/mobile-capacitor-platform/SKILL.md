@@ -68,7 +68,10 @@ iOS 15 deployment target, `minSdkVersion 24`, `compileSdkVersion`/`targetSdkVers
 Google Play has required `targetSdkVersion 36` for new apps and updates since
 2026-08-31; Apple has required the iOS 26 SDK (Xcode 26) for uploads since
 2026-04-28. Stay on the latest 8.x: SystemBars inset fixes landed through 8.5.2.
-Capacitor 7 or older → run `npx cap migrate` before any UI work below.
+Capacitor 9 (`capacitorjs.com/docs/updating/9-0`, Nov 2026) raises the floor to Node 24+,
+Xcode 27+, iOS 16, `minSdkVersion 26`, `compileSdkVersion`/`targetSdkVersion 37`, and boots
+iOS from a SwiftUI `App` struct. Read the installed major; to move up a major, run `npx cap migrate`.
+Capacitor 7 or older: migrate before any UI work below (the rows assume 8+).
 
 ## Pick the right area  [HIGH freedom]
 
@@ -88,7 +91,7 @@ simulator; on a host without macOS, report iOS as `not run`.
 
 | Area | Set | Probe | Done |
 |---|---|---|---|
-| **Edge-to-edge** | `viewport-fit=cover` in the viewport meta; core `SystemBars` (`import { SystemBars, SystemBarsStyle } from '@capacitor/core'`), `plugins.SystemBars.insetsHandling` left at `'css'`; pad chrome with `var(--safe-area-inset-top, env(safe-area-inset-top, 0px))` (and bottom/left/right) | Screenshot a scrolled list on Android 16 (gesture nav and 3-button) and on a Dynamic Island iPhone | Content scrolls under both bars; header and tab bar clear the status bar, cutout and home indicator; no white or black band |
+| **Edge-to-edge** | `viewport-fit=cover` in the viewport meta; core `SystemBars` (`import { SystemBars, SystemBarsStyle } from '@capacitor/core'`), `plugins.SystemBars.insetsHandling: 'css'` (the Capacitor 8 default; Capacitor 9 defaults to `'native'`, which injects no `--safe-area-inset-*`, and both modes need the 9-0 guide's MainActivity edge-to-edge step); pad chrome with `var(--safe-area-inset-top, env(safe-area-inset-top, 0px))` (and bottom/left/right) | Screenshot a scrolled list on Android 16 (gesture nav and 3-button) and on a Dynamic Island iPhone | Content scrolls under both bars; header and tab bar clear the status bar, cutout and home indicator; no white or black band |
 | **Bar style** | `SystemBars.setStyle({ style: SystemBarsStyle.Dark })` for a dark UI (light icons), `.Light` for a light UI; switch with the app theme. iOS needs `UIViewControllerBasedStatusBarAppearance = YES` in `Info.plist` | Toggle the app theme on both platforms | Bar icons stay legible in both themes |
 | **Dead bar config** | Delete `StatusBar.setBackgroundColor`, `setOverlaysWebView`, and the `overlaysWebView` / `backgroundColor` config: they have no effect on Android 15+ with `targetSdkVersion 36`. `android.adjustMarginsForEdgeToEdge` was removed in Capacitor 8 | `rg -n -e "StatusBar\.setBackgroundColor" -e setOverlaysWebView -e overlaysWebView -e adjustMarginsForEdgeToEdge -g "!node_modules" -g "!android" -g "!ios" .` | Zero hits, and `plugins.StatusBar` in `capacitor.config.*` has no `backgroundColor`; bar color comes from an element painted under the bar |
 | **Keyboard** | iOS: `plugins.Keyboard.resize` (`native` resizes the whole WebView and changes `vh`; `body` resizes `<body>` only; `ionic`; `none`). Android: the WebView resizes the visual viewport (WebView 139+); `resizeOnFullScreen: true` only for a full-screen app | Focus the lowest input on the longest form, on both platforms, with a hardware-keyboard-off emulator | Focused input and its submit button stay visible above the keyboard; nothing jumps when it closes |

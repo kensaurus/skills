@@ -129,7 +129,7 @@ motion vs framer-motion), and never hallucinate an import.
 Search for prior art and guard comments:
 
 ```bash
-rg -l "three|@react-three|gsap|ScrollTrigger|Lenis|framer-motion|\"motion\"" --type ts --type tsx package.json
+rg -l "three|@react-three|gsap|ScrollTrigger|Lenis|framer-motion|\"motion\"" --type ts --type ts package.json
 rg -n "useGSAP|registerPlugin|<Canvas|useFrame|frameloop" src/
 rg -n "prefers-reduced-motion|matchMedia|DO NOT|deprecated" src/
 ```

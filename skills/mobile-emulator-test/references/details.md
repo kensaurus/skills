@@ -114,10 +114,10 @@ NOT a half-rendered tab bar). Verify visually:
    "supabase\|fetch.*supabase\|GoTrue"` should be empty post-launch).
 4. CRUD round-trip (Phase 3) with **`QA-GUEST-`** prefix.
 5. Verify the row exists in the on-device store (SQLite / MMKV /
-   AsyncStorage), NOT in cloud:
-   ```text
-   execute_sql(query: "select count(*) from <main_table>
-                       where notes ilike 'QA-GUEST-%'")
+   AsyncStorage), NOT in cloud. Run Supabase MCP `execute_sql` with the
+   project's `project_id` and this `query`:
+   ```sql
+   select count(*) from <main_table> where notes ilike 'QA-GUEST-%';
    ```
    Expect: `0`. (Guest writes must not hit cloud.)
 6. Confirm no Sentry events were captured for this guest session that
@@ -129,13 +129,12 @@ NOT a half-rendered tab bar). Verify visually:
    (often Settings → Sign in, or auth screen → Sign in tab).
 2. **Magic-link path:**
    - Enter the test email.
-   - Use Supabase MCP to retrieve the link from auth.users:
-     ```text
-     execute_sql(query: "select id, email, last_sign_in_at,
-                                confirmation_sent_at
-                         from auth.users
-                         where email = '<test@…>'
-                         order by created_at desc limit 1")
+   - Confirm the send in `auth.users` (it stores no link) with Supabase
+     MCP `execute_sql`, passing `project_id` and this `query`:
+     ```sql
+     select id, email, last_sign_in_at, confirmation_sent_at
+     from auth.users where email = '<test@…>'
+     order by created_at desc limit 1;
      ```
    - For local development, magic-link emails are usually intercepted by
      Supabase Inbucket / Mailpit at `http://localhost:54324` — fetch the
@@ -171,11 +170,11 @@ If the app supports promoting a guest workspace into a cloud workspace
 2. Sign in (Walk B).
 3. Confirm the migration prompt appears ("Bring in your local data?").
 4. Tap "Bring it all in".
-5. SQL-verify the rows now exist in cloud:
-   ```text
-   execute_sql(query: "select count(*) from <main_table>
-                       where workspace_id = '<new_cloud_ws>'
-                         and notes ilike 'QA-GUEST-%'")
+5. SQL-verify the rows now exist in cloud (Supabase MCP `execute_sql`,
+   `project_id` plus this `query`):
+   ```sql
+   select count(*) from <main_table>
+   where workspace_id = '<new_cloud_ws>' and notes ilike 'QA-GUEST-%';
    ```
 6. Confirm the on-device guest workspace is either deleted or marked
    migrated (and never re-imports on the next launch).
@@ -218,15 +217,14 @@ Pick the app's primary mutation surface (FAB → "New X", or the equivalent).
 
 ### 3b. Verify in the DB via Supabase MCP
 
-```text
-supabase:execute_sql
-{
-    "query": "select id, amount, currency, posted_at, notes
-              from <main_table>
-              where workspace_id = '<ws>'
-                and (notes ilike '%QA%' or amount = -12345)
-              order by created_at desc limit 5;"
-  }
+Run Supabase MCP `execute_sql` with the project's `project_id` and this `query`:
+
+```sql
+select id, amount, currency, posted_at, notes
+from <main_table>
+where workspace_id = '<ws>'
+  and (notes ilike '%QA%' or amount = -12345)
+order by created_at desc limit 5;
 ```
 
 A row with the exact amount and the `QA-TEST-` payee/note must exist. If
@@ -281,10 +279,9 @@ This is the canonical native bug pattern and deserves its own phase.
 
 2. **Missing DB columns.** If `select *` returns the rows but a downstream
    filter (`.eq('parent_account_id', …)`) hits a column that hasn't been
-   migrated to cloud, the query returns `[]` silently. Verify with:
-   ```text
-   list_tables(schemas: ["public"]) → check column list
-   ```
+   migrated to cloud, the query returns `[]` silently. Verify with Supabase
+   MCP `list_tables`, passing `project_id`, `schemas: ["public"]` and
+   `verbose: true` (the compact default omits columns); check the column list.
    Fix: apply the missing migration via `apply_migration`.
 
 3. **PostgREST OR-syntax against a non-existent column.** Same shape as
@@ -351,10 +348,10 @@ Run the Sentry MCP **before**, **during**, and **after** the walk.
 
 ### Before — baseline
 
-```text
-search_issues(organizationSlug, regionUrl,
-  query: "issues from <project> in the last 24 hours, sorted by most recent")
-```
+Call Sentry MCP `search_issues` with `projectSlugOrId`, `period: "24h"`,
+`sort: "date"` and a Sentry search-syntax `query` such as `is:unresolved` (not a
+plain-English sentence). Pass `organizationSlug` / `regionUrl` only if the tool
+asks; then take them from `find_organizations`.
 Note the issue IDs and event counts so post-walk drift is attributable.
 
 ### During — confirm new captures
@@ -365,9 +362,8 @@ the SDK isn't initialised on this build path — that itself is a finding.
 
 ### After — resolve what you fixed
 
-```text
-update_issue(organizationSlug, issueId: "<PROJECT>-<NUM>", status: "resolved")
-```
+Call Sentry MCP `update_issue` with the short `issueId` (e.g. `PROJECT-1Z43`)
+and `status: "resolved"` (plus `organizationSlug` if the tool asks for it).
 `update_issue` needs the Triage skill on the Sentry MCP connection; if the tool
 is missing, resolve the issue in the Sentry UI instead.
 Resolve only the IDs whose stack-trace + message exactly match the patch
@@ -383,7 +379,7 @@ auto-reopen if the same fingerprint reappears.
 | Cold start with empty cache | `pm clear <app.id>` then relaunch |
 | Sign out / sign in | Settings → Sign out → re-auth → verify Today re-hydrates |
 | Background → foreground | `adb shell input keyevent KEYCODE_HOME` then relaunch |
-| Offline | `adb shell svc wifi disable && svc data disable`, walk one tab, re-enable |
+| Offline | `adb shell "svc wifi disable && svc data disable"` (quoted, so both run on the device), walk one tab, re-enable |
 | Biometric gate cancel | When the gate appears, dismiss and verify the escape hatch (Try again / Disable lock) |
 | Slow network | `adb shell tc qdisc add dev wlan0 root netem delay 2000ms` (clean up after) |
 | Discard dialog from FAB | Open new entry, tap back, expect "Discard this entry?" |
@@ -392,11 +388,12 @@ auto-reopen if the same fingerprint reappears.
 
 ## Phase 8: Cleanup
 
-```text
-execute_sql(query:
-  "delete from <child_table> where <fk> in (select id from <main_table>
-                                            where notes ilike 'QA-TEST-%');
-   delete from <main_table> where notes ilike 'QA-TEST-%' returning id;")
+Run Supabase MCP `execute_sql` with the project's `project_id` and this `query`:
+
+```sql
+delete from <child_table> where <fk> in (select id from <main_table>
+                                          where notes ilike 'QA-TEST-%');
+delete from <main_table> where notes ilike 'QA-TEST-%' returning id;
 ```
 Confirm the returned id list matches what you created. Also delete any test
 payees / categories you created if the schema treats them as side rows.

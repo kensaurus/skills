@@ -108,7 +108,7 @@ API LAYER DISCOVERY:
 ### 1a. Context7 — Library Documentation
 
 Resolve each major dependency (`@tanstack/react-query`, `axios`, `zod`), then query docs for
-"staleTime cacheTime retry error handling optimistic updates". Call bodies:
+"staleTime gcTime retry error handling optimistic updates" (TanStack Query v5 renamed `cacheTime` to `gcTime`). Call bodies:
 [references/research-calls.md](references/research-calls.md) §Context7.
 
 ### 1b. Firecrawl — Current API Patterns
@@ -127,33 +127,20 @@ query per topic below. Call body: [references/research-calls.md](references/rese
 
 ## Step 2: Check Production API Errors (Sentry)
 
+Sentry tools default to the user's organization; call `find_organizations`
+only if a tool asks for `organizationSlug`. Queries run as Sentry search
+syntax, with no OR and no natural language.
+
 ### 2a. Find API-Related Production Errors
 
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "query": "API errors 4xx 5xx fetch axios network from the last 14 days",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "limit": 25
-}
-```
+Call `search_issues` with the project slug, query `is:unresolved`, period
+`14d`, sort `freq`, limit 25; narrow with one term per call (`fetch`,
+`axios`, `NetworkError`).
 
 ### 2b. Find Slowest API Calls
 
-```json
-sentry:search_events
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlug": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "dataset": "spans",
- "query": "span.op:http.client",
- "sort": "-span.duration",
- "limit": 15
-}
-```
+Call `search_traces` with query `span.op:http.client`, sort
+`-span.duration`, limit 15.
 
 ### 2c. Cross-Reference with Frontend Code
 

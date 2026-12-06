@@ -57,7 +57,8 @@ Neighbors: `audit-security`, `plan-security-audit`, `plan-secrets-audit`, `plan-
 ## Phase 0 — Detect the auth stack  [HIGH freedom]
 
 Identify: provider (Supabase Auth / NextAuth / Clerk / Auth0 / custom),
-framework protection (Next.js middleware + `matcher`, route guards,
+framework protection (Next.js middleware + `matcher`; the file is
+`proxy.ts` from Next.js 16, so grep both names; route guards,
 server-action checks), session transport (cookie vs `localStorage` vs
 `Authorization` header), token model (JWT vs server session). Enumerate
 pages, API routes, server actions, edge functions, admin areas. Record
@@ -98,9 +99,13 @@ Hunt the gaps this exposes:
   Official JS docs: cookie/storage values *may not be authentic*;
   `getSession()` is strongly advised against for authorization.
   `getUser()` performs a network request to the Auth server and *can* be
-  used to base authorization rules. Newer SSR guides also use
-  `getClaims()` to *refresh* cookies — that is not a substitute for
-  verifying identity at the handler.
+  used to base authorization rules. `getClaims()` verifies the access
+  token's signature (locally against the JWKS with asymmetric keys) and is
+  what the current Supabase guides use to protect pages and data; it does
+  not see a sign-out until the token expires, so use `getUser()` where
+  revocation matters. A call in `proxy.ts`/`middleware.ts` only refreshes
+  cookies; the handler still checks identity itself
+  (https://supabase.com/docs/guides/getting-started/tutorials/with-nextjs).
 - Service-role key on any client-exposed path → `plan-secrets-audit`.
   RLS assumed but not enforcing → `plan-rls-audit` (data-layer
   backstop; this skill is the app layer above it).
@@ -220,8 +225,8 @@ Challenge every finding against this rubric; drop or downgrade any that fail:
       Observe→Interpret→Classify→Severity
 - [ ] Matcher holes, layout-only, middleware-as-sole-gate, unprotected
       server actions surfaced
-- [ ] `getSession()`-for-authz grepped; `getUser()` confirmed on every
-      server gate
+- [ ] `getSession()`-for-authz grepped; `getUser()` or `getClaims()`
+      confirmed on every server gate
 - [ ] CVE-2025-29927 (and later auth CVEs) checked against the pinned version
 - [ ] Cookie flags, localStorage exposure, CSRF pairing assessed
 - [ ] Server-side logout invalidation confirmed by probe; rotation +

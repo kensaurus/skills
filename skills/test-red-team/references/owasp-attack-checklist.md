@@ -174,7 +174,7 @@ file:///etc/passwd
 
 | Control | MASVS ID | What to check |
 |---------|----------|--------------|
-| WebView allows all file access | MASVS-PLATFORM-2 | `allowFileAccessFromFileURLs`, `allowUniversalAccessFromFileURLs` in `AndroidManifest.xml` / `MainViewController.swift` — must be false |
+| WebView allows all file access | MASVS-PLATFORM-2 | `setAllowFileAccessFromFileURLs` / `setAllowUniversalAccessFromFileURLs` calls on Android `WebSettings` (Java/Kotlin code, not the manifest; default false since API 16) / `MainViewController.swift` — must be false |
 | JavaScript enabled on untrusted content | MASVS-PLATFORM-2 | WebView that loads remote URLs must not also bridge to native file system |
 | JS-to-native bridge exposed | MASVS-PLATFORM-2 | All Capacitor plugins must validate input before calling native APIs |
 | Deep-link scheme abuse | MASVS-PLATFORM-1 | Can an external app trigger a deep link with crafted params? Validate all deep-link params. |

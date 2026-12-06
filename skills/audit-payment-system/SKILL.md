@@ -18,7 +18,9 @@ or spoof recipe.
 
 Read-only. Assess and prioritize; do not change code. Payment code is a
 STOP-and-confirm surface — findings feed a human-reviewed remediation run at
-high effort with a fresh-context reviewer. Delegations: per-call resilience → **`audit-resilience`**;
+high effort with a fresh-context reviewer (brief it with the objective, this
+report plus the diff as its sources, a read-only boundary, and a condensed
+per-finding verdict as its output). Delegations: per-call resilience → **`audit-resilience`**;
 PCI/secrets/authz → **`audit-security`**; ledger schema → **`audit-db-schema`**;
 outbox/saga *structure* → **`audit-backend-architecture`**; append-only
 integrity → **`plan-data-integrity`**; Stripe integration → the Stripe plugin

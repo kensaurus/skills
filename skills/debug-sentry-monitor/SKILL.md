@@ -52,7 +52,9 @@ Research non-trivial bugs before fixing (Step 4d).
 
 Before making any Sentry MCP calls, discover the project's Sentry setup.
 
-The Sentry MCP lists these tools directly, depending on which Sentry MCP skills (Inspect, Seer, Triage) the connection grants: `find_organizations`, `find_projects`, `search_issues`, `search_events`, `get_sentry_resource`, `analyze_issue_with_seer` (Seer), and `update_issue` (Triage). The other tools this skill uses (`get_issue_breadcrumbs`, `get_issue_tag_values`, `find_releases`) sit in the server's catalog and run through `execute_sentry_tool` with `name` and `arguments`. If a catalog call is rejected, call `search_sentry_tools` with a short description (for example `"find releases"`) to get the current name and argument schema.
+The Sentry MCP lists these tools directly, depending on which Sentry MCP skills (Inspect, Seer, Triage) the connection grants: `find_organizations`, `find_projects`, `search_issues`, `search_errors` (replaced `search_events` in October 2026), `get_sentry_resource`, `get_issue_details`, `get_issue_breadcrumbs`, `get_issue_tag_values`, `find_releases`, `analyze_issue_with_seer` (Seer), and `update_issue` (Triage). If a tool is not listed, call `search_sentry_tools` with a short description (for example `"find releases"`) and run it through `execute_sentry_tool` with `name` and `arguments`.
+
+Do not look up the organization first: the tools default to the user's organization. Call `find_organizations` only when a tool asks for `organizationSlug`, then pass the `slug` and `regionUrl` it returns. For a Sentry URL or an issue ID, call `get_sentry_resource` first. `search_issues` and `search_errors` run the query as written in [Sentry search syntax](https://docs.sentry.io/concepts/search/), not natural language.
 
 ### 0a. Find Organization and Project
 
@@ -61,26 +63,12 @@ First, try to detect from local config files. Search for these (in order):
 1. `.sentryclirc` — contains `[defaults]` with `org` and `project`
 2. `sentry.properties` — contains `defaults.org` and `defaults.project`
 3. `.env`, `.env.local`, `.env.production` — look for `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_DSN`, `SENTRY_AUTH_TOKEN`
-4. `sentry.client.config.ts`, `sentry.client.config.js` — Next.js Sentry config
+4. `instrumentation-client.ts`, or the deprecated `sentry.client.config.ts` — Next.js client Sentry config
 5. `sentry.server.config.ts`, `sentry.server.config.js` — Next.js server Sentry config
 6. `next.config.js` / `next.config.mjs` — `withSentryConfig()` wrapper
 7. `package.json` — check for `@sentry/*` packages to detect SDK
 
-If local detection fails, use the MCP to discover:
-
-```json
-sentry:find_organizations
-```
-
-Then for the target org:
-
-```json
-sentry:find_projects
-{
- "organizationSlug": "<ORG_SLUG>",
- "regionUrl": "<REGION_URL>"
-}
-```
+If local detection finds no project, call `find_projects` (it uses the default organization) and pick the project. Read `org/project` notation as the organization and project slugs.
 
 ### 0b. Detect Framework and Platform
 
@@ -91,7 +79,8 @@ Read `package.json` (or equivalent) to determine:
 | `@sentry/nextjs` | Next.js |
 | `@sentry/react` | React SPA |
 | `@sentry/vue` | Vue.js |
-| `@sentry/svelte` | SvelteKit |
+| `@sentry/svelte` | Svelte SPA |
+| `@sentry/sveltekit` | SvelteKit |
 | `@sentry/node` | Node.js backend |
 | `@sentry/browser` | Vanilla JS |
 | `sentry-sdk` (pip) | Python |
@@ -114,9 +103,9 @@ Grep for: web-vitals, webVitals, reportWebVitals
 ### 0d. Record Detected Configuration
 
 ```
-ORG_SLUG: [detected or ask user]
-PROJECT_SLUG: [detected or ask user]
-REGION_URL: [detected or ask user — typically https://us.sentry.io or https://de.sentry.io]
+ORG_SLUG: [detected, or none: tools default to the user's org]
+PROJECT_SLUG: [detected, or picked from find_projects]
+REGION_URL: [only if a tool asks: from find_organizations]
 FRAMEWORK: [detected from packages]
 PLATFORM: [browser | server | hybrid]
 SENTRY_CONFIG: [path to Sentry.init file]
@@ -125,46 +114,15 @@ ERROR_BOUNDARY: [path to error boundary component, if any]
 LOGGER: [path to logging utility, if any]
 ```
 
-If any critical values cannot be detected, ask the user.
+If the project cannot be detected and `find_projects` returns several plausible ones, ask the user which to triage.
 
 ---
 
 ## Step 1: Fetch Issues
 
-Run these two MCP calls in parallel:
+Run these two calls in parallel: `search_issues` with `query: "is:unresolved"`, `period: "7d"`, `projectSlugOrId` set to the project and `limit: 50`; and `search_errors` with `projectSlug`, `period: "7d"`, `fields: ["error.type", "count()"]` and `sort: "-count()"` for the count by error type.
 
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "query": "all unresolved issues from the last 7 days",
- "limit": 50
-}
-
-sentry:search_events
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlug": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "query": "count of errors grouped by error type in the last 7 days",
- "limit": 50
-}
-```
-
-Also check for regressions (issues that were resolved but re-opened):
-
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "query": "regressed issues in the last 14 days",
- "limit": 20
-}
-```
+Also check for regressions (issues that were resolved but re-opened): `search_issues` with `query: "is:regressed"`, `period: "14d"` and `limit: 20`.
 
 If no issues are found, report "No unresolved issues in the last 7 days" and proceed to the Architecture Audit (Step 8).
 
@@ -172,57 +130,15 @@ If no issues are found, report "No unresolved issues in the last 7 days" and pro
 
 ## Step 2: Get Issue Details
 
-For each issue with >1 event or >0 users impacted:
-
-```json
-sentry:get_sentry_resource
-{
- "organizationSlug": "<ORG_SLUG>",
- "resourceType": "issue",
- "resourceId": "<ISSUE_ID>"
-}
-```
+For each issue with >1 event or >0 users impacted, call `get_sentry_resource` with `resourceType: "issue"` and `resourceId` set to the short ID (e.g. `PROJECT-123`), or with the issue URL. Use `get_issue_details` with an `eventId` only when you need one specific event.
 
 Issue the detail calls for one round in a single message so they run in parallel.
 
-For hard-to-diagnose issues, also fetch breadcrumbs:
+For hard-to-diagnose issues, also call `get_issue_breadcrumbs` with the `issueId` (it reads the latest event unless you pass `eventId`).
 
-```json
-sentry:execute_sentry_tool
-{
- "name": "get_issue_breadcrumbs",
- "arguments": {
-  "organizationSlug": "<ORG_SLUG>",
-  "issueId": "<ISSUE_ID>"
- }
-}
-```
+Optionally call `analyze_issue_with_seer` with the `issueId` for AI-assisted root cause analysis (see 3a for when).
 
-And optionally use Seer for AI-assisted root cause analysis:
-
-```json
-sentry:analyze_issue_with_seer
-{
- "organizationSlug": "<ORG_SLUG>",
- "regionUrl": "<REGION_URL>",
- "issueId": "<ISSUE_ID>"
-}
-```
-
-For understanding issue distribution, check tag values:
-
-```json
-sentry:execute_sentry_tool
-{
- "name": "get_issue_tag_values",
- "arguments": {
-  "organizationSlug": "<ORG_SLUG>",
-  "regionUrl": "<REGION_URL>",
-  "issueId": "<ISSUE_ID>",
-  "tagKey": "browser"
- }
-}
-```
+For understanding issue distribution, call `get_issue_tag_values` with the `issueId` and a `tagKey` such as `browser`.
 
 Common tag keys: `url`, `browser`, `browser.name`, `os`, `environment`, `release`, `device`, `user`.
 
@@ -249,15 +165,7 @@ For any issue classified as **Code Bug**, **Data Bug**, or **Regression** that m
 - **>10 events** (high frequency)
 - **>5 affected users** (high impact)
 
-Run Sentry's AI root-cause analysis before manual investigation:
-
-```json
-sentry:analyze_issue_with_seer
-{
- "organizationSlug": "<ORG_SLUG>",
- "issueId": "<ISSUE_ID>"
-}
-```
+Run Sentry's AI root-cause analysis before manual investigation: call `analyze_issue_with_seer` with the `issueId`.
 
 Seer provides:
 - Root cause explanation with code-level detail
@@ -287,17 +195,7 @@ From the Sentry issue details, extract:
 
 ### 4b. Check Release Correlation
 
-```json
-sentry:execute_sentry_tool
-{
- "name": "find_releases",
- "arguments": {
-  "organizationSlug": "<ORG_SLUG>",
-  "regionUrl": "<REGION_URL>",
-  "projectSlug": "<PROJECT_SLUG>"
- }
-}
-```
+Call `find_releases` with the `projectSlug`. It returns at most 25 releases; pass `query` with a version or commit SHA prefix to narrow it.
 
 If the issue started after a specific release, check what changed in that release:
 ```bash
@@ -360,11 +258,12 @@ The fixes for each kind of noise, with the config for each, are in [references/n
 
 ### Code Bug / Data Bug Fixes
 
-1. Fix at the root cause layer identified in Step 4e.
-2. Make invalid state unrepresentable where possible.
-3. Follow project conventions (read README files, existing patterns).
-4. If the fix requires schema changes or infra work, flag for manual follow-up.
-5. Fix the issue at hand, surgically. Unrelated bugs you notice go under "Requires Manual Follow-Up", not in the diff.
+1. Before editing, build the red loop from `debug-error` Phase 1: a failing test or script that reproduces the event's stack and data. Run it and keep its red output.
+2. Fix at the root cause layer identified in Step 4e, then re-run the same command and see it pass.
+3. Make invalid state unrepresentable where possible.
+4. Follow project conventions (read README files, existing patterns).
+5. If the fix requires schema changes or infra work, flag for manual follow-up.
+6. Fix the issue at hand, surgically. Unrelated bugs you notice go under "Requires Manual Follow-Up", not in the diff.
 
 ### Performance Fixes
 
@@ -385,6 +284,7 @@ You may only resolve an issue if ALL of the following are true:
 - [ ] Fix does not introduce new issues for other callers
 - [ ] For Noise: error genuinely originates outside app code
 - [ ] For Code/Data Bugs: full code path read, fix is logically correct
+- [ ] For Code/Data Bugs: the Step 5 reproduction command was re-run after the fix and passed
 - [ ] You have NOT merely added `?.`, try/catch, or type guards as the sole fix
 
 If any checkbox fails, leave the issue **unresolved** and add it to "Requires Manual Follow-Up."
@@ -393,17 +293,7 @@ If any checkbox fails, leave the issue **unresolved** and add it to "Requires Ma
 
 ## Step 7: Resolve in Sentry
 
-For each verified fix:
-
-```json
-sentry:update_issue
-{
- "organizationSlug": "<ORG_SLUG>",
- "regionUrl": "<REGION_URL>",
- "issueId": "<ISSUE_ID>",
- "status": "resolved"
-}
-```
+For each verified fix, call `update_issue` with the `issueId` and `status: "resolved"`. When the fix ships in a known release, also pass `inRelease` with the version exactly as `find_releases` returns it, so events from newer releases reopen the issue as a regression.
 
 Issue the resolve calls in one message. Performance issues stay unresolved (Step 5).
 
@@ -436,10 +326,10 @@ Read the Sentry config file(s) detected in Step 0c. Check each setting:
 | Framework | Expected Integrations |
 |-----------|----------------------|
 | Next.js | Auto-configured by `@sentry/nextjs` — check `withSentryConfig` in `next.config` |
-| React SPA | `BrowserTracing`, `Replay` |
-| Node.js | `Http`, `Express`/`Fastify`/`Koa`, `Postgres`/`Prisma` |
+| React SPA | `browserTracingIntegration()`, `replayIntegration()` |
+| Node.js | `httpIntegration`, `expressIntegration`, `postgresIntegration` (on by default); `prismaIntegration()` added by hand |
 | Python | `DjangoIntegration` / `FlaskIntegration`, `SqlalchemyIntegration` |
-| Vue | `BrowserTracing`, `Replay`, `Sentry.vueRouterInstrumentation` |
+| Vue | `browserTracingIntegration({ router })`, `replayIntegration()` |
 
 ## Further reading
 

@@ -82,7 +82,7 @@ the form factor decides which tier paints.
 (`if (platform === "ios") rounded-2xl else rounded-md`). Five
 components do this; the sixth forgets and the bug ships to one shell.
 
-**Detection:** `rg -n 'getPlatform\(\)|isNativePlatform' --type tsx`
+**Detection:** `rg -n 'getPlatform\(\)|isNativePlatform' --type ts`
 returns > 3 hits in component code (not in the context hook itself).
 
 **Fix shape:** Detect platform once, write `<html data-platform>`,
@@ -201,9 +201,10 @@ function resolveFormFactor() {
 }
 ```
 
-The breakpoints align with Material Design 3 *Window Size Classes* and
-match Tailwind's `md:` / `lg:` so the chrome allow-list and the context
-hook never disagree.
+The breakpoints match Tailwind's `md:` / `lg:` (768 / 1024 px) so the
+chrome allow-list and the context hook never disagree. They sit above
+Material Design 3 *Window Size Classes* (compact < 600 dp, medium 600–839,
+expanded ≥ 840), so treat M3 as the rationale, not an exact match.
 
 ### M7. SSR mismatch from form-factor switch in render
 
@@ -243,7 +244,7 @@ to iOS / Android WebViews where the user has no hover capability and
 the button is invisible. Silent because users don't report features
 they don't know exist.
 
-**Detection:** `rg -n 'group-hover:opacity-100|opacity-0 hover:opacity-100' --type tsx`
+**Detection:** `rg -n 'group-hover:opacity-100|opacity-0 hover:opacity-100' --type ts`
 inside primitives or feature components.
 
 **Fix shape:** Same as M5 — gate hover-reveal behind `can-hover:` and
@@ -264,7 +265,7 @@ coarse-pointer devices:
 files need editing. Or: a feature dialog forgets to add `md:pl-[72px]`
 and overlaps the side rail.
 
-**Detection:** `rg -n 'md:pl-\[72px\]|md:ml-\[72px\]|pl-\[var\(--side-rail' --type tsx`.
+**Detection:** `rg -n 'md:pl-\[72px\]|md:ml-\[72px\]|pl-\[var\(--side-rail' --type ts`.
 If > 3 hits, the chrome dimension has leaked.
 
 **Fix shape:** Promote the dimension to a CSS variable in your `@theme`
@@ -293,7 +294,7 @@ Resize the rail in one place; every layout follows.
 of actual viewport. Codebase has `/m/*` and `/d/*` route prefixes (or
 similar) baked into the URL.
 
-**Detection:** `rg -n 'pathname.*startsWith.*"/d"|pathname.*startsWith.*"/m"' --type tsx`.
+**Detection:** `rg -n 'pathname.*startsWith.*"/d"|pathname.*startsWith.*"/m"' --type ts`.
 
 **Fix shape:** Form factor is a *runtime* property of the current
 window, not a property of the URL. Delete the URL-based branches; use
@@ -311,13 +312,13 @@ top-anchored element. Is it visible below the Dynamic Island? Then
 view a page with the keyboard open — does the focused input remain
 visible?
 
-**Fix shape:** Use `env(safe-area-inset-*)` in the app shell + provide
-fallback:
+**Fix shape:** Read the inset in the app shell, Capacitor variable first
+(injected when `SystemBars.insetsHandling` is `'css'`), then `env()`:
 
 ```css
 @theme {
-  --safe-area-top:    env(safe-area-inset-top, 0px);
-  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-top:    var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-area-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
 }
 ```
 
@@ -328,8 +329,8 @@ fallback:
 
 Keyboard handling: register a `Keyboard.addListener("keyboardWillShow", …)`
 in your Capacitor init module, write a `--keyboard-height` CSS variable
-to `<html>`, scroll the focused input into view. Capacitor 6+ ships
-this as the `@capacitor/keyboard` plugin — wire it once in
+to `<html>`, scroll the focused input into view. The `@capacitor/keyboard`
+plugin emits these events (`info.keyboardHeight`); wire it once in
 `capacitor-init.ts`, not per-page.
 
 ---
@@ -837,11 +838,11 @@ adoption checklist.
 ## Research Anchors
 
 - Material Design 3 — Window Size Classes: canonical breakpoints
-  for compact (≤600 dp) / medium (600–840 dp) / expanded (≥840 dp)
-  form factors and the navigation pattern (bottom bar / nav rail /
-  nav drawer) that maps to each. Aligned with Tailwind's `md:`/`lg:`
-  and the breakpoints used in *Layer 1*.
-  <https://m3.material.io/foundations/layout/applying-layout/window-size-classes>
+  for compact (< 600 dp) / medium (600–839 dp) / expanded (840–1199 dp),
+  plus large (1200–1599) and extra-large (1600+), and the navigation
+  pattern (bottom bar / nav rail / nav drawer) that maps to each. *Layer 1*
+  uses Tailwind's `md:`/`lg:` (768 / 1024 px) instead, which sit above them.
+  <https://m3.material.io/foundations/layout/breakpoints/window-size-classes>
 - **Material Design 3 — NavigationBar / NavigationRail / NavigationDrawer** —
   per-form-factor navigation pattern; spec for active-indicator pill
   (32×16 wrapping the icon) referenced in `enhance-web-ui` H1.
@@ -857,7 +858,8 @@ adoption checklist.
   Hidden Failure Mode M3.
   <https://ionicframework.com/docs/theming/platform-styles>
 - **Konsta UI — Mobile-first React with iOS / Material Design themes** —
-  React-native rendering of the Ionic mode pattern; useful as a
+  Tailwind CSS web components (React / Vue / Svelte, not React Native)
+  using the Ionic mode pattern; useful as a
   reference implementation when Ionic itself is too heavy.
   <https://konstaui.com/react/>
 - Tailwind CSS 4 — Container Queries: built-in `@container` /
@@ -873,7 +875,7 @@ adoption checklist.
   safe-area handling on iOS / Android WebViews. Reference for Hidden
   Failure Mode M12.
   <https://developer.mozilla.org/en-US/docs/Web/CSS/env>
-- Capacitor — Plugins / Keyboard / StatusBar / SafeArea: runtime
+- Capacitor — Plugins / Keyboard / StatusBar / SystemBars: runtime
   primitives for native-shell wiring. Reference for capacitor-init
   patterns mentioned in Hidden Failure Mode M12.
   <https://capacitorjs.com/docs/plugins>

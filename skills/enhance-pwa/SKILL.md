@@ -284,6 +284,10 @@ score to target. Check in Chrome DevTools → Application instead: the
 **Manifest** pane's Installability section must list no errors, and in
 **Service workers** tick **Offline** and reload `start_url`.
 
+Run the repo's typecheck and production build before and after the change;
+by default the plugins generate the service worker only in a production build, so test
+offline against `build` + `preview`/`start`, not the dev server.
+
 Key checks:
 - [ ] Manifest present and installable
 - [ ] Service worker registered

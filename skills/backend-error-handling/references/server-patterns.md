@@ -69,12 +69,12 @@ import { z } from 'zod'
 import { revalidatePath } from 'next/cache'
 
 const CreateUserSchema = z.object({
- email: z.string().email('Invalid email address'),
+ email: z.email('Invalid email address'), // Zod 4; Zod 3 uses z.string().email()
  name: z.string().min(1, 'Name is required'),
 })
 
 export async function createUser(
- prevState: ActionResult<User>,
+ prevState: ActionResult<User> | null, // useActionState(createUser, null) passes null first
  formData: FormData
 ): Promise<ActionResult<User>> {
  try {
@@ -90,7 +90,7 @@ export async function createUser(
  error: {
  code: 'VALIDATION_ERROR',
  message: 'Invalid input',
- details: validated.error.flatten().fieldErrors,
+ details: z.flattenError(validated.error).fieldErrors, // Zod 4; Zod 3: validated.error.flatten()
  },
  }
  }
@@ -162,7 +162,7 @@ export async function POST(request: NextRequest) {
  error: {
  code: 'VALIDATION_ERROR',
  message: 'Invalid request body',
- details: validated.error.flatten().fieldErrors,
+ details: z.flattenError(validated.error).fieldErrors, // Zod 4; Zod 3: validated.error.flatten()
  },
  },
  { status: 400 }
