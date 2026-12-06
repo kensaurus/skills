@@ -165,7 +165,7 @@ WEB↔MOBILE SEPARATION /<repo or surface>
  boundary
 - [ ] 7. VERIFY: six-cell matrix (3 form factors × 3 platforms), plus
  SSR/first-paint check, plus reduced-motion, plus dark/light if
- supported
+ supported, plus the repo's typecheck, lint and test scripts
 - [ ] 8. WRITE-UP: surface → before pain → axis violated → primitive →
  after behaviour
 ```

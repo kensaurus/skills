@@ -88,13 +88,13 @@ Each layer is rebuildable from the one before it. Never transform-in-place on ra
 - Reading dashboards straight off raw ingestion tables.
 
 ## Supabase / edge-function specifics  [LOW freedom — run exactly]
-- `pg_cron` is at-least-once and can overlap under load → make the SQL/function idempotent and guard with an advisory lock.
+- `pg_cron` runs one instance of a job at a time and queues a late run (https://github.com/citusdata/pg_cron), but a job that only calls `net.http_post` returns at once, so the Edge Function runs it starts can overlap → make the SQL/function idempotent and guard with an advisory lock (`pg_try_advisory_xact_lock` inside the job's transaction when connecting through a transaction-mode pooler; session locks do not survive one, https://www.pgbouncer.org/features.html).
 - Edge-function workers triggered by table inserts: dedupe on the row's natural key; the trigger can fire more than once.
 - Heavy aggregation belongs in SQL / materialized views (refresh on a schedule), not in a function looping row-by-row.
 - Deploy + verify the function, cron, and any new table/policy on the remote in the same turn — see `full-stack-ship-discipline`.
 
 ## Definition of done  [LOW freedom — do not skip]
-- [ ] Re-running the job produces the identical result (idempotency proven, not assumed).
+- [ ] Re-running the job produces the identical result (idempotency proven, not assumed): a run-twice test written before the job code, passing under the repo's test command.
 - [ ] A mid-run failure leaves no half-applied state (atomicity).
 - [ ] Bad input is rejected/quarantined with a contract, not silently coerced.
 - [ ] Incremental runs use a persisted watermark; backfill is windowed + chunked.

@@ -66,18 +66,7 @@ The turn ends at the Done criteria (Phase 6 only when a deploy is in scope) or a
 
 ## Phase 1: Triage  [HIGH freedom]
 
-Pull signals before touching code:
-
-```json
-sentry:search_issues
-{
-  "organizationSlug": "<ORG>",
-  "query": "<describe the bug>",
-  "projectSlugOrId": "<PROJECT>",
-  "regionUrl": "<REGION_URL>",
-  "limit": 5
-}
-```
+Pull signals before touching code. Given a Sentry URL or issue ID, call `get_sentry_resource` with it; otherwise call `search_issues` with a Sentry-syntax query (for example `is:unresolved` plus a quoted fragment of the error message) and `limit: 5`. The tools default to the user's organization; call `find_organizations` only if a tool asks for `organizationSlug`.
 
 Then pull Supabase logs if the bug may be data-related:
 ```json
@@ -88,6 +77,8 @@ supabase:query_logs
 ```
 
 **Reproduce locally before any code change.** State the exact repro steps.
+
+If you cannot run commands yourself, still write the exact reproduce step (command, request, or click path) and the check that confirms the fix, so the user can run the red and green loop.
 
 ---
 
@@ -103,7 +94,7 @@ Required output: one-sentence root cause statement — "The bug is X because Y."
 
 Rules:
 - Surgical change only — do not refactor unrelated code
-- Add a regression test that would have caught this bug
+- Write the regression test first and run it red on the unfixed code; after the fix, re-run the same command and see it pass
 - If the fix requires a schema change, apply via Supabase MCP and write the migration file
 - A pre-existing bug you notice on the way is a follow-up in the PR description, not part of this fix
 - The regression test is the only test this change adds unless the repo already keeps others for this path; scratch repro scripts stay out of the repo

@@ -47,18 +47,19 @@ not this skill. Empty/loading chart frames are `audit-ui-states`.
 1. **Check for existing chart libraries:**
 ```bash
 cat package.json | grep -i "recharts\|chart\|d3\|visx\|nivo\|tremor"
-rg "LineChart|BarChart|PieChart" --type tsx -l | head -10
+rg "LineChart|BarChart|PieChart" --type ts -l | head -10   # ts covers .tsx; rg has no tsx type
 ```
 
 2. **Check for existing chart components:**
 ```bash
 ls -la src/components/charts/ src/components/dashboard/ 2>/dev/null
-rg "ResponsiveContainer|Chart" --type tsx | head -10
+rg "ResponsiveContainer|Chart" --type ts | head -10
 ```
 
 3. **Check for design tokens:**
 ```bash
 cat tailwind.config.* | grep -A10 "chart\|colors"
+rg -e "--chart-|--primary:|@theme" -g "*.css"   # Tailwind v4 keeps tokens in CSS, often with no config file
 ```
 
 **Why:** Use existing chart library and styling conventions.
@@ -66,7 +67,7 @@ cat tailwind.config.* | grep -A10 "chart\|colors"
 ## Recharts (Recommended for React)  [HIGH freedom]
 
 - Wrap every chart in `ResponsiveContainer width="100%"`; set a fixed `height`.
-- Style through tokens: `hsl(var(--primary))`, `fill-muted-foreground`, `stroke-muted`; no hard-coded hex.
+- Style through tokens: `hsl(var(--primary))`, `fill-muted-foreground`, `stroke-muted`; no hard-coded hex. Match the repo's token format: shadcn on Tailwind v4 stores full colors (`--chart-1: oklch(...)`), so write `var(--chart-1)` there; `hsl(var(--x))` is only for bare HSL triplets (Tailwind v3), which the samples below assume (https://ui.shadcn.com/docs/tailwind-v4).
 - Hide axis lines and tick lines (`tickLine={false} axisLine={false}`); format Y ticks (`$`, `%`).
 - Custom `Tooltip` content uses `bg-background border rounded-lg` so it matches the theme.
 - Chart types: line (trend over time), bar (`radius={[4,4,0,0]}`, highlight the latest `Cell`), area (gradient `<defs>` fill), donut (`innerRadius`/`outerRadius` + center `Label` for the total).
@@ -154,3 +155,4 @@ After creating visualizations:
 5. **Empty states** → Meaningful message when no data
 6. **Color contrast** → Meets WCAG guidelines
 7. **Tooltips** → Provide detailed data on hover
+8. Tests → empty, loading and one-row data render without errors under the repo's test command

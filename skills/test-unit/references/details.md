@@ -1,3 +1,12 @@
+## Contents
+
+- Step 6: Database-Aware Tests (Supabase Integration)
+- Output: Test Plan Report
+- Test Plan — [Project Name]
+- Quick Reference
+- Checklist
+- Testing patterns by category
+
 ### Avoid Shared Mutable State
 
 ```typescript
@@ -74,19 +83,9 @@ npm test                    # or: pnpm test, yarn test
 python -m pytest            # Python
 go test ./...               # Go
 
-## Contents
-
-- Step 6: Database-Aware Tests (Supabase Integration)
-- Output: Test Plan Report
-- Test Plan — [Project Name]
-- Quick Reference
-- Checklist
-- Testing patterns by category
-
-
 # Run specific file
 npx vitest src/utils/formatDate.test.ts
-npx jest --testPathPattern formatDate
+npx jest formatDate           # Jest 30 renamed --testPathPattern to --testPathPatterns
 python -m pytest tests/test_format.py
 
 # Run with coverage
@@ -155,12 +154,12 @@ describe('fetchUser', () => {
   it('should throw for non-existent user', async () => {
     await expect(fetchUser('invalid')).rejects.toThrow('User not found');
   });
+  afterEach(() => vi.useRealTimers());
   it('should handle network timeout', async () => {
     vi.useFakeTimers();
-    const promise = fetchUser('123');
-    vi.advanceTimersByTime(30000);
-    await expect(promise).rejects.toThrow('timeout');
-    vi.useRealTimers();
+    const assertion = expect(fetchUser('123')).rejects.toThrow('timeout');
+    await vi.advanceTimersByTimeAsync(30000);
+    await assertion;
   });
 });
 ```

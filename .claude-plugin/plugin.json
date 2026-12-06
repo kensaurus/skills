@@ -2,10 +2,11 @@
   "name": "kenji",
   "displayName": "kenji skills",
   "description": "You say the job; the playbook runs. 162 agent skills, 63 slash commands, 6 subagents, and MCP templates for Claude Code, Cursor, Codex CLI, and Gemini CLI. Each playbook asks first, tests first, and proves the result. Tuned for React, Next.js, and Supabase. Works on most stacks.",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "author": {
     "name": "kensaurus",
-    "email": "kensaurus@gmail.com"
+    "email": "kensaurus@gmail.com",
+    "url": "https://kensaur.us/"
   },
   "homepage": "https://github.com/kensaurus/skills#readme",
   "repository": "https://github.com/kensaurus/skills",

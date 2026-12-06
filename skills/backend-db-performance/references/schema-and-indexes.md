@@ -117,25 +117,25 @@ const posts = await db.post.findMany({
 ## RLS performance
 
 ```sql
--- Bad: Function call in RLS (slow)
+-- Bad: function evaluated per row, no role, join back to the source row
 CREATE POLICY "slow_policy" ON posts
 FOR SELECT USING (
- user_id IN (SELECT user_id FROM team_members WHERE team_id = get_user_team())
+ auth.uid() IN (SELECT user_id FROM team_members WHERE team_members.team_id = posts.team_id)
 );
 
--- Good: Direct comparison (fast)
+-- Good: wrapped function (one initPlan per statement), role named, user_id indexed
 CREATE POLICY "fast_policy" ON posts
-FOR SELECT USING (user_id = auth.uid());
+FOR SELECT TO authenticated USING ((select auth.uid()) = user_id);
 
--- Good: Join-based (when needed)
+-- Good: team rule as a set lookup, no join to the source table
 CREATE POLICY "team_policy" ON posts
-FOR SELECT USING (
- EXISTS (
- SELECT 1 FROM team_members
- WHERE team_members.team_id = posts.team_id
- AND team_members.user_id = auth.uid()
+FOR SELECT TO authenticated USING (
+ team_id IN (
+ SELECT team_id FROM team_members
+ WHERE user_id = (select auth.uid())
  )
 );
+-- Source: https://supabase.com/docs/guides/database/postgres/row-level-security#rls-performance-recommendations
 ```
 
 ## Edge Functions for complex logic

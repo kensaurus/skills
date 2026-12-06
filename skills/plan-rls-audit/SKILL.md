@@ -103,6 +103,9 @@ security advisor). For **every** table and view:
 - Search frontend/client bundles for the **`service_role`** key. It bypasses RLS
   entirely and must never be shipped client-side or in `NEXT_PUBLIC_*`. If found:
   Critical, rotate immediately (hand to `plan-secrets-audit`).
+  Newer projects use API keys instead: `sb_secret_...` is the service_role
+  equivalent (same rule), `sb_publishable_...` the anon one; grep both prefixes
+  (https://supabase.com/docs/guides/api/api-keys).
 - Confirm the **anon** key is the only Supabase key in client code, and that
   anon access is safe *because RLS holds* — not by accident.
 - Edge Functions / server routes using `service_role`: verify they re-check

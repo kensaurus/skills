@@ -17,6 +17,7 @@ exploit PoCs.
 
 > **Audit-and-fix exception.** May fix inline. Plan-only burndown → `plan-security-audit`.
 > When fixing inline: patch the evidenced sink only, in place; unrelated weaknesses you notice go in the report as findings, not fixes. Add a test only where the repo already keeps security tests or the task asks. Auth behavior, RLS, secrets rotation, payments, and migrations stay STOP-and-confirm.
+> After each inline fix, re-run the grep or scan that found the sink and the repo's test command before calling it fixed.
 
 OWASP static review (injection, headers, deps). Session / route×gate /
 `getSession()` → `audit-auth-flows`. Next.js 16: grep `middleware.ts` **and**
@@ -103,16 +104,7 @@ firecrawl:firecrawl_search
 
 If Sentry is configured, check for security-related production errors:
 
-```json
-sentry:search_issues
-{
- "organizationSlug": "<ORG_SLUG>",
- "query": "401 unauthorized OR 403 forbidden OR CORS OR CSP violation in last 30 days",
- "projectSlugOrId": "<PROJECT_SLUG>",
- "regionUrl": "<REGION_URL>",
- "limit": 20
-}
-```
+Call Sentry's `search_issues` once per term (`401`, `403`, `CORS`, `CSP`) with `period: "30d"` and `limit: 20`; its query is Sentry search syntax with no `OR`, and it defaults to your organization, so call `find_organizations` only if a tool asks for `organizationSlug`.
 
 Patterns that indicate security findings:
 - Frequent 401/403 errors → possible auth bypass attempts
@@ -166,7 +158,7 @@ Patterns that indicate security findings:
 - [ ] PII handled according to applicable regulations (GDPR, CCPA)
 - [ ] Database connections encrypted (SSL)
 - [ ] API responses don't leak internal data (stack traces, SQL errors, file paths)
-- [ ] Password fields use `type="password"` and `autocomplete="new-password"`
+- [ ] Password fields use `type="password"`; `autocomplete="current-password"` on sign-in, `autocomplete="new-password"` on sign-up and reset (https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute)
 
 ### Security Headers Audit
 
@@ -232,10 +224,10 @@ credentials.json, service-account.json
 import { z } from 'zod';
 
 const envSchema = z.object({
- DATABASE_URL: z.string().url(),
+ DATABASE_URL: z.url(), // Zod 4; Zod 3 uses z.string().url()
  API_KEY: z.string().min(1),
  JWT_SECRET: z.string().min(32),
- SENTRY_DSN: z.string().url().optional(),
+ SENTRY_DSN: z.url().optional(),
 });
 
 const env = envSchema.parse(process.env);

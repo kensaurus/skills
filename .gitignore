@@ -51,3 +51,6 @@ mcp.json
 
 # claude plugin eval output
 results/
+
+# Claude directory plugin build (committed only on the claude-directory branch)
+dist/

@@ -30,8 +30,8 @@ The goal is *one* place for auth, rate-limit, CORS, logging, and caching — not
 
 **Serverless / monolith (T1):** a single middleware chain.
 ```ts
-// middleware.ts (Next.js) — or one Express/Hono middleware stack
-export async function middleware(req: NextRequest) {
+// proxy.ts (Next.js 16; middleware.ts with `export function middleware` before 16) — or one Express/Hono middleware stack
+export async function proxy(req: NextRequest) {
   // 1. CORS (one policy, not per-route '*')
   // 2. Auth: verify JWT/session once, attach identity
   // 3. Rate limit per client (see Rate Limiting section)
@@ -120,7 +120,7 @@ without its event. Write both in **one transaction**; publish from the outbox af
 
 ```ts
 // 1. Write business state + event in the SAME transaction
-await db.transaction(async (tx) => {
+await db.$transaction(async (tx) => {
   await tx.order.update({ where: { id }, data: { status: "CONFIRMED" } });
   await tx.outbox.create({ data: {
     aggregate: "order", type: "OrderConfirmed", payload: { id }, createdAt: new Date(),
@@ -214,7 +214,9 @@ Translate external/legacy shapes into your domain at one boundary, so vendor qui
 ```ts
 // infrastructure/stripe-acl.ts — map Stripe's shape to OUR domain type here, once
 export function toPayment(stripeCharge: Stripe.Charge): Payment {
-  return { id: stripeCharge.id, amount: stripeCharge.amount / 100, currency: stripeCharge.currency };
+  // amount is in the currency's smallest unit; zero-decimal currencies (JPY, KRW) are not /100
+  // https://docs.stripe.com/currencies#zero-decimal
+  return { id: stripeCharge.id, amountMinor: stripeCharge.amount, currency: stripeCharge.currency };
 }
 ```
 
@@ -247,7 +249,7 @@ Is the caller waiting for the answer?
 ```ts
 // Hybrid in one endpoint: sync at the edge, async for side effects (bridged by the outbox).
 export async function placeOrder(req) {
-  const order = await db.transaction(async (tx) => {
+  const order = await db.$transaction(async (tx) => {
     const o = await tx.order.create({ data: req });        // sync: caller needs the orderId now
     await tx.outbox.create({ data: { type: "OrderPlaced", payload: { id: o.id } } });
     return o;

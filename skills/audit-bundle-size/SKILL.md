@@ -95,6 +95,12 @@ the plugin is configured to output JSON.
 
 ### Next.js
 
+Turbopack builds (the `next build` default since Next.js 16) use the built-in
+analyzer, Next.js 16.1 or later: `npx next analyze` serves it (added in
+16.1 as `next experimental-analyze`; use whichever `npx next --help` lists),
+and `--output` saves it under `<distDir>/diagnostics/analyze`.
+Webpack builds use `@next/bundle-analyzer`:
+
 ```bash
 ANALYZE=true npm run build 2>&1 | tail -60
 ```
@@ -108,7 +114,10 @@ module.exports = withBundleAnalyzer({ /* your config */ });
 ```
 
 Read the generated `client.html` report. Key number: **First Load JS** per route.
-Next.js prints this in the build output — capture it for before/after comparison.
+Next.js 15 and earlier print it in the build output; Next.js 16 removed the
+size and First Load JS columns from `next build`, so take the per-route JS
+from the analyzer (or Lighthouse's transferred script bytes) and record it
+for before/after comparison.
 
 ### If no analyser is installed
 
@@ -180,7 +189,7 @@ Common swaps (research to confirm current state):
 
 ## Self-critique before applying  [LOW freedom — do not skip]
 
-1. Measured: First Load JS / gzip from a production build, not "looks big"
+1. Measured: First Load JS / gzip from a production build or the bundle analyzer, not "looks big"
 2. Behavior preserved: dynamic import has a loading state; do not delete a feature to save KB
 3. Right owner: runtime slowness without payload evidence → `audit-performance`
 4. Analyzer honest: if the analyser was skipped, say what you used
@@ -274,7 +283,7 @@ After:  First Load JS = Y KB gzip
 Saved:  Z KB (N%)
 ```
 
-For each route (Next.js build output shows this), confirm the numbers improved.
+For each route (Next.js 15 build output, or the analyzer on Next.js 16), confirm the numbers improved.
 Run a quick Playwright check to confirm the app still works:
 
 ```bash

@@ -21,7 +21,7 @@ A single, reviewable table ordered by impact / risk:
 |-----|------|--------|-----------|------|
 | 1   | components/layout/ScreenContainer.tsx | Audit: confirm it handles all four safe-area edges | #1 | low |
 | 2   | screens/home/HomeScreen.tsx | Remove duplicate streak display in footer | #8 | low |
-| 3   | screens/home/HomeScreen.tsx | Add contentInset={{ bottom: tabBarHeight }} to FlatList | #1 | low |
+| 3   | screens/home/HomeScreen.tsx | Add contentContainerStyle={{ paddingBottom: tabBarHeight }} to FlatList | #1 | low |
 | 4   | components/ui/Button.tsx | Add numberOfLines={1} to label; abbreviate if > 18 chars on compact | #4 | low |
 | 5   | components/orchard/ToneCard.tsx | Bump bg tint /8 → /20, add ring-tone/30 | #1, #6 | low |
 ```
@@ -74,9 +74,9 @@ Rules during implementation:
     Pressables. `role="button"` on custom Pressables.
 12. **Respect `ReduceMotion` in every animation.**
     ```tsx
-    const { reduceMotionEnabled } = useReduceMotion(); // or useAnimatedStyle
+    const reduceMotion = useReducedMotion(); // react-native-reanimated; returns a boolean
     const animValue = withTiming(to, {
-      duration: reduceMotionEnabled ? 0 : 300,
+      duration: reduceMotion ? 0 : 300,
     });
     ```
 
@@ -108,9 +108,9 @@ safe area correct on notched device.
 ### 9c. iOS CI gate
 
 For any change that affects a screen's layout, navigation, or safe-area
-handling, trigger the repo's iOS CI workflow
-and install via TestFlight. Do NOT claim "iOS verified" from the Android
-emulator alone.
+handling, check it on iOS: the repo's iOS CI or simulator run, or its OTA
+preview channel for a JS-only change; a TestFlight build only when native
+code changed. Do NOT claim "iOS verified" from the Android emulator alone.
 
 ---
 
@@ -216,13 +216,15 @@ function ScreenWithList() {
     <FlatList
       data={items}
       renderItem={renderItem}
-      contentInset={{ bottom: tabBarHeight }}           // iOS
-      contentContainerStyle={{ paddingBottom: tabBarHeight }} // Android
-      scrollIndicatorInsets={{ bottom: tabBarHeight }}
+      contentContainerStyle={{ paddingBottom: tabBarHeight }} // both platforms
+      scrollIndicatorInsets={{ bottom: tabBarHeight }}        // iOS indicator
     />
   );
 }
 ```
+
+Do not also set `contentInset={{ bottom: tabBarHeight }}`: it is iOS-only and
+adds to the padding, so iOS gets the gap twice.
 
 Or apply via `ScreenContainer`'s `scrollInset` prop if your repo abstracts
 this. Fix once at the shared list primitive so all screens benefit.
@@ -292,20 +294,24 @@ with an in-screen horizontal PanGestureHandler.
 Does the iOS swipe-back gesture (from the left edge) conflict with
 an in-screen swipe?
 
-**Fix shape — list row swipe:**
+**Fix shape — list row swipe** (RNGH 3 hook API; on RNGH 2 chain the same
+offsets on `Gesture.Pan()`; the `PanGestureHandler` component is legacy):
 ```tsx
-<PanGestureHandler
-  activeOffsetX={[-10, 10]}   // must move 10dp horizontally before gesture activates
-  failOffsetY={[-5, 5]}        // fail if user moves vertically first (yields to scroll)
->
+const swipe = usePanGesture({
+  activeOffsetX: [-10, 10],   // must move 10dp horizontally before gesture activates
+  failOffsetY: [-5, 5],       // fail if user moves vertically first (yields to scroll)
+  onUpdate: (e) => { /* ... */ },
+});
+
+<GestureDetector gesture={swipe}>
   <Animated.View>...</Animated.View>
-</PanGestureHandler>
+</GestureDetector>
 ```
 
 **Fix shape — navigation swipe-back conflict:**
 Use `gestureEnabled: false` on the screen that owns the conflicting gesture,
-or use `simultaneousHandlers` to let both fire and filter in the gesture
-handler's `onGestureEvent`.
+or let both run with `simultaneousWith` (RNGH 3; `simultaneousWithExternalGesture`
+in RNGH 2) and filter in the gesture's `onUpdate`.
 
 ---
 
@@ -501,18 +507,18 @@ adb shell am start -W -a android.intent.action.VIEW \
 Press back. Where do you land?
 
 **Fix shape:** Deep links must initialise the full navigation stack above
-the target screen. In React Navigation's linking config, use `initialRouteNames`
-or provide the `screens` nesting that mirrors the full stack shape:
+the target screen. In React Navigation's linking config, mirror the full
+stack shape in `screens` and set `initialRouteName` on the parent stack:
 
 ```ts
 // linking.ts
 const linking = {
   screens: {
     HomeStack: {
+      initialRouteName: 'HomeScreen', // rendered under the target, so back lands here
       screens: {
         StudyScreen: {
           path: 'study/:lessonId',
-          // Deep-linking here initialises HomeStack so back works correctly
         },
       },
     },
@@ -581,7 +587,6 @@ const tabBarHeight = useBottomTabBarHeight();
   data={items}
   renderItem={renderItem}
   keyExtractor={keyExtractor}
-  contentInset={{ bottom: tabBarHeight }}
   contentContainerStyle={{ paddingBottom: tabBarHeight }}
   scrollIndicatorInsets={{ bottom: tabBarHeight }}
   removeClippedSubviews   // Android performance
@@ -654,7 +659,7 @@ function AnimatedChip({ active }) {
 - [ ] Every `Pressable` / `TouchableOpacity` has a minimum 44×44pt touch area
       (via `hitSlop` or explicit size; NOT by inflating visual chrome).
 - [ ] Every text input screen tested with keyboard open; active field visible.
-- [ ] FlatList bottom content not clipped by tab bar (`contentInset` applied).
+- [ ] FlatList bottom content not clipped by tab bar (`paddingBottom` applied once).
 - [ ] Large-text (Accessibility max font size) tested; no overflow or clipping.
 - [ ] Platform shadow applied in both iOS `shadow*` props AND Android `elevation`.
 - [ ] Every `Animated.spring/timing` has `useNativeDriver: true` (or justified exception).
@@ -774,8 +779,9 @@ function AnimatedChip({ active }) {
   form resets, and analytics events that must fire on every visit.
   <https://reactnavigation.org/docs/use-focus-effect>
 - **Shopify — FlashList**:
-  `RecyclerListView`-based replacement for `FlatList` with significantly
-  reduced re-render count and memory footprint for large lists.
+  Cell-recycling replacement for `FlatList`. v2 is a JS-only rebuild for the
+  New Architecture (no `RecyclerListView`, no size estimates); v1 is the
+  `RecyclerListView`-based line for the old architecture.
   <https://shopify.github.io/flash-list/>
 - **Shopify — react-native-skia**:
   Skia-based drawing surface that runs on both the JS thread and a dedicated

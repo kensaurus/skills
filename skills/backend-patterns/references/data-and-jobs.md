@@ -69,7 +69,7 @@ CREATE TABLE audit_logs (
 CREATE OR REPLACE FUNCTION audit_trigger()
 RETURNS TRIGGER AS $$
 BEGIN
- INSERT INTO audit_logs (table_name, record_id, action, old_data, new_data, user_id)
+ INSERT INTO public.audit_logs (table_name, record_id, action, old_data, new_data, user_id)
  VALUES (
  TG_TABLE_NAME,
  COALESCE(NEW.id, OLD.id),
@@ -80,7 +80,7 @@ BEGIN
  );
  RETURN COALESCE(NEW, OLD);
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = ''; -- pinned path, or the Supabase advisor flags function_search_path_mutable
 
 -- Apply to table
 CREATE TRIGGER orders_audit
@@ -101,7 +101,7 @@ const data = await fetch('https://api.example.com/data', {
 
 // Revalidate on demand
 import { revalidateTag } from 'next/cache'
-revalidateTag('data')
+revalidateTag('data', 'max') // Next.js 16: profile argument required; updateTag('data') inside a Server Action
 
 // unstable_cache for database queries
 import { unstable_cache } from 'next/cache'
@@ -150,8 +150,7 @@ const user = await getCachedData(
 import { inngest } from './client'
 
 export const processOrder = inngest.createFunction(
- { id: 'process-order' },
- { event: 'order/created' },
+ { id: 'process-order', triggers: [{ event: 'order/created' }] }, // SDK v4 shape
  async ({ event, step }) => {
  // Step 1: Validate inventory
  const inventory = await step.run('check-inventory', async () => {

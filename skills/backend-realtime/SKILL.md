@@ -47,12 +47,12 @@ Implement live, collaborative features using WebSockets, Supabase Realtime, and 
 1. **Check for existing real-time setup:**
 ```bash
 cat package.json | grep -i "socket\|realtime\|pusher\|ably"
-rg "supabase.*channel|useSubscription|WebSocket" --type ts --type tsx
+rg "supabase.*channel|useSubscription|WebSocket" --type ts   # ts covers .tsx; rg has no tsx type
 ```
 
 2. **Check for existing patterns:**
 ```bash
-rg "on\('INSERT'\|on\('UPDATE'\|subscribe\(" --type ts
+rg "postgres_changes|\.subscribe\(" --type ts   # rg regex: plain | alternates, \| is a literal pipe
 ls -la src/hooks/use*Realtime* src/lib/realtime* 2>/dev/null
 ```
 
@@ -82,6 +82,8 @@ useEffect(() => {
   return () => { supabase.removeChannel(channel) }
 }, [roomId, supabase])
 ```
+
+Postgres Changes fires only for tables in the `supabase_realtime` publication: ship `alter publication supabase_realtime add table messages;` as a migration and apply it to the remote. `DELETE` events cannot be filtered, so check `payload.old` in the handler (https://supabase.com/docs/guides/realtime/postgres-changes).
 
 ### Presence (Online Users)
 
@@ -152,3 +154,4 @@ After implementing real-time features:
 4. **Duplicate subscriptions** → No multiple listeners for same event
 5. **Optimistic updates** → UI feels instant, handles conflicts
 6. **Mobile** → Works on spotty connections, battery efficient
+7. Tests → a mount/unmount test asserts `removeChannel` ran; the repo's test command passes after the change

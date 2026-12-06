@@ -400,7 +400,8 @@ WHERE t.schemaname = 'public' AND t.rowsecurity = true
 SELECT tablename, policyname, qual FROM pg_policies
 WHERE schemaname = 'public'
  AND qual::text LIKE '%auth.uid()%'
- AND qual::text NOT LIKE '%(select auth.uid())%';
+ AND lower(qual::text) NOT LIKE '%select auth.uid()%';
+-- pg_policies stores the deparsed form `( SELECT auth.uid() AS uid)`, so match it lowercased
 ```
 
 ### 3.7 Relationships and Normalization

@@ -47,12 +47,12 @@ I also did not use Claude Code's `context: fork`, which runs a skill in a separa
 
 Shorter is only good if the agent still does the job. So I wrote three task evals. Each sends a real request twice, once with the pack and once without it, and a judge model votes three times on each reply.
 
-![Real output: the debugging case fails without the pack and passes with it. The other two pass both ways.](../screenshots/capture-evals.gif)
+![An excerpt of one eval run on 2026-12-05: the debugging case failed without the pack and passed with it.](../screenshots/capture-evals.gif)
 
-- **The debugging case** was a crash right after signup. Without the pack, the judge failed the diagnosis three times out of three. With it, the reply found the cause, a profile row that nothing creates, and fixed it at the source.
+- **The debugging case** was a crash right after signup. In that first run, the judge failed the reply without the pack three times out of three. With the pack, the reply found the cause, a profile row that nothing creates, and fixed it at the source.
 - **The auth audit and the "just add caching" case** passed both ways. They show that 2.9.0 handles these requests. They do not prove that the cuts removed nothing, because this run compared 2.9.0 against no pack, not against 2.8.1.
 
-That is one run of three cases, so it is a smoke test, not a benchmark. It cost $0.77.
+That was one run, so I ran each case three times, on 2.9.0 and again on 2.10.0, with three more cases that write code. Most cases passed with or without the pack: current models already handle them. The debugging case passed 2 of 3 times with 2.9.0; the miss had the right diagnosis but no way to reproduce it. 2.10.0 tells the agent to write the reproduce and confirm steps even when it cannot run commands, and that set passed 3 of 3. The runs without the pack moved by the same amount the other way, so three runs cannot show the change caused it. A secure server action mostly failed (1 of 3 with 2.9.0, 0 of 3 with 2.10.0, none without the pack), and in two of the three 2.10.0 runs the agent made no tool call, so no skill loaded. Three runs per case is still a small sample; each set cost about $4.40.
 
 ## Try it
 

@@ -136,8 +136,10 @@ GET /v2/users
 
 ```
 GET /users
-Accept: application/vnd.api+json;version=2
+Accept: application/vnd.example.v2+json
 ```
+
+Use your own vendor media type. JSON:API's `application/vnd.api+json` allows only the `ext` and `profile` parameters, so `;version=2` on it gets a 406/415.
 
 ## Authentication
 
@@ -151,9 +153,9 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
 
 ```
 X-API-Key: your-api-key
-# or
-?apiKey=your-api-key
 ```
+
+Keep keys out of the query string (`?apiKey=`): URLs are logged by servers and proxies and sent in `Referer`.
 
 ## Bulk operations
 
