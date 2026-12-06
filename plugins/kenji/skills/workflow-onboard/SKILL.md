@@ -5,8 +5,6 @@ description: >
   "orient me", "explain this codebase", "what does this do?", "onboard me", "first day on
   this project", or "catch me up on the codebase".
 license: MIT
-context: fork
-agent: Explore
 ---
 
 # workflow-onboard — Codebase Orientation

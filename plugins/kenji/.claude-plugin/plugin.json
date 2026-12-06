@@ -1,6 +1,6 @@
 {
   "name": "kenji",
-  "displayName": "kenji skills",
+  "displayName": "kenji core",
   "description": "The daily loop from the kenji skills pack: 31 playbooks to orient, plan, build, fix, review, test and ship, plus 6 subagents.",
   "version": "2.10.0",
   "author": {

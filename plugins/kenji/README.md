@@ -1,4 +1,4 @@
-# kenji skills
+# kenji core
 
 The daily loop from the kenji skills pack: 31 playbooks to orient, plan, build, fix, review, test and ship, plus 6 subagents.
 
@@ -13,7 +13,7 @@ This plugin is text only: playbooks (`skills/`) and subagent definitions (`agent
 - call deployed URLs with `curl`: `audit-performance`, `debug-error`
 - look up current docs (WebFetch, or the Context7 and Firecrawl MCP servers if you connected them): `audit-bundle-size`, `audit-code-review`, `audit-performance`, `audit-security`, `debug-error`, `research`, `test-playwright`, `test-red-team`, `test-unit`, `workflow-housekeep`, `workflow-refactor`
 
-Claude asks for permission before each of these, as usual.
+Your Claude permission settings apply to each of these, as they do to anything else Claude runs.
 
 ## Playbooks
 
