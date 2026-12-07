@@ -55,7 +55,7 @@ If unsure, grep the codebase before introducing a new pattern.
 ## Verification
 
 ```
-npx tsc --noEmit
+npx --no tsc --noEmit
 npm run lint  # if a lint script exists
 ```
 
