@@ -37,7 +37,7 @@ The skills are text, so they run nothing by themselves. Your agent runs what the
 - open and update pull requests with the GitHub CLI (`gh`) (5)
 - publish packages with `npm publish` (2)
 - install, update or audit dependencies (npm, pip, cargo, go, bundler) (20)
-- download and run npm tools with `npx`, each at a fixed version (`@langfuse/cli`, `@lhci/cli`, `@playwright/cli`, `bundle-phobia-cli`, `npm-check-updates`, `source-map-explorer`) (24)
+- download and run npm tools with `npx`, each at a fixed version (`@capgo/capgo-sec`, `@langfuse/cli`, `@lhci/cli`, `@modelcontextprotocol/inspector`, `@next/codemod`, `@playwright/cli`, `bundle-phobia-cli`, `jscpd`, `knip`, `lighthouse`, `npm-check-updates`, `remove-unused-vars`, `serve`, `shadcn`, `source-map-explorer`) (32)
 - drive a real browser with `playwright-cli`, and keep its sign-ins in a profile folder under your home folder (33)
 - control an Android device or emulator with `adb` (6)
 - send requests to your app or site with `curl` (8)
@@ -52,7 +52,7 @@ The skills are text, so they run nothing by themselves. Your agent runs what the
 - write progress files in the repo (`.cursor/*-state.md`) (7)
 <!-- ACTIONS:END -->
 
-The `npx` tools in the list are pinned to one version. A few other skills call tools without a pin, such as `expo`, `knip` and `shadcn`.
+Tools your project installs itself, such as `vitest`, `eslint` and `expo`, are called with `npx --no`, which never downloads them.
 
 ## Commands
 

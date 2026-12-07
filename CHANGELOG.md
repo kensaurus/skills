@@ -8,19 +8,15 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ### Changed
 
-- `npx tsc`, `npx cap`, `npx email` and `npx changeset` are now `npx --no …`.
-  Without a local install, the plain form downloads an unrelated package of
-  that name.
-- `agents/perf-monitor` uses the right package for its size estimate.
-- The npm tools the skills use most (`@playwright/cli`, `@langfuse/cli`,
-  `@lhci/cli`, `source-map-explorer`, `npm-check-updates`,
-  `bundle-phobia-cli`) are pinned to one version.
-  `scripts/check-launchers.mjs` (in `npm test` and CI) keeps it so.
+- The npm tools the skills download with `npx` are pinned to one version each.
+  Tools a project installs itself (`vitest`, `eslint`, `expo`, `next` and
+  others) are called with `npx --no`. `scripts/check-launchers.mjs` (in
+  `npm test` and CI) keeps it so.
+- The `core` profile includes `protocol-browser-anti-stall`, which its browser
+  skills tell the agent to read: 32 skills.
 
 ### Added
 
-- `test-red-team` tests only an app you own or are authorized to test, and asks
-  when that is not clear.
 - docs/REFERENCE.md lists what the skills can ask your agent to run. The list
   is generated from their text.
 
@@ -33,6 +29,26 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
   folder. Its README lists everything the skills run, and no longer cuts
   descriptions short. The build checks all of this and runs
   `claude plugin validate --profile directory --strict`.
+- The skill count of the `core` profile in the docs comes from
+  `profiles.json` (`npm run fix:skills`).
+
+## [2.11.1] — 2026-12-07
+
+Includes 2.10.1 and 2.11.0, which were staged on npm but not published.
+
+### Changed
+
+- `npx tsc`, `npx cap`, `npx email` and `npx changeset` are now `npx --no …`,
+  which runs the project's own copy and never downloads one.
+- `agents/perf-monitor` uses the right package for its size estimate.
+- `test-red-team` tests only an app you own or are authorized to test, and asks
+  when that is not clear.
+
+### Added
+
+- `scripts/check-npx-names.mjs` (in `npm test` and CI) checks the package names
+  in `npx` calls against a committed list, offline.
+  `npm run refresh:npx-names` updates the list from npm.
 
 ## [2.11.0] — 2026-12-07
 

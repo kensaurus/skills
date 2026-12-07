@@ -337,7 +337,7 @@ lsof -i :8081 -t | xargs -r kill -9 # macOS / Linux
 netstat -ano | grep :8081 | awk '{print $5}' | sort -u | xargs -r -I{} taskkill //F //PID {}
 
 # Restart with cache wipe (Expo example; adapt for bare RN / Capacitor)
-( cd apps/<mobile-app> && npx expo start --clear --port 8081 ) &
+( cd apps/<mobile-app> && npx --no expo start --clear --port 8081 ) &
 ```
 
 Wait for Metro to print `Bundling complete` then re-curl the bundle to

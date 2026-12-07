@@ -94,7 +94,7 @@ Never optimize blind. Identify the symptom, then apply the matching category. Me
 
 ## React Native / Expo upgrades  [LOW freedom — run exactly]
 - Use the official **RN Upgrade Helper** diff for the exact version jump; apply native-side changes (`android/`, `ios/`, Podfile, Gradle) deliberately — these are where upgrades break.
-- Bump Expo SDK with `npm install expo@^<N>.0.0` (or the repo's package manager), then `npx expo install --fix` to align all `expo-*` and third-party native deps to the SDK's supported ranges.
+- Bump Expo SDK with `npm install expo@^<N>.0.0` (or the repo's package manager), then `npx --no expo install --fix` to align all `expo-*` and third-party native deps to the SDK's supported ranges.
 - After upgrade: clean caches (`watchman watch-del`, Metro cache, Pods, Gradle), rebuild, and smoke-test on both platforms via `mobile-emulator-test`.
 - For Linux/Windows devs: iOS-affecting upgrade changes verify on **macOS CI**, not locally.
 

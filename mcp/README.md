@@ -78,7 +78,7 @@ The most useful addition after the essentials. Two options:
 {
   "github": {
     "command": "npx",
-    "args": ["-y", "@modelcontextprotocol/server-github"],
+    "args": ["-y", "@modelcontextprotocol/server-github@2025.4.8"],
     "env": {
       "GITHUB_PERSONAL_ACCESS_TOKEN": "${env:GITHUB_PERSONAL_ACCESS_TOKEN}"
     }
@@ -216,7 +216,7 @@ Persistent memory that survives across sessions:
 {
   "memory": {
     "command": "npx",
-    "args": ["-y", "@modelcontextprotocol/server-memory"]
+    "args": ["-y", "@modelcontextprotocol/server-memory@2026.8.31"]
   }
 }
 ```

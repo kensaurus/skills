@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Written steps your coding agent follows from a plain request. They ask first, test first, and prove the result.",
-    "version": "2.11.0"
+    "version": "2.11.1"
   },
   "plugins": [
     {

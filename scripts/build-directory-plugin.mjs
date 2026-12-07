@@ -70,8 +70,7 @@ function frontmatter(file) {
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, ".claude-plugin"), { recursive: true });
 
-// The core skills tell the agent to read the browser rules before browser work.
-const skills = [...new Set([...core.skills, "protocol-browser-anti-stall"])].sort();
+const skills = [...core.skills].sort();
 const dirNames = (d) => readdirSync(join(root, d)).filter((n) => statSync(join(root, d, n)).isDirectory());
 const missing = [...new Set([
   ...dirNames("skills"),

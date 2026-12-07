@@ -240,7 +240,7 @@ npm run build # Must pass without errors
 
 ### 2. Test with Inspector
 ```bash
-npx @modelcontextprotocol/inspector
+npx @modelcontextprotocol/inspector@2.18.0
 ```
 
 ### 3. Test Each Tool

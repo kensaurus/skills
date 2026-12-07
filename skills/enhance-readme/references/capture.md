@@ -136,7 +136,7 @@ docs(readme): animated guided-tour GIF (~5 MB, 9s @ 800px)
 
 5. Forward slashes in markdown image paths: even on Windows, `<img src="docs/screenshots/foo.png">` not `docs\screenshots\foo.png`. The generator script handles this.
 
-6. **Local file:// previews can't load adjacent images** due to cross-origin restrictions. To preview the hero locally, run `vite preview` / `npx serve` and visit via `http://localhost:...`.
+6. **Local file:// previews can't load adjacent images** due to cross-origin restrictions. To preview the hero locally, run `vite preview` / `npx serve@14.2.8` and visit via `http://localhost:...`.
 
 7. First-time login may persist a session: if Playwright shows the dashboard already on `goto` to the login page, the session was preserved from a prior run. Use it; no need to re-log-in.
 

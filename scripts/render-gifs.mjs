@@ -6,7 +6,7 @@
  * captures whose lines live in render-walkthrough.mjs.
  *
  * USAGE:
- *   node scripts/render-gifs.mjs                    # all three
+ *   node scripts/render-gifs.mjs                    # all of them
  *   node scripts/render-gifs.mjs before-after fix   # a subset
  *
  * Every GIF opens on its last frame, so a reader who has animation turned off
@@ -66,7 +66,7 @@ try {
     writeGif("before-after", dir, frames);
   }
 
-  const scenes = ["fix", "gate"].filter(want);
+  const scenes = ["fix", "gate", "profiles"].filter(want);
   if (scenes.length) execFileSync(process.execPath, [join(root, "scripts/render-walkthrough.mjs"), "--frames", tmp]);
   for (const scene of scenes) {
     const dir = join(tmp, scene);

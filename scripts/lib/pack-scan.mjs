@@ -1,27 +1,38 @@
 /**
  * FILE: pack-scan.mjs
- * PURPOSE: What the pack's text asks an agent to run, read from the text
- * itself. Used by check-launchers.mjs (the whole pack) and
- * build-directory-plugin.mjs (the Claude directory folder).
+ * PURPOSE: What the pack's text asks an agent to run, read from the text itself.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 /** Tools the skills download with npx. One version each, so a hijacked or broken release does not reach users on its own. */
 export const PINS = {
+  "@capgo/capgo-sec": "1.2.0",
   "@langfuse/cli": "1.4.0",
   "@lhci/cli": "0.16.1",
+  "@modelcontextprotocol/inspector": "2.18.0",
+  "@next/codemod": "16.5.0",
   "@playwright/cli": "0.1.25",
   "bundle-phobia-cli": "0.15.0",
+  "jscpd": "5.4.3",
+  "knip": "6.53.0",
+  "lighthouse": "13.7.0",
   "npm-check-updates": "23.1.1",
+  "remove-unused-vars": "0.0.17",
+  "serve": "14.2.8",
+  "shadcn": "4.24.1",
   "source-map-explorer": "2.5.3",
 };
 
+/** Installers a person runs to get the newest release of a pack or app. */
+export const NEWEST = new Set(["@kensaurus/skills", "@kensaurus/cursor-kenji", "mushi-mushi", "skills", "uipro-cli"]);
+
 /**
- * Commands whose npm package of the same name is something else. Without a local install, plain `npx <name>` downloads that stranger's
- * package; `npx --no <name>` runs the project's own copy or stops.
+ * Commands the project must have installed itself. `npx --no <name>` runs the
+ * project's own copy or stops; plain `npx <name>` downloads the newest release
+ * instead, and for tsc, cap, email and changeset that is an unrelated package.
  */
-export const NOT_THE_PACKAGE = new Set(["tsc", "cap", "email", "changeset"]);
+export const LOCAL_ONLY = new Set(["tsc", "cap", "email", "changeset", "eslint", "expo", "jest", "next", "playwright", "prisma", "react-native", "vitest"]);
 
 export const walkFiles = (dir) =>
   readdirSync(dir).sort().flatMap((n) => {
@@ -31,21 +42,26 @@ export const walkFiles = (dir) =>
 
 export const readText = (p) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 
-/** Every package-launcher call in a text: { line, name, version, local }. */
+const SPEC = String.raw`@?[a-z0-9][\w./-]*(?:@[\w.^~*-]+)?`;
+const CALL = new RegExp(String.raw`\b(?:npx|bunx|pnpm dlx|yarn dlx|npm exec)[ \t]+((?:-{1,2}[a-z-]+(?:=\S+)?[ \t]+)*)(${SPEC})`, "gi");
+// An MCP server entry: "command": "npx", "args": ["-y", "<package>"]
+const MCP_ENTRY = new RegExp(String.raw`"command":\s*"npx",\s*"args":\s*\[\s*(?:"-{1,2}[a-z-]+",\s*)*"(${SPEC})"`, "gi");
+
+/** Every npm launcher call in a text: { line, name, version, local }. */
 export function launchers(text) {
   const out = [];
-  text.split("\n").forEach((l, i) => {
-    for (const m of l.matchAll(/\b(?:npx|bunx|pnpm dlx|yarn dlx|npm exec|uvx|pipx run|uv run)\s+((?:-{1,2}[a-z-]+(?:=\S+)?\s+)*)(@?[a-z0-9][\w./-]*(?:@[\w.^~*-]+)?)/gi)) {
-      const spec = m[2].replace(/[.,;:]+$/, "");
-      const at = spec.lastIndexOf("@");
-      out.push({
-        line: i + 1,
-        name: at > 0 ? spec.slice(0, at) : spec,
-        version: at > 0 ? spec.slice(at + 1) : "",
-        local: /(^|\s)--no(-install)?(\s|$)/.test(m[1]),
-      });
-    }
-  });
+  const add = (index, rawSpec, flags) => {
+    const spec = rawSpec.replace(/[.,;:]+$/, "");
+    const at = spec.lastIndexOf("@");
+    out.push({
+      line: text.slice(0, index).split("\n").length,
+      name: at > 0 ? spec.slice(0, at) : spec,
+      version: at > 0 ? spec.slice(at + 1) : "",
+      local: /(^|\s)--no(-install)?(\s|$)/.test(flags),
+    });
+  };
+  for (const m of text.matchAll(CALL)) if (!m[0].includes("\n")) add(m.index, m[2], m[1]);
+  for (const m of text.matchAll(MCP_ENTRY)) add(m.index, m[1], "");
   return out;
 }
 
@@ -58,7 +74,7 @@ const ACTIONS = [
   { what: "open and update pull requests with the GitHub CLI (`gh`)", re: /\bgh (pr|run|api|issue|release|repo)\b/, cmd: ["gh"] },
   { what: "publish packages with `npm publish`", re: /\bnpm publish\b/ },
   { what: "install, update or audit dependencies (npm, pip, cargo, go, bundler)", re: /\b(npm|pnpm) (install|i|ci|update|audit)\b|\bpip(-audit)? |\bcargo (update|audit)\b|\bgovulncheck\b|\bnpm-check-updates\b/, cmd: ["pip", "pip-audit", "govulncheck", "bundle"] },
-  { what: `download and run npm tools with \`npx\`, each at a fixed version (${Object.keys(PINS).map((n) => `\`${n}\``).join(", ")})`, re: new RegExp(Object.keys(PINS).map((n) => `${n}@\\d`).join("|")), cmd: ["npx"] },
+  { what: "download and run npm tools with `npx`, each at a fixed version", re: new RegExp(Object.keys(PINS).map((n) => `npx (?:-{1,2}[a-z-]+ )*${n}@\\d`).join("|")), cmd: ["npx"], packages: true },
   { what: "drive a real browser with `playwright-cli`, and keep its sign-ins in a profile folder under your home folder", re: /playwright-cli|\$PW\b/, cmd: ["$PW"] },
   { what: "control an Android device or emulator with `adb`", re: /\badb\b/, cmd: ["adb"] },
   { what: "send requests to your app or site with `curl`", re: /\bcurl\b/, cmd: ["curl"] },
@@ -79,7 +95,11 @@ const KNOWN_MCP = new Set(ACTIONS.flatMap((a) => a.mcp ?? []));
 
 /** units: [{ name, text }]. Returns [{ what, users }] for the actions some unit asks for. */
 export function disclosure(units) {
-  return ACTIONS.map(({ what, re }) => ({ what, users: units.filter((u) => re.test(u.text)).map((u) => u.name) })).filter((a) => a.users.length);
+  const packages = [...new Set(units.flatMap((u) => launchers(u.text)).filter((l) => l.name in PINS).map((l) => l.name))].sort();
+  return ACTIONS.map(({ what, re, packages: named }) => ({
+    what: named ? `${what} (${packages.map((n) => `\`${n}\``).join(", ")})` : what,
+    users: units.filter((u) => re.test(u.text)).map((u) => u.name),
+  })).filter((a) => a.users.length);
 }
 
 /** Shell commands in bash blocks, and `server:tool` MCP calls, that no row above accounts for. */

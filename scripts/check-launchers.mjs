@@ -2,8 +2,8 @@
 /**
  * FILE: check-launchers.mjs
  * PURPOSE: Two checks on what the pack's text tells an agent to run.
- *   1. npx: a tool in PINS is always called at its pinned version, and a name
- *      in NOT_THE_PACKAGE only with `npx --no` (lib/pack-scan.mjs says why).
+ *   1. npx: every call is at the version in PINS, local-only (`npx --no`), or
+ *      one of the installers in NEWEST (lib/pack-scan.mjs says why).
  *   2. docs/REFERENCE.md lists what the skills can ask an agent to run, between
  *      the ACTIONS markers. The list is written from the text, never by hand.
  *
@@ -14,7 +14,7 @@
 import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { disclosure, launchers, NOT_THE_PACKAGE, PINS, readText, walkFiles } from "./lib/pack-scan.mjs";
+import { disclosure, launchers, LOCAL_ONLY, NEWEST, PINS, readText, walkFiles } from "./lib/pack-scan.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fix = process.argv.includes("--fix");
@@ -23,7 +23,7 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const files = ["skills", "skills-cursor", "commands", "commands-portable", "agents", "rules", "mcp", "docs"]
   .flatMap((d) => walkFiles(join(root, d)))
-  .filter((f) => /\.(md|mdc|toml)$/.test(f) && !/[\\/](articles|adr)[\\/]/.test(f));
+  .filter((f) => /\.(md|mdc|toml|mjs)$/.test(f) && !/[\\/](articles|adr|plan-audits)[\\/]/.test(f));
 for (const file of files) {
   const before = readText(file);
   let text = before;
@@ -31,13 +31,15 @@ for (const file of files) {
     for (const [name, version] of Object.entries(PINS)) {
       text = text.replace(new RegExp(`(\\bnpx (?:-{1,2}[a-z-]+ )*)${escapeRe(name)}(@[\\w.^~-]*[\\w])?(?![\\w/-])`, "g"), `$1${name}@${version}`);
     }
-    for (const name of NOT_THE_PACKAGE) text = text.replace(new RegExp(`\\bnpx ${name}(?![\\w@/-])`, "g"), `npx --no ${name}`);
+    for (const name of LOCAL_ONLY) text = text.replace(new RegExp(`\\bnpx ${name}(?![\\w@/-])`, "g"), `npx --no ${name}`);
     if (text !== before) writeFileSync(file, text);
   }
   const rel = relative(root, file).replace(/\\/g, "/");
   for (const l of launchers(text)) {
-    if (l.name in PINS && l.version !== PINS[l.name]) problems.push(`${rel}:${l.line}: npx ${l.name} must be pinned to @${PINS[l.name]}`);
-    if (NOT_THE_PACKAGE.has(l.name) && !l.local) problems.push(`${rel}:${l.line}: npx ${l.name} can download an unrelated package; write npx --no ${l.name}`);
+    if (l.local || NEWEST.has(l.name)) continue;
+    if (l.name in PINS ? l.version !== PINS[l.name] : !/^\d+\.\d+\.\d+$/.test(l.version)) {
+      problems.push(`${rel}:${l.line}: npx ${l.name}${l.version ? `@${l.version}` : ""} is not pinned. ${l.name in PINS || LOCAL_ONLY.has(l.name) ? "Run: npm run fix:launchers" : "Add it to PINS or LOCAL_ONLY in scripts/lib/pack-scan.mjs"}`);
+    }
   }
 }
 

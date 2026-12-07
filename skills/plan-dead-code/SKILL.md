@@ -36,7 +36,7 @@ skill's finding.
 ## How to reason (every candidate)
 
 1. Observe: which tool reported it, at what path, in which mode.
-   Unsure? `npx knip --trace-export <name>` / `--trace-file <path>` shows
+   Unsure? `npx knip@6.53.0 --trace-export <name>` / `--trace-file <path>` shows
    exactly where Knip looked
 2. Interpret: is it unreferenced, or referenced in a way the tool
    cannot see? (dynamic import, string route, generated types, Deno)
@@ -57,11 +57,11 @@ twenty-seven and the phasing is wrong.
 
 ## Worked example
 
-> **Observe:** first `npx knip` on a Vite + React + Supabase app: 312 findings.
+> **Observe:** first `knip` run on a Vite + React + Supabase app: 312 findings.
 > **Interpret:** routes load via `import.meta.glob`, `supabase.ts` is generated, `ui/` re-exports through a barrel, `supabase/functions` is Deno.
 > **Classify:** config gaps, not dead code. Add the route glob to `entry`, a Deno workspace, `ignoreExportsUsedInFile` for types, `@public` on the barrel.
 > **Re-run:** 41 findings, 12 under `--production`: the highest-confidence set.
-> **Plan:** delete 9 files (7 unused shadcn components, re-addable with `npx shadcn add`) and 4 deps; 2 exports go `needs-owner`.
+> **Plan:** delete 9 files (7 unused shadcn components, re-addable with `npx shadcn@4.24.1 add`) and 4 deps; 2 exports go `needs-owner`.
 
 ---
 
@@ -103,7 +103,7 @@ project's own TypeScript.
 **1a. First run, read hints only.**
 
 ```
-npx knip
+npx knip@6.53.0
 ```
 
 Configuration hints print at the top. **Resolve those before reading a
@@ -134,8 +134,8 @@ Run **both** modes; Knip's CI guide suggests considering a default run
 alongside a production run.
 
 ```
-npx knip --production   # shipped code only: no tests, config, stories, devDeps
-npx knip                # everything
+npx knip@6.53.0 --production   # shipped code only: no tests, config, stories, devDeps
+npx knip@6.53.0                # everything
 ```
 
 Read findings in Knip's documented order, because it cascades — "getting
@@ -184,7 +184,7 @@ commands, false positives, and the fix column are in
 > `plan-secrets-audit`.
 
 - 3a Unused variables and imports inside files: Knip does not do this; baseline with `tsc --noEmit` under `noUnusedLocals` + `noUnusedParameters`, or the linter's unused rule, and record whether the flags are even on
-- 3b Copy-paste duplication: `npx jscpd src --min-tokens 50 --reporters json`; record duplication % and top clone pairs; a refactor finding, not a deletion finding → `workflow-refactor`
+- 3b Copy-paste duplication: `npx jscpd@5.4.3 src --min-tokens 50 --reporters json`; record duplication % and top clone pairs; a refactor finding, not a deletion finding → `workflow-refactor`
 - 3c Debug residue: `console.*` / `debugger`, `.only` / `.skip` / `.todo` / `x`-prefixed tests (flag `.only` **high**), commented-out blocks, `utils`/`helpers` dumping grounds
 - 3d Suppression debt: `@ts-ignore` / `@ts-expect-error` / `eslint-disable` / `biome-ignore` and `any`, counted with `rg -o … | wc -l`; a stale `@ts-expect-error` is itself dead code
 - 3e Orphan assets: every filename under `public/`, `assets/`, `static/` cross-referenced against source, CSS, and HTML; a folder referenced only by template string is `needs-owner`, not dead

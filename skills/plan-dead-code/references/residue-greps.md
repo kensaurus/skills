@@ -34,7 +34,7 @@ command or the ratchet compares nothing.
 | Empty catch | `rg -n -U "catch\s*(\([^)]*\))?\s*\{\s*\}" src` | Log + rethrow, or one line saying why swallowing is correct |
 | Orphan assets | see script below | Delete. Confirm no reference from CSS, `index.html`, or storage seeds first |
 | Env drift | see script below | Add missing keys to `.env.example`; remove declared-but-unreferenced. **Names only — never print values** |
-| Duplication | `npx jscpd src --min-tokens 50 --min-lines 5 --reporters console` | Behavior-preserving → `workflow-refactor`, never bundled with a deletion commit |
+| Duplication | `npx jscpd@5.4.3 src --min-tokens 50 --min-lines 5 --reporters console` | Behavior-preserving → `workflow-refactor`, never bundled with a deletion commit |
 | Bundle leak | `npm run build && rg -l "service_role\|SUPABASE_SERVICE_ROLE" dist` | **Any hit stops the pass** → `plan-secrets-audit` immediately |
 
 The bundle-leak row is not dead-code hygiene — it is the one check here that
@@ -100,7 +100,7 @@ not do this. Baseline with `tsc --noEmit` under `noUnusedLocals` +
 whether the compiler flags are even on.
 
 **3b. Copy-paste duplication.** The class AI-assisted repos are worst at,
-and no other skill in this pack detects it. `npx jscpd src --min-tokens 50
+and no other skill in this pack detects it. `npx jscpd@5.4.3 src --min-tokens 50
 --reporters json` (50 is the default; raising it cuts boilerplate noise).
 Record duplication % and the top clone pairs. **Duplication is a refactor
 finding, not a deletion finding** — route to `workflow-refactor`.
