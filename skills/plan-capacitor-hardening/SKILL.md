@@ -116,7 +116,7 @@ Keychain/Keystore. Hybrid-native gaps are invisible if you only review web code.
 
 Severity aligned with Capsec (`@capgo/capgo-sec`) rules where applicable: CAP001–011,
 AND001–010, and the SEC, STO, NET, IOS, AUTH, WEB, CRY, LOG and DBG families.
-`npx @capgo/capgo-sec rules` lists the current set.
+`npx @capgo/capgo-sec@1.2.0 rules` lists the current set.
 
 For each finding: location, gap, exposure, severity, remediation *direction*.
 

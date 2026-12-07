@@ -2,7 +2,7 @@
   "name": "kenji",
   "displayName": "kenji skills",
   "description": "Say the job; your AI agent follows the written steps. 162 agent skills, 63 slash commands, 6 subagents and MCP templates for Claude Code, Cursor, Codex CLI and Gemini CLI. Each skill asks first, tests first and proves the result.",
-  "version": "2.11.1",
+  "version": "2.12.0",
   "author": {
     "name": "kensaurus",
     "email": "kensaurus@gmail.com",

@@ -128,7 +128,7 @@ Navigate the app's 3–5 most-used flows as a real user. Look for:
 - Console errors and network failures during normal use
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=post-launch open --headed "<app-url>"     # then `goto` each primary page
 $PW -s=post-launch console                        # capture errors
 $PW -s=post-launch requests                       # capture 4xx/5xx

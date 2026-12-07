@@ -99,7 +99,7 @@ This step evaluates the *experience* of accessibility, not just technical compli
 **Verify via browser:**
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=ux-audit open --headed "<app-url>/<page>"   # once; later pages: goto
 $PW -s=ux-audit snapshot            # check tab order
 $PW -s=ux-audit press Tab           # step through interactive elements

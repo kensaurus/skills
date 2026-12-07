@@ -44,7 +44,7 @@ flagged prompt. This is the **Do-Check-Act** loop that turns audit findings into
 For each prompt flagged in Phase 2b (Prompt Quality Audit), record the current state:
 
 ```bash
-npx @langfuse/cli api prompts get --name "<PROMPT_NAME>"
+npx @langfuse/cli@1.4.0 api prompts get --name "<PROMPT_NAME>"
 ```
 
 Record:
@@ -106,11 +106,11 @@ Apply the researched improvements. Common enhancement patterns:
 If prompts are managed in Langfuse:
 
 ```bash
-npx @langfuse/cli api prompts create --name "<PROMPT_NAME>" --prompt "<IMPROVED_PROMPT_TEXT>" --labels experiment
+npx @langfuse/cli@1.4.0 api prompts create --name "<PROMPT_NAME>" --prompt "<IMPROVED_PROMPT_TEXT>" --labels experiment
 ```
 
 This creates a new version with the `experiment` label (not `production` — we test first).
-Check the flags with `npx @langfuse/cli api prompts create --help` first: some
+Check the flags with `npx @langfuse/cli@1.4.0 api prompts create --help` first: some
 CLI releases reject the body flags for this endpoint (langfuse/langfuse#14609),
 and then send the body (`type`, `name`, `prompt`, `labels`) through the
 `--data` or `--file` option if `--help` lists one.
@@ -127,7 +127,7 @@ If prompts are hardcoded in source code:
 **Step 1: Trigger the AI feature**
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=langfuse-audit open --headed "<APP_URL>"
 ```
 
@@ -150,7 +150,7 @@ test with an off-topic input).
 Wait 5-10 seconds after each trigger, then:
 
 ```bash
-npx @langfuse/cli api traces list --limit 10
+npx @langfuse/cli@1.4.0 api traces list --limit 10
 ```
 
 For each new trace, verify:
@@ -165,7 +165,7 @@ For each new trace, verify:
 Run the dataset experiment with the new prompt version vs the old:
 
 ```bash
-npx @langfuse/cli api datasets list
+npx @langfuse/cli@1.4.0 api datasets list
 ```
 
 If a relevant dataset exists, use Langfuse's Experiment feature (via UI or SDK) to run both
@@ -176,7 +176,7 @@ prompt versions against the same dataset and compare scores side-by-side.
 Check if automated eval scores have been generated for the new traces:
 
 ```bash
-npx @langfuse/cli api scores list --limit 20
+npx @langfuse/cli@1.4.0 api scores list --limit 20
 ```
 
 Compare the scores attached to new traces (experiment version) vs old traces (production version).

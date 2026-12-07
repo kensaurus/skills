@@ -212,7 +212,7 @@ npx --no email dev --dir emails --port 3001
 
 Then check with Playwright:
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=email-preview open --headed http://localhost:3001
 $PW -s=email-preview snapshot                                  # verify each template renders
 $PW -s=email-preview resize 375 812                            # mobile — font size, tap targets

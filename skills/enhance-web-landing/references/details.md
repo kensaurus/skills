@@ -665,8 +665,8 @@ npm install @carbon/react @carbon/styles
 npm install @radix-ui/themes
 
 # shadcn/ui (open code, owned components)
-npx shadcn@latest init
-npx shadcn@latest add button card badge separator input
+npx shadcn@4.24.1 init
+npx shadcn@4.24.1 add button card badge separator input
 
 # Primer CSS (GitHub product/devtool UI)
 npm install --save @primer/css

@@ -28,6 +28,32 @@ The 23 `plan-*` skills audit first and wait for your approval. See [docs/PLAN-LO
 
 `skills-cursor/` holds Cursor's own built-in skills, ported so Claude Code can use them. The installer gives them to Claude Code only, because Cursor already ships them. Every skill follows the [Agent Skills spec](https://agentskills.io/specification), and `npm test` checks all of them on every change.
 
+## What the skills can ask your agent to run
+
+The skills are text, so they run nothing by themselves. Your agent runs what they ask for, under its own permission settings. Beyond reading and editing your repo and running its own scripts, skills and subagents can ask it to do the following. The number is how many of them mention it.
+
+<!-- ACTIONS:START (npm run fix:launchers writes this list) -->
+- push commits with `git push` (3)
+- open and update pull requests with the GitHub CLI (`gh`) (5)
+- publish packages with `npm publish` (2)
+- install, update or audit dependencies (npm, pip, cargo, go, bundler) (20)
+- download and run npm tools with `npx`, each at a fixed version (`@capgo/capgo-sec`, `@langfuse/cli`, `@lhci/cli`, `@modelcontextprotocol/inspector`, `@next/codemod`, `@playwright/cli`, `bundle-phobia-cli`, `jscpd`, `knip`, `lighthouse`, `npm-check-updates`, `remove-unused-vars`, `serve`, `shadcn`, `source-map-explorer`) (32)
+- drive a real browser with `playwright-cli`, and keep its sign-ins in a profile folder under your home folder (33)
+- control an Android device or emulator with `adb` (6)
+- send requests to your app or site with `curl` (8)
+- send test attacks (injection, access-control and login probes) to an app you own or are authorized to test (2)
+- query or change a Supabase project, through its MCP server if you connected it or the `supabase` CLI (17)
+- read Sentry issues, through its MCP server if you connected it (18)
+- use a Langfuse project: read its traces, scores and prompts, and create prompt versions (2)
+- read `.env` files: which variables exist, and test sign-ins kept there (40)
+- check a live deployment, and roll it back if it fails (15)
+- look up current docs (web search and fetch, or the Context7 and Firecrawl MCP servers if you connected them) (37)
+- save a summary of the current conversation to your system's temp folder, when you ask for a handoff (1)
+- write progress files in the repo (`.cursor/*-state.md`) (7)
+<!-- ACTIONS:END -->
+
+Tools your project installs itself, such as `vitest`, `eslint` and `expo`, are called with `npx --no`, which never downloads them.
+
 ## Commands
 
 There are 63 slash commands. Claude Code and Cursor get all of them. Codex and Gemini get the portable ones in `commands-portable/`.

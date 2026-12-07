@@ -97,7 +97,7 @@ Each finding: `file:line` · anti-pattern # · one-line description · severity
 Live evidence — resize **before** `goto` (viewport persists across navigation):
 
 ```bash
-PW="npx --yes @playwright/cli@latest"; S="-s=responsive-audit"
+PW="npx --yes @playwright/cli@0.1.25"; S="-s=responsive-audit"
 $PW $S open --headed "<app-url>"
 for wh in "375 812" "768 1024" "1440 900"; do
   $PW $S resize $wh

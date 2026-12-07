@@ -84,22 +84,22 @@ python -m pytest            # Python
 go test ./...               # Go
 
 # Run specific file
-npx vitest src/utils/formatDate.test.ts
-npx jest formatDate           # Jest 30 renamed --testPathPattern to --testPathPatterns
+npx --no vitest src/utils/formatDate.test.ts
+npx --no jest formatDate           # Jest 30 renamed --testPathPattern to --testPathPatterns
 python -m pytest tests/test_format.py
 
 # Run with coverage
-npx vitest --coverage
-npx jest --coverage
+npx --no vitest --coverage
+npx --no jest --coverage
 python -m pytest --cov=src
 
 # Watch mode
-npx vitest --watch
-npx jest --watch
+npx --no vitest --watch
+npx --no jest --watch
 
 # Run matching pattern
-npx vitest -t "should format"
-npx jest -t "should format"
+npx --no vitest -t "should format"
+npx --no jest -t "should format"
 python -m pytest -k "test_format"
 ```
 

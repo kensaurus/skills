@@ -50,7 +50,7 @@ Neighbors: `test-playwright`, `audit-auth-flows`, `audit-ux-journeys`, `audit-ac
 - **Driver is playwright-cli**, never Playwright MCP:
 
   ```bash
-  PW="npx --yes @playwright/cli@latest"
+  PW="npx --yes @playwright/cli@0.1.25"
   $PW -s=explore-guest open --headed http://localhost:3000
   ```
 

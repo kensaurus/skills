@@ -37,7 +37,7 @@ Run this only for cache-related symptoms — it is slow and destructive.
    - `yarn.lock` → `rm -rf node_modules && yarn install`
    - `pnpm-lock.yaml` → `rm -rf node_modules && pnpm install`
 5. Android Gradle: `cd android && ./gradlew clean && cd ..`
-6. Restart Metro: `npx react-native start --reset-cache`
+6. Restart Metro: `npx --no react-native start --reset-cache`
 
 For iOS: a CI re-run with caches cleared. Trigger via
 `/ios-ci-trigger` with the `clear-cache` input if your workflow

@@ -1,5 +1,10 @@
 #!/usr/bin/env node
 /**
+ * !! Do NOT push to the `claude-directory` branch until the owner says so
+ * !! (2026-12-07). The listing was refused because its name, `kenji`, matches an
+ * !! older listing. A new commit there replaces the refused version and ends
+ * !! the chance to appeal. Renaming and appealing are the owner's decisions.
+ *
  * FILE: build-directory-plugin.mjs
  * PURPOSE: Build the plugin folder submitted to the Claude directory
  * (claude.ai/directory) from this repo, with nothing typed by hand: the skill
@@ -16,12 +21,21 @@
  *
  * USAGE:
  *   node scripts/build-directory-plugin.mjs [outDir]     # default dist/claude-directory/plugins/kenji
- *   node scripts/build-directory-plugin.mjs --check      # build to a temp dir and enforce the limits only
+ *   node scripts/build-directory-plugin.mjs --check      # build to a temp dir and run the checks only
+ *   node scripts/build-directory-plugin.mjs --check --validate   # and fail if the `claude` CLI is missing
+ *
+ * CHECKS: size and file types; every link, skill, command, file and hook the
+ * text names is in the folder; every npx call is pinned or local-only; every
+ * command and MCP call in the text is covered by the README's list of what the
+ * plugin runs; `claude plugin validate --profile directory --strict`.
  */
+import { execSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { directoryText, namesIn } from "./lib/directory-text.mjs";
+import { disclosure, launchers, readText, unclassified, walkFiles } from "./lib/pack-scan.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -49,7 +63,7 @@ const core = readJson("profiles.json").profiles.core;
 function frontmatter(file) {
   const m = readFileSync(file, "utf8").replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---/);
   if (!m) return {};
-  const desc = m[1].match(/^description:\s*(>-?|\|-?)?\s*\n?([\s\S]*?)(?=\n[a-z_-]+:|$)/m);
+  const desc = `\n${m[1]}`.match(/\ndescription:\s*(>-?|\|-?)?\s*\n?([\s\S]*?)(?=\n[a-z_-]+:|$)/);
   return { description: desc ? desc[2].replace(/\s+/g, " ").trim() : "" };
 }
 
@@ -57,6 +71,12 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, ".claude-plugin"), { recursive: true });
 
 const skills = [...core.skills].sort();
+const dirNames = (d) => readdirSync(join(root, d)).filter((n) => statSync(join(root, d, n)).isDirectory());
+const missing = [...new Set([
+  ...dirNames("skills"),
+  ...dirNames("skills-cursor"),
+  ...readdirSync(join(root, "commands")).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)),
+])].filter((n) => !skills.includes(n));
 for (const name of skills) {
   const src = join(root, "skills", name);
   if (!existsSync(join(src, "SKILL.md"))) throw new Error(`profiles.json core lists ${name}, but skills/${name}/SKILL.md is missing`);
@@ -67,12 +87,14 @@ for (const name of skills) {
   const skillFile = join(out, "skills", name, "SKILL.md");
   const text = readFileSync(skillFile, "utf8").replace(/\r\n/g, "\n");
   const end = text.indexOf("\n---", 4);
-  const front = text.slice(0, end).split("\n").filter((l) => !/^(agent|context):/.test(l)).join("\n");
+  const front = text.slice(0, end).split("\n").filter((l) => !/^(agent|context|user-invocable):/.test(l)).join("\n");
   writeFileSync(skillFile, front + text.slice(end));
 }
 const agents = readdirSync(join(root, "agents")).filter((f) => f.endsWith(".md")).sort();
 mkdirSync(join(out, "agents"), { recursive: true });
 for (const f of agents) cpSync(join(root, "agents", f), join(out, "agents", f));
+const textFiles = [...walkFiles(join(out, "skills")), ...walkFiles(join(out, "agents"))].filter((f) => f.endsWith(".md"));
+for (const f of textFiles) writeFileSync(f, directoryText(relative(out, f).replace(/\\/g, "/"), readText(f), missing));
 cpSync(join(root, "LICENSE"), join(out, "LICENSE"));
 cpSync(join(root, "assets", "logo.png"), join(out, ".claude-plugin", "icon.png"));
 
@@ -80,7 +102,7 @@ cpSync(join(root, "assets", "logo.png"), join(out, ".claude-plugin", "icon.png")
 // display name is already taken by an older listing.
 const displayName = `${manifest.displayName.replace(/\s*skills$/i, "")} ${core.title.toLowerCase()}`;
 const description =
-  `The daily loop from the kenji skills pack: ${skills.length} playbooks to orient, plan, build, fix, review, test and ship, ` +
+  `The daily loop from the kenji skills pack: ${skills.length} skills to orient, plan, build, fix, review, test and ship, ` +
   `plus ${agents.length} subagents.`;
 writeFileSync(
   join(out, ".claude-plugin", "plugin.json"),
@@ -103,40 +125,35 @@ writeFileSync(
   ) + "\n",
 );
 
-// What the playbooks can ask Claude to do, found in their text rather than
+// What the plugin can ask Claude to do, found in the text it ships rather than
 // typed here: the README must disclose everything the plugin runs or sends.
-const ACTIONS = [
-  ["run `git push`", /\bgit push\b/],
-  ["run `npm publish`", /\bnpm publish\b/],
-  ["call deployed URLs with `curl`", /\bcurl\b/],
-  ["look up current docs (WebFetch, or the Context7 and Firecrawl MCP servers if you connected them)", /WebFetch|context7|firecrawl/i],
+const units = [
+  ...skills.map((n) => ({ name: n, text: walkFiles(join(out, "skills", n)).filter((f) => !/[\\/]kenji[\\/]references[\\/]index\.md$/.test(f)).map(readText).join("\n") })), // the index only describes other skills
+  ...agents.map((f) => ({ name: f.replace(/\.md$/, ""), text: readText(join(out, "agents", f)) })),
 ];
-const actionLines = ACTIONS.map(([what, re]) => {
-  const users = skills.filter((s) => re.test(readFileSync(join(root, "skills", s, "SKILL.md"), "utf8")));
-  return users.length ? `- ${what}: ${users.map((u) => "`" + u + "`").join(", ")}` : null;
-}).filter(Boolean);
+const actionLines = disclosure(units).map((a) => `- ${a.what}: ${a.users.map((u) => "`" + u + "`").join(", ")}`);
 
-const rows = skills.map((n) => `| \`${n}\` | ${frontmatter(join(root, "skills", n, "SKILL.md")).description.replace(/\|/g, "\\|")} |`);
-const agentRows = agents.map((f) => `| \`${f.replace(/\.md$/, "")}\` | ${frontmatter(join(root, "agents", f)).description.replace(/\|/g, "\\|")} |`);
+const rows = skills.map((n) => `| \`${n}\` | ${frontmatter(join(out, "skills", n, "SKILL.md")).description.replace(/\|/g, "\\|")} |`);
+const agentRows = agents.map((f) => `| \`${f.replace(/\.md$/, "")}\` | ${frontmatter(join(out, "agents", f)).description.replace(/\|/g, "\\|")} |`);
 writeFileSync(
   join(out, "README.md"),
   `# ${displayName}
 
 ${description}
 
-You do not need to learn the names. Describe the job in your own words, for example "fix this bug and ship it" or "review my changes before the PR", and Claude loads the playbook that fits. Type \`/kenji\` and the job if you want it to pick for you.
+You do not need to learn the names. Describe the job in your own words, for example "fix this bug and ship it" or "review my changes before the PR", and Claude loads the skill that fits. Type \`/kenji\` and the job if you want it to pick for you.
 
 ## What it runs and sends
 
-This plugin is text only: playbooks (\`skills/\`) and subagent definitions (\`agents/\`). It has no hooks, no scripts and no MCP servers, and the plugin itself sends nothing anywhere. The playbooks ask Claude to run your repository's own commands (tests, typecheck, build), and some ask it to do more:
+This plugin is text only: skills (\`skills/\`) and subagent definitions (\`agents/\`). It has no hooks, no scripts and no MCP servers, and the plugin itself sends nothing anywhere. The skills ask Claude to read and edit your repository and run its own commands (tests, typecheck, build). Some skills and subagents can ask it to do more:
 
 ${actionLines.join("\n")}
 
 Your Claude permission settings apply to each of these, as they do to anything else Claude runs.
 
-## Playbooks
+## Skills
 
-| Playbook | What it does |
+| Skill | What it does |
 |:--|:--|
 ${rows.join("\n")}
 
@@ -148,11 +165,11 @@ ${agentRows.join("\n")}
 
 ## Privacy
 
-This plugin collects no data, and kensaurus receives nothing from it: no telemetry, no analytics, no accounts. It is text that Claude reads. What you work on stays between you, Claude, and the services you choose to use, such as your git remote, npm, or the sites a playbook looks up. Those services' own privacy policies apply to them. Questions: ${manifest.author.email}.
+This plugin collects no data, and kensaurus receives nothing from it: no telemetry, no analytics, no accounts. It is text that Claude reads. What you work on stays between you, Claude, and the services you choose to use, such as your git remote, npm, your database, or the sites a skill looks up. Those services' own privacy policies apply to them. Questions: ${manifest.author.email}.
 
 ## The full pack
 
-This listing is the core set. The full pack (${pkg.description.match(/\d+ agent skills/)?.[0] ?? "every skill"}, slash commands, an opt-in completion hook, Cursor, Codex CLI and Gemini CLI support) installs with \`npx ${pkg.name} --auto\`. Source and docs: ${manifest.repository}.
+This listing is the core set of a larger open-source pack. Source and docs: ${manifest.repository}.
 
 Version ${pkg.version}. License: ${manifest.license}.
 `,
@@ -188,11 +205,39 @@ const walk = (dir) => {
 };
 walk(out);
 if (textBytes > MAX_TEXT_BYTES) problems.push(`text total ${textBytes} bytes, limit ${MAX_TEXT_BYTES}`);
+for (const f of walkFiles(out).filter((x) => x.endsWith(".md"))) {
+  const rel = relative(out, f).replace(/\\/g, "/");
+  const text = readText(f);
+  for (const n of namesIn(text, missing)) problems.push(`${rel}: names \`${n}\`, which this listing does not ship`);
+  for (const l of launchers(text)) if (!l.local && !/^\d+\.\d+\.\d+$/.test(l.version)) problems.push(`${rel}:${l.line}: npx ${l.name} is neither pinned to an exact version nor local-only (npx --no)`);
+  for (const u of unclassified(text)) problems.push(`${rel}: ${u} is not covered by the README's list; add it to ACTIONS or LOCAL_COMMANDS in scripts/lib/pack-scan.mjs`);
+  if (/\b(Stop|Notification) hook\b|kenji-hooks|completion-gate/.test(text)) problems.push(`${rel}: describes a hook, and this listing ships none`);
+  for (const m of text.matchAll(/`((?:[\w.-]+\/)*(?:references|scripts)\/[\w.-]+\.\w+)`/g)) {
+    const skillDir = rel.startsWith("skills/") ? join(out, "skills", rel.split("/")[1]) : out;
+    if (![skillDir, dirname(f), join(out, "skills")].some((d) => existsSync(join(d, m[1])))) problems.push(`${rel}: names the file ${m[1]}, which is not in the plugin`);
+  }
+}
+const readme = readText(join(out, "README.md"));
+for (const line of actionLines) if (!readme.includes(line)) problems.push(`README.md: missing from "What it runs and sends": ${line}`);
 if (files > MAX_FILES) problems.push(`${files} files, limit ${MAX_FILES}`);
+
+// The official validator. It covers part of what the directory checks.
+let validated = "claude CLI not found, so `claude plugin validate` did not run";
+try {
+  execSync("claude --version", { stdio: "ignore" });
+  try {
+    execSync(`claude plugin validate --profile directory --strict "${out}"`, { stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" });
+    validated = "claude plugin validate passed";
+  } catch (err) {
+    problems.push(`claude plugin validate --profile directory --strict failed:\n${err.stdout ?? ""}${err.stderr ?? ""}`);
+  }
+} catch {
+  if (args.includes("--validate")) problems.push(validated);
+}
 
 if (problems.length) {
   for (const p of problems) console.error(`✗ ${p}`);
   process.exit(1);
 }
-console.log(`✓ ${checkOnly ? "directory plugin fits" : `built ${relative(root, out)}`}: ${skills.length} skills, ${agents.length} agents, ${files} files, ${(textBytes / 1024).toFixed(0)} KiB of text (limit ${MAX_TEXT_BYTES / 1024}).`);
+console.log(`✓ ${checkOnly ? "directory plugin fits" : `built ${relative(root, out)}`}: ${skills.length} skills, ${agents.length} agents, ${files} files, ${(textBytes / 1024).toFixed(0)} KiB of text (limit ${MAX_TEXT_BYTES / 1024}); ${validated}.`);
 if (checkOnly) rmSync(dirname(out), { recursive: true, force: true });

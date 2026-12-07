@@ -19,7 +19,7 @@ unintended visual change fails CI.
 **Functional tests prove the button works; visual tests prove it didn't move,
 shrink, lose styling, or overlap the next element.**
 
-Use **playwright-cli** (`npx --yes @playwright/cli@latest`) and the project's
+Use **playwright-cli** (`npx --yes @playwright/cli@0.1.25`) and the project's
 Playwright test runner — never Playwright MCP. Read
 `protocol-browser-anti-stall` before any headed session.
 

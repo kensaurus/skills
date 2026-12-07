@@ -1,6 +1,6 @@
 {
   "name": "@kensaurus/skills",
-  "version": "2.11.1",
+  "version": "2.12.0",
   "description": "Say the job; your AI agent follows the written steps. 162 agent skills, 63 slash commands, 6 subagents and MCP templates for Claude Code, Cursor, Codex CLI and Gemini CLI. Each skill asks first, tests first and proves the result.",
   "type": "module",
   "bin": {
@@ -26,6 +26,8 @@
     "check:skill-index": "node scripts/generate-skill-index.mjs --check",
     "validate:skills": "node scripts/validate-skills.mjs",
     "scan:secrets": "node scripts/scan-secrets.mjs --self-test",
+    "check:launchers": "node scripts/check-launchers.mjs",
+    "fix:launchers": "node scripts/check-launchers.mjs --fix",
     "check:npx-names": "node scripts/check-npx-names.mjs",
     "refresh:npx-names": "node scripts/check-npx-names.mjs --refresh",
     "check:mcp-pins": "node scripts/check-mcp-pins.mjs",
@@ -39,7 +41,7 @@
     "test:install": "node scripts/test-install.mjs",
     "test:uninstall": "node scripts/test-uninstall.mjs",
     "test:completion-gate": "node scripts/test-completion-gate.mjs",
-    "test": "node scripts/validate-skills.mjs && node scripts/check-skill-count.mjs && node scripts/generate-skill-index.mjs --check && node scripts/scan-secrets.mjs --self-test && node scripts/check-mcp-pins.mjs && node scripts/check-npx-names.mjs && node scripts/check-docs-facts.mjs && node scripts/check-skill-refs.mjs --self-test && node scripts/check-skill-refs.mjs && node scripts/check-md-structure.mjs --self-test && node scripts/check-md-structure.mjs && node scripts/check-reference-toc.mjs --self-test && node scripts/check-reference-toc.mjs && node scripts/shorten-skill-descriptions.mjs --self-test && node scripts/test-completion-gate.mjs && node scripts/test-install.mjs && node scripts/test-uninstall.mjs && node scripts/build-directory-plugin.mjs --check && npm run -s check:dead-code && npm run -s check:dead-code:prod",
+    "test": "node scripts/validate-skills.mjs && node scripts/check-skill-count.mjs && node scripts/generate-skill-index.mjs --check && node scripts/scan-secrets.mjs --self-test && node scripts/check-mcp-pins.mjs && node scripts/check-npx-names.mjs && node scripts/check-launchers.mjs && node scripts/check-docs-facts.mjs && node scripts/check-skill-refs.mjs --self-test && node scripts/check-skill-refs.mjs && node scripts/check-md-structure.mjs --self-test && node scripts/check-md-structure.mjs && node scripts/check-reference-toc.mjs --self-test && node scripts/check-reference-toc.mjs && node scripts/shorten-skill-descriptions.mjs --self-test && node scripts/test-completion-gate.mjs && node scripts/test-install.mjs && node scripts/test-uninstall.mjs && node scripts/build-directory-plugin.mjs --check && npm run -s check:dead-code && npm run -s check:dead-code:prod",
     "brand:walkthrough": "node scripts/render-walkthrough.mjs",
     "brand:gifs": "node scripts/render-gifs.mjs",
     "sync:family": "node scripts/sync-family.mjs",

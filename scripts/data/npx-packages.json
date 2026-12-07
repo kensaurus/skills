@@ -20,25 +20,17 @@
     "@upstash/context7-mcp",
     "bundle-phobia-cli",
     "chrome-devtools-mcp",
-    "eslint",
-    "expo",
     "firecrawl-mcp",
-    "jest",
     "jscpd",
     "knip",
     "lighthouse",
     "mushi-mushi",
-    "next",
     "npm-check-updates",
-    "playwright",
-    "prisma",
-    "react-native",
     "remove-unused-vars",
     "serve",
     "shadcn",
     "skills",
     "source-map-explorer",
-    "uipro-cli",
-    "vitest"
+    "uipro-cli"
   ]
 }
