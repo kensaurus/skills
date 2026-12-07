@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 551" width="920" height="551" role="img" aria-label="A real run: /kenji on a small project with failing tests. Command: /kenji CI is red, get the tests passing. Running workflow-green-repo: it finds every failing check, fixes the causes rather than the tests, and ends with a fresh passing run. Command: npm test. # pass 1   # fail 2 Both failures are real bugs in src/cart.js: the discount is subtracted as cents instead of a percentage, and qty is ignored. I'm fixing the code and leaving the tests alone. -  return Math.round(sum - discount); +  return Math.round((sum * (100 - discount)) / 100); Command: npm test. # pass 3   # fail 0 The tests pass locally now. CI itself hasn't re-run, because the fix isn't committed or pushed.">
+<title>A real run: /kenji on a small project with failing tests</title>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:16px;white-space:pre}
+.t{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;font-weight:600;fill:#a1a1aa}
+@keyframes l0{0%,2.41%{opacity:0}3.61%,97%{opacity:1}100%{opacity:0}}
+.l0{animation:l0 16.6s linear infinite}
+@keyframes l1{0%,12.05%{opacity:0}13.25%,97%{opacity:1}100%{opacity:0}}
+.l1{animation:l1 16.6s linear infinite}
+@keyframes l2{0%,12.65%{opacity:0}13.86%,97%{opacity:1}100%{opacity:0}}
+.l2{animation:l2 16.6s linear infinite}
+@keyframes l3{0%,23.49%{opacity:0}24.70%,97%{opacity:1}100%{opacity:0}}
+.l3{animation:l3 16.6s linear infinite}
+@keyframes l4{0%,24.10%{opacity:0}25.30%,97%{opacity:1}100%{opacity:0}}
+.l4{animation:l4 16.6s linear infinite}
+@keyframes l5{0%,28.92%{opacity:0}30.12%,97%{opacity:1}100%{opacity:0}}
+.l5{animation:l5 16.6s linear infinite}
+@keyframes l6{0%,37.35%{opacity:0}38.55%,97%{opacity:1}100%{opacity:0}}
+.l6{animation:l6 16.6s linear infinite}
+@keyframes l7{0%,37.95%{opacity:0}39.16%,97%{opacity:1}100%{opacity:0}}
+.l7{animation:l7 16.6s linear infinite}
+@keyframes l8{0%,38.55%{opacity:0}39.76%,97%{opacity:1}100%{opacity:0}}
+.l8{animation:l8 16.6s linear infinite}
+@keyframes l9{0%,51.81%{opacity:0}53.01%,97%{opacity:1}100%{opacity:0}}
+.l9{animation:l9 16.6s linear infinite}
+@keyframes l10{0%,52.41%{opacity:0}53.61%,97%{opacity:1}100%{opacity:0}}
+.l10{animation:l10 16.6s linear infinite}
+@keyframes l11{0%,55.42%{opacity:0}56.63%,97%{opacity:1}100%{opacity:0}}
+.l11{animation:l11 16.6s linear infinite}
+@keyframes l12{0%,63.86%{opacity:0}65.06%,97%{opacity:1}100%{opacity:0}}
+.l12{animation:l12 16.6s linear infinite}
+@keyframes l13{0%,64.46%{opacity:0}65.66%,97%{opacity:1}100%{opacity:0}}
+.l13{animation:l13 16.6s linear infinite}
+@keyframes l14{0%,69.28%{opacity:0}70.48%,97%{opacity:1}100%{opacity:0}}
+.l14{animation:l14 16.6s linear infinite}
+@keyframes l15{0%,77.71%{opacity:0}78.92%,97%{opacity:1}100%{opacity:0}}
+.l15{animation:l15 16.6s linear infinite}
+@keyframes l16{0%,78.31%{opacity:0}79.52%,97%{opacity:1}100%{opacity:0}}
+.l16{animation:l16 16.6s linear infinite}
+@media (prefers-reduced-motion:reduce){text{animation:none!important;opacity:1!important}}
+</style>
+<rect width="920" height="551" rx="14" fill="#18181b"/>
+<rect width="920" height="44" rx="14" fill="#27272a"/>
+<rect y="30" width="920" height="14" fill="#27272a"/>
+<circle cx="24" cy="22" r="6" fill="#52525b"/><circle cx="44" cy="22" r="6" fill="#52525b"/><circle cx="64" cy="22" r="6" fill="#52525b"/>
+<text class="t" x="460" y="27" text-anchor="middle">A real run: /kenji on a small project with failing tests</text>
+<text class="l0" x="28" y="76" font-weight="600"><tspan fill="#a3e635">$ </tspan><tspan fill="#f4f4f5">/kenji CI is red, get the tests passing</tspan></text>
+<text class="l1" x="28" y="103" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">Running workflow-green-repo: it finds every failing check, fixes the</tspan></text>
+<text class="l2" x="28" y="130" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">causes rather than the tests, and ends with a fresh passing run.</tspan></text>
+
+<text class="l4" x="28" y="184" font-weight="600"><tspan fill="#a3e635">$ </tspan><tspan fill="#f4f4f5">npm test</tspan></text>
+<text class="l5" x="28" y="211" font-weight="600"><tspan fill="#fbbf24">  </tspan><tspan fill="#fbbf24"># pass 1   # fail 2</tspan></text>
+<text class="l6" x="28" y="238" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">Both failures are real bugs in src/cart.js: the discount is subtracted</tspan></text>
+<text class="l7" x="28" y="265" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">as cents instead of a percentage, and qty is ignored. I'm fixing the</tspan></text>
+<text class="l8" x="28" y="292" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">code and leaving the tests alone.</tspan></text>
+
+<text class="l10" x="28" y="346" font-weight="600"><tspan fill="#fbbf24">  </tspan><tspan fill="#fbbf24">-  return Math.round(sum - discount);</tspan></text>
+<text class="l11" x="28" y="373" font-weight="600"><tspan fill="#4ade80">  </tspan><tspan fill="#4ade80">+  return Math.round((sum * (100 - discount)) / 100);</tspan></text>
+
+<text class="l13" x="28" y="427" font-weight="600"><tspan fill="#a3e635">$ </tspan><tspan fill="#f4f4f5">npm test</tspan></text>
+<text class="l14" x="28" y="454" font-weight="600"><tspan fill="#4ade80">  </tspan><tspan fill="#4ade80"># pass 3   # fail 0</tspan></text>
+<text class="l15" x="28" y="481" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">The tests pass locally now. CI itself hasn't re-run, because the fix</tspan></text>
+<text class="l16" x="28" y="508" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">isn't committed or pushed.</tspan></text>
+</svg>

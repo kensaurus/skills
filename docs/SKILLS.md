@@ -10,25 +10,25 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 
 | Family | Count | In one sentence |
 |:-------|------:|:----------------|
-| [Audit — inspect; some then fix](#audit-inspect-some-then-fix-32) | **32** | Check the codebase: security, UX, analytics, IAP, the skill pack |
-| [Plan — audit first, change only after you approve](#plan-audit-first-change-only-after-you-approve-23) | **23** | Write a fix plan you approve before any code changes |
-| [Enhance — improve what already exists](#enhance-improve-what-already-exists-23) | **23** | Polish UI, forms, motion, SEO, PWA, email deliverability |
-| [Design — build something new](#design-build-something-new-10) | **10** | Create new UI, APIs, emails, themes from scratch |
-| [Backend — server & data patterns](#backend-server-data-patterns-5) | **5** | Auth, caching, queues, realtime, observability |
-| [Mobile — React Native / Capacitor](#mobile-react-native-capacitor-5) | **5** | RN screens, emulators, Capacitor, App Store prep |
-| [Data — charts & pipelines](#data-charts-pipelines-2) | **2** | Charts, dashboards, ETL / cron jobs |
-| [Docs — write it down clearly](#docs-write-it-down-clearly-6) | **6** | READMEs, PRDs, RFCs with a reader-first voice |
-| [Housekeeping — consolidate or clear one drifted register](#housekeeping-consolidate-or-clear-one-drifted-register-5) | **5** | Consolidate one drifted register (gates, backlog, design tokens, dead code) |
-| [Workflows — multi-step recipes](#workflows-multi-step-recipes-22) | **22** | End-to-end recipes (build, fix, ship, green the repo) |
-| [Test & QA — prove it works](#test-qa-prove-it-works-8) | **8** | Unit, Playwright, visual regression, load, red-team |
-| [Deploy — ship & verify](#deploy-ship-verify-2) | **2** | npm release + post-deploy smoke tests |
-| [Debug — find & fix what's broken](#debug-find-fix-whats-broken-3) | **3** | Errors, Sentry, frontend-backend mismatches |
-| [Iterate — close the loop after launch](#iterate-close-the-loop-after-launch-3) | **3** | Post-launch feedback loops and agent-harness iteration |
-| [Mushi Mushi — bug triage helpers](#mushi-mushi-bug-triage-helpers-2) | **2** | Integrate the Mushi Mushi bug-report pipeline |
-| [Protocols — session guardrails](#protocols-session-guardrails-1) | **1** | Keep browser automation from freezing |
-| [Authoring — build skills & MCP](#authoring-build-skills-mcp-2) | **2** | Author new skills or MCP servers |
+| [Audit — inspect; some then fix](#audit--inspect-some-then-fix-32) | **32** | Check the codebase: security, UX, analytics, IAP, the skill pack |
+| [Plan — audit first, change only after you approve](#plan--audit-first-change-only-after-you-approve-23) | **23** | Write a fix plan you approve before any code changes |
+| [Enhance — improve what already exists](#enhance--improve-what-already-exists-23) | **23** | Polish UI, forms, motion, SEO, PWA, email deliverability |
+| [Design — build something new](#design--build-something-new-10) | **10** | Create new UI, APIs, emails, themes from scratch |
+| [Backend — server & data patterns](#backend--server--data-patterns-5) | **5** | Auth, caching, queues, realtime, observability |
+| [Mobile — React Native / Capacitor](#mobile--react-native--capacitor-5) | **5** | RN screens, emulators, Capacitor, App Store prep |
+| [Data — charts & pipelines](#data--charts--pipelines-2) | **2** | Charts, dashboards, ETL / cron jobs |
+| [Docs — write it down clearly](#docs--write-it-down-clearly-6) | **6** | READMEs, PRDs, RFCs with a reader-first voice |
+| [Housekeeping — consolidate or clear one drifted register](#housekeeping--consolidate-or-clear-one-drifted-register-5) | **5** | Consolidate one drifted register (gates, backlog, design tokens, dead code) |
+| [Workflows — multi-step recipes](#workflows--multi-step-recipes-22) | **22** | End-to-end recipes (build, fix, ship, green the repo) |
+| [Test & QA — prove it works](#test--qa--prove-it-works-8) | **8** | Unit, Playwright, visual regression, load, red-team |
+| [Deploy — ship & verify](#deploy--ship--verify-2) | **2** | npm release + post-deploy smoke tests |
+| [Debug — find & fix what's broken](#debug--find--fix-whats-broken-3) | **3** | Errors, Sentry, frontend-backend mismatches |
+| [Iterate — close the loop after launch](#iterate--close-the-loop-after-launch-3) | **3** | Post-launch feedback loops and agent-harness iteration |
+| [Mushi Mushi — bug triage helpers](#mushi-mushi--bug-triage-helpers-2) | **2** | Integrate the Mushi Mushi bug-report pipeline |
+| [Protocols — session guardrails](#protocols--session-guardrails-1) | **1** | Keep browser automation from freezing |
+| [Authoring — build skills & MCP](#authoring--build-skills--mcp-2) | **2** | Author new skills or MCP servers |
 | [Third-party (upstream-maintained)](#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
-| [Core & cross-cutting](#core-cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
+| [Core & cross-cutting](#core--cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
 | [Cursor IDE skills](#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
 | **Total** | **174** |  |
 

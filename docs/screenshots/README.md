@@ -18,6 +18,8 @@ node scripts/render-brand-assets.mjs hero og  # a subset
 | `icon&name=<glyph>` | `icons/<glyph>.png` (12 section icons) | 96×96 |
 | `grill` `build` `audit` `ship` | `<view>-dark.png` | 1200×700 |
 | `og` | `assets/og.png` (copied to `site/`) | 1200×630 |
+| `social` (light) | `social-preview.png`, for GitHub → Settings → Social preview | 1280×640 |
+| `before-after&step=0..6` | the frames of `before-after.gif` (see [GIFs](#gifs)) | 1200×630 |
 | `logo` `logo-light` `logo-dark` | `assets/logo*.png`, `assets/logo.svg` | 1024×1024 |
 | `favicon` | `assets/favicon.png` (copied to `site/`) | 64×64 |
 
@@ -33,6 +35,7 @@ Counts in the hero and OG image come from `package.json`'s description, so run `
 |---|---|
 | `capture-gate.svg` | The completion gate blocking a stop, then allowing it |
 | `capture-kenji.svg` | `/kenji` with no job |
+| `capture-fix.svg` | `/kenji` fixing two failing tests in [`cart-demo`](../examples/cart-demo/README.md) |
 | `capture-profiles.svg` | `--list-profiles` |
 | `capture-evals.svg` | The task evals: the same request with the pack and without it |
 | `gate-diagram-en.svg`, `gate-diagram-ja.svg` | The three parts of the gate |
@@ -40,7 +43,11 @@ Counts in the hero and OG image come from `package.json`'s description, so run `
 
 The captures replay real command output. The run date for each is in the script, next to the scene. Lines are wrapped to fit and temp paths are shortened; the one added line is the `agent` line in the gate capture. When the output of a command changes, run the command again and copy the new lines into the scene.
 
-**GIF and PNG copies** exist for sites that do not take SVG (Zenn, note, X). They need a browser and ffmpeg, so they are a maintainer step:
+## GIFs
+
+`npm run brand:gifs` builds the three GIFs the README shows: `before-after.gif`, `capture-fix.gif` and `capture-gate.gif`. It needs `playwright` with Chromium, and ffmpeg on PATH or in `FFMPEG_PATH`. Each GIF opens on its last frame, for readers who have animation turned off, and sits on a light card with a border, because GitHub's `<picture>` theme switching is not reliable. The script fails above 1 MB.
+
+**The other GIF and PNG copies** exist for sites that do not take SVG (Zenn, note, X). They need a browser and ffmpeg, so they are a maintainer step:
 
 1. `node scripts/render-walkthrough.mjs --frames <dir>` writes one static SVG per step and a `frames.txt` per scene.
 2. Screenshot each frame SVG to a PNG of the same name at its own width and height (any headless browser).

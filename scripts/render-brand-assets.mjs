@@ -21,6 +21,7 @@
  *   docs/screenshots/icons/<name>.png              96×96 section icons
  *   docs/screenshots/{grill,build,audit,ship}-dark.png  1200×700
  *   assets/og.png                                  1200×630
+ *   docs/screenshots/social-preview.png            1280×640 (GitHub social preview)
  *   assets/logo.png · logo-light.png · logo-dark.png   1024×1024
  *   assets/favicon.png                             64×64
  *   assets/logo.svg                                vector head mark
@@ -56,6 +57,7 @@ const JOBS = [
   { view: "audit", theme: "dark", w: 1200, h: 700, out: "docs/screenshots/audit-dark.png" },
   { view: "ship", theme: "dark", w: 1200, h: 700, out: "docs/screenshots/ship-dark.png" },
   { view: "og", theme: "dark", w: 1200, h: 630, out: "assets/og.png" },
+  { view: "social", theme: "light", w: 1280, h: 640, out: "docs/screenshots/social-preview.png" },
   { view: "logo", theme: "dark", w: 1024, h: 1024, out: "assets/logo.png" },
   { view: "logo-light", theme: "light", w: 1024, h: 1024, out: "assets/logo-light.png" },
   { view: "logo-dark", theme: "dark", w: 1024, h: 1024, out: "assets/logo-dark.png" },

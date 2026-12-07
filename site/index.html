@@ -104,25 +104,25 @@
       <div class="label">162 agent skills, 63 slash commands, 6 subagents</div>
     </div>
     <h1>You say the job.<br>The <span class="hl">playbook</span> runs.</h1>
-    <p class="lead">Installed workflows for <b>Claude Code, Cursor, Codex CLI, and Gemini CLI</b>. They ask first, test first, and stop only when the work is proven.</p>
+    <p class="lead">A free pack of written procedures for <b>Claude Code, Cursor, Codex CLI, and Gemini CLI</b>. You say the job. Your agent follows the steps for it.</p>
     <pre><code>npx @kensaurus/skills --auto</code></pre>
     <p class="cap">Then remember one command: <code>/kenji</code> and the job in your own words. It picks the playbook and runs it.</p>
-    <img class="hero" src="./capture-kenji.svg" width="920" height="442" alt="Animated capture of real output. The command /kenji with no job prints: What do you want to do? Say the job in your own words and I will pick the playbook and run it. Then a table of jobs and the skill for each, such as fix a bug and ship the fix: workflow-fix-and-ship.">
+    <img class="hero" src="./before-after.gif" width="1200" height="630" alt="Before and after. Without a playbook, you type every step each time, the agent says all done, and you check it yourself. With kenji skills, you type /kenji CI is red, the written steps run, 3 of 3 tests pass, and the agent says what it did not check: CI itself hasn't re-run.">
     <nav>
       <a href="https://github.com/kensaurus/skills">GitHub</a>
       <a href="https://www.npmjs.com/package/@kensaurus/skills">npm</a>
       <a href="https://www.skills.sh/kensaurus/skills">skills.sh</a>
       <a href="https://github.com/kensaurus/skills/blob/main/docs/GETTING-STARTED.md">Start here</a>
     </nav>
-    <img class="hero" src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/hero-dark.png" width="1600" height="900" alt="You say: fix this bug and ship it. workflow-fix-and-ship triages with evidence, fixes with a test, verifies in the browser. Tests green, PR open.">
-    <p class="cap">What happens after install. You say the job in chat. The matching playbook runs, proves the result, and opens the PR.</p>
+    <img class="hero" src="./capture-fix.gif" width="960" height="591" alt="Terminal capture of a real run. /kenji CI is red, get the tests passing. The agent picks workflow-green-repo, finds 2 of 3 tests failing, fixes the code and not the tests, and ends with 3 passing. It adds that CI itself hasn't re-run.">
+    <p class="cap">A real run on a small demo project with two failing tests. It took 21 seconds. Some lines are left out to fit.</p>
     <h2>THE COMPLETION GATE</h2>
     <img class="hero" src="./gate-diagram-en.png" width="1200" height="470" alt="Diagram of the completion gate. 1, the state file holds the checklist on disk. 2, the Stop hook runs when the agent tries to stop and sends it back while items are open, giving up after three tries with no progress. 3, when every item is checked, a judge in a fresh context compares the request, the diff, and test evidence, and returns PASS, CONTINUE, or BLOCKED.">
     <img class="hero" src="./capture-gate.svg" width="920" height="550" alt="Animated capture of real output. The state file has two open items and the agent says it is done. The Stop hook returns decision: block and lists the two items. Once both are checked, the hook returns an empty object and the agent may stop.">
     <h2>PROOF, NOT PROMISES</h2>
     <p class="cap">The same request, sent with the pack and without it. A judge model votes three times on each reply. An excerpt of real output from one run on 2026-12-05.</p>
     <img class="hero" src="./capture-evals.svg" width="920" height="470" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The auth audit and the direct-coding case score 1.00 both ways.">
-    <p class="cap">New in 2.9.0: every skill is under an 18,000-byte line, so it stays whole after Claude Code compacts a long session.</p>
+    <p class="cap">Every skill is under an 18,000-byte line, so it stays whole after Claude Code compacts a long session.</p>
     <img class="hero" src="./sizes-chart-en.svg" width="1200" height="582" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte safety line. The largest, mobile-rn-screen, goes from 23,448 to 16,530 bytes.">
     <h2>OTHER WAYS TO INSTALL</h2>
     <ul>

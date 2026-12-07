@@ -67,8 +67,12 @@ const projectRuleCount = existsSync(projectRulesDir)
     ).length
   : 0;
 
-/** @param {string} src */
-function applyReadmeRules(src) {
+/**
+ * README rules. The pages in MOVED_DOCS hold text that came out of the README,
+ * so they follow the same rules.
+ * @param {string} src @param {string} label
+ */
+function applyReadmeRules(src, label = "README.md") {
   const rules = [
     { name: "badge anchor", re: /#skills-\d+/g, to: `#skills-${count}` },
     { name: "badge label", re: /-\d+_Skills-/g, to: `-${count}_Skills-` },
@@ -83,6 +87,16 @@ function applyReadmeRules(src) {
       name: "hero tagline",
       re: /\d+ agent skills ·/g,
       to: `${count} agent skills ·`,
+    },
+    {
+      name: "full pack size",
+      re: /full pack is \d+ skills/g,
+      to: `full pack is ${count} skills`,
+    },
+    {
+      name: "profile table all row",
+      re: /\| `all` \| \d+ \|/g,
+      to: `| \`all\` | ${count} |`,
     },
     {
       name: "intro ships",
@@ -209,7 +223,7 @@ function applyReadmeRules(src) {
   const mismatches = [];
   for (const { name, re, to } of rules) {
     for (const hit of src.match(re) || []) {
-      if (hit !== to) mismatches.push({ file: "README.md", name, hit, to });
+      if (hit !== to) mismatches.push({ file: label, name, hit, to });
     }
     src = src.replace(re, to);
   }
@@ -237,6 +251,11 @@ function applyFileRules(path, label, rules) {
 }
 
 const readmeResult = applyReadmeRules(readFileSync(readmePath, "utf8"));
+const MOVED_DOCS = ["docs/INSTALL.md", "docs/REFERENCE.md", "docs/PROOF.md"];
+const movedDocs = MOVED_DOCS.map((rel) => ({
+  path: join(repoRoot, rel),
+  ...applyReadmeRules(readFileSync(join(repoRoot, rel), "utf8"), rel),
+}));
 
 const catalogResult = applyFileRules(catalogPath, "docs/CATALOG.md", [
   { name: "catalog heading", re: /^## Skills \(\d+\)/m, to: `## Skills (${count})` },
@@ -371,6 +390,11 @@ const llmsResult = applyFileRules(llmsPath, "llms.txt", [
 
 const gettingStartedResult = applyFileRules(gettingStartedPath, "docs/GETTING-STARTED.md", [
   {
+    name: "getting-started full pack size",
+    re: /full pack is \d+ skills/g,
+    to: `full pack is ${count} skills`,
+  },
+  {
     name: "getting-started plan count bold",
     re: /\*\*\d+ `plan-\*` skills\*\*/g,
     to: `**${planCount} \`plan-*\` skills**`,
@@ -392,6 +416,7 @@ const docsReadmeResult = applyFileRules(docsReadmePath, "docs/README.md", [
 
 const allMismatches = [
   ...readmeResult.mismatches,
+  ...movedDocs.flatMap((d) => d.mismatches),
   ...catalogResult.mismatches,
   ...promotionResult.mismatches,
   ...packageResult.mismatches,
@@ -406,6 +431,7 @@ const allMismatches = [
 
 if (fix) {
   writeFileSync(readmePath, readmeResult.src);
+  for (const d of movedDocs) writeFileSync(d.path, d.src);
   if (catalogResult.src) writeFileSync(catalogPath, catalogResult.src);
   if (promotionResult.src) writeFileSync(promotionPath, promotionResult.src);
   if (packageResult.src) writeFileSync(packagePath, packageResult.src);
