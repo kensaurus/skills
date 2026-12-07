@@ -45,7 +45,7 @@ The captures replay real command output. The run date for each is in the script,
 
 ## GIFs
 
-`npm run brand:gifs` builds the three GIFs the README shows: `before-after.gif`, `capture-fix.gif` and `capture-gate.gif`. It needs `playwright` with Chromium, and ffmpeg on PATH or in `FFMPEG_PATH`. Each GIF opens on its last frame, for readers who have animation turned off, and sits on a light card with a border, because GitHub's `<picture>` theme switching is not reliable. The script fails above 1 MB.
+`npm run brand:gifs` builds the three GIFs the README shows: `before-after.gif`, `capture-fix.gif` and `capture-gate.gif`. Both render scripts reuse a stored browser profile, never a throwaway one: set `KENJI_BROWSER_PROFILE` to its folder (and `KENJI_BROWSER_CHANNEL` if it is not Chrome). It needs `playwright`, and ffmpeg on PATH or in `FFMPEG_PATH`. Each GIF opens on its last frame, for readers who have animation turned off, and sits on a light card with a border, because GitHub's `<picture>` theme switching is not reliable. The script fails above 1 MB.
 
 **The other GIF and PNG copies** exist for sites that do not take SVG (Zenn, note, X). They need a browser and ffmpeg, so they are a maintainer step:
 

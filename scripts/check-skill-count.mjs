@@ -89,6 +89,16 @@ function applyReadmeRules(src, label = "README.md") {
       to: `${count} agent skills ·`,
     },
     {
+      name: "free pack size",
+      re: /free pack of \d+ skills/g,
+      to: `free pack of ${count} skills`,
+    },
+    {
+      name: "pack can hold",
+      re: /pack can hold \d+ of them/g,
+      to: `pack can hold ${count} of them`,
+    },
+    {
       name: "full pack size",
       re: /full pack is \d+ skills/g,
       to: `full pack is ${count} skills`,

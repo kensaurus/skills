@@ -6,6 +6,11 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.10.1] — 2026-12-07
+
+The README is rewritten for someone who has never used agent skills. No
+skill changed.
+
 ### Changed
 
 - **The README is written for a first-time reader.** It opens with what the
@@ -28,6 +33,13 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 - The troubleshooting text said the installer does not target Antigravity CLI.
   It does, with `--antigravity`.
 - The count check also covers the moved pages and the "full pack" numbers.
+
+### Security
+
+- Workflow actions are pinned to commit SHAs, and `.github/dependabot.yml`
+  asks for security updates only (`open-pull-requests-limit: 0`).
+- The render scripts reuse a stored browser profile
+  (`KENJI_BROWSER_PROFILE`) instead of starting a throwaway browser.
 
 ## [2.10.0] — 2026-12-06
 

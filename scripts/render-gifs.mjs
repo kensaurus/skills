@@ -13,9 +13,10 @@
  * still sees the whole story. Each sits on a light card with a border, which
  * reads on GitHub's light and dark themes. The script fails above 1 MB.
  *
- * Needs `playwright` with Chromium, and ffmpeg on PATH or in FFMPEG_PATH.
+ * Needs `playwright`, a stored browser profile in KENJI_BROWSER_PROFILE (see
+ * lib/stored-browser.mjs), and ffmpeg on PATH or in FFMPEG_PATH.
  */
-import { chromium } from "playwright";
+import { openStoredBrowser } from "./lib/stored-browser.mjs";
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -46,12 +47,12 @@ function writeGif(name, dir, frames) {
   console.log("✓", `docs/screenshots/${name}.gif`, `${Math.round(bytes / 1024)} KB`);
 }
 
-const browser = await chromium.launch();
+const browser = await openStoredBrowser();
 try {
   if (want("before-after")) {
     const dir = join(tmp, "before-after");
     mkdirSync(dir, { recursive: true });
-    const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+    const page = await browser.newPage({ width: 1200, height: 630 });
     const src = pathToFileURL(join(root, "docs/screenshots/src/showcase.html")).href;
     const holds = [0.8, 2.4, 1.8, 2.2, 1.6, 2.6, 4];
     const frames = [];
@@ -71,7 +72,7 @@ try {
     const dir = join(tmp, scene);
     const [w, h] = readFileSync(join(dir, "size.txt"), "utf8").trim().split(" ").map(Number);
     const pad = 20;
-    const page = await browser.newPage({ viewport: { width: w + pad * 2, height: h + pad * 2 } });
+    const page = await browser.newPage({ width: w + pad * 2, height: h + pad * 2 });
     const listed = [...readFileSync(join(dir, "frames.txt"), "utf8").matchAll(/file '(.+)'\nduration ([\d.]+)/g)];
     const frames = [];
     for (const [, file, hold] of listed) {

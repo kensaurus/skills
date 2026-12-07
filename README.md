@@ -1,22 +1,31 @@
+<p align="center"><img src="https://raw.githubusercontent.com/kensaurus/skills/main/assets/logo.png" width="72" height="72" alt="kenji skills logo: a pixel dinosaur head on lime"></p>
+
 # kenji skills
 
-**You say the job. The playbook runs.**
+**Say the job. Your AI agent follows the written steps for it.**
 
-kenji skills is a free pack of written procedures for AI coding agents such as Claude Code and Cursor. You say the job in plain words. Your agent follows the steps for it: what to check first, what to test, and what to prove before it says "done".
+kenji skills is a free pack of 162 skills for AI coding agents such as Claude Code and Cursor. A skill is a written procedure: what to check first, what to test, and what to prove before saying "done". Your agent reads the skill that fits your job and follows it. Text alone can't force an agent to obey. The one part that does enforce something is a stop check for long plans: while checklist items are open, it sends the agent back to work.
+
+Try it on one agent first, and look before it writes anything:
 
 ```bash
-npx @kensaurus/skills --auto
+npx @kensaurus/skills --claude --dry-run   # lists every file it would write, changes nothing
+npx @kensaurus/skills --claude             # installs for Claude Code only
 ```
 
-It finds the agents on your computer and adds the pack to each one. Add `--dry-run` first to see every file it would write; it changes nothing. Your own skills and settings are kept. Restart your agent, then type `/kenji` and the job:
+- **Where it writes:** only in your home folder, here `~/.claude/`. Use `--cursor`, `--codex` or `--gemini` for another agent, or `--auto` for every agent it finds.
+- **It doesn't ask first**, so run the dry run. Files with the same name are replaced. Your own skills stay, and `settings.json` is backed up before it changes.
+- **Uninstall:** there is no uninstall command yet. [Remove it by hand](docs/INSTALL.md#verify-update-uninstall).
+
+Then restart your agent, and type `/kenji` and the job. `/kenji` picks the skill that fits:
 
 ```
 /kenji the login page is broken
 ```
 
-<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/before-after.gif" width="100%" alt="Before and after. The tests fail and you ask your AI agent to fix them. Without a playbook, you type every step: find the cause, don't edit the tests, run them again, tell me what you skipped. Next time you type it again, or forget a line. On a long plan, you check yourself whether every item is done. With kenji skills, you type /kenji CI is red. The steps are already written: run the checks, fix the code and not the tests, run them again. 3 of 3 tests pass, and on a long plan a check sends the agent back while items are open.">
+<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/before-after.gif" width="100%" alt="Before and after. Your tests fail and you ask your AI agent to fix them. Without a skill, you type the steps, and type them again every time; on a long plan you check each item yourself. With kenji skills, you type /kenji CI is red, the steps are already written, and on a long plan a stop check sends the agent back while items are open.">
 
-You could keep such steps in a rules file yourself. The pack holds one set for each kind of job, and each loads only when its job comes up. The right-hand side comes from [a real run](#-what-you-can-ask-for). The pack is named after its author, Kenji.
+Why not paste those steps into your own rules file? A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 162 of them. The pack is named after its author, Kenji.
 
 162 agent skills · 63 slash commands · 6 subagents. Written on React, Next.js and Supabase projects; most of it works on any stack.
 
@@ -26,9 +35,9 @@ You could keep such steps in a rules file yourself. The pack holds one set for e
 
 | | Without the pack | With the pack |
 |:--|:--|:--|
-| **Start a job** | You write the steps into each prompt | You say the job, and `/kenji` picks the playbook |
+| **Start a job** | You write the steps into each prompt | You say the job, and `/kenji` picks the skill |
 | **An unclear idea** | The agent may start coding on a guess | Say "grill me": it asks one question at a time and writes down what you decided |
-| **"Done"** | You check the agent's word yourself | Fix and build playbooks end with a fresh run of your checks |
+| **"Done"** | You check the agent's word yourself | Fix and build skills end with a fresh run of your checks |
 | **A long plan** | The agent can stop with items still open | Say "complete everything": a check runs each time it tries to stop, and [sends it back](#the-check-that-does-not-take-done-for-an-answer) |
 | **A second AI tool** | You copy your prompts over | The same skills install into each tool |
 
@@ -75,9 +84,9 @@ You need [Node.js](https://nodejs.org) 18 or newer. Which one are you?
 | "This looks stretched on desktop" | [`audit-responsive`](skills/audit-responsive/SKILL.md) | The layout checked and fixed at each screen size |
 | "Complete everything in this plan" | [`complete-everything`](skills/complete-everything/SKILL.md) | Every item closed, and a second agent that checks the result |
 
-Here is the first one as a real run, on a [small demo project](docs/examples/cart-demo/README.md) with two failing tests. It took 21 seconds. Some lines are left out to fit. A run of the same task without the playbook also fixed both bugs: current models handle most short jobs alone. The pack saves you typing the steps, and its stop check matters most on long plans.
+Here is the first one as a real run, on a [small demo project](docs/examples/cart-demo/README.md) with two failing tests: 21 seconds, $0.30, with some lines left out to fit. It went from 1 of 3 tests passing to 3 of 3. It changed the code, not the tests, and left committing and pushing (the step that runs CI again) to you. A run of the same task without the skill also fixed both bugs, because current models handle most short jobs alone. What the pack saves you is typing the steps, and its stop check matters most on long plans.
 
-<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-fix.gif" width="100%" alt="Terminal capture of a real run. The user types /kenji CI is red, get the tests passing. The agent picks workflow-green-repo. npm test shows 1 pass and 2 fail. The agent says both failures are real bugs in src/cart.js and that it is fixing the code and leaving the tests alone. One of the two changed lines turns the discount into a percentage. npm test now shows 3 pass and 0 fail. The agent adds that CI itself hasn't re-run, because the fix isn't committed or pushed.">
+<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-fix.gif" width="100%" alt="Terminal capture of a real run. The user types /kenji CI is red, get the tests passing. The agent picks workflow-green-repo. npm test shows 1 pass and 2 fail. The agent says both failures are real bugs in src/cart.js and that it is fixing the code and leaving the tests alone. One of the two changed lines turns the discount into a percentage. npm test now shows 3 pass and 0 fail.">
 
 More phrases that work: [trigger cheat sheet](docs/TRIGGER-CHEATSHEET.md). Every skill: [catalog](docs/CATALOG.md).
 
@@ -111,7 +120,7 @@ Current models already handle most of these short tasks alone, and three runs is
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/inside.png" width="28" height="28" alt="" align="absmiddle"> What's inside
 
-- **Skills** are the playbooks. They start from a plain request.
+- **Skills** are written procedures, one for each kind of job. They start from a plain request.
 - **Slash commands** start with `/`.
 - **Subagents** take one task in a separate context.
 - **Rules** are standing instructions your agent loads.

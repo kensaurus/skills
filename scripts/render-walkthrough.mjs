@@ -89,9 +89,9 @@ const SCENES = {
   },
   // claude -p "/kenji CI is red, get the tests passing" on docs/examples/cart-demo,
   // run 2026-12-07 with 2.10.0 (21.5 s, $0.30). Sentences are the agent's own,
-  // wrapped; the last one is shortened. File reads, one edit that needed
-  // approval, the other changed line, the result table and three closing notes
-  // are left out. The two test counts are joined on one line.
+  // wrapped. File reads, one edit that needed approval, the other changed line,
+  // and the closing summary (a result table, and a note that it had not committed
+  // or pushed) are left out. The two test counts are joined on one line.
   fix: {
     title: "A real run: /kenji on a small project with failing tests",
     lines: [
@@ -109,9 +109,7 @@ const SCENES = {
       ["ok", "+  return Math.round((sum * (100 - discount)) / 100);", 1.4],
       ["gap", "", 0.1],
       ["cmd", "npm test", 0.8],
-      ["ok", "# pass 3   # fail 0", 1.4],
-      ["out", "The tests pass locally now. CI itself hasn't re-run, because the fix", 0.1],
-      ["out", "isn't committed or pushed.", 3.4],
+      ["ok", "# pass 3   # fail 0", 3.6],
     ],
   },
   // node bin/install.mjs --list-profiles at v2.8.1, run 2026-11-17.

@@ -9,8 +9,8 @@
  *   node scripts/render-brand-assets.mjs            # all views
  *   node scripts/render-brand-assets.mjs hero og    # a subset
  *
- * Needs the `playwright` package and a Chromium build
- * (`npx playwright install chromium`). Fonts load from Google Fonts at
+ * Needs the `playwright` package and a stored browser profile in
+ * KENJI_BROWSER_PROFILE (see lib/stored-browser.mjs). Fonts load from Google Fonts at
  * render time, so the first run needs network.
  *
  * OUTPUTS:
@@ -27,7 +27,7 @@
  *   assets/logo.svg                                vector head mark
  *   site/{logo.png,favicon.png,og.png}             copies
  */
-import { chromium } from "playwright";
+import { openStoredBrowser } from "./lib/stored-browser.mjs";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -66,10 +66,10 @@ const JOBS = [
 const only = process.argv.slice(2);
 const jobs = only.length ? JOBS.filter((j) => only.includes(j.view)) : JOBS;
 
-const browser = await chromium.launch();
+const browser = await openStoredBrowser();
 try {
   for (const job of jobs) {
-    const page = await browser.newPage({ viewport: { width: job.w, height: job.h }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ width: job.w, height: job.h });
     page.on("pageerror", (e) => { throw new Error(`${job.view}: ${e.message}`); });
     const q = new URLSearchParams({ view: job.view, theme: job.theme, ...counts, ...(job.extra || {}) });
     await page.goto(`${src}?${q}`);
