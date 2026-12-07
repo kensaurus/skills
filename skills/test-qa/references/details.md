@@ -233,7 +233,7 @@ When generating test data for CRUD operations:
 For each test step, follow this cycle:
 
 ```bash
-PW="npx --yes @playwright/cli@latest"; S="-s=qa-<app>"
+PW="npx --yes @playwright/cli@0.1.25"; S="-s=qa-<app>"
 $PW $S open --headed "<url>"                          # 0. once per run; later pages: $PW $S goto "<url>"
 $PW $S snapshot                                       # 1-2. anti-stall: verify loaded + get refs (blank → sleep 2 → snapshot again)
 $PW $S click <ref>                                    # 3. interact (click / fill / type / press)

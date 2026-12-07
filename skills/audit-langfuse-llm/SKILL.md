@@ -24,7 +24,7 @@ CLI traces and playwright `[LOW freedom — run exactly]`. Read
 
 ## Worked example
 
-> **Observe:** after Playwright chat, `npx @langfuse/cli api traces list` shows no new
+> **Observe:** after Playwright chat, `npx @langfuse/cli@1.4.0 api traces list` shows no new
 > row; `app/api/chat/route.ts` calls `openai.chat` with no Langfuse wrap.
 > **Interpret:** the live path is uninstrumented — the static map was wrong.
 > **Classify:** missing instrumentation (pipeline break).
@@ -167,7 +167,7 @@ Shell + Langfuse CLI. Require `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` in
 ### 2a. Trace Completeness
 
 ```bash
-npx @langfuse/cli api traces list --limit 50
+npx @langfuse/cli@1.4.0 api traces list --limit 50
 ```
 
 For each AI feature identified in Phase 0c, verify:
@@ -185,13 +185,13 @@ For each AI feature identified in Phase 0c, verify:
 ### 2b. Prompt Quality Audit
 
 ```bash
-npx @langfuse/cli api prompts list
+npx @langfuse/cli@1.4.0 api prompts list
 ```
 
 For each prompt:
 
 ```bash
-npx @langfuse/cli api prompts get --name "<PROMPT_NAME>"
+npx @langfuse/cli@1.4.0 api prompts get --name "<PROMPT_NAME>"
 ```
 
 Evaluate:
@@ -216,7 +216,7 @@ Flag hardcoded prompts as a finding — they should be migrated to Langfuse for 
 From trace data, analyze:
 
 ```bash
-npx @langfuse/cli api traces list --limit 50
+npx @langfuse/cli@1.4.0 api traces list --limit 50
 ```
 
 Build a cost table from generation details (model, tokens, latency, cost):
@@ -233,7 +233,7 @@ Build a cost table from generation details (model, tokens, latency, cost):
 ### 2d. Eval Score Health
 
 ```bash
-npx @langfuse/cli api scores list --limit 50
+npx @langfuse/cli@1.4.0 api scores list --limit 50
 ```
 
 Evaluate:
@@ -252,7 +252,7 @@ Evaluate:
 ### 2e. Session and User Attribution
 
 ```bash
-npx @langfuse/cli api sessions list --limit 20
+npx @langfuse/cli@1.4.0 api sessions list --limit 20
 ```
 
 Verify:
@@ -263,7 +263,7 @@ Verify:
 ### 2f. Dataset Health
 
 ```bash
-npx @langfuse/cli api datasets list
+npx @langfuse/cli@1.4.0 api datasets list
 ```
 
 Evaluate:
@@ -281,7 +281,7 @@ Evaluate:
 For each Phase 0c feature, trigger it live. Timeouts 15s; `sleep 2` → `snapshot` (not one long block).
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=langfuse-audit open --headed "<APP_URL>"
 ```
 
@@ -295,7 +295,7 @@ Navigate to the feature, interact with it (fill form, click button, send message
 After triggering each feature, wait 5-10 seconds, then verify the trace landed:
 
 ```bash
-npx @langfuse/cli api traces list --limit 5
+npx @langfuse/cli@1.4.0 api traces list --limit 5
 ```
 
 Check:

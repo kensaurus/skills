@@ -86,7 +86,7 @@ Record all three in the report's "Production Metrics" block before touching code
 ```bash
 # Field (source of truth): CrUX / PSI field tab → p75 LCP, INP, CLS
 # Lab, repeatable, budgeted:
-npx @lhci/cli autorun --config=lighthouserc.json
+npx @lhci/cli@0.16.1 autorun --config=lighthouserc.json
 # Early Hints present?
 curl -sv https://example.com/ 2>&1 | grep -E "< HTTP/.* 103"
 # Speculation: DevTools → Application → Speculative loads
@@ -124,7 +124,7 @@ Judged at the 75th percentile of page loads, mobile and desktop separately (web.
 
 ```bash
 npm run build -- --analyze # framework-specific
-npx source-map-explorer 'dist/**/*.js'
+npx source-map-explorer@2.5.3 'dist/**/*.js'
 ```
 
 **Checklist:**

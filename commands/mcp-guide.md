@@ -24,7 +24,7 @@ Queries, auth, storage, and migrations for the configured project. Do not invent
 
 ## Browser
 
-Skills drive a **visible** browser with `playwright-cli` (`npx --yes @playwright/cli@latest`, `--headed` on `open`). Read `protocol-browser-anti-stall` first. The Playwright MCP is not the default and is not what the skills call.
+Skills drive a **visible** browser with `playwright-cli` (`npx --yes @playwright/cli@0.1.25`, `--headed` on `open`). Read `protocol-browser-anti-stall` first. The Playwright MCP is not the default and is not what the skills call.
 
 ## Not installed by default
 

@@ -10,7 +10,7 @@
  *   node render-views.mjs docs/screenshots/src/showcase.html docs/screenshots/hero-dark.png 1600 900 "view=hero&theme=dark"
  *
  * Needs `playwright` in the consumer project and a Chromium build
- * (`npx playwright install chromium`). The page's own fonts load first.
+ * (`npx --no playwright install chromium`). The page's own fonts load first.
  */
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";

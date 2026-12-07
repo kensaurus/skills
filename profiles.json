@@ -18,6 +18,7 @@
         "docs-writer",
         "handoff",
         "kenji",
+        "protocol-browser-anti-stall",
         "research",
         "test-playwright",
         "test-red-team",

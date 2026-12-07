@@ -26,6 +26,7 @@ This runs skill spec validation, count sync, README skill-index sync, secret-sca
 
 4. Update derived counts if needed: `npm run fix:skills`
 5. If any skill `description:` changed, run the trigger evals: `claude plugin eval . --case "route-*" --runs 1` (real model calls; see [evals/README.md](../evals/README.md))
+6. Refresh pinned versions (`scripts/lib/pack-scan.mjs`, then `npm run fix:launchers`)
 
 ## Ship
 

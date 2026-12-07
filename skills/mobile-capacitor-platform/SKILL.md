@@ -116,7 +116,7 @@ simulator; on a host without macOS, report iOS as `not run`.
 - Play Store: target API level current, data-safety form, 16KB page-size alignment for native libs.
 
 ### Security
-- Run a Capacitor security scan (Capsec: `npx @capgo/capgo-sec scan --ci`) — catches hardcoded secrets, insecure storage, network security, auth weaknesses. Wire into CI to fail on high/critical.
+- Run a Capacitor security scan (Capsec: `npx @capgo/capgo-sec@1.2.0 scan --ci`) — catches hardcoded secrets, insecure storage, network security, auth weaknesses. Wire into CI to fail on high/critical.
 
 ## Migrations
 | From | To | Notes |

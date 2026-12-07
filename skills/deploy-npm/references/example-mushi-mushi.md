@@ -40,7 +40,7 @@ stack and era; check current tool versions before reusing a fix.
 
 1. **`Build & Test` fails on a test** → `pnpm --filter <pkg> test` locally; fix; commit; push.
 2. **`typecheck` fails but tests pass** → an inline `import('...')` type annotation leaked; switch to `import type { X } from '...'` (`@typescript-eslint/consistent-type-imports`).
-3. **`lint` fails on `next lint`** on Next.js ≥ 15.5 → `next lint` is deprecated in 15.5 and removed in 16 (codemod: `npx @next/codemod@canary next-lint-to-eslint-cli .`); replace with `eslint . --ext .ts,.tsx` in `package.json` and add `eslint` + the workspace eslint-config to `devDependencies`.
+3. **`lint` fails on `next lint`** on Next.js ≥ 15.5 → `next lint` is deprecated in 15.5 and removed in 16 (codemod: `npx @next/codemod@16.5.0 next-lint-to-eslint-cli .`); replace with `eslint . --ext .ts,.tsx` in `package.json` and add `eslint` + the workspace eslint-config to `devDependencies`.
 4. **`lint` fails on `// eslint-disable-next-line unknown-rule`** under ESLint 10 → remove the directive; ESLint 10 treats unknown-rule disables as errors.
 5. **`Check bundle sizes` fails** → bump the package's `size-limit` config only after `pnpm --filter <pkg> exec size-limit --why` confirms the growth is intentional new code.
 6. **Docs build (Nextra) fails with Zod `expected nonoptional, received undefined → at children`** → patch `nextra-theme-docs/dist/schemas.js` to `children: reactNode.optional()` in `LayoutPropsSchema`; register the patch under root `package.json` `pnpm.patchedDependencies`.

@@ -6,6 +6,36 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.12.0] — 2026-12-07
+
+Includes 2.10.1, 2.11.0 and 2.11.1, which were staged on npm but not published.
+
+### Changed
+
+- The npm tools the skills download with `npx` are pinned to one version each.
+  Tools a project installs itself (`vitest`, `eslint`, `expo`, `next` and
+  others) are called with `npx --no`. `scripts/check-launchers.mjs` (in
+  `npm test` and CI) keeps it so.
+- The `core` profile includes `protocol-browser-anti-stall`, which its browser
+  skills tell the agent to read: 32 skills.
+
+### Added
+
+- docs/REFERENCE.md lists what the skills can ask your agent to run. The list
+  is generated from their text.
+
+### Fixed
+
+- `test-playwright` and `test-red-team` pointed at a reference file by the
+  wrong path.
+- **The Claude directory build** names only what it ships: no Stop hook, no
+  command that installs more skills, no skill or file that is not in the
+  folder. Its README lists everything the skills run, and no longer cuts
+  descriptions short. The build checks all of this and runs
+  `claude plugin validate --profile directory --strict`.
+- The skill count of the `core` profile in the docs comes from
+  `profiles.json` (`npm run fix:skills`).
+
 ## [2.11.1] — 2026-12-07
 
 Includes 2.10.1 and 2.11.0, which were staged on npm but not published.

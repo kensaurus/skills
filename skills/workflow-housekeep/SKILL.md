@@ -357,7 +357,7 @@ npm update # updates within semver range
 
 Or for more control:
 ```bash
-npx npm-check-updates -u -t minor # update package.json to latest minor
+npx npm-check-updates@23.1.1 -u -t minor # update package.json to latest minor
 npm install # install updated versions
 ```
 

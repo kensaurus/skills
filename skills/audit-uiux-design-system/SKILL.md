@@ -273,7 +273,7 @@ Grep: "from .react-icons" glob "*.tsx" output_mode "count"
 ### 4a. Navigate and Capture
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=ds-audit open --headed "http://localhost:<PORT>/<ROUTE>"
 sleep 2
 $PW -s=ds-audit snapshot                                              # verify content rendered

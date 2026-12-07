@@ -88,7 +88,7 @@ Discover test files; map to stories. Run coverage tool if available:
 
 ```
 npm test -- --coverage
-npx vitest run --coverage
+npx --no vitest run --coverage
 ```
 
 Not run → `[NEEDS RUN]` with command to run.

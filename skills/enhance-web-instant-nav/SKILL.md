@@ -51,7 +51,7 @@ the exclusion list, `Sec-Purpose` handling, and re-measure `[LOW freedom — run
 
 ```bash
 # Field: CrUX / PSI p75 for origin + top URLs
-npx @lhci/cli autorun --config=lighthouserc.json
+npx @lhci/cli@0.16.1 autorun --config=lighthouserc.json
 curl -sv https://example.com/ 2>&1 | grep -E "< HTTP/.* 103"
 ```
 

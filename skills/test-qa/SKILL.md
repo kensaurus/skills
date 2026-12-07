@@ -42,7 +42,7 @@ Neighbors: `test-playwright`, `test-red-team`, `plan-stub-checker`.
 ## Critical rules
 
 - **Manual & headed, never scripted.** One `playwright-cli` action at a time.
-  `eval` / `run-code` inspection-only. No `*.spec.ts`, no `npx playwright test`.
+  `eval` / `run-code` inspection-only. No `*.spec.ts`, no `playwright test`.
 - **User in the chair, engineer in the head.** First-open navigation; inspect
   like you know the stack.
 - **Every mutation verified E2E.** Create/update/delete is untested until the
@@ -130,7 +130,7 @@ none, tell the user and stop.
 2. Isolated browser — add `--persistent --profile` if login is required:
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=qa-<app> open --headed http://localhost:3000
 sleep 2
 $PW -s=qa-<app> snapshot

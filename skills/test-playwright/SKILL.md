@@ -25,7 +25,7 @@ Your turn ends after Phase 7, or at a BLOCKED item that needs the user's decisio
 Read `protocol-browser-anti-stall` before any browser action — Rule 0
 (manual & headed), navigation guard, ≤3s waits, fresh `snapshot` after every
 state change, max-4-attempts-per-goal, tab discipline, and persisted auth
-(`references/playwright-session-coordination.md`).
+(`protocol-browser-anti-stall/references/playwright-session-coordination.md`).
 
 Neighbors: `test-red-team`.
 
@@ -49,7 +49,7 @@ Neighbors: `test-red-team`.
 
 - **Drive a visible browser by hand, never a script.** Headed (never
   `--headless`). One real action at a time. `eval` / `run-code`
-  inspection-only; no `*.spec.ts`, no `npx playwright test`.
+  inspection-only; no `*.spec.ts`, no `playwright test` runs.
 - **Test only what this session changed — plus its blast radius.** Not a
   full-app crawl (`test-qa`). Not guest-vs-logged-in wander
   (`test-exploratory`).
@@ -120,7 +120,7 @@ Read `protocol-browser-anti-stall/references/playwright-session-coordination.md`
 before opening the browser.
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 ```
 
 1. Check `terminals/` for a running dev server. If none, start it
@@ -302,7 +302,7 @@ Console clean: [Y/N] · All flows green on re-test: [Y/N] · Test data cleaned: 
 
 ## playwright-cli commands
 
-`PW="npx --yes @playwright/cli@latest"`, then `$PW -s=<session> <command>`.
+`PW="npx --yes @playwright/cli@0.1.25"`, then `$PW -s=<session> <command>`.
 Snapshot/ref-based; sessions are isolated — re-`snapshot` after each state
 change. **Headless by default — pass `--headed` on `open`.**
 
@@ -325,7 +325,7 @@ Old MCP → CLI map: `protocol-browser-anti-stall/references/mcp-to-cli-map.md`.
 ## Guardrails
 
 1. Manual & headed, never scripted: visible browser; no `*.spec.ts`,
-   no `npx playwright test`. Anti-stall Rule 0.
+   no `playwright test` runs. Anti-stall Rule 0.
 2. Scope discipline: session changes + blast radius. Full-app → `test-qa`.
 3. Own your session: every command `-s=<task>`; never `close-all` /
    `kill-all` sessions you didn't open.

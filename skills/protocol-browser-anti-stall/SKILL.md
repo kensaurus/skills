@@ -48,7 +48,7 @@ first command — session naming, persistent logins (incl. the Google/CDP block)
 ## Invocation — always this form  [LOW freedom — run exactly]
 
 ```bash
-PW="npx --yes @playwright/cli@latest"     # portable; survives fnm/nvm version switches
+PW="npx --yes @playwright/cli@0.1.25"     # portable; survives fnm/nvm version switches
 $PW -s=<session> <command> [args]
 ```
 
@@ -70,7 +70,7 @@ nothing about UX — *see the screen* and *watch the logs*.
 3. **`eval` / `run-code` are inspection-only.** Use them ONLY to *read* state (DOM, computed
    styles, storage, perf) or to wait for an element — never to click, type, navigate, or submit.
    Driving the UI through code bypasses real events and hides the bug you are hunting.
-4. **No test files, no runner.** Do not write `*.spec.ts`, run `npx playwright test`, or use
+4. **No test files, no runner.** Do not write `*.spec.ts`, run `playwright test`, or use
    codegen. You are here to *experience* the flow, not automate past it.
 5. **Look after every action.** Fresh `snapshot` + `screenshot` + `console` + `requests`, plus the
    dev-server terminal. Real pain surfaces on screen and in logs, not in an assertion.

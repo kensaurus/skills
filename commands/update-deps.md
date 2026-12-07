@@ -15,7 +15,7 @@ Use `/update-deps` when you want to explicitly trigger dependency review. Otherw
 **Next.js:** check the current support line and end-of-life before choosing a
 target (`npm view next dist-tags`, https://endoflife.date/nextjs); do not assume
 a version from memory. Ask: "is there a Next.js security release this month?"
-and prefer `npx @next/codemod@canary upgrade latest` over a blind major bump.
+and prefer `npx @next/codemod@16.5.0 upgrade latest` over a blind major bump.
 `next lint` was removed in Next 16 — call ESLint directly.
 
 Related: `audit-security` for vulnerability triage, `workflow-git-commit` for the commit-per-update pattern.

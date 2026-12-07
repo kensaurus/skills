@@ -143,7 +143,7 @@ function summarize(errors) {
   if (missing.length) {
     lines.push("Most-missing modules:", ...missing.map(([mod, n]) => `  ${mod} (${n} imports)`));
     if (missing.some(([mod]) => /generated|prisma|\.gen\b|codegen/i.test(mod))) {
-      lines.push("Generated code is missing in this checkout. Run the repo's codegen first (e.g. `npx prisma generate`), then re-check. Most other errors likely cascade from it.");
+      lines.push("Generated code is missing in this checkout. Run the repo's codegen first (e.g. `npx --no prisma generate`), then re-check. Most other errors likely cascade from it.");
     }
   }
   lines.push("First errors:", ...errors.slice(0, 10));

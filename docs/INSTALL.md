@@ -8,7 +8,7 @@ The full pack is 162 skills. Your agent reads a one-line description of each ski
 
 ```bash
 npx @kensaurus/skills --list-profiles           # show the profiles
-npx @kensaurus/skills --auto --profile core     # the 31 skills of the daily loop
+npx @kensaurus/skills --auto --profile core     # the 32 skills of the daily loop
 npx @kensaurus/skills --auto --profile web,mobile   # core plus two more sets
 ```
 

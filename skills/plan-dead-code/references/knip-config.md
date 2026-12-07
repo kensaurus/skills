@@ -143,7 +143,7 @@ export default Component;              // suppresses the duplicate-export findin
 Custom tags with CLI/config control:
 
 ```bash
-npx knip --tags=-lintignore,-internal   # '-' excludes, '+' includes only
+npx knip@6.53.0 --tags=-lintignore,-internal   # '-' excludes, '+' includes only
 ```
 
 `@beta` behaves like `@public`. `@alpha` and `@experimental` are ignored.

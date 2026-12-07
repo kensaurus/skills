@@ -62,7 +62,7 @@ npm run lint  # if a lint script exists
 For runtime sanity:
 
 ```
-npx react-native start --reset-cache
+npx --no react-native start --reset-cache
 ```
 
 ## Boundaries

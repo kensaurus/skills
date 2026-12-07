@@ -14,7 +14,7 @@ across turns — including the Google sign-in wall that blocks every Playwright-
 
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 ```
 
 ---

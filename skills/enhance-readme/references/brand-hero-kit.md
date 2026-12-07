@@ -71,4 +71,4 @@ node <skill-dir>/scripts/render-views.mjs path/to/showcase.html out/hero-dark.pn
 
 The script launches Chromium, loads the file URL with the query string, waits
 for fonts, and writes the PNG. Pass a different query per view. It needs the
-`playwright` package and a Chromium build (`npx playwright install chromium`).
+`playwright` package and a Chromium build (`npx --no playwright install chromium`).

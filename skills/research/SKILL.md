@@ -32,7 +32,7 @@ Neighbors: `docs-adr`, `workflow-onboard`, `complete-everything`.
 
 ## Worked example
 
-> **Observe:** consumer asked whether `npx skills add` overwrites slash
+> **Observe:** consumer asked whether the skills CLI overwrites slash
 > commands; pack ships both `commands/*.md` and `skills/*/`.
 > **Interpret:** two installers, two `--all` meanings; Cursor now
 > slash-invokes skills so same-name pairs look duplicated.

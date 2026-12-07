@@ -61,7 +61,7 @@ You need [Node.js](https://nodejs.org) 18 or newer. Which one are you?
 
 | Profile | Skills | What it covers |
 |:--------|-------:|:---------------|
-| `core` | 31 | Orient, grill, build, fix, review, test, ship. Part of every profile. |
+| `core` | 32 | Orient, grill, build, fix, review, test, ship. Part of every profile. |
 | `web` | 44 | Design, polish, and audit web front ends |
 | `backend` | 35 | APIs, databases, auth, resilience, LLM features |
 | `mobile` | 16 | React Native, Capacitor, emulators, store readiness |

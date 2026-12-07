@@ -112,14 +112,14 @@ const SCENES = {
       ["ok", "# pass 3   # fail 0", 3.6],
     ],
   },
-  // node bin/install.mjs --list-profiles at v2.8.1, run 2026-11-17.
+  // node bin/install.mjs --list-profiles, run 2026-12-07.
   profiles: {
     title: "Install only what you need",
     lines: [
       ["cmd", "npx @kensaurus/skills --list-profiles", 1.2],
       ["out", "Profiles for --profile <name>[,<name>]. core is part of every profile.", 0.8],
       ["gap", "", 0.1],
-      ["out", "core      Core — 31 skills. The daily loop: orient, grill, build, fix,", 0.1],
+      ["out", "core      Core — 32 skills. The daily loop: orient, grill, build, fix,", 0.1],
       ["out", "          review, test, ship.", 0.5],
       ["out", "web       Web UI — 44 skills. Design, polish, and audit web front ends.", 0.5],
       ["out", "backend   Backend and data — 35 skills. APIs, databases, auth,", 0.1],

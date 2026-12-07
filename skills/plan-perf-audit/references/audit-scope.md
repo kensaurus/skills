@@ -30,7 +30,7 @@
 
 ```
 npm run build -- --analyze   # or vite-bundle-visualizer
-npx lighthouse <url> --only-categories=performance
+npx lighthouse@13.7.0 <url> --only-categories=performance
 npm audit bundle             # if configured
 ```
 

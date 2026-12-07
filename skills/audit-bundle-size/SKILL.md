@@ -96,8 +96,8 @@ the plugin is configured to output JSON.
 ### Next.js
 
 Turbopack builds (the `next build` default since Next.js 16) use the built-in
-analyzer, Next.js 16.1 or later: `npx next analyze` serves it (added in
-16.1 as `next experimental-analyze`; use whichever `npx next --help` lists),
+analyzer, Next.js 16.1 or later: `npx --no next analyze` serves it (added in
+16.1 as `next experimental-analyze`; use whichever `npx --no next --help` lists),
 and `--output` saves it under `<distDir>/diagnostics/analyze`.
 Webpack builds use `@next/bundle-analyzer`:
 
@@ -123,7 +123,7 @@ for before/after comparison.
 
 Use `source-map-explorer` on the build output:
 ```bash
-npx source-map-explorer 'dist/**/*.js' --html dist/bundle-report.html
+npx source-map-explorer@2.5.3 'dist/**/*.js' --html dist/bundle-report.html
 ```
 
 Or for a quick size summary:
@@ -287,7 +287,7 @@ For each route (Next.js 15 build output, or the analyzer on Next.js 16), confirm
 Run a quick Playwright check to confirm the app still works:
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=bundle-check open --headed "<app-url>"    # then `goto` each key route
 $PW -s=bundle-check snapshot                      # no blank screen or error
 $PW -s=bundle-check console                       # no new errors

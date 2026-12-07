@@ -44,6 +44,15 @@ const cursorSkillCount = readdirSync(cursorSkillsDir, { withFileTypes: true })
   .length;
 
 const totalSkillCount = count + cursorSkillCount;
+const profiles = JSON.parse(readFileSync(join(repoRoot, "profiles.json"), "utf8")).profiles;
+const coreCount = profiles.core.skills.length;
+// How the docs state the size of the core profile.
+const coreRules = [
+  { name: "core profile size", re: /\b\d+ skills of the daily loop/g, to: `${coreCount} skills of the daily loop` },
+  { name: "core profile installs", re: /installs the \d+ that cover/g, to: `installs the ${coreCount} that cover` },
+  { name: "core profile in llms.txt", re: /--profile core` \(\d+ skills;/g, to: `--profile core\` (${coreCount} skills;` },
+  { name: "core profile installs n", re: /installs \d+ skills with a listing/g, to: `installs ${coreCount} skills with a listing` },
+];
 
 const planCount = readdirSync(skillsDir, { withFileTypes: true })
   .filter(
@@ -98,6 +107,12 @@ function applyReadmeRules(src, label = "README.md") {
       re: /pack can hold \d+ of them/g,
       to: `pack can hold ${count} of them`,
     },
+    ...coreRules,
+    ...Object.entries(profiles).map(([name, p]) => ({
+      name: `profile table ${name} row`,
+      re: new RegExp(`\\| \`${name}\` \\| \\d+ \\|`, "g"),
+      to: `| \`${name}\` | ${p.skills.length} |`,
+    })),
     {
       name: "full pack size",
       re: /full pack is \d+ skills/g,
@@ -261,7 +276,7 @@ function applyFileRules(path, label, rules) {
 }
 
 const readmeResult = applyReadmeRules(readFileSync(readmePath, "utf8"));
-const MOVED_DOCS = ["docs/INSTALL.md", "docs/REFERENCE.md", "docs/PROOF.md"];
+const MOVED_DOCS = ["docs/INSTALL.md", "docs/REFERENCE.md", "docs/PROOF.md", "docs/MODEL-AND-EFFORT.md", "docs/LAUNCH-KIT.md"];
 const movedDocs = MOVED_DOCS.map((rel) => ({
   path: join(repoRoot, rel),
   ...applyReadmeRules(readFileSync(join(repoRoot, rel), "utf8"), rel),
@@ -377,6 +392,7 @@ const marketplaceResult = applyFileRules(
 );
 
 const siteResult = applyFileRules(join(repoRoot, "site", "index.html"), "site/index.html", [
+  ...coreRules,
   {
     name: "site inventory",
     re: /\d+ agent skills, \d+ slash commands, \d+ subagents/g,
@@ -386,6 +402,7 @@ const siteResult = applyFileRules(join(repoRoot, "site", "index.html"), "site/in
 ]);
 
 const llmsResult = applyFileRules(llmsPath, "llms.txt", [
+  ...coreRules,
   {
     name: "llms inventory",
     re: /\d+ agent skills, \d+ slash commands, \d+ subagents/g,
@@ -400,6 +417,7 @@ const llmsResult = applyFileRules(llmsPath, "llms.txt", [
 ]);
 
 const gettingStartedResult = applyFileRules(gettingStartedPath, "docs/GETTING-STARTED.md", [
+  ...coreRules,
   {
     name: "getting-started full pack size",
     re: /full pack is \d+ skills/g,

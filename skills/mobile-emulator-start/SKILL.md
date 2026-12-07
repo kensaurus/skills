@@ -92,7 +92,7 @@ If Metro responds and an **`emulator-* device`** exists, you may only need **`ad
 
 ### C.1 Ports (adjust to the repo’s Metro port)
 
-Common: **`8081`** (Metro, and the `npx expo start` default), **`19000`–`19002`** (legacy Expo CLI only). Discover from `package.json` scripts or prior terminal output.
+Common: **`8081`** (Metro, and the `npx --no expo start` default), **`19000`–`19002`** (legacy Expo CLI only). Discover from `package.json` scripts or prior terminal output.
 
 - **Windows:** `netstat -ano | findstr :8081` → `taskkill /PID <pid> /F`
 - **macOS/Linux:** `lsof -i :8081` → `kill -9 <pid>` (or `fuser -k 8081/tcp`)
@@ -101,7 +101,7 @@ Kill **orphan `adb.exe`** only when transport is stuck (symptom: `adb devices` h
 
 ### C.2 Duplicate Metro in another repo / cwd
 
-Starting Metro from the **wrong `cwd`** serves the wrong graph — always `cd` into the **mobile app root** the project uses (`apps/mobile`, `packages/app-mobile`, etc.) before `npx expo start` / `react-native start`.
+Starting Metro from the **wrong `cwd`** serves the wrong graph — always `cd` into the **mobile app root** the project uses (`apps/mobile`, `packages/app-mobile`, etc.) before `npx --no expo start` / `react-native start`.
 
 ---
 
@@ -192,17 +192,17 @@ From the **correct app cwd**:
 
 ```bash
 # Expo dev client (common)
-npx expo start --dev-client --port 8081
+npx --no expo start --dev-client --port 8081
 
 # Bare React Native (example)
-npx react-native start --port 8081
+npx --no react-native start --port 8081
 ```
 
 Run long-lived processes in the **background** when the agent must continue other work; otherwise the user’s terminal owns the foreground process.
 
 **Fresh-start variant** (slow, clears Metro’s world — use sparingly):
 
-- `npx expo start --dev-client --clear --port 8081`, or repo script equivalent (`dev-fresh`, `start:clean`, etc.).
+- `npx --no expo start --dev-client --clear --port 8081`, or repo script equivalent (`dev-fresh`, `start:clean`, etc.).
 
 ---
 

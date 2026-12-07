@@ -293,7 +293,7 @@ Skip this phase if no Langfuse integration detected.
 ### 3a. Check Recent Traces
 
 ```bash
-npx @langfuse/cli api traces list --limit 10
+npx @langfuse/cli@1.4.0 api traces list --limit 10
 ```
 
 Verify:
@@ -311,7 +311,7 @@ From the trace list, examine:
 ### 3c. Verify Prompt Versions
 
 ```bash
-npx @langfuse/cli api prompts list
+npx @langfuse/cli@1.4.0 api prompts list
 ```
 
 Confirm that active prompt versions match what the deploy should be using (check the `production` label).
@@ -328,7 +328,7 @@ Confirm that active prompt versions match what the deploy should be using (check
 ### 4a. Navigate to Production
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=deploy-verify open --headed "<PRODUCTION_URL>"
 ```
 

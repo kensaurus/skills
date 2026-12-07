@@ -18,7 +18,7 @@ the page lays out at the target width from first paint. With the pack
 installed, follow `protocol-browser-anti-stall` for browser sessions.
 
 ```bash
-PW="npx --yes @playwright/cli@latest"; S="-s=ux-laws"
+PW="npx --yes @playwright/cli@0.1.25"; S="-s=ux-laws"
 $PW $S open "<app-url>"
 for wh in "390 844" "1440 900"; do
   $PW $S resize $wh && $PW $S goto "<app-url>/<route>"

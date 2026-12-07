@@ -93,9 +93,9 @@ Knip deletes what it reports *now*, not what the plan listed, and it has no
 dry-run. So read the set first, diff it, then fix:
 
 ```
-npx knip --files --reporter json > knip-files.json   # what would be deleted
+npx knip@6.53.0 --files --reporter json > knip-files.json   # what would be deleted
 # diff that set against the plan's approved list BEFORE fixing
-npx knip --fix-type files --allow-remove-files
+npx knip@6.53.0 --fix-type files --allow-remove-files
 git status --short                                   # confirm the deletion set
 ```
 
@@ -112,7 +112,7 @@ are about to delete anyway.
 ### C2 · Unused exports and types
 
 ```
-npx knip --fix-type exports,types
+npx knip@6.53.0 --fix-type exports,types
 ```
 
 This removes the `export` keyword (and unused enum/namespace members), not
@@ -129,8 +129,8 @@ hangs waiting for input. Pipe it, and never combine it with a linter's own
 `--fix`, or the reported positions stop matching:
 
 ```
-npx eslint --rule 'no-unused-vars: error' --quiet -f json | npx remove-unused-vars
-npx knip                   # rinse and repeat
+npx --no eslint --rule 'no-unused-vars: error' --quiet -f json | npx remove-unused-vars@0.0.17
+npx knip@6.53.0                   # rinse and repeat
 ```
 
 It is version 0.0.x and self-describes as "highly experimental". Your
@@ -144,7 +144,7 @@ exports.
 ### C4 · Unused dependencies
 
 ```
-npx knip --fix-type dependencies
+npx knip@6.53.0 --fix-type dependencies
 ```
 
 Then a **clean** install (`npm ci` / `pnpm install --frozen-lockfile`) and
@@ -173,7 +173,7 @@ Delete, never comment out. Commenting out *is* the dead code.
 ### C6 · Duplication → hand off to `workflow-refactor`
 
 ```
-npx jscpd src --min-tokens 50 --reporters json
+npx jscpd@5.4.3 src --min-tokens 50 --reporters json
 ```
 
 Near-identical components get parameterized into one; repeated try/catch
@@ -302,7 +302,7 @@ A gate nobody tested is a gate nobody has.
   Use `entry`, `paths`, `--production`, or a `@public`/`@internal` tag to
   fix a *false positive*; use deletion to fix a true one.
 - **Ignoring instead of deleting.** An unused shadcn component gets
-  deleted — `npx shadcn add` restores it in seconds. Ignoring it keeps
+  deleted — `npx shadcn@4.24.1 add` restores it in seconds. Ignoring it keeps
   dead code *and* adds an exemption to maintain.
 - **Commenting out.** Git is the archive.
 - **Big-bang commit.** One category per commit or a bisect is impossible.

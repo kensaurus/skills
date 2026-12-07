@@ -141,7 +141,7 @@ the page lays out at the target width from first paint:
 | 800 × 700 | narrow — first place column truncation & wrap appear |
 
 ```bash
-PW="npx --yes @playwright/cli@latest"; S="-s=ux-<route>"
+PW="npx --yes @playwright/cli@0.1.25"; S="-s=ux-<route>"
 $PW $S open --headed "<app-url>"
 for wh in "1440 900" "1024 700" "800 700"; do
   $PW $S resize $wh

@@ -143,7 +143,7 @@ context7:query-docs
 For each page discovered in Phase 0a:
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=a11y open --headed "<APP_URL><ROUTE>"    # first page; use `goto` for subsequent ones
 ```
 
@@ -268,7 +268,7 @@ $PW -s=a11y screenshot --filename ".playwright-mcp/a11y-<route>.png"
 For each page, test that all interactive elements are reachable via Tab key:
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=a11y open --headed "<APP_URL><ROUTE>"    # first page; use `goto` for subsequent ones
 ```
 
