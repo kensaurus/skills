@@ -87,6 +87,31 @@ const SCENES = {
       ["out", "...and 9 more", 3.2],
     ],
   },
+  // claude -p "/kenji CI is red, get the tests passing" on docs/examples/cart-demo,
+  // run 2026-12-07 with 2.10.0 (21.5 s, $0.30). Sentences are the agent's own,
+  // wrapped. File reads, one edit that needed approval, the other changed line,
+  // and the closing summary (a result table, and a note that it had not committed
+  // or pushed) are left out. The two test counts are joined on one line.
+  fix: {
+    title: "A real run: /kenji on a small project with failing tests",
+    lines: [
+      ["cmd", "/kenji CI is red, get the tests passing", 1.6],
+      ["out", "Running workflow-green-repo: it finds every failing check, fixes the", 0.1],
+      ["out", "causes rather than the tests, and ends with a fresh passing run.", 1.8],
+      ["gap", "", 0.1],
+      ["cmd", "npm test", 0.8],
+      ["stop", "# pass 1   # fail 2", 1.4],
+      ["out", "Both failures are real bugs in src/cart.js: the discount is subtracted", 0.1],
+      ["out", "as cents instead of a percentage, and qty is ignored. I'm fixing the", 0.1],
+      ["out", "code and leaving the tests alone.", 2.2],
+      ["gap", "", 0.1],
+      ["stop", "-  return Math.round(sum - discount);", 0.5],
+      ["ok", "+  return Math.round((sum * (100 - discount)) / 100);", 1.4],
+      ["gap", "", 0.1],
+      ["cmd", "npm test", 0.8],
+      ["ok", "# pass 3   # fail 0", 3.6],
+    ],
+  },
   // node bin/install.mjs --list-profiles at v2.8.1, run 2026-11-17.
   profiles: {
     title: "Install only what you need",

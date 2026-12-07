@@ -103,7 +103,7 @@
   .box.y { background: var(--yellow); color: var(--ink); --border: var(--ink); } .box.l { background: var(--lime); color: var(--ink); --border: var(--ink); }
   .box.c { background: var(--coral); color: #fff; } .box.s { background: var(--sky); color: var(--ink); --border: var(--ink); } .box.w { background: #F4F7F2; color: var(--ink); --border: var(--ink); }
   .hub { background: var(--lime); color: var(--ink); --border: var(--ink); border: 3px solid var(--border); box-shadow: 12px 12px 0 var(--border); padding: 26px; text-align: center; display: grid; gap: 10px; justify-items: center; }
-  .hub code { font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 700; background: var(--ink); color: var(--lime); padding: 10px 16px; display: inline-block; }
+  .hub code { font-family: "JetBrains Mono", monospace; white-space: nowrap; font-size: 24px; font-weight: 700; background: var(--ink); color: var(--lime); padding: 10px 16px; display: inline-block; }
   .hub .d { font-size: 19px; font-weight: 600; }
   .arrows { display: grid; place-items: center; font-size: 40px; font-weight: 800; }
   .path { font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 700; opacity: .85; }
@@ -114,6 +114,17 @@
   .piece .k { font-family: "Press Start 2P", monospace; font-size: 11px; letter-spacing: .04em; }
   .piece .d { font-size: 17px; line-height: 1.25; font-weight: 500; }
   .piece svg { display: block; }
+  /* before-after: two lanes. The README shows it at about 830px wide and a phone at about 340px (0.28x),
+     so body text is 40px here: about 11px on a phone. Few words, large type. */
+  .ba { padding: 28px 34px 32px; grid-template-rows: auto 1fr; gap: 18px; border: 3px solid var(--ink); }
+  .ba h2 { margin: 0; font-size: 50px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+  .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .lane { display: grid; grid-template-rows: auto repeat(3, 1fr); gap: 14px; }
+  .lane h3 { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
+  .card2 { border: 4px solid var(--ink); padding: 8px 20px; display: grid; align-content: center; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; background: #F1F2EF; }
+  .card2 code { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px; letter-spacing: -0.03em; }
+  .lane.with .card2 { background: var(--lime-2); } .lane.with .card2.end { background: var(--lime); }
+  .card2.off { visibility: hidden; }
   /* icon tile */
   .icontile { display: grid; place-items: center; background: var(--lime); }
 </style>
@@ -192,7 +203,7 @@
   const counts = { skills: params.get("skills") || "160", commands: params.get("commands") || "63", tools: "4" };
 
   const size = { hero: [1600, 900], grill: [1200, 700], build: [1200, 700], audit: [1200, 700], ship: [1200, 700],
-                 og: [1200, 630], ladder: [1600, 760], architecture: [1600, 760], pieces: [1600, 420], icon: [96, 96], logo: [1024, 1024], "logo-light": [1024, 1024], "logo-dark": [1024, 1024], favicon: [64, 64] }[view] || [1600, 900];
+                 og: [1200, 630], social: [1280, 640], "before-after": [1200, 630], ladder: [1600, 760], architecture: [1600, 760], pieces: [1600, 420], icon: [96, 96], logo: [1024, 1024], "logo-light": [1024, 1024], "logo-dark": [1024, 1024], favicon: [64, 64] }[view] || [1600, 900];
   const app = document.getElementById("app");
   Object.assign(document.body.style, { width: size[0] + "px", height: size[1] + "px" });
   Object.assign(app.style, { width: size[0] + "px", height: size[1] + "px" });
@@ -284,7 +295,7 @@
         <div class="stack">
           ${box("w", "CURSOR", "~/.cursor/", "<span class=path>skills · commands · agents · rules</span>")}
           ${box("w", "CLAUDE CODE", "~/.claude/", "<span class=path>skills · commands · agents · rules</span>")}
-          ${box("w", "CODEX CLI", "~/.codex/", "<span class=path>AGENTS.md · prompts<br>+ skills in ~/.agents/</span>")}
+          ${box("w", "CODEX CLI", "~/.codex/", "<span class=path>AGENTS.md<br>+ skills in ~/.agents/</span>")}
           ${box("w", "GEMINI CLI", "~/.gemini/", "<span class=path>GEMINI.md · commands<br>+ skills in ~/.agents/</span>")}
         </div>
       </div>`;
@@ -304,6 +315,37 @@
       </div>`;
     },
     icon: () => { app.className = "icontile"; app.style.background = params.get("bg") === "yellow" ? "var(--yellow)" : params.get("bg") === "coral" ? "var(--coral)" : "var(--lime)"; return glyph(params.get("name") || "inside", 9, params.get("bg") === "coral" ? "#FFFFFF" : "#0E1116"); },
+    // step 0..6 shows that many cards, left and right in turn; 6 is the full picture.
+    "before-after": () => {
+      app.classList.add("ba");
+      const step = Number(params.get("step") ?? 6);
+      const c = (n, cls, html) => `<div class="card2 ${cls} ${n > step ? "off" : ""}">${html}</div>`;
+      return `<h2>Your tests fail. You ask your agent to fix them.</h2>
+      <div class="lanes">
+        <div class="lane"><h3>Without a skill</h3>
+          ${c(1, "", "You type the steps")}
+          ${c(2, "", "Every time")}
+          ${c(3, "", "Long plan: you check each item")}
+        </div>
+        <div class="lane with"><h3>With kenji skills</h3>
+          ${c(4, "", "<code>/kenji CI is red</code>")}
+          ${c(5, "", "The steps are written")}
+          ${c(6, "end", "Long plan: sent back until done")}
+        </div>
+      </div>`;
+    },
+    social: () => {
+      app.classList.add("og");
+      app.style.padding = "48px 60px 48px";
+      app.style.gridTemplateRows = "auto 1fr auto";
+      return `${topBar(`<div class="label">FREE · MIT</div>`)}
+      <div class="hero" style="grid-template-columns: 1fr 380px">
+        <div><h1 class="md">You say the job.<br>The <span class="hl">playbook</span> runs.</h1>
+          <p class="sub" style="font-size:30px">Step-by-step skills for Claude Code, Cursor, Codex CLI and Gemini CLI.</p></div>
+        <div class="mascot">${sprite({ size: 14 })}</div>
+      </div>
+      <div><span class="install">npx @kensaurus/skills --auto</span></div>`;
+    },
     og: () => {
       app.classList.add("og");
       app.style.padding = "44px 56px 40px";
@@ -314,7 +356,7 @@
           <p class="sub" style="font-size:26px">Agent skills for Claude Code, Cursor, Codex CLI, and Gemini CLI. They ask first, test first, and prove the result.</p></div>
         <div class="mascot">${sprite({ size: 14 })}</div>
       </div>
-      <div><span class="install">npx @kensaurus/skills --all</span></div>`;
+      <div><span class="install">npx @kensaurus/skills --auto</span></div>`;
     },
     logo: () => { app.className = "logo"; return sprite({ size: 80, map: HEAD, palette: MONO }); },
     "logo-light": () => { app.className = "logo light"; return sprite({ size: 80, map: HEAD }); },

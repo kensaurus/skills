@@ -6,6 +6,41 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.10.1] — 2026-12-07
+
+The README is rewritten for someone who has never used agent skills. No
+skill changed.
+
+### Changed
+
+- **The README is written for a first-time reader.** It opens with what the
+  pack does, one install command, and a before/after GIF, then one command per
+  tool and eight jobs to ask for, each linked to its skill. The detail moved,
+  not removed: [docs/INSTALL.md](docs/INSTALL.md),
+  [docs/REFERENCE.md](docs/REFERENCE.md) and [docs/PROOF.md](docs/PROOF.md).
+- **Images work on npm and in both GitHub themes**: GIF and PNG from absolute
+  URLs, on a light card, instead of SVG and `<picture>` theme switching.
+
+### Added
+
+- `npm run brand:gifs` builds the README GIFs. `capture-fix.gif` is a real
+  `/kenji` run on [docs/examples/cart-demo](docs/examples/cart-demo/README.md).
+- A 1280×640 GitHub social preview, `docs/screenshots/social-preview.png`.
+
+### Fixed
+
+- The hero and share images said 161 skills. They are rendered again at 162.
+- The troubleshooting text said the installer does not target Antigravity CLI.
+  It does, with `--antigravity`.
+- The count check also covers the moved pages and the "full pack" numbers.
+
+### Security
+
+- Workflow actions are pinned to commit SHAs, and `.github/dependabot.yml`
+  asks for security updates only (`open-pull-requests-limit: 0`).
+- The render scripts reuse a stored browser profile
+  (`KENJI_BROWSER_PROFILE`) instead of starting a throwaway browser.
+
 ## [2.10.0] — 2026-12-06
 
 The skills were proofread against current docs, so the code an agent writes

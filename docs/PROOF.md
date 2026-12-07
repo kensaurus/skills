@@ -1,0 +1,27 @@
+# Proof, not promises
+
+A skill earns its place only if the agent does better with it than without it. Six task evals send the same request with the pack and without it, and a judge model votes three times on each reply. The capture is an excerpt of real output from one run on 2026-12-05.
+
+<img src="screenshots/capture-evals.svg" width="100%" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The summary table shows the auth audit and the direct-coding case at 1.00 both ways, and the debugging case at 1.00 with the pack and 0.00 without, a difference of plus 1.00. Three cases, mean difference plus 0.33, 49 seconds, 77 cents.">
+
+One run is noise, so we ran each case three times on 2.9.0 and again on 2.10.0 (2026-12-06):
+
+| Case | 2.9.0 with the pack | 2.10.0 with the pack | Without the pack (2.9.0 set / 2.10.0 set) |
+|:--|:--|:--|:--|
+| Debug a crash after signup | 2 of 3 | 3 of 3 | 3 of 3 / 2 of 3 |
+| Write a secure server action | 1 of 3 | 0 of 3 | 0 of 3 / 0 of 3 |
+| Auth audit, direct coding, RLS policy, React Native list | 3 of 3 each | 3 of 3 each | 3 of 3 each |
+
+Most cases pass with or without the pack: current models already handle them. The 2.9.0 miss on the debugging case had the right diagnosis but no way to reproduce it, so 2.10.0 tells the agent to write the reproduce and confirm steps even when it cannot run commands. The run without the pack moved by the same amount the other way, so three runs cannot show that change caused the 3 of 3. The server-action case mostly fails (1 of 3 with 2.9.0, 0 of 3 with 2.10.0, none without the pack): the agent throws errors where the form needs them returned, and in two of the three 2.10.0 runs it made no tool call, so no skill loaded. Three runs per case is a small sample. To run them yourself: `claude plugin eval . --case "task-*" --runs 3`. Each set makes real model calls; ours cost about $4.40.
+
+## Lean enough to stay whole
+
+<img src="screenshots/sizes-chart-en.svg" width="100%" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte line. mobile-rn-screen 23,448 to 16,530 bytes, enhance-web-web3d 21,868 to 16,439, enhance-capacitor-ui 21,395 to 16,380, audit-ux 18,720 to 16,226, mobile-emulator-test 18,059 to 17,673, housekeep-dead-code 18,029 to 16,856.">
+
+When Claude Code compacts a long session, it keeps only the first 5,000 tokens of each skill it loaded ([Claude Code docs](https://code.claude.com/docs/en/skills)). The three largest skills were about 5,300 to 5,900 tokens (at about four bytes per token), so their last steps could drop out mid-task. In 2.9.0 every `SKILL.md` is under 18,000 bytes, about 4,500 tokens, which leaves room to spare. `npm test` fails if one grows past it. Three more changes make the agent faster to act:
+
+- **Each skill names its neighbors once.** The 136 comparison tables are gone, and the skills are 85,566 bytes smaller in total.
+- **A long workflow loads one playbook per phase**, not the whole chain up front.
+- **The coding rules act on the repo's own pattern.** The agent states its assumption and asks only when a wrong guess would be costly.
+
+Why each choice was made: [ADR-0018](adr/0018-say-routing-once-and-fit-the-compaction-budget.md). The full story: [My longest skills were too long to survive context compaction](articles/lean-skills.md) ([日本語](articles/lean-skills.ja.md)).

@@ -238,13 +238,13 @@ function build() {
   return { readmeBlock, doc, routerIndex };
 }
 
-/** GitHub-style heading anchor. */
+/** Heading anchor as GitHub makes it: each space becomes one hyphen, so "A - b" keeps them all. */
 function slug(text) {
   return text
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\s-]/gu, "")
     .trim()
-    .replace(/\s+/g, "-");
+    .replace(/\s/g, "-");
 }
 
 const { readmeBlock, doc, routerIndex } = build();
