@@ -6,6 +6,10 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.12.0] — 2026-12-07
+
+Includes 2.10.1, 2.11.0 and 2.11.1, which were staged on npm but not published.
+
 ### Changed
 
 - The npm tools the skills download with `npx` are pinned to one version each.
