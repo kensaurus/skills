@@ -26,6 +26,7 @@ const essential = JSON.parse(read("mcp/mcp.json.template"));
 const essentialServers = Object.keys(essential.mcpServers || {});
 
 const readme = read("README.md");
+const reference = read("docs/REFERENCE.md");
 const security = read("SECURITY.md");
 const promotion = read("docs/PROMOTION.md");
 const publishing = read("docs/PUBLISHING.md");
@@ -65,9 +66,9 @@ if (security.includes("npm run prepare")) {
 }
 
 for (const forbidden of ["Sequential Thinking", "Playwright"]) {
-  const essentialBlock = readme.match(/\| Essential \|([^|]+)\|/);
+  const essentialBlock = reference.match(/\| Essential \|([^|]+)\|/);
   if (essentialBlock && essentialBlock[1].includes(forbidden)) {
-    errors.push(`README.md: Essential MCP row must not list ${forbidden}`);
+    errors.push(`docs/REFERENCE.md: Essential MCP row must not list ${forbidden}`);
   }
 }
 
@@ -77,8 +78,8 @@ if (!essentialServers.includes("firecrawl") || essentialServers.length !== 3) {
   );
 }
 
-if (!readme.includes("essential 3") && !readme.includes("Essential | Firecrawl, Context7, Supabase")) {
-  errors.push("README.md: essential MCP copy must describe the 3-server template");
+if (!reference.includes("essential 3") && !reference.includes("Essential | Firecrawl, Context7, Supabase")) {
+  errors.push("docs/REFERENCE.md: essential MCP copy must describe the 3-server template");
 }
 
 if (/\b128\b/.test(promotion) && /I packaged 128|I built 128|collection of 128/.test(promotion)) {

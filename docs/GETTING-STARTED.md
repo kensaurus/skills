@@ -182,7 +182,7 @@ No, for most skills. Skills that talk to Sentry, Supabase, or Langfuse tell you 
 A little, and you control it. A playbook's full text loads only when it runs. What rides in every request is a one-line description of each installed skill: about 39,000 characters for the full pack. A profile install (`--profile core`) is a small fraction of that. `/kenji` and `/handoff` are not in that listing at all. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
 
 **Does it actually help?**
-We test it. The same request goes to the agent with the pack and without it, and a judge model grades each reply. Most cases pass with or without the pack, because current models already handle them. Where they differ, the results are in the README, three runs per case. Every skill is also short enough to stay whole after Claude Code compacts a long session. Details and the real output: [Proof, not promises](../README.md#-proof-not-promises).
+We test it. The same request goes to the agent with the pack and without it, and a judge model grades each reply. Most cases pass with or without the pack, because current models already handle them. Where they differ, the results are in the README, three runs per case. Every skill is also short enough to stay whole after Claude Code compacts a long session. Details and the real output: [Proof, not promises](PROOF.md).
 
 <img src="screenshots/capture-evals.svg" width="100%" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The auth audit and the direct-coding case score 1.00 both ways.">
 
@@ -196,7 +196,7 @@ Any current one. The playbooks do not depend on a model. In Claude Code the defa
 Yes. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 **Does this work with Claude, Codex, or Gemini?**
-Yes. `npx @kensaurus/skills --all` installs the full pack for Cursor and Claude Code. Codex CLI and Gemini CLI get the skills (in `~/.agents/skills`, the user skills folder both read), and the rules merged into `AGENTS.md` / `GEMINI.md`. Gemini CLI also gets a few portable commands. Which agent gets what: [README](../README.md#-which-agents-are-supported). Skills-only: `npx skills add kensaurus/skills`. Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Both hosts read the same skill text. On Claude Code each skill's `effort:` key sets how hard it thinks (audits and plans high, implementation at the session default); other hosts ignore that key and run at the model you pick. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
+Yes. `npx @kensaurus/skills --all` installs the full pack for Cursor and Claude Code. Codex CLI and Gemini CLI get the skills (in `~/.agents/skills`, the user skills folder both read), and the rules merged into `AGENTS.md` / `GEMINI.md`. Gemini CLI also gets a few portable commands. Which agent gets what: [README](INSTALL.md#which-agents-are-supported). Skills-only: `npx skills add kensaurus/skills`. Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Both hosts read the same skill text. On Claude Code each skill's `effort:` key sets how hard it thinks (audits and plans high, implementation at the session default); other hosts ignore that key and run at the model you pick. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
 
 **Is it free?**
 Yes, MIT licensed.

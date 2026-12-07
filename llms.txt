@@ -13,6 +13,9 @@ The skills are written for any current Claude model (Fable 5.2, Opus 5.5, Sonnet
 ## Install
 
 - [README.md](https://github.com/kensaurus/skills/blob/main/README.md): Quick start, install modes, FAQ, skill taxonomy
+- [docs/INSTALL.md](https://github.com/kensaurus/skills/blob/main/docs/INSTALL.md): Every install flag, the paths written, update, uninstall, troubleshooting
+- [docs/REFERENCE.md](https://github.com/kensaurus/skills/blob/main/docs/REFERENCE.md): Commands, subagents, rules, MCP templates
+- [docs/PROOF.md](https://github.com/kensaurus/skills/blob/main/docs/PROOF.md): Eval results with the pack and without it
 - [docs/GETTING-STARTED.md](https://github.com/kensaurus/skills/blob/main/docs/GETTING-STARTED.md): First-time install, first phrases, typical session
 
 ## Reference
@@ -54,9 +57,8 @@ The skills are written for any current Claude model (Fable 5.2, Opus 5.5, Sonnet
 - [Skin Analysis](https://kensaur.us/skin-analysis/): Skin scores and care tips from one selfie
 - [ProjectFlow](https://kensaur.us/project-flow/): Projects, estimates, invoices and delivery in one place
 - [glot.it](https://kensaur.us/glot-it/): A Thai learning app with an AI tutor
-- [Cheezu](https://kensaur.us/help-her-take-photo/): Every guest gets a disposable camera
+- [Cheezu](https://kensaur.us/cheezu/): Every guest gets a disposable camera
 - [yen-yen](https://kensaur.us/yen-yen/): A shared household money book, no bank login
-- [Konte](https://kensaur.us/konte/): Plan and make an 8-second AI video, step by step (prototype)
 - [the wanting mind](https://kensaur.us/the-wanting-mind/): A book about why we want, free to read online
 - [lets-talk](https://talk.kensaur.us/): Score a tense text before you send
 - [Hear, Hear](https://kensaur.us/hear-hear/): Live transcription in your browser, no account (prototype)

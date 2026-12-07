@@ -5,6 +5,9 @@ Quick map of `docs/` — start with [GETTING-STARTED.md](GETTING-STARTED.md) if 
 | File | Purpose |
 |:-----|:--------|
 | [GETTING-STARTED.md](GETTING-STARTED.md) | First-time install, typical session, first phrases |
+| [INSTALL.md](INSTALL.md) | Every flag and path, the hooks, update, uninstall, troubleshooting |
+| [REFERENCE.md](REFERENCE.md) | Commands, subagents, MCP templates, rules, repository layout |
+| [PROOF.md](PROOF.md) | The evals with the pack and without it, and the skill sizes |
 | [CATALOG.md](CATALOG.md) | Full skill/command reference + highest-impact composition patterns |
 | [TRIGGER-CHEATSHEET.md](TRIGGER-CHEATSHEET.md) | "Say X → skill Y" lookup table |
 | [PLAN-LOOPS.md](PLAN-LOOPS.md) | How to chain the 23 `plan-*` skills (grouped loops) |

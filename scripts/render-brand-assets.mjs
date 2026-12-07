@@ -9,8 +9,8 @@
  *   node scripts/render-brand-assets.mjs            # all views
  *   node scripts/render-brand-assets.mjs hero og    # a subset
  *
- * Needs the `playwright` package and a Chromium build
- * (`npx playwright install chromium`). Fonts load from Google Fonts at
+ * Needs the `playwright` package and a stored browser profile in
+ * KENJI_BROWSER_PROFILE (see lib/stored-browser.mjs). Fonts load from Google Fonts at
  * render time, so the first run needs network.
  *
  * OUTPUTS:
@@ -21,12 +21,13 @@
  *   docs/screenshots/icons/<name>.png              96×96 section icons
  *   docs/screenshots/{grill,build,audit,ship}-dark.png  1200×700
  *   assets/og.png                                  1200×630
+ *   docs/screenshots/social-preview.png            1280×640 (GitHub social preview)
  *   assets/logo.png · logo-light.png · logo-dark.png   1024×1024
  *   assets/favicon.png                             64×64
  *   assets/logo.svg                                vector head mark
  *   site/{logo.png,favicon.png,og.png}             copies
  */
-import { chromium } from "playwright";
+import { openStoredBrowser } from "./lib/stored-browser.mjs";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -56,6 +57,7 @@ const JOBS = [
   { view: "audit", theme: "dark", w: 1200, h: 700, out: "docs/screenshots/audit-dark.png" },
   { view: "ship", theme: "dark", w: 1200, h: 700, out: "docs/screenshots/ship-dark.png" },
   { view: "og", theme: "dark", w: 1200, h: 630, out: "assets/og.png" },
+  { view: "social", theme: "light", w: 1280, h: 640, out: "docs/screenshots/social-preview.png" },
   { view: "logo", theme: "dark", w: 1024, h: 1024, out: "assets/logo.png" },
   { view: "logo-light", theme: "light", w: 1024, h: 1024, out: "assets/logo-light.png" },
   { view: "logo-dark", theme: "dark", w: 1024, h: 1024, out: "assets/logo-dark.png" },
@@ -64,10 +66,10 @@ const JOBS = [
 const only = process.argv.slice(2);
 const jobs = only.length ? JOBS.filter((j) => only.includes(j.view)) : JOBS;
 
-const browser = await chromium.launch();
+const browser = await openStoredBrowser();
 try {
   for (const job of jobs) {
-    const page = await browser.newPage({ viewport: { width: job.w, height: job.h }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ width: job.w, height: job.h });
     page.on("pageerror", (e) => { throw new Error(`${job.view}: ${e.message}`); });
     const q = new URLSearchParams({ view: job.view, theme: job.theme, ...counts, ...(job.extra || {}) });
     await page.goto(`${src}?${q}`);
