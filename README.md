@@ -15,7 +15,7 @@ npx @kensaurus/skills --claude             # installs for Claude Code only
 
 - **Where it writes:** only in your home folder, here `~/.claude/`. Use `--cursor`, `--codex` or `--gemini` for another agent, or `--auto` for every agent it finds.
 - **It doesn't ask first**, so run the dry run. Files with the same name are replaced, and your own skills stay. In `settings.json` it backs the file up, then adds the stop check, a desktop-notification hook and a status line (only if you have none).
-- **Uninstall:** there is no uninstall command yet. [Remove it by hand](docs/INSTALL.md#verify-update-uninstall).
+- **Uninstall:** `npx @kensaurus/skills --uninstall` lists what it will remove and asks first. It puts back the files you had, such as `settings.json`, exactly as they were. [Details](docs/INSTALL.md#verify-update-uninstall).
 
 Then restart your agent, and type `/kenji` and the job. `/kenji` picks the skill that fits:
 
@@ -23,7 +23,7 @@ Then restart your agent, and type `/kenji` and the job. `/kenji` picks the skill
 /kenji the login page is broken
 ```
 
-<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/before-after.gif" width="100%" alt="Before and after. Your tests fail and you ask your AI agent to fix them. Without a skill, you type the steps, and type them again every time; on a long plan you check each item yourself. With kenji skills, you type /kenji CI is red, the steps are already written, and on a long plan a stop check sends the agent back while items are open.">
+<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/before-after.gif" width="100%" alt="Before and after. Your tests fail. Without a skill, you type the steps, every time, and on a long plan you check it all yourself. With kenji skills, you type /kenji CI is red, the steps are already written, and on a long plan a stop check sends the agent back while items are open.">
 
 Why not paste those steps into your own rules file? A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 162 of them. The pack is named after its author, Kenji.
 
@@ -115,7 +115,6 @@ Current models already handle most of these short tasks alone, and three runs is
 **Known gaps:**
 
 - The server-action case above still fails.
-- There is no uninstall command yet. [The steps by hand](docs/INSTALL.md#verify-update-uninstall) work.
 - The pack is not on the Cursor Marketplace. We applied on 2026-09-09 and are waiting for review.
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/inside.png" width="28" height="28" alt="" align="absmiddle"> What's inside
@@ -224,7 +223,7 @@ Questions and ideas: [Discussions](https://github.com/kensaurus/skills/discussio
     </td>
     <td width="50%" valign="top">
       <img src="https://kensaur.us/mushi-mushi/docs/apple-touch-icon.png" width="56" height="56" alt="" align="left" style="margin-right:12px">
-      <b>Mushi Mushi</b> · One place to improve your AI-built app.<br>
+      <b>Mushi Mushi</b> · The bug button for apps built with AI.<br>
       <sub><a href="https://kensaur.us/mushi-mushi/docs/demo/diagnosis?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=kensaurus-family">See a sample diagnosis</a> · <a href="https://kensaur.us/mushi-mushi/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=kensaurus-family">Web</a> · <a href="https://github.com/kensaurus/mushi-mushi">GitHub</a> · <a href="https://kensaur.us/notes/mushi-mushi/en/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=kensaurus-family">Story</a></sub>
     </td>
   </tr>

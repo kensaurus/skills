@@ -52,7 +52,7 @@ try {
   if (want("before-after")) {
     const dir = join(tmp, "before-after");
     mkdirSync(dir, { recursive: true });
-    const page = await browser.newPage({ width: 1200, height: 630 });
+    const page = await browser.newPage({ width: 900, height: 560 });
     const src = pathToFileURL(join(root, "docs/screenshots/src/showcase.html")).href;
     const holds = [0.8, 2.4, 1.8, 2.2, 1.6, 2.6, 4];
     const frames = [];

@@ -332,7 +332,8 @@ const promotionResult = applyFileRules(promotionPath, "docs/PROMOTION.md", [
 let packageResult = { src: "", mismatches: [] };
 if (existsSync(packagePath)) {
   const pkg = JSON.parse(readFileSync(packagePath, "utf8"));
-  const nextDesc = `You say the job; the playbook runs. ${count} agent skills, ${commandCount} slash commands, ${agentCount} subagents, and MCP templates for Claude Code, Cursor, Codex CLI, and Gemini CLI. Each playbook asks first, tests first, and proves the result. Tuned for React, Next.js, and Supabase. Works on most stacks.`;
+  // npm keeps the first 255 characters of a description, so this stays shorter.
+  const nextDesc = `Say the job; your AI agent follows the written steps. ${count} agent skills, ${commandCount} slash commands, ${agentCount} subagents and MCP templates for Claude Code, Cursor, Codex CLI and Gemini CLI. Each skill asks first, tests first and proves the result.`;
   if (pkg.description !== nextDesc) {
     packageResult.mismatches.push({
       file: "package.json",

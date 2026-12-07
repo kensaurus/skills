@@ -21,6 +21,7 @@
  *   npx @kensaurus/skills --restore [stamp] Restore a previous --clean backup
  *   npx @kensaurus/skills --dry-run        Preview without changing anything
  *   npx @kensaurus/skills --verify         Hash-check dests against this package (no writes)
+ *   npx @kensaurus/skills --uninstall      Remove what the installer wrote (shows the plan first)
  *   npx @kensaurus/skills --help
  *
  * Why two Cursor paths?
@@ -68,10 +69,11 @@
 
 import {
   existsSync, mkdirSync, cpSync as cpSyncOnce, rmSync as rmSyncOnce, symlinkSync,
-  readdirSync, statSync, readFileSync, writeFileSync as writeFileSyncOnce,
+  readdirSync, statSync, lstatSync, rmdirSync, readFileSync, writeFileSync as writeFileSyncOnce,
 } from 'node:fs';
+import { createInterface } from 'node:readline/promises';
 import { createHash } from 'node:crypto';
-import { join, resolve, dirname } from 'node:path';
+import { join, resolve, dirname, sep } from 'node:path';
 import { homedir, platform } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
@@ -145,6 +147,8 @@ Usage:
   npx @kensaurus/skills --restore [stamp]  Restore a previous --clean backup (latest if omitted)
   npx @kensaurus/skills --dry-run         Preview without changing anything
   npx @kensaurus/skills --verify          Hash-check dests against this package (no writes)
+  npx @kensaurus/skills --uninstall       Remove what the installer wrote; shows the plan first
+  npx @kensaurus/skills --uninstall --claude   Only one agent (same target flags as install)
 
 Flags:
   --auto              Detect installed tools (~/.cursor, ~/.claude, ~/.codex, ~/.gemini) and
@@ -189,6 +193,15 @@ Flags:
   --verify            Read-only: fail if any packaged file is missing or
                       hash-mismatched at the destination (merge-compatible:
                       extra personal files are allowed).
+  --uninstall         Undo the install. Removes this pack's files, restores the
+                      files you had (settings.json, hooks.json, AGENTS.md,
+                      GEMINI.md) as they were, and removes folders it created
+                      when they are empty. It prints the plan and asks first;
+                      outside a terminal, add --yes. With target flags, only
+                      those agents. Installs before 2.11.0 have no record, so
+                      it removes this pack's files by name.
+  --yes               Apply --uninstall without asking.
+  --verbose           With --uninstall, list every path in the plan.
   --quiet             Suppress install logs (errors still print).
   --no-agents-mirror  Write nothing to ~/.agents/skills. That is Cursor's optional
                       mirror AND the Codex/Gemini skills directory, so with
@@ -280,6 +293,67 @@ const noBackup = has('no-backup');
 const useLink = has('link');
 const noAgentsMirror = has('no-agents-mirror');
 const verifyFailures = [];
+
+// ---- install ledger --------------------------------------------------------
+// Every path a writing run touches is recorded once, before its first write:
+// whether it existed, and, for a file the user may own too (settings.json,
+// hooks.json, AGENTS.md, GEMINI.md, mcp.json), its bytes as they were. That is
+// what lets --uninstall restore a user's file exactly instead of guessing.
+// kinds: 'item'   named after something this pack ships: removed on uninstall
+//        'merged' a file the user may own too: restored, or stripped of ours
+//        'dir'    a folder the install had to create: removed if empty
+//        'backup' a .bak-<stamp> copy the installer made of a 'merged' file
+const HOME = resolve(homedir());
+const LEDGER_DIR = join(HOME, '.kenji');
+const LEDGER_PATH = join(LEDGER_DIR, 'install-ledger.json');
+const inHome = (p) => p.startsWith(HOME + sep);
+const sha = (buf) => createHash('sha256').update(buf).digest('hex');
+let ledger = null;
+
+function readLedger() {
+  try {
+    const l = JSON.parse(readFileSync(LEDGER_PATH, 'utf8'));
+    if (l && l.version === 1 && l.paths && typeof l.paths === 'object') return l;
+  } catch { /* no ledger yet, or a damaged one: start a new one */ }
+  return null;
+}
+
+function track(p, kind, backupOf) {
+  if (isDryRun || isVerifyOnly) return;
+  const key = resolve(p);
+  if (!inHome(key)) return;
+  ledger ??= readLedger() ?? { version: 1, targets: [], paths: {} };
+  if (ledger.paths[key]) return;
+  const entry = { kind, existed: false };
+  try {
+    const st = lstatSync(key);
+    entry.existed = true;
+    if (kind === 'merged' && st.isFile()) entry.original = readFileSync(key).toString('base64');
+  } catch { /* not there yet */ }
+  if (backupOf) entry.backupOf = resolve(backupOf);
+  ledger.paths[key] = entry;
+}
+
+/** Track every folder from home down to `dir` that the install is about to create. */
+function trackParents(dir) {
+  if (isDryRun || isVerifyOnly) return;
+  const chain = [];
+  for (let d = resolve(dir); inHome(d); d = dirname(d)) chain.push(d);
+  for (const d of chain.reverse()) track(d, 'dir');
+}
+
+function noteWrote(p) {
+  const e = ledger?.paths[resolve(p)];
+  if (e) e.wrote = sha(readFileSync(p));
+}
+
+function saveLedger(newTargets) {
+  if (!ledger) return;
+  ledger.targets = [...new Set([...(ledger.targets ?? []), ...newTargets])].sort();
+  mkdirSync(LEDGER_DIR, { recursive: true });
+  writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2) + '\n');
+}
+
 
 /** Cursor already ships these as managed builtins. Do not copy into
  *  ~/.cursor/skills — a same-name user copy shadows the builtin and
@@ -849,6 +923,7 @@ function failIfUnverified(context) {
 let linkFallbacks = 0;
 function place(src, dest, isDir) {
   if (isDryRun) { console.log(`  [dry-run] ${useLink ? 'link' : 'copy'} ${src} → ${dest}`); return; }
+  track(dest, 'item');
   if (useLink) {
     rmSync(dest, { recursive: true, force: true });
     try {
@@ -894,6 +969,7 @@ function installDirs(base, opts = {}) {
   for (const it of listInstallItems(opts)) {
     const destPath = join(base, it.dest);
     if (!isDryRun && !ensured.has(destPath)) {
+      trackParents(destPath);
       mkdirSync(destPath, { recursive: true });
       ensured.add(destPath);
     }
@@ -1011,19 +1087,28 @@ function toGeminiToml({ name, description, body }) {
 
 // Write a single managed file. Idempotent (skips identical content), backs up
 // on overwrite unless --no-backup, and honours --dry-run.
-function writeManagedFile(destPath, content) {
+// kind 'merged' is a file the user may own too (settings.json, AGENTS.md):
+// --uninstall restores what was there. kind 'item' is a file named after one
+// of this pack's own (a ported command): --uninstall removes it.
+function writeManagedFile(destPath, content, kind = 'merged') {
   if (isDryRun) { console.log(`  [dry-run] write ${destPath}`); return 'dry-run'; }
+  trackParents(dirname(destPath));
   mkdirSync(dirname(destPath), { recursive: true });
+  track(destPath, kind);
   if (existsSync(destPath)) {
-    if (readFileSync(destPath, 'utf8') === content) return 'unchanged';
+    if (readFileSync(destPath, 'utf8') === content) { noteWrote(destPath); return 'unchanged'; }
     if (!noBackup) {
       const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-      cpSync(destPath, `${destPath}.bak-${stamp}`);
+      const bak = `${destPath}.bak-${stamp}`;
+      track(bak, 'backup', destPath);
+      cpSync(destPath, bak);
     }
     writeFileSync(destPath, content);
+    noteWrote(destPath);
     return 'updated';
   }
   writeFileSync(destPath, content);
+  noteWrote(destPath);
   return 'created';
 }
 
@@ -1055,6 +1140,7 @@ function installCursorCompletionHook() {
   if (isDryRun) {
     console.log(`  [dry-run] ${sourceScript} → ${destScript}`);
   } else {
+    trackParents(hookDir);
     mkdirSync(hookDir, { recursive: true });
     place(sourceScript, destScript, false);
   }
@@ -1126,6 +1212,7 @@ function installClaudeSettings() {
     if (isDryRun) {
       console.log(`  [dry-run] ${src} → ${dest}`);
     } else {
+      trackParents(hookDir);
       mkdirSync(hookDir, { recursive: true });
       place(src, dest, false);
     }
@@ -1207,7 +1294,7 @@ function installContextTool(spec) {
   let cmdCount = 0;
   if (doCommands) {
     for (const cmd of portableCommands()) {
-      writeManagedFile(join(base, commandsDir, `${cmd.name}${commandExt}`), render(cmd));
+      writeManagedFile(join(base, commandsDir, `${cmd.name}${commandExt}`), render(cmd), 'item');
       cmdCount++;
     }
   }
@@ -1275,7 +1362,7 @@ function installSharedAgentsSkills() {
     process.exit(1);
   }
   console.log(`\n${isDryRun ? '[dry-run] ' : ''}Skills for ${agentsSkillTools} → ${agentsSkillsDir}`);
-  if (!isDryRun) mkdirSync(agentsSkillsDir, { recursive: true });
+  if (!isDryRun) { trackParents(agentsSkillsDir); mkdirSync(agentsSkillsDir, { recursive: true }); }
   for (const it of items) place(it.itemSrc, join(agentsSkillsDir, it.outName), it.isDir);
   pruneRenamedSkills(agentsSkillsDir, 'Agents');
   pruneOutsideProfile(agentsSkillsDir, 'Agents');
@@ -1308,6 +1395,236 @@ const GEMINI_SPEC = {
 
 if ((wantCodex || wantGemini) && skillsSelected && noAgentsMirror) {
   console.warn(`  [!] --no-agents-mirror: nothing written to ${agentsSkillsDir}, so ${agentsSkillTools} get no kenji skills.`);
+}
+
+// ---- uninstall mode --------------------------------------------------------
+// Undo what the installer wrote. With an install ledger (2.11.0+) that is
+// exact: pack files and folders go, files the user had come back byte for
+// byte, and folders the install created go when empty. Without one (installs
+// before 2.11.0), it removes what this pack ships by name and strips its
+// entries from settings.json and hooks.json. It always shows the plan first.
+if (has('uninstall')) {
+  const everything = !has('all') && !has('auto') && explicitTargets.length === 0;
+  const chosen = everything ? new Set(['cursor', 'claude', 'codex', 'gemini', 'antigravity']) : targets;
+  const saved = readLedger();
+  const installed = new Set(saved?.targets ?? [...detectTools()]);
+  const under = (p, base) => p === base || p.startsWith(base + sep);
+  const ownerOf = (p) => {
+    if (under(p, antigravitySkillsDir)) return 'antigravity';
+    if (under(p, agentsBase)) return 'agents';
+    if (under(p, cursorBase)) return 'cursor';
+    if (under(p, claudeBase)) return 'claude';
+    if (under(p, codexBase)) return 'codex';
+    if (under(p, geminiBase)) return 'gemini';
+    return null;
+  };
+  // ~/.agents/skills serves Cursor's mirror, Codex and Gemini: clear it only
+  // when every one of those that is installed is being uninstalled.
+  const sharedOk = ['cursor', 'codex', 'gemini'].filter((t) => installed.has(t)).every((t) => chosen.has(t));
+  const selected = (p) => {
+    const o = ownerOf(p);
+    if (o === 'agents') return sharedOk;
+    return o ? chosen.has(o) : everything;
+  };
+  const exists = (p) => { try { lstatSync(p); return true; } catch { return false; } };
+  const tilde = (p) => (p.startsWith(HOME) ? '~' + p.slice(HOME.length).replace(/\\/g, '/') : p);
+  const jsonOf = (buf) => { try { return JSON.parse(buf.toString('utf8')); } catch { return undefined; } };
+  const isGeneratedRules = (buf) => /^<!-- Generated by (cursor-)?kenji/.test(buf.toString('utf8'));
+  const claudeSettingsPath = join(claudeBase, 'settings.json');
+  const cursorHooksPath = join(cursorBase, 'hooks.json');
+
+  // This pack's entries out of a settings.json or hooks.json. `before` is the
+  // file as it was before the first install, when known: a key the user had
+  // there is never dropped.
+  function stripOurs(p, json, before) {
+    if (!json || typeof json !== 'object' || Array.isArray(json)) return json;
+    const out = structuredClone(json);
+    const had = (obj, key) => before && typeof before === 'object' && obj(before) && key in obj(before);
+    const prune = (groups, managed, nested) => (Array.isArray(groups) ? groups : [])
+      .map((g) => (nested ? { ...g, hooks: (Array.isArray(g?.hooks) ? g.hooks : []).filter((h) => !managed.test(String(h?.command ?? ''))) } : g))
+      .filter((g) => (nested ? g.hooks.length > 0 : !managed.test(String(g?.command ?? ''))));
+    if (p === claudeSettingsPath) {
+      if (out.hooks && typeof out.hooks === 'object') {
+        for (const [event, managed] of [['Stop', MANAGED_GATE], ['Notification', MANAGED_NOTIFY]]) {
+          if (!(event in out.hooks)) continue;
+          out.hooks[event] = prune(out.hooks[event], managed, true);
+          if (!out.hooks[event].length && !had((b) => b.hooks, event)) delete out.hooks[event];
+        }
+        if (!Object.keys(out.hooks).length && !(before && 'hooks' in before)) delete out.hooks;
+      }
+      if (out.statusLine && MANAGED_STATUSLINE.test(String(out.statusLine.command ?? ''))) delete out.statusLine;
+      if (out.skillListingBudgetFraction === CLAUDE_SKILL_BUDGET && !(before && 'skillListingBudgetFraction' in before)) delete out.skillListingBudgetFraction;
+    }
+    if (p === cursorHooksPath && out.hooks && typeof out.hooks === 'object') {
+      if ('stop' in out.hooks) {
+        out.hooks.stop = prune(out.hooks.stop, MANAGED_GATE, false);
+        if (!out.hooks.stop.length && !had((b) => b.hooks, 'stop')) delete out.hooks.stop;
+      }
+      if (!Object.keys(out.hooks).length && !(before && 'hooks' in before)) delete out.hooks;
+      if (Object.keys(out).length === 1 && out.version === 1 && !(before && 'version' in before)) delete out.version;
+    }
+    return out;
+  }
+  const isJsonManaged = (p) => p === claudeSettingsPath || p === cursorHooksPath;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  /** @type {{ path: string, op: 'remove'|'restore'|'write'|'keep'|'rmdir'|'forget', bytes?: Buffer|string, why?: string }[]} */
+  const plan = [];
+  const decided = new Map(); // merged path -> op, so its backups follow it
+
+  function planMerged(p, e) {
+    const cur = readFileSync(p);
+    const unchanged = Boolean(e.wrote) && sha(cur) === e.wrote;
+    const orig = e.original != null ? Buffer.from(e.original, 'base64') : null;
+    const before = orig ? jsonOf(orig) : undefined;
+    if (orig && isGeneratedRules(orig)) return { path: p, op: 'remove', why: 'it held only this pack’s rules' };
+    if (unchanged && orig) {
+      if (!isJsonManaged(p)) return { path: p, op: 'restore', bytes: orig, why: 'as it was before the install' };
+      const clean = stripOurs(p, before, undefined);
+      return same(clean, before)
+        ? { path: p, op: 'restore', bytes: orig, why: 'as it was before the install' }
+        : { path: p, op: 'write', bytes: JSON.stringify(clean, null, 2) + '\n', why: 'as it was, minus entries an older install left' };
+    }
+    if (unchanged && !e.existed) return { path: p, op: 'remove', why: 'the install created it' };
+    if (isJsonManaged(p)) {
+      const json = jsonOf(cur);
+      if (json === undefined) return { path: p, op: 'keep', why: 'not valid JSON, so left alone' };
+      const clean = stripOurs(p, json, before);
+      if (same(clean, json)) return { path: p, op: 'keep', why: 'none of this pack’s entries are in it' };
+      if (!e.existed && !Object.keys(clean).length) return { path: p, op: 'remove', why: 'only this pack’s entries were in it' };
+      return { path: p, op: 'write', bytes: JSON.stringify(clean, null, 2) + '\n', why: 'this pack’s entries taken out; you changed the file since the install' };
+    }
+    if (isGeneratedRules(cur)) return { path: p, op: 'remove', why: 'it holds only this pack’s rules' };
+    return { path: p, op: 'keep', why: 'you changed it since the install, so check it yourself' };
+  }
+
+  if (saved) {
+    const keys = Object.keys(saved.paths).sort((a, b) => b.length - a.length || a.localeCompare(b));
+    for (const p of keys) {
+      const e = saved.paths[p];
+      if (e.kind === 'backup') continue;
+      if (e.kind === 'dir') { if (e.existed) { if (selected(p)) plan.push({ path: p, op: 'forget' }); } else plan.push({ path: p, op: 'rmdir' }); continue; }
+      if (!selected(p)) continue;
+      if (!exists(p)) { plan.push({ path: p, op: 'forget' }); continue; }
+      const step = e.kind === 'item' ? { path: p, op: 'remove' } : planMerged(p, e);
+      plan.push(step);
+      decided.set(p, step.op);
+    }
+    for (const p of keys) {
+      const e = saved.paths[p];
+      if (e.kind !== 'backup' || !selected(p)) continue;
+      if (!exists(p)) { plan.push({ path: p, op: 'forget' }); continue; }
+      const op = decided.get(e.backupOf);
+      plan.push(op === 'remove' || op === 'restore' || op === 'write' && saved.paths[e.backupOf]?.existed === false
+        ? { path: p, op: 'remove', why: 'a backup the installer made' }
+        : { path: p, op: 'keep', why: `a backup of ${tilde(e.backupOf)}, kept because that file was not restored exactly` });
+    }
+  } else {
+    // No ledger: remove what this pack ships, by name.
+    const names = (dir, filter = () => true) => {
+      const d = resolve(__dir, dir);
+      return existsSync(d) ? readdirSync(d).filter((n) => filter(join(d, n), n)) : [];
+    };
+    const isFile = (full) => statSync(full).isFile();
+    const skills = new Set([...packSkillNames(), ...Object.keys(renamedSkillMap())]);
+    const commands = new Set([...names('commands', (f, n) => isFile(f) && n.endsWith('.md')), ...Object.keys(RENAMED_COMMANDS).map((n) => n.endsWith('.md') ? n : `${n}.md`)]);
+    const agents = new Set(names('agents', (f, n) => isFile(f) && n.endsWith('.md')));
+    const rules = new Set();
+    for (const n of [...names('rules', (f) => isFile(f)), ...Object.keys(RENAMED_RULES)]) { rules.add(n); rules.add(n.replace(/\.mdc$/, '.md')); }
+    const add = (p) => { if (exists(p) && selected(p)) plan.push({ path: p, op: 'remove' }); };
+    for (const base of [cursorBase, claudeBase]) {
+      for (const n of skills) add(join(base, 'skills', n));
+      for (const n of commands) add(join(base, 'commands', n));
+      for (const n of agents) add(join(base, 'agents', n));
+      for (const n of rules) add(join(base, 'rules', n));
+      add(join(base, HOOK_DIR));
+      add(join(base, LEGACY_HOOK_DIR));
+    }
+    for (const n of packSkillNames()) { add(join(agentsSkillsDir, n)); add(join(antigravitySkillsDir, n)); }
+    for (const p of [claudeSettingsPath, cursorHooksPath]) {
+      if (!exists(p) || !selected(p)) continue;
+      const json = jsonOf(readFileSync(p));
+      const clean = json === undefined ? json : stripOurs(p, json, undefined);
+      if (json !== undefined && !same(clean, json)) plan.push({ path: p, op: 'write', bytes: JSON.stringify(clean, null, 2) + '\n', why: 'this pack’s entries taken out' });
+    }
+    const mcpDest = join(cursorBase, 'mcp.json');
+    const mcpTemplate = resolve(__dir, 'mcp', 'mcp.json.template');
+    if (exists(mcpDest) && selected(mcpDest) && existsSync(mcpTemplate) && fileHash(mcpDest) === fileHash(mcpTemplate)) plan.push({ path: mcpDest, op: 'remove', why: 'the unedited template' });
+    for (const spec of [CODEX_SPEC, GEMINI_SPEC]) {
+      const rulesPath = join(spec.base, spec.rulesFile);
+      if (exists(rulesPath) && selected(rulesPath) && isGeneratedRules(readFileSync(rulesPath))) plan.push({ path: rulesPath, op: 'remove', why: 'it holds only this pack’s rules' });
+      for (const cmd of portableCommands()) add(join(spec.base, spec.commandsDir, `${cmd.name}${spec.commandExt}`));
+    }
+  }
+
+  const removals = plan.filter((s) => s.op === 'remove');
+  const label = everything ? 'every agent' : [...chosen].join(', ');
+  console.log(`kenji uninstall (${label})${saved ? '' : ' — no install ledger (installed before 2.11.0): removing this pack’s files by name'}`);
+  const verbose = has('verbose');
+  const show = (steps, verb) => {
+    const list = verbose ? steps : steps.slice(0, 8);
+    for (const s of list) console.log(`  ${verb.padEnd(7)} ${tilde(s.path)}${s.why ? `  (${s.why})` : ''}`);
+    if (steps.length > list.length) console.log(`  ${''.padEnd(7)} …and ${steps.length - list.length} more (add --verbose to list them)`);
+  };
+  show(removals, 'remove');
+  show(plan.filter((s) => s.op === 'restore'), 'restore');
+  show(plan.filter((s) => s.op === 'write'), 'edit');
+  show(plan.filter((s) => s.op === 'keep'), 'keep');
+  const emptyDirs = plan.filter((s) => s.op === 'rmdir' && exists(s.path));
+  if (emptyDirs.length) console.log(`  Folders the install created are removed too, if they are empty afterwards (${emptyDirs.length}).`);
+  const work = plan.filter((s) => ['remove', 'restore', 'write'].includes(s.op));
+  if (!work.length) {
+    console.log('Nothing of this pack’s was found to remove.');
+  }
+  if (isDryRun) { console.log('[dry-run] Nothing changed. Run without --dry-run to apply.'); process.exit(0); }
+  if (work.length && !has('yes')) {
+    if (!process.stdin.isTTY) {
+      console.log('Nothing changed. Run again with --yes to apply this plan.');
+      process.exit(0);
+    }
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    const answer = (await rl.question(`Apply this plan (${work.length} change${work.length === 1 ? '' : 's'})? [y/N] `)).trim().toLowerCase();
+    rl.close();
+    if (answer !== 'y' && answer !== 'yes') { console.log('Nothing changed.'); process.exit(0); }
+  }
+
+  const done = new Set();
+  for (const s of plan) {
+    if (s.op === 'remove') {
+      const st = lstatSync(s.path);
+      if (st.isSymbolicLink() || !st.isDirectory()) rmSync(s.path, { force: true });
+      else rmSync(s.path, { recursive: true, force: true });
+      done.add(s.path);
+    } else if (s.op === 'restore' || s.op === 'write') {
+      writeFileSync(s.path, s.bytes);
+      done.add(s.path);
+    } else if (s.op === 'forget' || s.op === 'keep') {
+      done.add(s.path);
+    }
+  }
+  let removedDirs = 0;
+  for (const s of plan.filter((x) => x.op === 'rmdir').sort((a, b) => b.path.length - a.path.length)) {
+    if (!exists(s.path)) { done.add(s.path); continue; }
+    try {
+      if (readdirSync(s.path).length === 0) { rmdirSync(s.path); removedDirs++; done.add(s.path); }
+    } catch { /* not empty or in use: keep it */ }
+  }
+
+  if (saved) {
+    for (const p of done) delete saved.paths[p];
+    saved.targets = (saved.targets ?? []).filter((t) => !chosen.has(t));
+    if (Object.keys(saved.paths).length) writeFileSync(LEDGER_PATH, JSON.stringify(saved, null, 2) + '\n');
+    else {
+      rmSync(LEDGER_PATH, { force: true });
+      try { if (readdirSync(LEDGER_DIR).length === 0) rmdirSync(LEDGER_DIR); } catch { /* keep it */ }
+    }
+  }
+  const restored = plan.filter((s) => s.op === 'restore').length;
+  const edited = plan.filter((s) => s.op === 'write').length;
+  const kept = plan.filter((s) => s.op === 'keep').length;
+  console.log(`✓ Removed ${removals.length} item(s) and ${removedDirs} empty folder(s); restored ${restored} file(s); edited ${edited}.${kept ? ` Kept ${kept} you changed (listed above).` : ''}`);
+  if (!everything) console.log('Other agents keep their install. Run --uninstall alone to remove it everywhere.');
+  process.exit(0);
 }
 
 if (isVerifyOnly) {
@@ -1400,11 +1717,17 @@ if (wantCursor) {
       if (isClean) {
         for (const name of packSkillNames()) rmSync(join(agentsSkillsDest, name), { recursive: true, force: true });
       }
+      trackParents(agentsSkillsDest);
       mkdirSync(agentsSkillsDest, { recursive: true });
       for (const item of readdirSync(cursorSkillsSrc)) {
         if (skillName && item !== skillName) continue;
         const from = join(cursorSkillsSrc, item);
         const to = join(agentsSkillsDest, item);
+        // The mirror copies every folder in ~/.cursor/skills, the user's own
+        // included. A copy made here is tracked; a folder already present is not
+        // this pack's, unless the pack ships that name.
+        if (existsSync(to) && !packSkillNames().has(item)) { cpSync(from, to, { recursive: true }); recordVerify(from, to, `Agents ${item}`); continue; }
+        track(to, 'item');
         cpSync(from, to, { recursive: true });
         recordVerify(from, to, `Agents ${item}`);
       }
@@ -1426,7 +1749,7 @@ if (wantCursor) {
   let mcpInstalled = false;
   if (!onlyGroups && existsSync(mcpTemplate) && !existsSync(mcpDest)) {
     if (isDryRun) console.log(`  [dry-run] ${mcpTemplate} → ${mcpDest}`);
-    else { mkdirSync(cursorBase, { recursive: true }); cpSync(mcpTemplate, mcpDest); }
+    else { trackParents(cursorBase); mkdirSync(cursorBase, { recursive: true }); track(mcpDest, 'merged'); cpSync(mcpTemplate, mcpDest); noteWrote(mcpDest); }
     mcpInstalled = true;
   }
 
@@ -1516,7 +1839,7 @@ if (wantAntigravity && skillsSelected) {
     process.exit(1);
   }
   console.log(`\n${isDryRun ? '[dry-run] ' : ''}Skills for Antigravity CLI → ${antigravitySkillsDir}`);
-  if (!isDryRun) mkdirSync(antigravitySkillsDir, { recursive: true });
+  if (!isDryRun) { trackParents(antigravitySkillsDir); mkdirSync(antigravitySkillsDir, { recursive: true }); }
   for (const it of items) place(it.itemSrc, join(antigravitySkillsDir, it.outName), it.isDir);
   pruneRenamedSkills(antigravitySkillsDir, 'Antigravity');
   pruneOutsideProfile(antigravitySkillsDir, 'Antigravity');
@@ -1537,6 +1860,7 @@ const mode = `${isClean ? 'mirror' : 'merge'}${useLink ? '+link' : ''}${skillNam
 const verb = useLink ? 'linked' : 'copied';
 
 if (!isDryRun) failIfUnverified('post-install verify');
+if (!isDryRun) saveLedger([...targets]);
 
 if (isDryRun) {
   for (const r of results) {
