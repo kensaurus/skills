@@ -1,7 +1,7 @@
 # Playwright MCP → playwright-cli command map
 
 This repo migrated off the Playwright **MCP** (one browser per server, single profile lock, heavy
-tool schemas in context) to the **CLI** (`npx --yes @playwright/cli@latest`), which gives every
+tool schemas in context) to the **CLI** (`npx --yes @playwright/cli@0.1.25`), which gives every
 agent its own isolated browser via `-s=<session>`.
 
 ## Contents
@@ -19,7 +19,7 @@ agent its own isolated browser via `-s=<session>`.
 Every command below assumes:
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=<session> <command> [args]
 ```
 
@@ -118,7 +118,7 @@ so most explicit waits are unnecessary. Always set an explicit `timeout` when yo
 
 ## Gotchas
 
-- **`npm i -g` is unreliable under `fnm`/`nvm`** (per-shell global prefix). Always use `npx --yes @playwright/cli@latest`.
+- **`npm i -g` is unreliable under `fnm`/`nvm`** (per-shell global prefix). Always use `npx --yes @playwright/cli@0.1.25`.
 - Never log into Google from a Playwright-launched browser: it is blocked at the CDP layer.
   See `playwright-session-coordination.md` for the real-Chrome workaround.
 - Snapshot `.yml` artifacts land in `.playwright-cli/`; screenshots should be directed to

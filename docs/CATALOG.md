@@ -624,7 +624,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `protocol-browser-anti-stall`
 **Triggers:** (protocol — used by other skills before browser automation sessions); also "parallel browser agents", "playwright session", "browser keeps stalling"
-**What it does:** Standardizes browser work on `playwright-cli` (`npx --yes @playwright/cli@latest`) with named sessions (`-s=<name>`) so parallel agents each get an isolated browser instead of fighting over the single-instance Playwright MCP. Prevents freezing: navigation guards with snapshot verification, max 3-second waits, incremental wait pattern, max 4 attempts per goal, SPA rules, fresh refs after state changes. Ships an MCP→CLI command map and persistent-login setup (including the Google/CDP sign-in workaround).
+**What it does:** Standardizes browser work on `playwright-cli` (`npx --yes @playwright/cli@0.1.25`) with named sessions (`-s=<name>`) so parallel agents each get an isolated browser instead of fighting over the single-instance Playwright MCP. Prevents freezing: navigation guards with snapshot verification, max 3-second waits, incremental wait pattern, max 4 attempts per goal, SPA rules, fresh refs after state changes. Ships an MCP→CLI command map and persistent-login setup (including the Google/CDP sign-in workaround).
 **Related:** `test-qa`, `test-playwright`, `test-exploratory`, `deploy-verify`
 
 ---

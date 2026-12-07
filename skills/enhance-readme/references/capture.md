@@ -13,7 +13,7 @@ The playwright-cli screenshot procedure (Step 2), the guided-tour GIF recorder (
 ### 2a. Open the browser at hero quality
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=readme open --headed "<demo-url>"
 $PW -s=readme resize 1600 1000
 ```

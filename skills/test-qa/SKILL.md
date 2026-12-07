@@ -130,7 +130,7 @@ none, tell the user and stop.
 2. Isolated browser — add `--persistent --profile` if login is required:
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=qa-<app> open --headed http://localhost:3000
 sleep 2
 $PW -s=qa-<app> snapshot

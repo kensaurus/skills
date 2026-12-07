@@ -230,7 +230,7 @@ For each active locale:
 3. Screenshot each screen for visual review
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=i18n open --headed "http://localhost:3000/ja"   # or set the locale cookie, then `goto`
 $PW -s=i18n snapshot                                    # capture the state
 $PW -s=i18n screenshot --filename ".playwright-mcp/i18n-ja-<route>.png"

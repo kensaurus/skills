@@ -49,7 +49,7 @@ Blockers: `unload`, `Cache-Control: no-store` on HTML, open WebSocket/IDB at
 ## Verification
 
 ```bash
-npx @lhci/cli autorun --config=lighthouserc.json
+npx @lhci/cli@0.16.1 autorun --config=lighthouserc.json
 ```
 
 Field p75 (CrUX/PSI) is pass/fail. Lab is diagnosis.

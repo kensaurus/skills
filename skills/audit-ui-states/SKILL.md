@@ -93,7 +93,7 @@ don't duplicate breakpoint work.
 Force each state; "exists in code" that throws is *broken*:
 
 ```bash
-PW='npx --yes @playwright/cli@latest'
+PW='npx --yes @playwright/cli@0.1.25'
 $PW -s=ui-states navigate "$APP"
 # Empty: fresh account. Error: block the request. Offline: toggle network.
 # Overflow: long string / large list. Zero-results: nonsense search.

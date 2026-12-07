@@ -150,7 +150,7 @@ pip install uvx  # or use pipx
 No MCP entry required. Install nothing globally — the skills invoke it through `npx`:
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=agent1 open --headed http://localhost:3000
 $PW -s=agent2 open --headed https://example.com   # separate browser, zero conflict
 $PW list                                          # see every session

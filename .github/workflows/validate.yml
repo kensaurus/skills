@@ -58,7 +58,14 @@ jobs:
         run: node scripts/test-install.mjs
       - name: Uninstall round trips (byte-identical home for every target)
         run: node scripts/test-uninstall.mjs
-      - name: Claude directory plugin fits the non-Verified limits
+      - name: npx calls are pinned, and the docs list what the skills run
+        run: node scripts/check-launchers.mjs
+      - name: Claude directory plugin passes its checks
         run: node scripts/build-directory-plugin.mjs --check
+      - name: Claude directory plugin passes claude plugin validate
+        if: runner.os == 'Linux'
+        run: |
+          npm install -g @anthropic-ai/claude-code@2.1.337
+          node scripts/build-directory-plugin.mjs --check --validate
       - name: Dead-code ratchet (Knip, default + production, max-issues 0)
         run: npm run -s check:dead-code && npm run -s check:dead-code:prod

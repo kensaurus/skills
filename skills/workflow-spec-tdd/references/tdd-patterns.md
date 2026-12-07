@@ -34,7 +34,7 @@ describe('calculateDiscount', () => {
 
 Run and confirm failure before writing implementation:
 ```bash
-npx vitest run src/utils/discount.test.ts
+npx --no vitest run src/utils/discount.test.ts
 # Expected: all tests fail (function doesn't exist yet)
 ```
 
@@ -44,7 +44,7 @@ Write the minimal code that makes these tests pass without modifying the tests.
 Re-run the same command as RED (`--watch` would keep the process open):
 
 ```bash
-npx vitest run src/utils/discount.test.ts
+npx --no vitest run src/utils/discount.test.ts
 # Expected: all tests pass
 ```
 
@@ -162,11 +162,11 @@ vi.mock('resend', () => ({ Resend: vi.fn(class { emails = { send: vi.fn() } }) }
 
 ## Runner commands
 ```bash
-npx vitest run                        # All tests once
-npx vitest run --changed              # Only changed files
-npx vitest run src/features/auth      # Specific folder
-npx vitest --coverage                 # Coverage report
-npx vitest watch                      # Watch mode
+npx --no vitest run                        # All tests once
+npx --no vitest run --changed              # Only changed files
+npx --no vitest run src/features/auth      # Specific folder
+npx --no vitest --coverage                 # Coverage report
+npx --no vitest watch                      # Watch mode
 ```
 
 ## Coverage targets

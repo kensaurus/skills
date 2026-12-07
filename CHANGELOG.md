@@ -6,6 +6,34 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+### Changed
+
+- `npx tsc`, `npx cap`, `npx email` and `npx changeset` are now `npx --no …`.
+  Without a local install, the plain form downloads an unrelated package of
+  that name.
+- `agents/perf-monitor` uses the right package for its size estimate.
+- The npm tools the skills use most (`@playwright/cli`, `@langfuse/cli`,
+  `@lhci/cli`, `source-map-explorer`, `npm-check-updates`,
+  `bundle-phobia-cli`) are pinned to one version.
+  `scripts/check-launchers.mjs` (in `npm test` and CI) keeps it so.
+
+### Added
+
+- `test-red-team` tests only an app you own or are authorized to test, and asks
+  when that is not clear.
+- docs/REFERENCE.md lists what the skills can ask your agent to run. The list
+  is generated from their text.
+
+### Fixed
+
+- `test-playwright` and `test-red-team` pointed at a reference file by the
+  wrong path.
+- **The Claude directory build** names only what it ships: no Stop hook, no
+  command that installs more skills, no skill or file that is not in the
+  folder. Its README lists everything the skills run, and no longer cuts
+  descriptions short. The build checks all of this and runs
+  `claude plugin validate --profile directory --strict`.
+
 ## [2.11.0] — 2026-12-07
 
 ### Added

@@ -21,7 +21,7 @@ report; ask which defects to prioritize.
 Your turn ends with the Phase 7 report and a matrix with no blank cells — each cell PASS, DEFECT, or N-A with a reason — not with the matrix printed and the sweep still owed.
 
 Read `protocol-browser-anti-stall` before any browser action (Rule 0: manual
-& headed) and `references/playwright-session-coordination.md`.
+& headed) and `protocol-browser-anti-stall/references/playwright-session-coordination.md`.
 
 > **Attack through the visible UI, by hand.** One real action at a time.
 > `eval` / CDP / WebView attach may **set a condition** (throttle, kill a
@@ -83,7 +83,7 @@ backend MCPs (Supabase, Sentry, Firecrawl).
 
 | Target | Driver |
 |--------|--------|
-| Web / PWA / Next.js / SvelteKit / Remix | playwright-cli (`npx --yes @playwright/cli@latest`) |
+| Web / PWA / Next.js / SvelteKit / Remix | playwright-cli (`npx --yes @playwright/cli@0.1.25`) |
 | Capacitor WebView on Android emulator | Playwright `_android` WebView attach over ADB (Phase 0c) |
 | Native chrome: system dialogs, sheets, permissions | `adb shell input tap` (`mobile-emulator-test`) |
 | Pure-native iOS/Android (Swift/Kotlin UI) | **Out of scope** — Appium; document as limitation |
@@ -108,6 +108,9 @@ from `adb shell uiautomator dump`.
 
 ### 0d. Rules of engagement
 
+- Test only an app the user owns or is authorized to test. If that is not
+  clear from the repo or the request, ask before the first probe; without a
+  yes, stop
 - Test data prefixed `RT-TEST-` for cleanup
 - Do NOT mutate production data; ask before any non-reversible operation
 - Confirm with **benign** evidence; no destructive PoCs against real rows;
@@ -119,7 +122,7 @@ from `adb shell uiautomator dump`.
 1. Own session — never share or claim another agent's:
 
 ```bash
-PW="npx --yes @playwright/cli@latest"
+PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=rt-<app> open --headed --persistent \
     --profile "$HOME/.playwright-cli-profiles/<app>" "<app-url>"
 ```
@@ -357,7 +360,7 @@ Same columns. Group by severity.
 
 1. Manual & headed, never scripted: attack through the visible UI;
    code execution is condition-setup/inspection only; no `*.spec.ts`, no
-   `npx playwright test`.
+   `playwright test` runs.
 2. Anti-stall always: never block >3 s; max 4 attempts; `[TIMEOUT]` and move on.
 3. Evidence for every DEFECT: screenshot + console + network + DB.
    "It looked broken" is not a defect.
