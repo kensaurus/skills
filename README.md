@@ -14,9 +14,9 @@ It finds the agents on your computer and adds the pack to each one. Add `--dry-r
 /kenji the login page is broken
 ```
 
-<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/before-after.gif" width="100%" alt="Before and after. The tests fail and you ask your AI agent to fix them. Without a playbook, you type every step: find the cause, don't edit the tests, run them again, tell me what you skipped. Next time you type it again, or forget a line. The agent says all done, and you check it yourself. With kenji skills, you type /kenji CI is red. The steps are already written: run the checks, fix the code and not the tests, run them again. 3 of 3 tests pass, and the agent says what it did not check: CI itself hasn't re-run.">
+<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/before-after.gif" width="100%" alt="Before and after. The tests fail and you ask your AI agent to fix them. Without a playbook, you type every step: find the cause, don't edit the tests, run them again, tell me what you skipped. Next time you type it again, or forget a line. On a long plan, you check yourself whether every item is done. With kenji skills, you type /kenji CI is red. The steps are already written: run the checks, fix the code and not the tests, run them again. 3 of 3 tests pass, and on a long plan a check sends the agent back while items are open.">
 
-You could keep those steps in a rules file yourself. The pack holds one set for each kind of job, and each loads only when its job comes up. The right-hand side comes from [a real run](#-what-you-can-ask-for). The pack is named after its author, Kenji.
+You could keep such steps in a rules file yourself. The pack holds one set for each kind of job, and each loads only when its job comes up. The right-hand side comes from [a real run](#-what-you-can-ask-for). The pack is named after its author, Kenji.
 
 162 agent skills · 63 slash commands · 6 subagents. Written on React, Next.js and Supabase projects; most of it works on any stack.
 
@@ -75,9 +75,9 @@ You need [Node.js](https://nodejs.org) 18 or newer. Which one are you?
 | "This looks stretched on desktop" | [`audit-responsive`](skills/audit-responsive/SKILL.md) | The layout checked and fixed at each screen size |
 | "Complete everything in this plan" | [`complete-everything`](skills/complete-everything/SKILL.md) | Every item closed, and a second agent that checks the result |
 
-Here is the first one as a real run, on a [small demo project](docs/examples/cart-demo/README.md) with two failing tests. It took 21 seconds. Some lines are left out to fit.
+Here is the first one as a real run, on a [small demo project](docs/examples/cart-demo/README.md) with two failing tests. It took 21 seconds. Some lines are left out to fit. A run of the same task without the playbook also fixed both bugs: current models handle most short jobs alone. The pack saves you typing the steps, and its stop check matters most on long plans.
 
-<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-fix.gif" width="100%" alt="Terminal capture of a real run. The user types /kenji CI is red, get the tests passing. The agent picks workflow-green-repo. npm test shows 1 pass and 2 fail. The agent says both failures are real bugs in src/cart.js and that it is fixing the code and leaving the tests alone. The diff changes one line from sum minus discount to a percentage. npm test now shows 3 pass and 0 fail. The agent adds that CI itself hasn't re-run, because the fix isn't committed or pushed.">
+<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-fix.gif" width="100%" alt="Terminal capture of a real run. The user types /kenji CI is red, get the tests passing. The agent picks workflow-green-repo. npm test shows 1 pass and 2 fail. The agent says both failures are real bugs in src/cart.js and that it is fixing the code and leaving the tests alone. One of the two changed lines turns the discount into a percentage. npm test now shows 3 pass and 0 fail. The agent adds that CI itself hasn't re-run, because the fix isn't committed or pushed.">
 
 More phrases that work: [trigger cheat sheet](docs/TRIGGER-CHEATSHEET.md). Every skill: [catalog](docs/CATALOG.md).
 
