@@ -14,7 +14,7 @@ npx @kensaurus/skills --claude             # installs for Claude Code only
 ```
 
 - **Where it writes:** only in your home folder, here `~/.claude/`. Use `--cursor`, `--codex` or `--gemini` for another agent, or `--auto` for every agent it finds.
-- **It doesn't ask first**, so run the dry run. Files with the same name are replaced. Your own skills stay, and `settings.json` is backed up before it changes.
+- **It doesn't ask first**, so run the dry run. Files with the same name are replaced, and your own skills stay. In `settings.json` it backs the file up, then adds the stop check, a desktop-notification hook and a status line (only if you have none).
 - **Uninstall:** there is no uninstall command yet. [Remove it by hand](docs/INSTALL.md#verify-update-uninstall).
 
 Then restart your agent, and type `/kenji` and the job. `/kenji` picks the skill that fits:
