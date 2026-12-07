@@ -8,13 +8,15 @@ kenji skills is a free pack of written procedures for AI coding agents such as C
 npx @kensaurus/skills --auto
 ```
 
-It finds the agents on your computer and adds the pack to each one. Restart your agent, then type `/kenji` and the job:
+It finds the agents on your computer and adds the pack to each one. Add `--dry-run` first to see every file it would write; it changes nothing. Your own skills and settings are kept. Restart your agent, then type `/kenji` and the job:
 
 ```
 /kenji the login page is broken
 ```
 
 <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/before-after.gif" width="100%" alt="Before and after. The tests fail and you ask your AI agent to fix them. Without a playbook, you type every step: find the cause, don't edit the tests, run them again, tell me what you skipped. Next time you type it again, or forget a line. The agent says all done, and you check it yourself. With kenji skills, you type /kenji CI is red. The steps are already written: run the checks, fix the code and not the tests, run them again. 3 of 3 tests pass, and the agent says what it did not check: CI itself hasn't re-run.">
+
+You could keep those steps in a rules file yourself. The pack holds one set for each kind of job, and each loads only when its job comes up. The right-hand side comes from [a real run](#-what-you-can-ask-for). The pack is named after its author, Kenji.
 
 162 agent skills · 63 slash commands · 6 subagents. Written on React, Next.js and Supabase projects; most of it works on any stack.
 
