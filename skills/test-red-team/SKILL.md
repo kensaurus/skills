@@ -108,6 +108,9 @@ from `adb shell uiautomator dump`.
 
 ### 0d. Rules of engagement
 
+- Test only an app the user owns or is authorized to test. If that is not
+  clear from the repo or the request, ask before the first probe; without a
+  yes, stop
 - Test data prefixed `RT-TEST-` for cleanup
 - Do NOT mutate production data; ask before any non-reversible operation
 - Confirm with **benign** evidence; no destructive PoCs against real rows;

@@ -102,7 +102,7 @@ git switch -c feat/native-uiux
 ```
 
 Boot an Android 16 AVD (Expo / RN: `mobile-emulator-start`; Capacitor:
-`npx cap run android`). Screenshot every top-level screen in light and dark, and
+`npx --no cap run android`). Screenshot every top-level screen in light and dark, and
 fill the `enhance-mobile-native-feel` scorecard. These are the "before" set.
 
 ## Step 1: Surfaces (read enhance-capacitor-ui)  [HIGH freedom]

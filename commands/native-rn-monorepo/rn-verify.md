@@ -14,7 +14,7 @@ Run in sequence. Stop and report at the first failure.
 
 1. **TypeScript**:
    ```
-   npx tsc --noEmit
+   npx --no tsc --noEmit
    ```
 2. **ESLint** (skip if no `lint` script):
    ```

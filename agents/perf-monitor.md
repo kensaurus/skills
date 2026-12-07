@@ -15,8 +15,8 @@ description: Performance audit when code may affect speed or bundle size. Trigge
 ```bash
 # Check if new dependencies were added
 git diff package.json | grep "+"
-# Estimate impact (bundle-phobia-cli; the `bundlephobia` package has no CLI)
-npx bundle-phobia <new-package-name>
+# Estimate impact
+npx bundle-phobia-cli@0.15.0 <new-package-name>
 ```
 
 ### Component Render Performance

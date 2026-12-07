@@ -19,7 +19,7 @@ npm run build 2>&1
 
 ### 2. Type Check
 ```bash
-npx tsc --noEmit 2>&1
+npx --no tsc --noEmit 2>&1
 ```
 - Zero type errors required
 - Strict mode must pass

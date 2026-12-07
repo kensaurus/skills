@@ -23,7 +23,7 @@ Capture the exact error and stack trace, locate the failure (file, line, functio
 
 - The fix addresses the root cause with the minimal change; unrelated code stays untouched.
 - Prefer making the invalid state unrepresentable at the source over a defensive check that hides it.
-- Verify by re-running the failing path, checking the console the same way as above, and running the repo's typecheck (`npx tsc --noEmit` when no script exists); confirm related behavior still works.
+- Verify by re-running the failing path, checking the console the same way as above, and running the repo's typecheck (`npx --no tsc --noEmit` when no script exists); confirm related behavior still works.
 
 ## Output Format
 

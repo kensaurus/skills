@@ -15,7 +15,7 @@ cross-platform feature where iOS-specific verification is needed).
 ## Steps
 
 1. **Pre-flight verification** (delegates to `/rn-verify` checks):
-   - `npx tsc --noEmit`
+   - `npx --no tsc --noEmit`
    - `npm run lint` if available
    - `cd android && ./gradlew :app:compileDebugKotlin && cd ..` —
      Kotlin failure means a likely RN-version or Gradle issue that

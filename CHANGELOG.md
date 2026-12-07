@@ -6,6 +6,24 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.11.1] — 2026-12-07
+
+Includes 2.10.1 and 2.11.0, which were staged on npm but not published.
+
+### Changed
+
+- `npx tsc`, `npx cap`, `npx email` and `npx changeset` are now `npx --no …`,
+  which runs the project's own copy and never downloads one.
+- `agents/perf-monitor` uses the right package for its size estimate.
+- `test-red-team` tests only an app you own or are authorized to test, and asks
+  when that is not clear.
+
+### Added
+
+- `scripts/check-npx-names.mjs` (in `npm test` and CI) checks the package names
+  in `npx` calls against a committed list, offline.
+  `npm run refresh:npx-names` updates the list from npm.
+
 ## [2.11.0] — 2026-12-07
 
 ### Added

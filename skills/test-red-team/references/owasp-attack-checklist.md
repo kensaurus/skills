@@ -1,7 +1,8 @@
 # OWASP Attack Checklist & Payload Library
 
 Reference for Phase 4 (Security red team) of `test-red-team`. Load this file
-when you need exhaustive payloads or the full OWASP mapping table.
+when you need exhaustive payloads or the full OWASP mapping table. Use it only
+on an app the user owns or is authorized to test.
 
 ## Contents
 
