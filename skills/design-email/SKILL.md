@@ -32,7 +32,7 @@ Neighbors: `enhance-lifecycle-email`.
 > **Detect:** `@react-email/components` already in `package.json`; `emails/` has a receipt only.
 > **Audit:** password-reset subject is "Account notification"; two CTAs; no preview text.
 > **Write:** subject "Reset your App password"; one "Reset my password" button; expiry in the first sentence.
-> **Preview:** `npx email dev` at 375px; tap target ≥44px; DNS/spam → `enhance-email-deliverability`.
+> **Preview:** `npx --no email dev` at 375px; tap target ≥44px; DNS/spam → `enhance-email-deliverability`.
 
 ## Self-critique before reporting
 
@@ -207,7 +207,7 @@ This phase only owns copy/markup that templates can fix:
 
 Start the React Email preview server:
 ```bash
-npx email dev --dir emails --port 3001
+npx --no email dev --dir emails --port 3001
 ```
 
 Then check with Playwright:

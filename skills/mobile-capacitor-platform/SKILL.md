@@ -41,7 +41,7 @@ Neighbors: `enhance-capacitor-ui`, `enhance-mobile-native-feel`, `plan-capacitor
 
 > **Version:** Capacitor 8 in `package.json`; `@capacitor/push-notifications` is still v5.
 > **Choose:** push — FCM + APNs, not an OTA problem.
-> **Wire:** bump plugin to v8, `npx cap sync`, APNs entitlement, `google-services.json`.
+> **Wire:** bump plugin to v8, `npx --no cap sync`, APNs entitlement, `google-services.json`.
 > **Prove:** emulator tap opens the deep-linked screen; no keystore in git.
 
 ## Self-critique before reporting
@@ -70,7 +70,7 @@ Google Play has required `targetSdkVersion 36` for new apps and updates since
 2026-04-28. Stay on the latest 8.x: SystemBars inset fixes landed through 8.5.2.
 Capacitor 9 (`capacitorjs.com/docs/updating/9-0`, Nov 2026) raises the floor to Node 24+,
 Xcode 27+, iOS 16, `minSdkVersion 26`, `compileSdkVersion`/`targetSdkVersion 37`, and boots
-iOS from a SwiftUI `App` struct. Read the installed major; to move up a major, run `npx cap migrate`.
+iOS from a SwiftUI `App` struct. Read the installed major; to move up a major, run `npx --no cap migrate`.
 Capacitor 7 or older: migrate before any UI work below (the rows assume 8+).
 
 ## Pick the right area  [HIGH freedom]
@@ -108,7 +108,7 @@ simulator; on a host without macOS, report iOS as `not run`.
 
 ### Native build CI/CD
 - GitHub Actions / GitLab CI / Fastlane for signed iOS + Android artifacts. iOS signing needs certs + provisioning profiles in CI secrets (never commit `*.keystore`, `*.p12`, `local.properties`).
-- Standard chain: `npm ci` → web build → `npx cap sync` → native build (xcodebuild / Gradle) → sign → upload (TestFlight / Play internal track).
+- Standard chain: `npm ci` → web build → `npx --no cap sync` → native build (xcodebuild / Gradle) → sign → upload (TestFlight / Play internal track).
 - For Linux/Windows devs: iOS builds run on **macOS CI runners**, not locally — declare "ready for CI", never "iOS verified" locally.
 
 ### Store submission
@@ -121,13 +121,13 @@ simulator; on a host without macOS, report iOS as `not run`.
 ## Migrations
 | From | To | Notes |
 |:-----|:---|:------|
-| Web app / PWA | Capacitor | `npx cap init` → add platforms → wire plugins for native bits → store-ready. |
+| Web app / PWA | Capacitor | `npx --no cap init` → add platforms → wire plugins for native bits → store-ready. |
 | Cordova / PhoneGap | Capacitor | Map plugins to Capacitor equivalents; many Cordova plugins still work but prefer native Capacitor ones. |
 | CocoaPods | Swift Package Manager | iOS dependency migration; check each plugin supports SPM. |
 | SQLite plugin | Fast SQL | Performance migration for data-heavy apps. |
 
 ## Definition of done (Capacitor)  [LOW freedom — do not skip]
-- [ ] Plugin majors match the Capacitor major; `npx cap sync` run after any native dep change.
+- [ ] Plugin majors match the Capacitor major; `npx --no cap sync` run after any native dep change.
 - [ ] Feature tested on a real device or emulator for **both** iOS and Android (or CI for iOS).
 - [ ] Permissions / entitlements / native config present for any native capability used.
 - [ ] Secrets are in CI/Keychain, never in the repo or the JS bundle.

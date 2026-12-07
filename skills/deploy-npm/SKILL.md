@@ -121,7 +121,7 @@ One-paragraph summary of what users get.
 
 **Common mistake**: leaving sibling packages out when their consumer was bumped. If `@scope/react` re-exports `@scope/core` and `core` got a feature, `react` typically needs at least a `patch` so users on the new core get a fresh react tarball.
 
-Run `pnpm changeset status` (or `npx changeset status`) to preview the version graph before pushing.
+Run `pnpm changeset status` (or `npx --no changeset status`) to preview the version graph before pushing.
 
 ---
 
