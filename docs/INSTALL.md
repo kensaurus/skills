@@ -139,7 +139,25 @@ To install without the global rules: `npx @kensaurus/skills --all --only skills,
 - `AGENTS.md`, `GEMINI.md`, `settings.json`, `hooks.json`, and the Codex/Gemini command files keep `.bak-<timestamp>` copies next to them. Copy one back by hand.
 - A normal merge does **not** back up skill, command, agent, or rule files it overwrites. If you edited one of this pack's files in place, copy it somewhere first.
 
-**Uninstall.** There is no uninstall command. Remove the pieces by hand:
+**Uninstall.** Run the same command with `--uninstall`:
+
+```bash
+npx @kensaurus/skills --uninstall               # every agent
+npx @kensaurus/skills --uninstall --claude      # one agent; the same target flags as install
+npx @kensaurus/skills --uninstall --dry-run     # only show the plan
+```
+
+It prints its plan, then asks before it changes anything. Outside a terminal, add `--yes`. Add `--verbose` to list every path.
+
+- **This pack's files and folders** are removed: skills, commands, subagents, rules and the `kenji-hooks` scripts.
+- **Files you had before** (`settings.json`, `hooks.json`, `AGENTS.md`, `GEMINI.md`, `mcp.json`) come back byte for byte, and the `.bak-` copies the installer made are removed. If you changed one of those files after the install, only this pack's entries are taken out, and the backups stay.
+- **Folders the install created** are removed if they are empty afterwards.
+- **One agent at a time:** `~/.agents/skills` is shared by Cursor, Codex and Gemini, so it is cleared only when every one of them that is installed is being uninstalled.
+
+From 2.11.0 the installer keeps a record of what it wrote in `~/.kenji/install-ledger.json`, and `--uninstall` deletes it at the end. An install made before 2.11.0 has no record. Then `--uninstall` removes this pack's files by name and takes its entries out of `settings.json` and `hooks.json`, but it can't put back files exactly. Installing 2.11.0 or later once over it starts the record.
+
+<details>
+<summary><b>By hand, without npx</b></summary>
 
 ```bash
 # Skills, commands and agents this pack ships (bash; uses a fresh clone for the names)
@@ -157,7 +175,11 @@ Then remove what is left:
 - `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md` (or restore a `.bak-` copy);
 - the `plan-mode`, `research`, and `fix-issue` files in `~/.codex/prompts/` and `~/.gemini/commands/`.
 
-Leave `~/.cursor/mcp.json` alone if you have edited it. To remove the Claude Code plugin, run `claude plugin uninstall kenji@kenji` ([docs](https://code.claude.com/docs/en/plugins/cli-reference#plugin-uninstall)). To remove skills installed by the skills CLI, run `npx skills remove`.
+Leave `~/.cursor/mcp.json` alone if you have edited it.
+
+</details>
+
+To remove the Claude Code plugin, run `claude plugin uninstall kenji@kenji` ([docs](https://code.claude.com/docs/en/plugins/cli-reference#plugin-uninstall)). To remove skills installed by the skills CLI, run `npx skills remove`.
 
 ## Troubleshooting
 

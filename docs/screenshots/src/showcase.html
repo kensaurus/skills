@@ -114,15 +114,15 @@
   .piece .k { font-family: "Press Start 2P", monospace; font-size: 11px; letter-spacing: .04em; }
   .piece .d { font-size: 17px; line-height: 1.25; font-weight: 500; }
   .piece svg { display: block; }
-  /* before-after: two lanes. The README shows it at about 830px wide and a phone at about 340px (0.28x),
-     so body text is 40px here: about 11px on a phone. Few words, large type. */
-  .ba { padding: 28px 34px 32px; grid-template-rows: auto 1fr; gap: 18px; border: 3px solid var(--ink); }
-  .ba h2 { margin: 0; font-size: 50px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
-  .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-  .lane { display: grid; grid-template-rows: auto repeat(3, 1fr); gap: 14px; }
-  .lane h3 { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
-  .card2 { border: 4px solid var(--ink); padding: 8px 20px; display: grid; align-content: center; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; background: #F1F2EF; }
-  .card2 code { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px; letter-spacing: -0.03em; }
+  /* before-after: 900x560, shown about 830px wide in the README and about 340px on a phone (0.38x),
+     so card text is 44px here: about 17px on a phone. Few words, large type. */
+  .ba { padding: 26px 28px 30px; grid-template-rows: auto 1fr; gap: 14px; border: 3px solid var(--ink); }
+  .ba h2 { margin: 0; font-size: 50px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+  .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .lane { display: grid; grid-template-rows: auto repeat(3, 1fr); gap: 12px; }
+  .lane h3 { margin: 0; font-size: 38px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  .card2 { border: 4px solid var(--ink); padding: 6px 16px; display: grid; align-content: center; font-size: 44px; line-height: 1.02; font-weight: 700; letter-spacing: -0.025em; background: #F1F2EF; overflow: hidden; }
+  .card2 code { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px; letter-spacing: -0.04em; white-space: nowrap; }
   .lane.with .card2 { background: var(--lime-2); } .lane.with .card2.end { background: var(--lime); }
   .card2.off { visibility: hidden; }
   /* icon tile */
@@ -203,7 +203,7 @@
   const counts = { skills: params.get("skills") || "160", commands: params.get("commands") || "63", tools: "4" };
 
   const size = { hero: [1600, 900], grill: [1200, 700], build: [1200, 700], audit: [1200, 700], ship: [1200, 700],
-                 og: [1200, 630], social: [1280, 640], "before-after": [1200, 630], ladder: [1600, 760], architecture: [1600, 760], pieces: [1600, 420], icon: [96, 96], logo: [1024, 1024], "logo-light": [1024, 1024], "logo-dark": [1024, 1024], favicon: [64, 64] }[view] || [1600, 900];
+                 og: [1200, 630], social: [1280, 640], "before-after": [900, 560], ladder: [1600, 760], architecture: [1600, 760], pieces: [1600, 420], icon: [96, 96], logo: [1024, 1024], "logo-light": [1024, 1024], "logo-dark": [1024, 1024], favicon: [64, 64] }[view] || [1600, 900];
   const app = document.getElementById("app");
   Object.assign(document.body.style, { width: size[0] + "px", height: size[1] + "px" });
   Object.assign(app.style, { width: size[0] + "px", height: size[1] + "px" });
@@ -233,7 +233,7 @@
       return `${topBar(`<div class="label">${counts.skills} SKILLS · ${counts.commands} COMMANDS · ${counts.tools} TOOLS</div>`)}
       <div class="hero">
         <div>
-          <h1>You say the job.<br>The <span class="hl">playbook</span> runs.</h1>
+          <h1>Say the job.<br>Your agent follows the <span class="hl">written steps</span>.</h1>
           <p class="sub">Installed workflows for <b>Claude Code, Cursor, Codex CLI, and Gemini CLI</b>. They ask first, test first, and stop only when the work is proven.</p>
         </div>
         <div class="mascot"><span class="tag">No skill names to memorize.</span>${sprite({ size: 18 })}</div>
@@ -241,7 +241,7 @@
       <div class="flow">
         <div class="tile y"><div class="k">1 · YOU SAY</div><div class="t">“fix this bug and ship it”</div><div class="d">Plain words in chat. Talk like a teammate.</div></div>
         <div class="arrow">→</div>
-        <div class="tile l"><div class="k">2 · THE PLAYBOOK RUNS</div><div class="t"><code>workflow-fix-and-ship</code></div>
+        <div class="tile l"><div class="k">2 · THE SKILL RUNS</div><div class="t"><code>workflow-fix-and-ship</code></div>
           <ul class="steps"><li>Triage with evidence</li><li>Reproduce, then fix with a test</li><li>Verify in the browser</li></ul></div>
         <div class="arrow">→</div>
         <div class="tile c"><div class="k">3 · DONE MEANS PROVEN</div><div class="t">Tests green. PR open.</div><div class="d">The agent reports what it proved. You merge.</div></div>
@@ -283,7 +283,7 @@
       <h1 class="md">One command. <span class="hl">Four tools.</span></h1>
       <div class="arch">
         <div class="stack">
-          ${box("y", counts.skills, "Skills", "SKILL.md playbooks")}
+          ${box("y", counts.skills, "Skills", "SKILL.md procedures")}
           ${box("l", counts.commands, "Commands", "/slash shortcuts")}
           ${box("s", "6", "Subagents", "review, debug, migrate")}
           ${box("w", "13", "Rules", "7 project + 6 global")}
@@ -305,7 +305,7 @@
       app.style.gridTemplateRows = "1fr";
       const piece = (cls, g, count, k, d) => `<div class="piece ${cls}" style="background: var(--${cls})">${glyph(g, 6)}<div class="count">${count}</div><div class="k">${k}</div><div class="d">${d}</div></div>`;
       return `<div class="pieces">
-        ${piece("yellow", "inside", counts.skills, "SKILLS", "A playbook for one job")}
+        ${piece("yellow", "inside", counts.skills, "SKILLS", "Steps for one job")}
         ${piece("lime", "commands", counts.commands, "COMMANDS", "Type / in chat")}
         ${piece("sky", "say", "6", "SUBAGENTS", "One task, peeled off")}
         ${piece("yellow", "shield", "13", "RULES", "House rules, always on")}
@@ -320,17 +320,17 @@
       app.classList.add("ba");
       const step = Number(params.get("step") ?? 6);
       const c = (n, cls, html) => `<div class="card2 ${cls} ${n > step ? "off" : ""}">${html}</div>`;
-      return `<h2>Your tests fail. You ask your agent to fix them.</h2>
+      return `<h2>Your tests fail.</h2>
       <div class="lanes">
         <div class="lane"><h3>Without a skill</h3>
           ${c(1, "", "You type the steps")}
           ${c(2, "", "Every time")}
-          ${c(3, "", "Long plan: you check each item")}
+          ${c(3, "", "Long plan: you check it all")}
         </div>
         <div class="lane with"><h3>With kenji skills</h3>
           ${c(4, "", "<code>/kenji CI is red</code>")}
           ${c(5, "", "The steps are written")}
-          ${c(6, "end", "Long plan: sent back until done")}
+          ${c(6, "end", "Long plan: checked for you")}
         </div>
       </div>`;
     },
@@ -340,7 +340,7 @@
       app.style.gridTemplateRows = "auto 1fr auto";
       return `${topBar(`<div class="label">FREE · MIT</div>`)}
       <div class="hero" style="grid-template-columns: 1fr 380px">
-        <div><h1 class="md">You say the job.<br>The <span class="hl">playbook</span> runs.</h1>
+        <div><h1 class="md">Say the job.<br>Your agent follows the <span class="hl">written steps</span>.</h1>
           <p class="sub" style="font-size:30px">Step-by-step skills for Claude Code, Cursor, Codex CLI and Gemini CLI.</p></div>
         <div class="mascot">${sprite({ size: 14 })}</div>
       </div>
@@ -352,7 +352,7 @@
       app.style.gridTemplateRows = "auto 1fr auto";
       return `${topBar(`<div class="label">${counts.skills} SKILLS · ${counts.commands} COMMANDS · ${counts.tools} TOOLS</div>`)}
       <div class="hero" style="grid-template-columns: 1fr 380px">
-        <div><h1 class="md">You say the job.<br>The <span class="hl">playbook</span> runs.</h1>
+        <div><h1 class="md">Say the job.<br>Your agent follows the <span class="hl">written steps</span>.</h1>
           <p class="sub" style="font-size:26px">Agent skills for Claude Code, Cursor, Codex CLI, and Gemini CLI. They ask first, test first, and prove the result.</p></div>
         <div class="mascot">${sprite({ size: 14 })}</div>
       </div>

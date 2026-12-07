@@ -5,8 +5,8 @@
     "email": "kensaurus@gmail.com"
   },
   "metadata": {
-    "description": "Playbooks your coding agent runs from a plain request. They ask first, test first, and prove the result.",
-    "version": "2.10.1"
+    "description": "Written steps your coding agent follows from a plain request. They ask first, test first, and prove the result.",
+    "version": "2.11.0"
   },
   "plugins": [
     {
@@ -46,7 +46,7 @@
       ]
     }
   ],
-  "description": "kenji: playbooks your coding agent runs from a plain request. They ask first, test first, and prove the result.",
+  "description": "kenji: written steps your coding agent follows from a plain request. They ask first, test first, and prove the result.",
   "renames": {
     "cursor-kenji": "kenji"
   }

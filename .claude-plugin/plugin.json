@@ -1,8 +1,8 @@
 {
   "name": "kenji",
   "displayName": "kenji skills",
-  "description": "You say the job; the playbook runs. 162 agent skills, 63 slash commands, 6 subagents, and MCP templates for Claude Code, Cursor, Codex CLI, and Gemini CLI. Each playbook asks first, tests first, and proves the result. Tuned for React, Next.js, and Supabase. Works on most stacks.",
-  "version": "2.10.1",
+  "description": "Say the job; your AI agent follows the written steps. 162 agent skills, 63 slash commands, 6 subagents and MCP templates for Claude Code, Cursor, Codex CLI and Gemini CLI. Each skill asks first, tests first and proves the result.",
+  "version": "2.11.0",
   "author": {
     "name": "kensaurus",
     "email": "kensaurus@gmail.com",

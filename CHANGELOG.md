@@ -6,9 +6,34 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.11.0] — 2026-12-07
+
+### Added
+
+- **`--uninstall`** removes what the installer wrote. It lists the plan and
+  asks first (`--yes` outside a terminal, `--dry-run` to only look). The same
+  target flags pick one agent. Files you had before (`settings.json`,
+  `hooks.json`, `AGENTS.md`, `GEMINI.md`, `mcp.json`) come back byte for byte;
+  a file you changed after the install only loses this pack's entries.
+- The installer records what it writes in `~/.kenji/install-ledger.json`, which
+  is what makes the exact undo possible. Installs before 2.11.0 have no record,
+  so for those `--uninstall` removes this pack's files by name.
+- `scripts/test-uninstall.mjs` (in `npm test` and CI): every target, an empty
+  home and a home full of the user's own files, installed twice, one agent at a
+  time, and the no-record case. Each must come back byte-identical.
+
+### Changed
+
+- **One tagline everywhere:** "Say the job. Your AI agent follows the written
+  steps." replaces "You say the job. The playbook runs." in the npm and plugin
+  descriptions, `llms.txt`, the site, the social preview and the share image.
+  The npm description is now short enough (229 characters) to show in full.
+- The before/after GIF is 900 px wide with 44 px text, about 17 px on a phone.
+
+
 ## [2.10.1] — 2026-12-07
 
-The README is rewritten for someone who has never used agent skills. No
+Staged on npm but never approved; 2.11.0 includes it. The README is rewritten for someone who has never used agent skills. No
 skill changed.
 
 ### Changed

@@ -56,6 +56,8 @@ jobs:
         run: node scripts/test-completion-gate.mjs
       - name: Install smoke test (files preserved, --skill works)
         run: node scripts/test-install.mjs
+      - name: Uninstall round trips (byte-identical home for every target)
+        run: node scripts/test-uninstall.mjs
       - name: Claude directory plugin fits the non-Verified limits
         run: node scripts/build-directory-plugin.mjs --check
       - name: Dead-code ratchet (Knip, default + production, max-issues 0)

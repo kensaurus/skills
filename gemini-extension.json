@@ -1,5 +1,5 @@
 {
   "name": "kenji",
-  "version": "2.10.1",
-  "description": "You say the job; the playbook runs. Agent skills that ask first, test first, and prove the result: build, fix, audit, test, ship. Tuned for React, Next.js, and Supabase; most of it works on any stack."
+  "version": "2.11.0",
+  "description": "Say the job; your AI agent follows the written steps. Agent skills that ask first, test first, and prove the result: build, fix, audit, test, ship. Tuned for React, Next.js, and Supabase; most of it works on any stack."
 }
