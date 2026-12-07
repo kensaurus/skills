@@ -1,6 +1,6 @@
 # kenji
 
-> You say the job; the playbook runs. Installed workflows for Claude Code, Cursor, Codex CLI, and Gemini CLI: 162 agent skills, 63 slash commands, 6 subagents, and MCP templates. Each playbook asks first, tests first, and proves the result. Tuned for React, Next.js, and Supabase.
+> Say the job; your AI agent follows the written steps. Skills for Claude Code, Cursor, Codex CLI, and Gemini CLI: 162 agent skills, 63 slash commands, 6 subagents, and MCP templates. Each skill asks first, tests first, and proves the result. Tuned for React, Next.js, and Supabase.
 >
 > One command to remember after install: `/kenji <the job in your own words>` picks the playbook and runs it. A smaller install: `npx @kensaurus/skills --auto --profile core` (31 skills; profiles are core, web, backend, mobile, growth, maintain).
 >
@@ -49,7 +49,7 @@ The skills are written for any current Claude model (Fable 5.2, Opus 5.5, Sonnet
 ## More from kensaurus
 
 - [Tsumagoi Work&Camp](https://tsumagoi.kensaur.us/): A 24-hour mountain lounge, run by us
-- [Mushi Mushi](https://kensaur.us/mushi-mushi/): One place to improve your AI-built app
+- [Mushi Mushi](https://kensaur.us/mushi-mushi/): The bug button for apps built with AI
 - [Lazycow Studio](https://github.com/kensaurus/lazycow-studio): Turns your own footage into reels and books the posts; you only approve
 - [Solo Boss](https://solo-boss.kensaur.us/): Bookkeeping through to tax filing, for one-person companies
 - [Ranch Plan](https://kensaur.us/tsumagoi-plan/): The business plan behind Tsumagoi Work&Camp

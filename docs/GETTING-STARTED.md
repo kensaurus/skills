@@ -17,7 +17,7 @@ A short guide for people who have never used agent skills. The playbooks are the
 Three things happen every time:
 
 1. **You say the job** in your own words.
-2. **A playbook runs.** A playbook (the files call it a *skill*) is a written procedure the agent follows: what to check first, what to test, what to prove.
+2. **Your agent follows a skill.** A skill is a written procedure: what to check first, what to test, what to prove.
 3. **You get a result you can check**: a test that passes, a finding with a file and line, a pull request.
 
 You only need to remember one command, `/kenji`. Everything else is optional.
