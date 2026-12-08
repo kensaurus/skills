@@ -16,6 +16,16 @@ Every playbook follows the same five steps. It assesses before it changes anythi
 | **Prove** | `test-*`, `complete-everything`, `completion-judge` | Evidence, not a claim |
 | **Ship** | `workflow-ship-and-observe`, `deploy-*`, `debug-*` | A release that stayed up |
 
+Each rung of the ladder also carries one experience check, so the work keeps the user's flow in view. The codes are in [EXPERIENCE-LENSES.md](EXPERIENCE-LENSES.md).
+
+| Rung | Experience check |
+|:-----|:-----------------|
+| **Orient** | Name the journey and the user's intent in one sentence of their words. Note what the screen makes the user do and who it assumes. |
+| **Assess** | Tag each finding with an experience code and evidence, trace it from FE to DB, and give each suspected cause a test that could prove it wrong. |
+| **Change** | Meet the action's [experience contract](EXPERIENCE-CONTRACT.md) if it has one. Prefer the highest repair step that works. Do not break a learned habit or hide a seam the user judges by. |
+| **Prove** | Walk the journey again: the user gets back into their flow, and the test that could disprove the cause has run. |
+| **Ship** | Explain the change in the user's words, announce anything that moves a learned habit, and tell the reporter "fixed" only once it is live. |
+
 The 23 `plan-*` skills audit first and wait for your approval. See [docs/PLAN-LOOPS.md](PLAN-LOOPS.md).
 
 <img src="screenshots/pieces-light.png" width="100%" alt="The pieces, with their counts: skills, a playbook for one job; commands, type slash in chat; subagents, one task peeled off; rules, house rules always on; MCP templates with pinned servers; Cursor skills; one opt-in stop hook.">
@@ -140,7 +150,7 @@ source ~/skills/shell-aliases/cursor-helpers.sh
 
 ```
 skills/
-├── skills/             # 162 Agent Skills (SKILL.md each)
+├── skills/             # 163 Agent Skills (SKILL.md each)
 ├── skills-cursor/      # Cursor's built-in skills, ported for Claude Code
 ├── commands/           # 63 slash commands
 ├── commands-portable/  # commands ported to Codex and Gemini

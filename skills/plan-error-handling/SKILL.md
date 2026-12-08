@@ -114,6 +114,7 @@ For any AI/LLM feature:
 - Error ↔ trace correlation: can a Sentry error tie back to its Langfuse
   trace (shared request/trace id)?
 - Structured logging: JSON + correlation ids vs `console.log` soup?
+- User recovery: judge each user-facing failure by "can the user recover?", not "was it caught?". It needs a recovery type (`retry`, `reauth`, `edit_input`, `contact`, `none_needed`) and a next step. Propose moving each one up the repair order: prevent, user fixes on the spot, guided, fallback, auto, AI or owner fix, escalation. [Error shape](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-CONTRACT.md#common-error-shape), [repair order](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md#repair).
 
 ---
 

@@ -129,6 +129,15 @@ POST /users/123/orders # Create order for user
 
 Request, single, and list bodies in full: [references/examples.md](references/examples.md) §Request body through §List response.
 
+Defaults that keep the user's flow intact:
+
+- Every error adds `recovery`: `retry` (with `retry_after_s`), `reauth`, `edit_input`, `contact` or `none_needed`, plus a `trace_id`.
+- Reads keep four states apart: not loaded (in flight), empty (`200`, `data: []`, `total: 0`), failed (error body), forbidden (`403`). Never return failure as `200` with empty data.
+- Creates accept an `Idempotency-Key` header or a client-generated UUID, backed by a unique constraint, so a retry makes one record.
+- Read-your-writes: a read right after a write returns that write, never a stale replica or cache.
+
+Why each default exists: [EXPERIENCE-CONTRACT.md](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-CONTRACT.md#common-error-shape).
+
 ---
 
 ## HTTP Status Codes  [LOW freedom — use this table]

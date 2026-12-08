@@ -128,11 +128,14 @@ mobile viewport (390px — most real friction is mobile). Per story record:
 ```
 STORY: [As … I want … — done when …]     Trigger tag: [data|observed|judgment]
 Entry: [landing/deep-link]   Steps to goal: N clicks / M inputs
-Friction log: [each hesitation, mislabel, backtrack, surprise — with screenshot]
+Script: [what the screens make the user do; the user they assume; who falls outside]
+Friction log: [each hesitation, mislabel, backtrack, surprise, with screenshot; each tagged EBT code + repair path]
 Error recovery: [wrong input / back button / refresh mid-flow — data survives? path recoverable?]
 Success moment: [is completion confirmed clearly? what happens next?]
 Result: COMPLETED / COMPLETED-WITH-FRICTION / BLOCKED (blocker = finding, severity Blocker)
 ```
+
+Tag each friction with one experience code (`ack`, `wait`, `con`, `reg`, `dup`, `exp`, `mis`, `dead`, `void`, `lang`, `hab`, `body`, `other`) and the repair path that would fix it (undo on the spot, guided, fallback, auto, owner or AI fix, escalation). Codes, decision order and finding format: [EXPERIENCE-LENSES.md](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md).
 
 Rules: screenshots to `.playwright-mcp/` per `protocol-browser-anti-stall` §9 (Artifacts); forms
 judged only for flow-level friction (field-level → `enhance-web-forms`);

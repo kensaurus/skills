@@ -85,6 +85,8 @@ Layer diagram: [references/server-patterns.md](references/server-patterns.md) §
 - One `AppError { code, message, details? }`; `code` is machine-readable, `message` is user-safe.
 - `ActionResult<T>` is a discriminated union on `success`; never return `{ data, error }` both-optional.
 - Error codes: `VALIDATION_ERROR`, `NOT_FOUND`, `UNAUTHORIZED`, `FORBIDDEN`, `CONFLICT`, `RATE_LIMITED`, `INTERNAL_ERROR`.
+- Add `recovery` to `AppError`: `retry`, `reauth`, `edit_input`, `contact` or `none_needed`, so the UI always has a next step. A handler is done when the user can recover, not when the error is caught.
+- Prefer the highest repair that works: the user fixes it on the spot (retry, undo, edit input), then guided, fallback, auto, AI or owner fix, escalation. [Error shape](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-CONTRACT.md#common-error-shape), [repair order](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md#repair).
 
 ```typescript
 // types/errors.ts

@@ -25,6 +25,8 @@ Neighbors: `audit-fe-api`.
 3. Classify: missing-param / type / 404 / 401 / 500 / CORS
 4. Severity: 500 on a write path outranks a cosmetic 422 message
 
+Each candidate cause states what it predicts and the test that would disprove it ("FE omitted `year`" predicts no `year` in the request body; test: log the outgoing body). Run the test before fixing either side.
+
 ## Worked example
 
 > **Observe:** FE `GET /api/reports` → 500; BE log `ZodError: expected string, received undefined` on `year`.

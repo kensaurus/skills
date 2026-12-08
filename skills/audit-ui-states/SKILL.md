@@ -85,6 +85,17 @@ don't duplicate breakpoint work.
 
 **Optimistic rollback** — Failed mutation rolls the UI back; does not leave a lie.
 
+Tag each missing or broken state with its experience code:
+
+| Code | Fails when |
+|---|---|
+| `ack` | No pressed state, spinner or optimistic change within 100 ms of the action |
+| `wait` | Past 1 s with no progress or skeleton; past 10 s still blocking instead of moving to the background |
+| `void` | Not loaded, empty, failed and forbidden look the same, or empty has no next step |
+| `dead` | An error offers no next step: no retry, re-auth, field focus or contact path |
+
+Four states, recovery types and the rest of the codes: [EXPERIENCE-LENSES.md](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md).
+
 ---
 
 ## Phase 2 — Live verification  [LOW freedom — force each state]
