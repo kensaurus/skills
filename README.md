@@ -139,7 +139,7 @@ Current models already handle most of these short tasks alone, and three runs is
 | [Audit — inspect; some then fix](docs/SKILLS.md#audit--inspect-some-then-fix-32) | **32** | Check the codebase: security, UX, analytics, IAP, the skill pack |
 | [Plan — audit first, change only after you approve](docs/SKILLS.md#plan--audit-first-change-only-after-you-approve-23) | **23** | Write a fix plan you approve before any code changes |
 | [Enhance — improve what already exists](docs/SKILLS.md#enhance--improve-what-already-exists-23) | **23** | Polish UI, forms, motion, SEO, PWA, email deliverability |
-| [Design — build something new](docs/SKILLS.md#design--build-something-new-10) | **10** | Create new UI, APIs, emails, themes from scratch |
+| [Design — build something new](docs/SKILLS.md#design--build-something-new-11) | **11** | Create new UI, APIs, emails, themes from scratch |
 | [Backend — server & data patterns](docs/SKILLS.md#backend--server--data-patterns-5) | **5** | Auth, caching, queues, realtime, observability |
 | [Mobile — React Native / Capacitor](docs/SKILLS.md#mobile--react-native--capacitor-5) | **5** | RN screens, emulators, Capacitor, App Store prep |
 | [Data — charts & pipelines](docs/SKILLS.md#data--charts--pipelines-2) | **2** | Charts, dashboards, ETL / cron jobs |
@@ -156,9 +156,9 @@ Current models already handle most of these short tasks alone, and three runs is
 | [Third-party (upstream-maintained)](docs/SKILLS.md#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
 | [Core & cross-cutting](docs/SKILLS.md#core--cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
 | [Cursor IDE skills](docs/SKILLS.md#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **174** | [Every skill, one line each](docs/SKILLS.md) |
+| **Total** | **175** | [Every skill, one line each](docs/SKILLS.md) |
 
-_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **174 skills.** The full list is [docs/SKILLS.md](docs/SKILLS.md); trigger phrases are in [docs/CATALOG.md](docs/CATALOG.md)._
+_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **175 skills.** The full list is [docs/SKILLS.md](docs/SKILLS.md); trigger phrases are in [docs/CATALOG.md](docs/CATALOG.md)._
 
 <!-- SKILL-INDEX:END -->
 

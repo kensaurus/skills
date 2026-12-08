@@ -1,6 +1,6 @@
 # Every skill, in plain English
 
-_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. Do not edit by hand. **174 skills.**_
+_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. Do not edit by hand. **175 skills.**_
 
 You do not memorize names. Describe the job in chat and the matching skill runs. Exact trigger phrases are in [CATALOG.md](CATALOG.md); the prefix and stage table is in [CATALOG.md — Skill Taxonomy](CATALOG.md#skill-taxonomy).
 
@@ -13,7 +13,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | [Audit — inspect; some then fix](#audit--inspect-some-then-fix-32) | **32** | Check the codebase: security, UX, analytics, IAP, the skill pack |
 | [Plan — audit first, change only after you approve](#plan--audit-first-change-only-after-you-approve-23) | **23** | Write a fix plan you approve before any code changes |
 | [Enhance — improve what already exists](#enhance--improve-what-already-exists-23) | **23** | Polish UI, forms, motion, SEO, PWA, email deliverability |
-| [Design — build something new](#design--build-something-new-10) | **10** | Create new UI, APIs, emails, themes from scratch |
+| [Design — build something new](#design--build-something-new-11) | **11** | Create new UI, APIs, emails, themes from scratch |
 | [Backend — server & data patterns](#backend--server--data-patterns-5) | **5** | Auth, caching, queues, realtime, observability |
 | [Mobile — React Native / Capacitor](#mobile--react-native--capacitor-5) | **5** | RN screens, emulators, Capacitor, App Store prep |
 | [Data — charts & pipelines](#data--charts--pipelines-2) | **2** | Charts, dashboards, ETL / cron jobs |
@@ -30,7 +30,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | [Third-party (upstream-maintained)](#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
 | [Core & cross-cutting](#core--cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
 | [Cursor IDE skills](#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **174** |  |
+| **Total** | **175** |  |
 
 ### Audit — inspect; some then fix (32)
 
@@ -46,7 +46,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `audit-code-quality` | Detect and fix repo-wide anti-patterns and consistency drift (naming, organisation, repeated smells) |
 | `audit-code-review` | Review a PR or diff for correctness, security, and maintainability |
 | `audit-codemod-safety` | Read-only check that a codemod or bulk transform preserved behavior — compiling is not proof |
-| `audit-db-schema` | Audit a database schema for consistency, constraints, naming, indexes, and migrations |
+| `audit-db-schema` | Audit a schema: constraints, naming, indexes, migrations |
 | `audit-doctrine` | Read-only audit of custom lint and ratchet rules: is each rule right on the merits, not just enforced |
 | `audit-env-parity` | Read-only audit of config parity across dev, staging, and prod: missing or misnamed vars, drifted flags, hardcoded values, reused secrets |
 | `audit-fe-api` | Audit frontend API calls against backend implementation for contract alignment and network shape |
@@ -64,7 +64,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `audit-responsive` | Audit and fix layouts at every breakpoint; desktop is not a wide phone |
 | `audit-security` | Audit and fix app code against OWASP (injection, headers, dependencies) |
 | `audit-skill-conflicts` | Read-only audit of a skill pack for contradictory directives, overlapping triggers, stale cross-refs, and context bloat |
-| `audit-ui-states` | Read-only audit of unhappy-path UI states — empty, loading, error, offline, zero-results, permission, overflow — then a fix plan |
+| `audit-ui-states` | Audit unhappy-path UI states (empty, loading, error, offline, permission, overflow) and plan fixes |
 | `audit-uiux-design-system` | Audit visual-system coherence: tokens, component variants, color, type, spacing, dark mode |
 | `audit-ux` | Per-page UX audit with NN/g heuristics, microcopy review, and Google HEART |
 | `audit-ux-journeys` | Cross-page UX audit of user stories, task completion, and IA |
@@ -125,18 +125,19 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `enhance-web-ux` | NN/g-grounded fix of one existing page's flows |
 | `enhance-web-web3d` | Add purposeful 3D/WebGL and scroll choreography to an existing site with Three.js/R3F, GSAP, or Motion |
 
-### Design — build something new (10)
+### Design — build something new (11)
 
 | Skill | What it does |
 |:------|:-------------|
 | `design-api` | Design REST and GraphQL APIs: naming, versioning, error shapes, auth |
 | `design-canvas` | Create museum-quality visual art as .png or .pdf: posters, infographics, certificates, badges, banners, social graphics, print |
 | `design-email` | Design and build transactional and marketing email templates |
+| `design-experience-contract` | Define what a key user action promises and derive FE, API, BE and DB duties from it |
 | `design-frontend` | Create a new production-grade UI from scratch, not a polish pass |
 | `design-generative-art` | Create algorithmic visuals with p5.js, Canvas, or SVG using seeded randomness and interactive controls |
 | `design-mobile-first` | Design a new touch-first UI: targets, safe areas, gestures, then enhance up |
 | `design-motion` | Build one new animation (micro-interaction, page transition, scroll, hover) with Motion, CSS, or GSAP |
-| `design-prd` | Generate Product Requirements Documents through structured conversation for any project |
+| `design-prd` | Write a PRD through structured questions |
 | `design-system` | Build a new design system (tokens, variants, theming) |
 | `design-theme` | Apply one of 11 preset themes (colors, fonts) to slides, docs, or landing pages |
 
@@ -240,7 +241,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | Skill | What it does |
 |:------|:-------------|
 | `debug-error` | Diagnose one bug with hypotheses and runtime evidence before fixing |
-| `debug-fe-be-integration` | Diagnose and fix frontend↔backend contract failures by tracing requests, server logs, validation, auth, and responses on both sides |
+| `debug-fe-be-integration` | Diagnose frontend↔backend contract failures by tracing one request end to end |
 | `debug-sentry-monitor` | Operate Sentry: triage and fix unresolved issues, cut noise, audit instrumentation, monitor after deploy |
 
 ### Iterate — close the loop after launch (3)

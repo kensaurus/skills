@@ -201,6 +201,11 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 **What it does:** Generate PRDs via structured conversation. Auto-detects tech stack, features, data model. Uses Firecrawl for competitive research, Context7 for feasibility, Supabase MCP for data model verification.
 **Related:** `docs-coauthor`, `workflow-spec-tdd`
 
+#### `design-experience-contract`
+**Triggers:** "experience contract", "what should this action promise", "design the failure and undo states", a key flow before it is built
+**What it does:** Writes what one key user action promises (acknowledgement, wait budget, context kept, consistency, failures with recovery types, undo, the four absence states, wording, AI actions, seams, repair path), then derives FE, API, BE and DB obligations, each traced to a contract line. Uses [EXPERIENCE-CONTRACT.md](EXPERIENCE-CONTRACT.md) and [EXPERIENCE-LENSES.md](EXPERIENCE-LENSES.md).
+**Related:** `design-prd`, `design-api`, `backend-error-handling`, `audit-db-schema`, `audit-ui-states`
+
 #### `workflow-grilling` *(adapted from mattpocock/skills, MIT)*
 **Triggers:** "grill me", "stress-test this plan", "interview me about this", "poke holes in this", "challenge my thinking"
 **What it does:** Relentless one-question-at-a-time interview until shared understanding is reached. Recommends an answer with each question, looks up facts itself, puts every decision to the user, and writes no code until confirmed. Ends with a compact decision log to feed `design-prd` or `/plan-mode`.
