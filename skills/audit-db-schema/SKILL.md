@@ -1,8 +1,8 @@
 ---
 name: audit-db-schema
 description: >
-  Audit a schema: constraints, naming, indexes, migrations. Use when reviewing
-  schema design. Destructive-op gates → plan-data-integrity. RLS →
+  Audit a database schema: constraints, naming, indexes, migrations. Use when
+  reviewing schema design. Destructive-op gates → plan-data-integrity. RLS →
   plan-rls-audit. Restore/RPO → plan-backup-dr.
 license: MIT
 effort: high

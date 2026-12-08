@@ -46,7 +46,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `audit-code-quality` | Detect and fix repo-wide anti-patterns and consistency drift (naming, organisation, repeated smells) |
 | `audit-code-review` | Review a PR or diff for correctness, security, and maintainability |
 | `audit-codemod-safety` | Read-only check that a codemod or bulk transform preserved behavior — compiling is not proof |
-| `audit-db-schema` | Audit a schema: constraints, naming, indexes, migrations |
+| `audit-db-schema` | Audit a database schema: constraints, naming, indexes, migrations |
 | `audit-doctrine` | Read-only audit of custom lint and ratchet rules: is each rule right on the merits, not just enforced |
 | `audit-env-parity` | Read-only audit of config parity across dev, staging, and prod: missing or misnamed vars, drifted flags, hardcoded values, reused secrets |
 | `audit-fe-api` | Audit frontend API calls against backend implementation for contract alignment and network shape |

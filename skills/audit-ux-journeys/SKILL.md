@@ -62,7 +62,7 @@ its rules to every step.**
 > data-loss friction. Evidence stays `[observed]`.
 > **Classify:** BLOCKED (mobile nav) + COMPLETED-WITH-FRICTION (desktop cart).
 > **Severity:** Blocker for mobile nav; High for cart loss.
-> **Finding:** Checkout loses cart on refresh | High | observed | buy §3 |
+> **Finding:** Checkout loses cart on refresh | con | High | observed | buy §3 |
 > High × Med | debug-error → enhance-web-ux
 
 ---
@@ -165,19 +165,19 @@ rg -n -i "gtag|googletagmanager|G-[A-Z0-9]{6,}|posthog|clarity\.ms|hotjar|amplit
 **Working well:** [1–3 genuine strengths — always present]
 
 ### Task-completion matrix
-| Story | Result | Steps | Frictions | Blockers | Evidence |
-|---|---|---|---|---|---|
-| Reorder as returning customer | COMPLETED-WITH-FRICTION | 7 (target ≤4) | 3 | – | [observed] |
-| Find pricing from landing | BLOCKED (mobile) | – | – | menu unreachable | [observed] |
+| Story | Result | Steps | Frictions | Breakdowns | Blockers | Evidence |
+|---|---|---|---|---|---|---|
+| Reorder as returning customer | COMPLETED-WITH-FRICTION | 7 (target ≤4) | 3 | con 1, lang 2 | – | [observed] |
+| Find pricing from landing | BLOCKED (mobile) | – | – | dead 1 | menu unreachable | [observed] |
 
 ### IA verdicts (IA1–IA9)
 | Check | Verdict | Evidence |
 |---|---|---|
 
 ### Findings (each: severity · evidence tag · story · impact×effort quadrant)
-| # | Finding | Severity | Evidence | Story/step | Impact | Effort | Fix via |
-|---|---|---|---|---|---|---|---|
-| 1 | Checkout loses cart on refresh at step 3 | Blocker | observed | buy §5 | High | Med | debug-error → enhance-web-ux |
+| # | Finding | Code | Severity | Evidence | Story/step | Impact | Effort | Repair path | Fix via |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Checkout loses cart on refresh at step 3 | con | Blocker | observed | buy §5 | High | Med | auto (restore the cart) | debug-error → enhance-web-ux |
 
 ### Quick wins (high impact · low effort — do first)
 ### Roadmap (high impact · high effort)

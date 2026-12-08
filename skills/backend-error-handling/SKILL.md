@@ -82,7 +82,7 @@ Layer diagram: [references/server-patterns.md](references/server-patterns.md) §
 
 ## Standard Error Types  [HIGH freedom]
 
-- One `AppError { code, message, details? }`; `code` is machine-readable, `message` is user-safe.
+- One `AppError { code, message, details?, recovery? }`; `code` is machine-readable, `message` is user-safe, `recovery` is the next step.
 - `ActionResult<T>` is a discriminated union on `success`; never return `{ data, error }` both-optional.
 - Error codes: `VALIDATION_ERROR`, `NOT_FOUND`, `UNAUTHORIZED`, `FORBIDDEN`, `CONFLICT`, `RATE_LIMITED`, `INTERNAL_ERROR`.
 - Add `recovery` to `AppError`: `retry`, `reauth`, `edit_input`, `contact` or `none_needed`, so the UI always has a next step. A handler is done when the user can recover, not when the error is caught.
@@ -90,7 +90,7 @@ Layer diagram: [references/server-patterns.md](references/server-patterns.md) §
 
 ```typescript
 // types/errors.ts
-interface AppError { code: string; message: string; details?: unknown }
+interface AppError { code: string; message: string; details?: unknown; recovery?: 'retry' | 'reauth' | 'edit_input' | 'contact' | 'none_needed' }
 type ActionResult<T> =
   | { success: true; data: T }
   | { success: false; error: AppError }
@@ -153,7 +153,7 @@ Both boundaries in full: [references/ui-patterns.md](references/ui-patterns.md) 
 
 ## API Route Error Handling  [HIGH freedom]
 
-- Same `{ error: { code, message, details? } }` body shape for every non-2xx response.
+- Same `{ error: { code, message, details?, recovery? } }` body shape for every non-2xx response.
 - `400` for `VALIDATION_ERROR` and `INVALID_JSON` (`SyntaxError` from `request.json()`), `201` on create, `500` generic.
 - Log the route name with the error; never return stack traces.
 

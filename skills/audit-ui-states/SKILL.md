@@ -131,7 +131,7 @@ Save evidence under `.playwright-mcp/`.
 ## Output format
 
 1. State matrix: screen × state → present / missing / broken
-2. Findings: screen | state | severity | renders now | should
+2. Findings: screen | state | code | severity | renders now | should
 3. Live log: state forced | result | screenshot
 4. Fix plan: empty/error first, then loading/offline
 
