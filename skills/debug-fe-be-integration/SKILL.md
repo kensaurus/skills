@@ -1,10 +1,9 @@
 ---
 name: debug-fe-be-integration
 description: >
-  Diagnose and fix frontend↔backend contract failures by tracing requests,
-  server logs, validation, auth, and responses on both sides. Use for API
-  4xx/5xx, mismatched payloads, or "frontend and backend disagree". One layer
-  → debug-error.
+  Diagnose frontend↔backend contract failures by tracing one request end to
+  end. Use for API 4xx/5xx, mismatched payloads, or "frontend and backend
+  disagree". One layer → debug-error.
 license: MIT
 effort: high
 ---

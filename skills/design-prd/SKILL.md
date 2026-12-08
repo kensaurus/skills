@@ -1,9 +1,8 @@
 ---
 name: design-prd
 description: >
-  Generate Product Requirements Documents through structured conversation for any project.
-  Use when starting a new feature, documenting requirements, creating specs before
-  implementation, or needing clarity on scope and success criteria.
+  Write a PRD through structured questions. Use when starting a feature,
+  writing a spec before code, or scope and success criteria are unclear.
 license: MIT
 effort: high
 ---
