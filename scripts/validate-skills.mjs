@@ -61,7 +61,7 @@ const BODY_MAX_BYTES = 18_000;
 const WORKED_MAX_CHARS = 600;
 const WORKED_MAX_STEPS = 5;
 // Ratchets over skills/*/SKILL.md (thirdparty-* excluded): lower, never raise.
-const TONE_MAX = { bold: 3459, emDash: 2870 };
+const TONE_MAX = { bold: 3459, emDash: 2869 };
 const tone = { bold: 0, emDash: 0 };
 
 // Claude Code frontmatter extensions (code.claude.com/docs/en/skills →

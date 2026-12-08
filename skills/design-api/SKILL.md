@@ -27,13 +27,13 @@ Design clean, consistent, and developer-friendly APIs.
 
 > **Survey:** `orders` has `user_id`; no `GET /users/:id/orders`; clients use `useQuery`.
 > **Model:** order is a nested user resource, not a `/getUserOrders` RPC.
-> **Contract:** `GET /users/:id/orders` → `{ data, meta }`; shared `{ error: { code, message, details } }`.
+> **Contract:** `GET /users/:id/orders` → `{ data, meta }`; shared `{ error: { code, message, details, recovery } }`.
 > **Check:** plural kebab-case; list paginated; 401/404/422 only from the status table.
 
 ## Self-critique before reporting
 
 - Pre-design stated: docs, schema, and similar endpoints were checked out loud
-- One error shape: every failure uses `{ error: { code, message, details } }`
+- One error shape: every failure uses `{ error: { code, message, details, recovery } }`
 - Lists paginate: no unbounded `GET /resources`
 - Right owner: live 4xx/5xx repro → `debug-fe-be-integration`; product scope still fuzzy → `design-prd`
 
@@ -113,13 +113,14 @@ POST /users/123/orders # Create order for user
 
 - Request body: flat JSON, camelCase keys, no envelope.
 - Success: `{ "data": { ... } }` for one resource; `{ "data": [...], "meta": { total, page, perPage, totalPages } }` for lists.
-- Error: one shape everywhere: `{ "error": { "code", "message", "details" } }`; `code` is machine-readable, `details` is a per-field list.
+- Error: one shape everywhere: `{ "error": { "code", "message", "details", "recovery" } }`; `code` is machine-readable, `details` is a per-field list, `recovery` tells the client its next step.
 
 ```json
 {
   "error": {
     "code": "VALIDATION_ERROR",
     "message": "Invalid input data",
+    "recovery": "edit_input",
     "details": [
       { "field": "email", "message": "Invalid email format" }
     ]
@@ -128,6 +129,15 @@ POST /users/123/orders # Create order for user
 ```
 
 Request, single, and list bodies in full: [references/examples.md](references/examples.md) §Request body through §List response.
+
+Defaults that keep the user's flow intact:
+
+- Every error adds `recovery`: `retry` (with `retry_after_s`), `reauth`, `edit_input`, `contact` or `none_needed`, plus a `trace_id`.
+- Reads keep four states apart: not loaded (in flight), empty (`200`, `data: []`, `total: 0`), failed (error body), forbidden (`403`). Never return failure as `200` with empty data.
+- Creates accept an `Idempotency-Key` header or a client-generated UUID, backed by a unique constraint, so a retry makes one record.
+- Read-your-writes: a read right after a write returns that write, never a stale replica or cache.
+
+Why each default exists: [EXPERIENCE-CONTRACT.md](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-CONTRACT.md#common-error-shape).
 
 ---
 

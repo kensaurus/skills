@@ -1,10 +1,9 @@
 ---
 name: debug-fe-be-integration
 description: >
-  Diagnose and fix frontend↔backend contract failures by tracing requests,
-  server logs, validation, auth, and responses on both sides. Use for API
-  4xx/5xx, mismatched payloads, or "frontend and backend disagree". One layer
-  → debug-error.
+  Diagnose frontend↔backend contract failures by tracing one request end to
+  end. Use for API 4xx/5xx, mismatched payloads, or "frontend and backend
+  disagree". One layer → debug-error.
 license: MIT
 effort: high
 ---
@@ -25,6 +24,8 @@ Neighbors: `audit-fe-api`.
 2. Interpret: FE omitted a field vs BE schema drifted vs auth/CORS
 3. Classify: missing-param / type / 404 / 401 / 500 / CORS
 4. Severity: 500 on a write path outranks a cosmetic 422 message
+
+Each candidate cause states what it predicts and the test that would disprove it ("FE omitted `year`" predicts no `year` in the request body; test: log the outgoing body). Run the test before fixing either side.
 
 ## Worked example
 
