@@ -1,9 +1,8 @@
 ---
 name: design-prd
 description: >
-  Generate Product Requirements Documents through structured conversation for any project.
-  Use when starting a new feature, documenting requirements, creating specs before
-  implementation, or needing clarity on scope and success criteria.
+  Write a PRD through structured questions. Use when starting a feature,
+  writing a spec before code, or scope and success criteria are unclear.
 license: MIT
 effort: high
 ---
@@ -35,7 +34,7 @@ informed by codebase analysis and competitive research.
 - Context recorded: stack, features, schema, and existing PRDs were listed first
 - Questions minimal: only what was unclear, lettered; coding did not start first
 - Testable FRs: no "should be fast" without a number
-- Right owner: ready to implement → `workflow-build-feature`; UI from scratch → `design-frontend`; RLS matrix → `plan-rls-audit`
+- Right owner: ready to implement → `workflow-build-feature`; UI from scratch → `design-frontend`; RLS matrix → `plan-rls-audit`; key action's promise → `design-experience-contract`
 
 ---
 
@@ -227,6 +226,10 @@ Numbered questions, lettered A–D options, closing with `Reply with selections 
 Ten sections, in order: Overview (problem, proposed solution) → Goals table with success metrics → User Stories (primary + edge case) → Functional Requirements as P0/P1/P2 checkboxes → Non-Goals → Technical Feasibility (existing vs new infrastructure, complexity table) → Competitive Analysis table from the Firecrawl research → UI/UX Considerations (screens, borrowed patterns, accessibility) → Data Model (tables used, SQL for new tables, RLS policies) → Open Questions.
 
 Full template: [references/prd-template.md](references/prd-template.md).
+
+### Key actions get an experience contract
+
+List the feature's key user actions (usually one to five). For each, hand off to `design-experience-contract` before implementation: it records what the user expects, how failures, undo and empty states behave, and derives the FE, API, BE and DB obligations. Link each contract from the PRD.
 
 ---
 

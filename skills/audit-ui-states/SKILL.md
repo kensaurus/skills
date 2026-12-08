@@ -1,10 +1,9 @@
 ---
 name: audit-ui-states
 description: >
-  Read-only audit of unhappy-path UI states — empty, loading, error, offline,
-  zero-results, permission, overflow — then a fix plan. Use when "check
-  empty/error states", "audit loading states", or "what happens when this
-  fails".
+  Audit unhappy-path UI states (empty, loading, error, offline, permission,
+  overflow) and plan fixes. Use when "check empty/error states", "audit
+  loading states", or "what happens when this fails".
 license: MIT
 effort: high
 ---
@@ -86,6 +85,17 @@ don't duplicate breakpoint work.
 
 **Optimistic rollback** — Failed mutation rolls the UI back; does not leave a lie.
 
+Tag each missing or broken state with its experience code:
+
+| Code | Fails when |
+|---|---|
+| `ack` | No pressed state, spinner or optimistic change within 100 ms of the action |
+| `wait` | Past 1 s with no progress or skeleton; past 10 s still blocking instead of moving to the background |
+| `void` | Not loaded, empty, failed and forbidden look the same, or empty has no next step |
+| `dead` | An error offers no next step: no retry, re-auth, field focus or contact path |
+
+Four states, recovery types and the rest of the codes: [EXPERIENCE-LENSES.md](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md).
+
 ---
 
 ## Phase 2 — Live verification  [LOW freedom — force each state]
@@ -121,7 +131,7 @@ Save evidence under `.playwright-mcp/`.
 ## Output format
 
 1. State matrix: screen × state → present / missing / broken
-2. Findings: screen | state | severity | renders now | should
+2. Findings: screen | state | code | severity | renders now | should
 3. Live log: state forced | result | screenshot
 4. Fix plan: empty/error first, then loading/offline
 

@@ -4,7 +4,7 @@ The short version is in the [README](../README.md). This page has every flag, ev
 
 ## Install a profile
 
-The full pack is 162 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick a near-miss. If you want less, install a profile:
+The full pack is 163 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick a near-miss. If you want less, install a profile:
 
 ```bash
 npx @kensaurus/skills --list-profiles           # show the profiles

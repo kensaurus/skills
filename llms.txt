@@ -1,6 +1,6 @@
 # kenji
 
-> Say the job; your AI agent follows the written steps. Skills for Claude Code, Cursor, Codex CLI, and Gemini CLI: 162 agent skills, 63 slash commands, 6 subagents, and MCP templates. Each skill asks first, tests first, and proves the result. Tuned for React, Next.js, and Supabase.
+> Say the job; your AI agent follows the written steps. Skills for Claude Code, Cursor, Codex CLI, and Gemini CLI: 163 agent skills, 63 slash commands, 6 subagents, and MCP templates. Each skill asks first, tests first, and proves the result. Tuned for React, Next.js, and Supabase.
 >
 > One command to remember after install: `/kenji <the job in your own words>` picks the playbook and runs it. A smaller install: `npx @kensaurus/skills --auto --profile core` (32 skills; profiles are core, web, backend, mobile, growth, maintain).
 >

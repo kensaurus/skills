@@ -6,6 +6,44 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.13.0] — 2026-12-08
+
+### Added
+
+- `design-experience-contract` writes what one key user action promises
+  (acknowledgement, wait budget, context kept, failures with recovery types,
+  undo, empty states, wording, AI actions, seams, repair path) and derives the
+  FE, API, BE and DB obligations from it: 163 skills.
+- docs/EXPERIENCE-LENSES.md: a shared set of codes for how a user's flow
+  breaks (EBT v1: `ack`, `wait`, `con`, `reg`, `dup`, `exp`, `mis`, `dead`,
+  `void`, `lang`, `hab`, `body`, `other`, `none`), with a decision order,
+  border rules, examples, a repair order and one finding format.
+- docs/EXPERIENCE-CONTRACT.md: the contract template, two worked examples,
+  data rules, a common error shape with a recovery type, and the four states
+  of a read.
+- docs/REFERENCE.md: each rung of the ladder has one experience check.
+
+### Changed
+
+- `audit-ux-journeys` tags each friction with an experience code and a repair
+  path, and records what the screens make the user do and who they assume.
+- `audit-ui-states` names the `ack`, `wait`, `void` and `dead` criteria.
+- `plan-error-handling` and `backend-error-handling` judge errors by whether
+  the user can recover, with a recovery type on every error.
+- `design-api` defaults to a recovery type in errors, the four read states,
+  idempotency keys and read-your-writes.
+- `design-prd` hands each key action to `design-experience-contract`.
+- `audit-db-schema` checks idempotent creates, soft delete, actor columns,
+  the meaning of `NULL`, money in minor units and `timestamptz`.
+- `debug-error` and `debug-fe-be-integration` give each suspected cause a
+  prediction and a test that could prove it wrong.
+- The `completion-judge` subagent checks that the user can get back into
+  their flow, that no new `hab`, `void` or `dead` appeared, and that the
+  claimed cause was tested.
+- Shorter descriptions for `design-prd`, `audit-ui-states`,
+  `debug-fe-be-integration` and `audit-db-schema` keep the skill listing
+  under its cap with the new skill added.
+
 ## [2.12.0] — 2026-12-07
 
 Includes 2.10.1, 2.11.0 and 2.11.1, which were staged on npm but not published.

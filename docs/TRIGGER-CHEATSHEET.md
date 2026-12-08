@@ -121,6 +121,7 @@ You don't have to type the skill name. Just describe the task in plain language.
 | "mobile design", "touch UI", "small screen", "swipe", "safe area" | `design-mobile-first` |
 | "add one animation", "hover effect on this button", "isolated micro-interaction" | `design-motion` |
 | "write a PRD", "product requirements", "spec this feature", "what should we build" | `design-prd` |
+| "experience contract", "what should this action promise", "design the failure and undo states" | `design-experience-contract` |
 | "grill me", "grill me before I build", "stress-test this plan", "interview me about this", "poke holes in this", "challenge my thinking" | `workflow-grilling` |
 | "pin down terminology", "ubiquitous language", "glossary", "you're using the wrong words" | `docs-domain-modeling` |
 | "UI/UX unification plan", "design system audit plan", "UI burndown", "unify design system", "plan UI overhaul", "audit UI without fixing" | `plan-uiux-unification` |

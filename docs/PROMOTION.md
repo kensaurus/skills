@@ -46,7 +46,7 @@ Full pack (skills + slash commands): `npx @kensaurus/skills --all`. That CLI's `
 
 **PR copy:**
 ```markdown
-- [kensaurus/skills](https://github.com/kensaurus/skills) — ready-made AI playbooks your editor auto-triggers: 162 agent skills,
+- [kensaurus/skills](https://github.com/kensaurus/skills) — ready-made AI playbooks your editor auto-triggers: 163 agent skills,
   63 slash commands, 6 subagents, and MCP configs for React/Next.js/Supabase development.
   `npx skills add kensaurus/skills`
 ```
@@ -68,7 +68,7 @@ Full pack (skills + slash commands): `npx @kensaurus/skills --all`. That CLI's `
 
 **Verify at:** https://www.npmjs.com/package/@kensaurus/skills
 
-**Status:** `@kensaurus/skills@2.12.0` staged 2026-12-07 (`--uninstall`, one tagline everywhere, `npx` calls pinned or local-only, core profile 32 skills; goes live when the owner approves it on npm). `2.10.1`, `2.11.0` and `2.11.1` were staged the same day and not published. Previous: `2.10.0` live 2026-12-06 (skills proofread against current docs, code-writing evals 2.9.0 vs 2.10.0). Previous: `2.9.0` live 2026-12-06 (routing said once, size and tone gates, chains load one phase at a time, direct coding defaults; ADR-0018). Previous: `2.8.1` live 2026-11-17 (the `/kenji` router, install profiles, Antigravity target, model-neutral skill text, trigger evals, animated walkthroughs; ADR-0016 and ADR-0017). Previous: `2.7.0` live 2026-10-19 (Claude Code desktop Notification hook, status line and skill-listing budget from the installer; skill writing pass per the 2026-10 authoring guidance, ADR-0015). Not tagged or released yet. Previous: `2.6.0` live 2026-10-11; `2.5.0`, `2.4.0`, `2.3.0`, `2.2.0` live 2026-10-06.
+**Status:** `@kensaurus/skills@2.13.0` prepared 2026-12-08 (experience lenses and `design-experience-contract`, 163 skills; not staged yet: the release workflow stages it and it goes live when the owner approves it on npm). Previous: `2.12.0` staged 2026-12-07 (`--uninstall`, one tagline everywhere, `npx` calls pinned or local-only, core profile 32 skills; goes live when the owner approves it on npm). `2.10.1`, `2.11.0` and `2.11.1` were staged the same day and not published. Previous: `2.10.0` live 2026-12-06 (skills proofread against current docs, code-writing evals 2.9.0 vs 2.10.0). Previous: `2.9.0` live 2026-12-06 (routing said once, size and tone gates, chains load one phase at a time, direct coding defaults; ADR-0018). Previous: `2.8.1` live 2026-11-17 (the `/kenji` router, install profiles, Antigravity target, model-neutral skill text, trigger evals, animated walkthroughs; ADR-0016 and ADR-0017). Previous: `2.7.0` live 2026-10-19 (Claude Code desktop Notification hook, status line and skill-listing budget from the installer; skill writing pass per the 2026-10 authoring guidance, ADR-0015). Not tagged or released yet. Previous: `2.6.0` live 2026-10-11; `2.5.0`, `2.4.0`, `2.3.0`, `2.2.0` live 2026-10-06.
 
 ---
 
@@ -91,7 +91,7 @@ Submit the GitHub repo URL; Cursor reviews manually.
 - https://enterprisedna.co/directories/submit (alternative submission form)
 
 **One-liner description:**
-> 162 Cursor agent skills for React/Next.js/Supabase — installs in one command.
+> 163 Cursor agent skills for React/Next.js/Supabase — installs in one command.
 
 **Status:** Re-checked 2026-09-09. cursorlist.com is a **`.cursorrules` dump**, not a skill-pack catalog. “Submit Rule” goes to a Youform for individual rule files. **Not submitted** — listing a 155-skill pack there would be the wrong category. Do not treat as listed.
 

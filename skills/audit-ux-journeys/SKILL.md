@@ -62,7 +62,7 @@ its rules to every step.**
 > data-loss friction. Evidence stays `[observed]`.
 > **Classify:** BLOCKED (mobile nav) + COMPLETED-WITH-FRICTION (desktop cart).
 > **Severity:** Blocker for mobile nav; High for cart loss.
-> **Finding:** Checkout loses cart on refresh | High | observed | buy §3 |
+> **Finding:** Checkout loses cart on refresh | con | High | observed | buy §3 |
 > High × Med | debug-error → enhance-web-ux
 
 ---
@@ -128,11 +128,14 @@ mobile viewport (390px — most real friction is mobile). Per story record:
 ```
 STORY: [As … I want … — done when …]     Trigger tag: [data|observed|judgment]
 Entry: [landing/deep-link]   Steps to goal: N clicks / M inputs
-Friction log: [each hesitation, mislabel, backtrack, surprise — with screenshot]
+Script: [what the screens make the user do; the user they assume; who falls outside]
+Friction log: [each hesitation, mislabel, backtrack, surprise, with screenshot; each tagged EBT code + repair path]
 Error recovery: [wrong input / back button / refresh mid-flow — data survives? path recoverable?]
 Success moment: [is completion confirmed clearly? what happens next?]
 Result: COMPLETED / COMPLETED-WITH-FRICTION / BLOCKED (blocker = finding, severity Blocker)
 ```
+
+Tag each friction with one experience code (`ack`, `wait`, `con`, `reg`, `dup`, `exp`, `mis`, `dead`, `void`, `lang`, `hab`, `body`, `other`) and the repair path that would fix it (undo on the spot, guided, fallback, auto, owner or AI fix, escalation). Codes, decision order and finding format: [EXPERIENCE-LENSES.md](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md).
 
 Rules: screenshots to `.playwright-mcp/` per `protocol-browser-anti-stall` §9 (Artifacts); forms
 judged only for flow-level friction (field-level → `enhance-web-forms`);
@@ -162,19 +165,19 @@ rg -n -i "gtag|googletagmanager|G-[A-Z0-9]{6,}|posthog|clarity\.ms|hotjar|amplit
 **Working well:** [1–3 genuine strengths — always present]
 
 ### Task-completion matrix
-| Story | Result | Steps | Frictions | Blockers | Evidence |
-|---|---|---|---|---|---|
-| Reorder as returning customer | COMPLETED-WITH-FRICTION | 7 (target ≤4) | 3 | – | [observed] |
-| Find pricing from landing | BLOCKED (mobile) | – | – | menu unreachable | [observed] |
+| Story | Result | Steps | Frictions | Breakdowns | Blockers | Evidence |
+|---|---|---|---|---|---|---|
+| Reorder as returning customer | COMPLETED-WITH-FRICTION | 7 (target ≤4) | 3 | con 1, lang 2 | – | [observed] |
+| Find pricing from landing | BLOCKED (mobile) | – | – | dead 1 | menu unreachable | [observed] |
 
 ### IA verdicts (IA1–IA9)
 | Check | Verdict | Evidence |
 |---|---|---|
 
 ### Findings (each: severity · evidence tag · story · impact×effort quadrant)
-| # | Finding | Severity | Evidence | Story/step | Impact | Effort | Fix via |
-|---|---|---|---|---|---|---|---|
-| 1 | Checkout loses cart on refresh at step 3 | Blocker | observed | buy §5 | High | Med | debug-error → enhance-web-ux |
+| # | Finding | Code | Severity | Evidence | Story/step | Impact | Effort | Repair path | Fix via |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Checkout loses cart on refresh at step 3 | con | Blocker | observed | buy §5 | High | Med | auto (restore the cart) | debug-error → enhance-web-ux |
 
 ### Quick wins (high impact · low effort — do first)
 ### Roadmap (high impact · high effort)

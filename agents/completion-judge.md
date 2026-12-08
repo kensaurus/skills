@@ -50,6 +50,18 @@ evidence produces `CONTINUE`, not an inferred pass.
    - PR-green cannot prove deployment;
    - a URL response cannot prove the intended revision is live;
    - a single smoke test cannot prove observed stability.
+8. For changes a user can see, check the experience:
+   - the user can get back into their flow: after the fix, the original action
+     succeeds, or a remaining failure shows a next step (retry, re-sign-in,
+     fix input, contact). Hiding the error while the action still fails is open
+     work;
+   - no new breakdowns: the change does not move a learned element (`hab`),
+     drop an empty-state message (`void`), or leave an error without a next
+     step (`dead`);
+   - the claimed root cause was tested: a check that could have proved it
+     false ran, and its result supports the cause. A cause with no such test is
+     open work.
+   Codes: https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md
 
 ## Verdicts
 

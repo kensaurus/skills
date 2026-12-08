@@ -1,9 +1,9 @@
 ---
 name: audit-db-schema
 description: >
-  Audit a database schema for consistency, constraints, naming, indexes, and
-  migrations. Use when reviewing schema design. Destructive-op gates →
-  plan-data-integrity. RLS → plan-rls-audit. Restore/RPO → plan-backup-dr.
+  Audit a database schema: constraints, naming, indexes, migrations. Use when
+  reviewing schema design. Destructive-op gates → plan-data-integrity. RLS →
+  plan-rls-audit. Restore/RPO → plan-backup-dr.
 license: MIT
 effort: high
 ---
@@ -311,6 +311,8 @@ WHERE t.table_schema = 'public' AND t.table_type = 'BASE TABLE';
 SELECT event_object_table, trigger_name FROM information_schema.triggers
 WHERE trigger_schema = 'public' AND action_statement LIKE '%updated_at%';
 ```
+
+Also check the experience data rules: idempotent create, soft delete, `created_by` / `updated_by` / `actor_type`, a defined meaning for each `NULL`, money as integer minor units, `timestamptz`. Checks and queries: [references/experience-data-rules.md](references/experience-data-rules.md).
 
 ### 3.4 Constraints and Validation
 
