@@ -4,6 +4,8 @@ An experience contract writes down what one key user action promises, then deriv
 
 The `design-experience-contract` skill writes contracts with this template.
 
+The template follows Mushi Mushi's [`docs/experience/experience-contract.md`](https://github.com/kensaurus/mushi-mushi/blob/master/docs/experience/experience-contract.md) (kensaurus LLC, CC BY 4.0) and adds one field, `reality.displays`: each number, status or success word the action changes, with its single source of truth. Check a contract with `node skills/design-experience-contract/scripts/lint-experience-contract.mjs <file>`; CI lints the three blocks on this page.
+
 ## Contents
 
 1. [When to write one](#when-to-write-one)
@@ -56,6 +58,9 @@ reality:
   read_your_writes: true
   conflict_policy: "<what happens on a conflict>"
   idempotency: "<how a repeat counts once>"
+  displays:                         # every number, status or success word this action changes (N4)
+    - shows: "<the value or word on screen, and where>"
+      source_of_truth: "<the one table, view, function or service it comes from>"
 side_effects:
   - "<every hidden side effect, and whether the user sees it before acting>"
 
@@ -112,7 +117,7 @@ assumptions:
 
 # Seams the user judges by
 seams:
-  - what: "<a boundary shown on purpose: syncing, AI confidence, offline, last checked>"
+  - what: "<a boundary shown on purpose: syncing, offline, last checked, how much evidence the AI has>"
     why: "<what the user can decide by seeing it>"
 
 # Repair path (see EXPERIENCE-LENSES.md, Repair)
@@ -168,6 +173,11 @@ reality:
   read_your_writes: true
   conflict_policy: "No last-write-wins on one record: keep both versions and let the user choose"
   idempotency: "A client-generated UUID is the primary key, so a resend still makes one row"
+  displays:
+    - shows: "This month's total and the balance on the list header and the home screen"
+      source_of_truth: "One function over the rows on the device (synced and unsynced alike), so both screens show the same sum"
+    - shows: "The syncing mark on a row"
+      source_of_truth: "The row's sync state in the device database, cleared only when the server confirms the UUID"
 side_effects:
   - "A notice when the remaining budget drops below a threshold (only if enabled in settings)"
 
@@ -288,6 +298,11 @@ reality:
   consistency: "The request is confirmed by the server; status is pushed from the server"
   read_your_writes: true
   idempotency: "A second request for the same report joins the first and shows its progress"
+  displays:
+    - shows: "The stage in the timeline (reading code, writing the fix, reviewing, pull request opened)"
+      source_of_truth: "The fix request row on the server, pushed to the page; never a timer on the page"
+    - shows: "\"Fixed\" on the report"
+      source_of_truth: "A production deploy that contains the merged fix, with the report's signal stopped; merged alone shows \"merged, checking it is live\""
 side_effects:
   - "A draft pull request is opened on the code host (stated before dispatch)"
   - "Uses one unit of the plan's quota (stated before dispatch, with the amount left)"
@@ -308,6 +323,18 @@ failures:
 reversibility:
   level: r1
   undo: "Close the draft pull request from the console. A person always merges"
+absence:
+  not_loaded: "The timeline shows the stages as pending"
+  empty: "No fix requested yet. Ask for a fix, or copy the fix prompt"
+  failed: "Could not load the fix status. Retry button; the request itself keeps running"
+  forbidden: "Only project owners can ask for a fix. Ask an owner"
+
+language:
+  terms:
+    dispatch: "ask for a fix"
+    fix_attempt: "fix request"
+  units: "minutes for waits; quota as requests left this month"
+  formats: "relative times (2 min ago), exact time on hover"
 
 others:
   actor_visible: true
@@ -315,6 +342,14 @@ others:
   ai_actions:
     explain: "A timeline of the files the AI read, its hypotheses, what it changed, and the reviewer's verdict with reasons"
     undo: "Close the pull request, or dispute the verdict"
+
+seams:
+  - what: "The current stage, and how much evidence the reviewer had (reproduced or not)"
+    why: "The owner decides whether to read the diff closely before merging"
+repair:
+  preferred_path: agent_fix
+  visibility: narrated
+  notify_reporter: true
 
 obligations:
   fe: ["Stage display", "Side effects and quota shown before dispatch", "Timeline of AI actions"]

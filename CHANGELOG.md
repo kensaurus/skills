@@ -6,6 +6,41 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.14.0] — 2026-12-09
+
+### Changed
+
+- docs/EXPERIENCE-LENSES.md and the `design-experience-contract` quick
+  reference carry Mushi Mushi's canonical text word for word (CC BY 4.0): the
+  13 breakdown codes plus `none` with their plain labels, the decision order,
+  the border rules (now with R5: an error the person can act on is not
+  `dead`) and the evidence levels E0 to E4. Each copy is stamped with the
+  upstream commit. "Twelve breakdowns" is corrected to 13.
+- No numeric or high / medium / low confidence for hypotheses and findings:
+  they carry an evidence level and "falsifying test: yes / no".
+- The numeric severity hint (`base(code) x reversibility x harmed`) is
+  replaced by an action decided from kind, reach and an action gate (`reg`
+  and `dup` that touch money or data are at least "fix next"); severity
+  stays beside it as a reference.
+- The `completion-judge` subagent checks the seven promises N1 to N7 and
+  maps its rungs to evidence levels: deployed-verified is not E4, and "fixed"
+  is said only at E4.
+- Experience contracts gain `reality.displays`: each displayed value with its
+  single source of truth. The second worked example now fills every section.
+
+### Added
+
+- `scripts/check-experience-sync.mjs` and
+  docs/experience-canonical.lock.json: CI fails when a copied block differs
+  from the upstream hash; `--refresh <mushi-mushi checkout> --ref <ref>`
+  rewrites the lock and the copies from a git ref.
+- `design-experience-contract` ships
+  `scripts/lint-experience-contract.mjs` (Node only, no install): every
+  section present and every `reality.displays` row names a value and its
+  source of truth. A planned Mushi Mushi reader for these rows is described,
+  marked as not live.
+- NOTICE credits the CC BY 4.0 text.
+
 ## [2.13.0] — 2026-12-08
 
 ### Added

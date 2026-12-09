@@ -40,6 +40,7 @@ keep that promise. This skill defines; other skills build.
 - All four absence states are defined separately
 - Reversibility (r0, r1, r2) and the undo path are set
 - Every obligation traces to a contract line; none floats free
+- Every displayed value has one source of truth in `reality.displays`
 - Right owner: building the endpoints → `design-api`; error code → `backend-error-handling`; schema → `audit-db-schema`; screen states → `audit-ui-states`
 
 ## When to use
@@ -72,7 +73,11 @@ The codes, recovery types and repair order are in
 3. Continuity. The context to keep (draft, scroll, filters, selection), and
    what happens on interrupt and on session expiry.
 4. Reality. Consistency model, read-your-writes, conflict policy, idempotency.
-   List every side effect and whether the user sees it before acting.
+   Under `reality.displays`, list every number, status or success word the
+   action changes: what is shown and where (`shows`), and the one place it
+   comes from (`source_of_truth`). Two screens that compute the same value
+   two ways are a `mis` waiting to happen. List every side effect and whether
+   the user sees it before acting.
 5. Failures. For each case: what the user sees, the recovery type (`retry`,
    `reauth`, `edit_input`, `contact`, `none_needed`) and the next step. Set
    reversibility (r0 undo on the spot, r1 with effort, r2 irreversible) and
@@ -87,8 +92,8 @@ The codes, recovery types and repair order are in
     what is at stake (privacy, autonomy, trust).
 11. Assumptions. The user this design has in mind, the script (what the UI
     makes them do), and who falls outside it.
-12. Seams and repair. The boundaries to show on purpose (syncing, offline, AI
-    confidence, last checked) and why; the preferred repair path and how
+12. Seams and repair. The boundaries to show on purpose (syncing, offline, last
+    checked, how much evidence the AI has) and why; the preferred repair path and how
     visible the repair is.
 13. Obligations. Derive FE, API, BE and DB duties from steps 2 to 12. Every
     obligation names the line it comes from.
@@ -115,12 +120,30 @@ The codes, recovery types and repair order are in
 
 ## Verification
 
+- Run the linter on every contract you wrote, and fix what it reports:
+  `node <this skill's folder>/scripts/lint-experience-contract.mjs experience-contracts/`
+  It checks that intent, expectation, continuity, reality, failures, absence,
+  language, others, seams and repair are all present, and that each
+  `reality.displays` row names a displayed value and its source of truth.
+  It needs only Node, no install.
 - Every obligation traces to a contract line
 - Every failure case has a recovery type and a next step
 - All four absence states are defined
 - Reversibility is set
 - `ending`, `values`, `assumptions`, `seams` and `repair` are filled, or each
   says why it does not apply
+- Gaps carry an evidence level (E0 to E4) and "falsifying test: yes / no",
+  never a confidence number
+
+## Mushi Mushi (planned, not live)
+
+Planned: Mushi Mushi will read the `experience-contracts/*.yaml` files in a
+connected repo and use the `reality.displays` rows to predict `mis` (numbers
+that disagree) before anyone reports it, by comparing each displayed value
+with its named source of truth and flagging a screen that computes it another
+way. No Mushi Mushi release reads these files yet (checked 2026-12-09), so
+today the contract is for your team, your agent and the linter. The codes and
+evidence levels come from Mushi Mushi's `docs/experience/` (CC BY 4.0).
 
 Full reference, with a second worked example (dispatching an AI fix):
 [EXPERIENCE-CONTRACT.md](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-CONTRACT.md)

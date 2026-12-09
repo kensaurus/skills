@@ -48,6 +48,8 @@ jobs:
         run: node scripts/check-npx-names.mjs
       - name: Living-docs fact check
         run: node scripts/check-docs-facts.mjs
+      - name: Experience framework copies match Mushi Mushi (lock) and contracts lint
+        run: npm run -s check:experience
       - name: Skill cross-ref check (doubled prefixes / stale aliases / prompt fossils)
         run: node scripts/check-skill-refs.mjs --self-test && node scripts/check-skill-refs.mjs
       - name: Markdown fence check (no nested or unclosed code fences)

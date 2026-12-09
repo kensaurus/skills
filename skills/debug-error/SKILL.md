@@ -208,7 +208,7 @@ Before writing any fix, state:
 2. Why it happened: The upstream reason that state was possible
 3. Where to fix it: The correct layer — usually NOT the crash site
 
-Write each candidate cause as hypothesis, predicts, test: what you would observe if it is true, and the check that would prove it false. Example: "the refetch overwrites the optimistic row" predicts "the GET right after the save lacks the row"; test: log that response. Run the test before fixing; a cause whose test has not run is still a guess. Format: [EXPERIENCE-LENSES.md](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md#root-cause-hypotheses).
+Write each candidate cause as hypothesis, predicts, test: what you would observe if it is true, and the check that would prove it false. Example: "the refetch overwrites the optimistic row" predicts "the GET right after the save lacks the row"; test: log that response. Run the test before fixing; a cause whose test has not run is still a guess. Rate a cause by its evidence level (E0 guess to E3 reproduced) and whether a falsifying test exists, never by a confidence number. Format: [EXPERIENCE-LENSES.md](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md#root-cause-hypotheses).
 
 ---
 

@@ -4,6 +4,8 @@ A shared vocabulary for how a user's experience breaks, so audit, design, debug 
 
 The template for designing an action so it does not break is in [EXPERIENCE-CONTRACT.md](EXPERIENCE-CONTRACT.md). The skill that writes one is `design-experience-contract`.
 
+**Source and licence.** The canonical definitions live in Mushi Mushi's [`docs/experience/`](https://github.com/kensaurus/mushi-mushi/tree/master/docs/experience) (by kensaurus LLC, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Four blocks on this page are copied from there word for word: the codes, the decision order and the border rules (`breakdowns.md`) and the evidence levels (`confidence.md`). Each sits between `<!-- ebt:begin … -->` and `<!-- ebt:end … -->` markers that name the upstream commit. Nothing inside the markers is changed; the rest of this page (definitions, examples, priority, repair defaults, finding format) is this pack's own wording built on them. `node scripts/check-experience-sync.mjs` fails CI when a copy drifts from [experience-canonical.lock.json](experience-canonical.lock.json).
+
 ## Contents
 
 1. [North Star and the seven promises](#north-star-and-the-seven-promises)
@@ -14,14 +16,15 @@ The template for designing an action so it does not break is in [EXPERIENCE-CONT
 6. [Border rules](#border-rules)
 7. [Prototype and border examples](#prototype-and-border-examples)
 8. [Side axes](#side-axes)
-9. [Severity hint](#severity-hint)
-10. [Mapping to report categories](#mapping-to-report-categories)
-11. [Repair](#repair)
-12. [Root-cause hypotheses](#root-cause-hypotheses)
-13. [Finding format](#finding-format)
-14. [Layer obligations quick reference](#layer-obligations-quick-reference)
-15. [Which skills serve which promise](#which-skills-serve-which-promise)
-16. [Changelog](#changelog)
+9. [Evidence levels](#evidence-levels)
+10. [Priority: an action, not a score](#priority-an-action-not-a-score)
+11. [Mapping to report categories](#mapping-to-report-categories)
+12. [Repair](#repair)
+13. [Root-cause hypotheses](#root-cause-hypotheses)
+14. [Finding format](#finding-format)
+15. [Layer obligations quick reference](#layer-obligations-quick-reference)
+16. [Which skills serve which promise](#which-skills-serve-which-promise)
+17. [Changelog](#changelog)
 
 ## North Star and the seven promises
 
@@ -31,7 +34,7 @@ The template for designing an action so it does not break is in [EXPERIENCE-CONT
 |:--|:--------|:-----------------|
 | N1 | Intent first | Every screen, diagnosis and fix starts from what the user was trying to do. |
 | N2 | Keep the time span | An answer within 100 ms, progress for anything past 1 s, and the user's context kept across waits, navigation and interruptions. |
-| N3 | Tools disappear, seams show, control comes back | The tool stays out of the way. It shows the seams people judge by (syncing, offline, AI confidence). When it breaks, it says what happened and what to do next, and lets the user fix it themselves first. |
+| N3 | Tools disappear, seams show, control comes back | The tool stays out of the way. It shows the seams people judge by (syncing, offline, last checked, how much evidence the AI has). When it breaks, it says what happened and what to do next, and lets the user fix it themselves first. |
 | N4 | Displays agree | Numbers, states and success messages agree with each other and with reality, in the user's words. |
 | N5 | Respect body and habit | Easy to press, easy to read, and no breaking of what the user's hands already learned. |
 | N6 | Others are visible and undoable | What AI, automation and other users did is visible and can be undone, and people keep their judgement as more is automated. |
@@ -47,30 +50,32 @@ The codes follow the flow of intent (act, wait, verify, recover, return), the us
 
 ## The codes at a glance
 
-Six families, twelve breakdowns, and `none`. Classify the family first, then the code.
+Six families, 13 breakdown codes, and `none`. Classify the family first, then the code. The plain label is what a person sees; the code is for prompts, tools and findings.
 
-| Family | Code | Name | In one line |
-|:-------|:-----|:-----|:------------|
-| T: time | `ack` | Unacknowledged | The user acted and nothing showed it was received. |
-| | `wait` | Broken wait | It was received, but the wait is long or has no visible progress. |
-| | `con` | Lost context | Input, scroll position, filters or session from just before were lost. |
-| R: reality | `reg` | Reality regression | Data the user saved or sent is old, gone, or differs between screens or devices. |
-| | `dup` | Duplicate effect | One intended action took effect more than once. |
-| | `exp` | Expectation mismatch | Something happened, but not the result, destination or side effect the user expected. |
-| | `mis` | Misleading readout | A number, status or success message disagrees with another screen or with reality. |
-| F: failure | `dead` | Dead end | After a failure there is no visible or available next step. |
-| | `void` | Unframed absence | An empty, zero or missing state does not say what it means or what to do. |
-| W: words | `lang` | Lifeworld mismatch | Words, units, formats or structure do not match the user's world. |
-| B: body | `hab` | Broken habit | A change broke a way of doing things the user had learned. |
-| | `body` | Bodily friction | Hard to press, read, reach or follow (size, contrast, motion, assistive tech). |
-| O: others | `other` | Opaque other | An AI, automation or other user acted without visibility, reason or undo. |
-| | `none` | No breakdown | No user impact, or the product behaved as the user should expect. |
+<!-- ebt:begin codes | ebt: v1.1, source: kensaurus/mushi-mushi@b60cace6af50084759b84d5b3c6854e80e2d66ac docs/experience/breakdowns.md, CC BY 4.0 -->
+| Family | Code | Plain label (what the console shows) | One line |
+|---|---|---|---|
+| **T** Time | `ack` | Nothing happened | The person acted and got no sign it was received. |
+| | `wait` | Kept waiting | A sign came, but the wait was long or showed no progress. |
+| | `con` | Lost my place | Context before saving was lost: typing, scroll, filters, selection, session. |
+| **R** Reality | `reg` | It went back | Something saved or sent later shows old, disappears, or differs between devices. |
+| | `dup` | It happened twice | One intended action took effect more than once. |
+| | `exp` | Not what I expected | There was a response, but the result, destination or side effect was not what the person expected. |
+| | `mis` | Numbers don't agree | A number, status or success message contradicts another screen or reality, including "shown as done but actually failed" and false status words. |
+| **F** Failure | `dead` | Stuck, no way forward | After a failure there is no next step at all. |
+| | `void` | Empty, no idea why | An empty, zero or missing state whose meaning the person cannot tell. |
+| **W** World | `lang` | Doesn't speak my language | Words, units, formats, structure or culture do not match the person's world: raw keys, internal ids, jargon, wrong language. |
+| **B** Body | `hab` | Moved what I knew | A change broke something the person had learned to do. |
+| | `body` | Hard to use | Hard to press, see, reach or read: size, contrast, clipping, overflow, keyboard or screen-reader access, layout shift. |
+| **O** Others | `other` | Something acted behind my back | An AI, an automation or another person acted without visibility or a way to undo. |
+| — | `none` | No experience impact | Type clean-ups, dependency bumps, test or verification reports. |
+<!-- ebt:end codes -->
 
 ## Definitions
 
 Each entry gives the test question, typical reports, signals, likely causes by layer, the repair pattern, and how to tell it from its neighbours.
 
-### `ack` Unacknowledged
+### `ack` Nothing happened
 
 - Test: right after acting, did the screen, sound or vibration show the action was received within about 100 ms?
 - Reports: "the button does nothing", "I pressed it several times".
@@ -79,7 +84,7 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: a pressed state, optimistic UI or spinner within 100 ms; separate the work from the feedback.
 - Neighbours: a signal came but the wait was long → `wait`. Repeated taps ran twice → primary `dup`, secondary `ack`.
 
-### `wait` Broken wait
+### `wait` Kept waiting
 
 - Test: while waiting, could the user tell how long, and that it had not stalled?
 - Reports: "it keeps spinning", "is it frozen?", "slow".
@@ -88,7 +93,7 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: progress or a skeleton past 1 s; past 10 s move the work to the background and notify on completion. Set a speed budget per action.
 - Neighbours: no signal at all → `ack`. Input lost after the wait → `con`.
 
-### `con` Lost context
+### `con` Lost my place
 
 - Test: after an interruption, navigation, back or reload, did the user return to where they were? Saved data is intact; what was lost had not been committed yet.
 - Reports: "my input was gone when I came back", "it jumps to the top", "filters reset", "I got logged out".
@@ -97,7 +102,7 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: state in the URL, draft autosave, and after re-login restore the screen and input.
 - Neighbours: committed data came back old → `reg`. `con` is before commit, `reg` is after.
 
-### `reg` Reality regression
+### `reg` It went back
 
 - Test: did something the user saw as done get undone later?
 - Reports: "I saved it and it went back", "I deleted it and it came back", "phone and laptop differ".
@@ -106,7 +111,7 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: read-your-writes for the writer, keep both versions on conflict and ask, show sync state.
 - Neighbours: lost before commit → `con`. Same content appears twice → `dup`.
 
-### `dup` Duplicate effect
+### `dup` It happened twice
 
 - Test: is the number of results or effects larger than the user intended?
 - Reports: "charged twice", "two identical entries", "many copies of the same notification".
@@ -115,7 +120,7 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: client-generated idempotency key (UUID), unique constraint, disable while sending, merge duplicates when detected.
 - Neighbours: duplicate caused by taps on an unresponsive button → primary `dup`, secondary `ack`.
 
-### `exp` Expectation mismatch
+### `exp` Not what I expected
 
 - Test: put the expected result into words; where does the real result differ?
 - Reports: "not what I expected", "it went to another screen", "I thought it would save, it sent".
@@ -124,7 +129,7 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: match the label to the behaviour, show side effects up front, preview, undo.
 - Neighbours: wording caused it → primary `lang`, secondary `exp`. Too many results → `dup`. Different from before → `hab`. Check `exp` last; most breakdowns look like a surprise.
 
-### `mis` Misleading readout
+### `mis` Numbers don't agree
 
 - Test: if the user trusted what the screen says and acted on it, would they decide wrongly?
 - Reports: "the count differs by page", "it says healthy but there is a warning badge", "it said sent, nothing arrived".
@@ -134,16 +139,16 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: one metric from one function or view; show success only after the server confirms; add a "last checked" time to external state; show "no data" as no data.
 - Neighbours: the data itself is stale or gone → `reg` (`mis` is the display, `reg` is the data; a false success where nothing was saved is primary `mis`, secondary `reg`). Display correct, result surprising → `exp`.
 
-### `dead` Dead end
+### `dead` Stuck, no way forward
 
 - Test: after the failure, could the user move toward their goal again?
 - Reports: "an error and I can't continue", "same error whatever I do", "stuck".
 - Signals: leaving within 30 s of an error; the same action failing repeatedly; a support contact after an error.
 - Causes: FE shows a message with no action or no retry, or an error boundary blanks the page. API has no recovery type in errors, or everything is a 500. BE does not separate temporary from permanent failures. DB hard deletes, raw constraint errors.
 - Repair: a recovery type on every error (see the common error shape in [EXPERIENCE-CONTRACT.md](EXPERIENCE-CONTRACT.md#common-error-shape)), undo, soft delete.
-- Neighbours: stopped at an empty state rather than an error → `void`.
+- Neighbours: stopped at an empty state rather than an error → `void`. An error the user can act on (retry, sign in, fix the input, a link elsewhere) is not `dead`; if its result surprised them it is `exp` (R5).
 
-### `void` Unframed absence
+### `void` Empty, no idea why
 
 - Test: could the user tell why something is missing and what to do next?
 - Reports: "nothing shows up", "did my data disappear?", "where is it?".
@@ -152,7 +157,7 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: keep the four states (not loaded, empty, failed, forbidden) distinct from API to UI; put a next step in every empty state.
 - Neighbours: something that existed is gone → `reg`.
 
-### `lang` Lifeworld mismatch
+### `lang` Doesn't speak my language
 
 - Test: are the words, units and order the ones the user uses day to day?
 - Reports: "what does this mean?", "I can't find it", "what is this number?".
@@ -161,7 +166,7 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: a glossary, display names separate from schema names, structure that follows the user's task, localisation.
 - Neighbours: wording caused a wrong expectation → primary `lang`, secondary `exp`.
 
-### `hab` Broken habit
+### `hab` Moved what I knew
 
 - Test: did this friction exist before the change?
 - Reports: "the old version was easier", "the button moved", "it broke after the update" (developers).
@@ -170,7 +175,7 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: announce before, point from the old position, a migration period, semantic versioning, deprecation warnings.
 - Neighbours: hard from the start → `body` or `lang`.
 
-### `body` Bodily friction
+### `body` Hard to use
 
 - Test: can the user do it with their body and setting (one hand, outdoors, small screen, assistive tech)?
 - Reports: "hard to tap", "text too small", "the screen reader doesn't say", "can't reach it with one hand".
@@ -179,7 +184,7 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: accessibility standards, targets of 44 pt or more, respect reduced-motion settings.
 - Neighbours: a broken layout as such stays a visual bug; tag `body` only when it costs the body effort.
 
-### `other` Opaque other
+### `other` Something acted behind my back
 
 - Test: could the user tell who or what did what, and why, and undo it if needed?
 - Reports: "it changed by itself", "who deleted this?", "I can't tell what the AI did", "someone else's edit overwrote mine".
@@ -188,7 +193,7 @@ Each entry gives the test question, typical reports, signals, likely causes by l
 - Repair: show the actor, keep history, explain and allow undo of AI actions, show presence.
 - Neighbours: the actor is visible and the result surprising → `exp`.
 
-### `none` No breakdown
+### `none` No experience impact
 
 Internal problems with no user impact, or a user misunderstanding where the product behaved reasonably. Do not overuse it: "works as specified" can still be `exp` or `lang` if the user was surprised.
 
@@ -196,36 +201,56 @@ Internal problems with no user impact, or a user misunderstanding where the prod
 
 Ask in this order. The first match is primary, the second is secondary.
 
-```text
-Q0  Any user impact?                                          no → none
-Q1  Any perceivable acknowledgement after the action?         no → ack
-Q2  Acknowledged, but the wait was long or had no progress?   yes → wait
-Q3  A number, status or success message contradicted another
-    screen or reality (including "shown as success, failed")? yes → mis
-Q4  Something was lost?
-      context before commit (input, scroll, filters, session) → con
-      data after commit (saved or sent)                        → reg
-Q5  One intended action took effect more than once?           yes → dup
-Q6  After a failure, no next step was available?              yes → dead
-Q7  An empty, zero or missing state could not be understood?  yes → void
-Q8  Words, units, formats or structure did not fit the user?  yes → lang
-Q9  A change broke a learned way of doing it?                 yes → hab
-Q10 Physical difficulty (size, contrast, reach, motion)?      yes → body
-Q11 An AI, automation or other user acted unseen or undoably? yes → other
-Q12 Result, destination or side effect differed from what
-    the user expected?                                        yes → exp
+<!-- ebt:begin decision-order | ebt: v1.1, source: kensaurus/mushi-mushi@b60cace6af50084759b84d5b3c6854e80e2d66ac docs/experience/breakdowns.md, CC BY 4.0 -->
 ```
+Q0  Did it affect anyone's experience at all?                       no  -> none
+Q1  Was there any visible sign the action was received?            no  -> ack
+Q2  A sign came, but the wait was long or showed no progress?      yes -> wait
+Q3  Did a number, status or success message contradict another
+    screen or reality?                                             yes -> mis
+Q4  Was something lost?        before saving -> con ; after saving -> reg
+Q5  Did one intended action take effect more than once?            yes -> dup
+Q6  After a failure, was there no next step at all?                yes -> dead
+Q7  Was an empty / zero / missing state impossible to interpret?   yes -> void
+Q8  Did words, units, formats, structure or culture not fit?       yes -> lang
+Q9  Did a change break a learned habit?                            yes -> hab
+Q10 Was the cause physical difficulty (size, contrast, reach,
+    overflow, access)?                                             yes -> body
+Q11 Did an AI, automation or other person act unseen or
+    without undo?                                                  yes -> other
+Q12 Did the result, destination or side effect differ from
+    what was expected?                                             yes -> exp
+```
+<!-- ebt:end decision-order -->
 
 `mis` comes early because a false readout misleads the user before any data loss shows. `exp` comes last because almost every breakdown is a surprise in the broad sense; use it only when nothing more specific fits.
 
 ## Border rules
 
-| # | Rule | Example |
-|:--|:-----|:--------|
-| R1 | A failure with a workaround is not `dead`. If another action reaches the goal, use `exp` (or the matching code). `dead` means no next step. | A deep link does not open the detail panel, but clicking the row does → `exp`. |
-| R2 | If a status (running, unchecked, cannot send, healthy) differs from the facts, use `mis`, even when it looks like waiting, emptiness or failure. | A test run failed but still shows "running" → `mis`. |
-| R3 | If a feature is missing in one locale, primary `void`, secondary `lang`. Wording alone is `lang`. | The menu and sign-in are missing only in one language's header. |
-| R4 | If placement blocks progress, primary `dead`, secondary `body`. Merely hard to press is `body`. | The "Next" button sits under the bottom tab bar, so the lesson cannot be finished. |
+<!-- ebt:begin border-rules | ebt: v1.1, source: kensaurus/mushi-mushi@b60cace6af50084759b84d5b3c6854e80e2d66ac docs/experience/breakdowns.md, CC BY 4.0 -->
+- **R1.** If a workaround exists (another action reaches the goal), it is not `dead`.
+- **R2.** If a status word (running, not checked, can't send, all OK) is false, `mis` is primary,
+  even if it also looks like waiting, emptiness or failure.
+- **R3.** A feature missing in only one language or locale: primary `void`, secondary `lang`.
+- **R4.** If layout stops the person going on (a hidden Next button), primary `dead`, secondary
+  `body`. If it is only hard to press, `body`.
+- **R5.** An error the person can act on (retry, sign in, fix the input, a link elsewhere) is not
+  `dead`; if its result surprised them it is `exp`. `dead` is only "nothing on screen moves me
+  forward". *Added 2026-12-08: `dead` vs `exp` was the pair raters split on most.*
+- "Shown as saved but not actually saved": primary `mis`, secondary `reg`.
+- Missing translation or raw i18n keys: `lang`. Clipped or overflowing text: `body`.
+- Developer-facing problems (CLI, CI, SDK, console) are experiences too: classify them the same way.
+<!-- ebt:end border-rules -->
+
+One example per rule (this pack's own):
+
+| Rule | Example |
+|:-----|:--------|
+| R1 | A deep link does not open the detail panel, but clicking the row does → `exp`, not `dead`. |
+| R2 | A test run failed but still shows "running" → `mis`. |
+| R3 | The menu and sign-in are missing only in one language's header → `void`, secondary `lang`. |
+| R4 | The "Next" button sits under the bottom tab bar, so the lesson cannot be finished → `dead`, secondary `body`. |
+| R5 | "Session expired. Sign in again" with a sign-in button → not `dead`; if signing in lost the draft, `con`. |
 
 ## Prototype and border examples
 
@@ -260,20 +285,38 @@ All optional. Use them to group and rank findings.
 | User stage | `novice`, `intermediate`, `expert` (only when it can be inferred) |
 | Tech relation | `embodiment` (input, camera, editor: is it transparent and fast?), `hermeneutic` (dashboards, totals, maps: can it be read correctly?), `alterity` (AI assistants, automated fixes: can intent get across, can it explain and undo?), `background` (sync, notifications, backups: quiet normally, visible when wrong?) |
 
-## Severity hint
+## Evidence levels
 
-A suggestion to compare against your own severity, not a replacement.
+How much was actually seen, kept apart from how likely a cause is and from what to do ([ADR 0133](https://github.com/kensaurus/mushi-mushi/blob/master/docs/adr/0133-every-judgement-shows-likelihood-evidence-and-action-apart.md)). A sign is one of three kinds: words a person wrote (symbol), a screenshot or replay (icon), or a cause trace such as a failing log line, request or database row (index).
 
-```text
-hint = base(code) x reversibility x harmed
+<!-- ebt:begin evidence-levels | ebt: v1.1, source: kensaurus/mushi-mushi@b60cace6af50084759b84d5b3c6854e80e2d66ac docs/experience/confidence.md, CC BY 4.0 -->
+| Level | Name | Rule |
+|---|---|---|
+| E0 | Guess | a model read the words only |
+| E1 | One sign | one kind of sign |
+| E2 | Two kinds of evidence agree | two *different* kinds agree; two reports are still one kind |
+| E3 | Reproduced | a test or an agent reproduced it |
+| E4 | Confirmed live | a production deploy contains the fix and the signal stopped |
+<!-- ebt:end evidence-levels -->
 
-base:          dup, reg = 3; mis, dead, other = 2.5; ack, con, exp = 2;
-               wait, void, lang, hab, body = 1.5
-reversibility: r0 = 0.5; r1 = 1; r2 = 2
-harmed:        includes money, data or privacy = 1.5; otherwise 1
+How the skills use them:
 
->= 6 critical; >= 3 high; >= 1.5 medium; below that low
-```
+- **No numeric confidence.** A finding or hypothesis never carries a self-reported number or a high / medium / low word. It carries its evidence level and one more field: **falsifying test: yes / no**, whether a check that could prove it wrong is written down. A model's own certainty is not evidence.
+- Two reports are still one kind of sign (E1). A contradiction between kinds (the screen says saved, the log says the write failed) lowers the level by one and is kept: it is how `mis` shows up.
+- Below E3 a code is provisional. E3 needs a test or agent run that actually happened, not a model saying its test would support the cause.
+- Say "fixed" only at E4: a production deploy contains the fix and the signal stopped. Merged or deployed is not E4.
+
+## Priority: an action, not a score
+
+Decide what to do next (fix now, fix next, later), not a number. Mushi Mushi's ADR 0133 rejects "a single composite score per bug or screen" because it hides what it combines, and asks every judgement to name its action. This pack weighs three things side by side and never multiplies them:
+
+| Input | What to look at |
+|:------|:----------------|
+| Kind | The code, its reversibility (`r0`, `r1`, `r2`) and what it harms. Money, data and privacy weigh most. |
+| Reach | How many people and which journeys hit it, and whether it is known (a person reported it), likely (only signals suggest it) or predicted (a check or a contract says it will happen). Count end users apart from the team's own audits, agents and automated checks. |
+| Action gate | Rules that set a floor whatever the count: `reg` and `dup` that touch money or data are at least "fix next" (canonical, `confidence.md`: rare and costly beats frequent and cheap). A finding below E3 gets a reproduction before an irreversible fix. |
+
+A severity label (critical, high, medium, low) may sit beside the action as a reference for trackers that need one. It does not decide the order. The numeric "severity hint" formula that EBT v1 once carried is not used here.
 
 ## Mapping to report categories
 
@@ -342,9 +385,11 @@ A diagnosis that reads well is not proof. Every root-cause hypothesis states wha
 | `evidence` | What points to it (console line, network entry, file:line). |
 | `predicts` | What we would observe if the hypothesis is true. |
 | `test` | The check that would show it false. |
+| `falsifying_test` | `yes` when `test` is written down and could prove the hypothesis wrong; `no` otherwise. |
 | `test_result` | The result once run; empty until then. |
+| `evidence_level` | E0 to E4 from [Evidence levels](#evidence-levels). Never a confidence number. |
 
-Example: hypothesis "the refetch after an optimistic update overwrites the new row"; predicts "the GET right after the save does not contain the new row"; test "record the GET /expenses response right after saving and check for the row". A hypothesis without `predicts` and `test` gets low confidence (0.3 or less). A fix whose test has not run is not done: run the test first.
+Example: hypothesis "the refetch after an optimistic update overwrites the new row"; predicts "the GET right after the save does not contain the new row"; test "record the GET /expenses response right after saving and check for the row". A hypothesis without `predicts` and `test` has `falsifying_test: no` and stays a guess, whatever it sounds like. A fix whose test has not run is not done: run the test first. A test that reproduced the failure raises the cause to E3.
 
 For `reg`, `dup` and `wait`, trace at least one hypothesis below the FE layer.
 
@@ -358,11 +403,13 @@ Every skill that uses the codes reports a finding in this shape:
 - Intent: record an expense and check the balance
 - Experience: after saving, the new row appears for a moment, then disappears
 - Evidence: `src/hooks/useExpenses.ts:42` refetches with `staleTime: 0` from a replica after the optimistic update
+- Evidence level: E2 (the report's words and the network log agree), provisional
 - Layer trace:
-  - FE: the refetch overwrites the optimistic update (confidence: high)
-  - API: the list endpoint reads from a replica (confidence: medium)
-  - DB: replica lag 200 to 800 ms (confidence: medium, measure it)
+  - FE: the refetch overwrites the optimistic update (E2; falsifying test: yes, record the GET right after saving; not run)
+  - API: the list endpoint reads from a replica (E1, the code path only; falsifying test: yes, read from the primary and compare; not run)
+  - DB: replica lag 200 to 800 ms (E0; falsifying test: no, measure the lag first)
 - Reversibility / harmed: r1 / trust
+- Action: fix next (`reg` that touches data); reach: 3 end-user reports on daily-logging
 - Repair path: 6 owner_fix, narrated to the reporter after it is live
 - Recommendation: read the list from the primary right after a write, or keep the optimistic row until sync completes
 - Gains / losses: trust restored / more read load on the primary
@@ -405,4 +452,5 @@ The [ladder in REFERENCE.md](REFERENCE.md#how-one-request-lifts-the-repo) puts o
 
 ## Changelog
 
-- EBT v1 (2.13.0): twelve codes plus `none` in six families, decision order Q0 to Q12, border rules R1 to R4, side axes, severity hint, repair taxonomy, and hypotheses with predictions and tests.
+- v1.1 (2.14.0): the codes, decision order and border rules (now with R5) and the evidence levels E0 to E4 are copied word for word from Mushi Mushi's `docs/experience/` under CC BY 4.0, stamped with the upstream commit and checked by `scripts/check-experience-sync.mjs`. "v1.1" is this pack's label for EBT v1 with R5 and the evidence ladder; the stamped commit pins the exact text. Numeric and high / medium / low confidence are gone: findings carry an evidence level and "falsifying test: yes / no". The severity formula is replaced by an action decided from kind, reach and an action gate.
+- EBT v1 (2.13.0): 13 codes plus `none` in six families, decision order Q0 to Q12, border rules R1 to R4, side axes, severity hint, repair taxonomy, and hypotheses with predictions and tests.
