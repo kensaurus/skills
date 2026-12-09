@@ -11,8 +11,8 @@ Quick map of `docs/` — start with [GETTING-STARTED.md](GETTING-STARTED.md) if 
 | [CATALOG.md](CATALOG.md) | Full skill/command reference + highest-impact composition patterns |
 | [TRIGGER-CHEATSHEET.md](TRIGGER-CHEATSHEET.md) | "Say X → skill Y" lookup table |
 | [PLAN-LOOPS.md](PLAN-LOOPS.md) | How to chain the 23 `plan-*` skills (grouped loops) |
-| [EXPERIENCE-LENSES.md](EXPERIENCE-LENSES.md) | Experience breakdown codes (EBT v1): how a user flow breaks, decision order, repair order, finding format |
-| [EXPERIENCE-CONTRACT.md](EXPERIENCE-CONTRACT.md) | Experience contract template, two worked examples, data rules, common error shape, four states |
+| [EXPERIENCE-LENSES.md](EXPERIENCE-LENSES.md) | Experience breakdown codes (EBT v1, copied from Mushi Mushi under CC BY 4.0): how a user flow breaks, decision order, border rules, evidence levels E0-E4, repair order, finding format |
+| [EXPERIENCE-CONTRACT.md](EXPERIENCE-CONTRACT.md) | Experience contract template (with `reality.displays` and a linter), two worked examples, data rules, common error shape, four states |
 | [THIRD-PARTY-SKILLS.md](THIRD-PARTY-SKILLS.md) | Vendored upstream skills (`thirdparty-*`), attribution, update policy |
 | [AGENTS.template.md](AGENTS.template.md) | Project constitution template (mission / stack / roadmap / agent discipline) |
 | [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md) | Default model per host, how to set effort, the pack's effort routing table, what changed for Opus 5.5 |

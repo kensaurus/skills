@@ -50,18 +50,48 @@ evidence produces `CONTINUE`, not an inferred pass.
    - PR-green cannot prove deployment;
    - a URL response cannot prove the intended revision is live;
    - a single smoke test cannot prove observed stability.
-8. For changes a user can see, check the experience:
-   - the user can get back into their flow: after the fix, the original action
-     succeeds, or a remaining failure shows a next step (retry, re-sign-in,
-     fix input, contact). Hiding the error while the action still fails is open
-     work;
-   - no new breakdowns: the change does not move a learned element (`hab`),
-     drop an empty-state message (`void`), or leave an error without a next
-     step (`dead`);
-   - the claimed root cause was tested: a check that could have proved it
-     false ran, and its result supports the cause. A cause with no such test is
-     open work.
+8. For changes a user can see, check the experience against the seven
+   promises. Each line that fails is open work:
+   - N1 intent: the work names what the user was trying to do, and the fix
+     serves that, not only the error message;
+   - N2 time: the action still shows a sign within about 100 ms and progress
+     past 1 s; nothing the user typed, chose or scrolled to is lost by the
+     change (`ack`, `wait`, `con`);
+   - N3 back in the flow: after the fix, the original action succeeds, or a
+     remaining failure shows a next step (retry, re-sign-in, fix input,
+     contact). Hiding the error while the action still fails is open work;
+   - N4 displays agree: no new number, status or success word that can
+     disagree with reality, and no "fixed" or "done" in user-facing text or
+     notices before the rung table below allows it (`mis`);
+   - N5 body and habit: no learned element moved without notice (`hab`), no
+     smaller target or lower contrast (`body`);
+   - N6 others: anything automated the change adds is visible and can be
+     undone (`other`);
+   - N7 report joined with evidence: the claimed root cause was tested. A
+     check that could have proved it false ran, and its result supports the
+     cause. A cause with no such test is open work;
+   - no new breakdowns: no dropped empty-state message (`void`) and no error
+     left without a next step (`dead`).
    Codes: https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md
+9. Map the claimed level to evidence with the table below. Never accept a
+   confidence number or "high confidence" as evidence; ask for the evidence
+   level (E0 to E4) and whether a falsifying test ran.
+
+## Rungs, evidence levels and what may be promised
+
+The rungs measure the code and the release. The evidence levels (E0 to E4,
+from Mushi Mushi's `docs/experience/confidence.md`, CC BY 4.0) measure what
+was seen of the user's problem. A rung never raises the evidence level on its
+own.
+
+| Rung | What it proves | Evidence level for the user's problem | What may be said to the user |
+|:-----|:---------------|:--------------------------------------|:-----------------------------|
+| implemented | The code exists | None: code only | Nothing yet, or "a fix is being written" |
+| scoped-verified | Focused checks pass on this change | None, unless a test reproduced the original failure first and now passes: E3 for the cause | "A fix is written and tested" |
+| repository-green | All repo gates pass | Same as scoped-verified; CI alone adds no level | Same |
+| pr-green | CI passes on the PR | Same; E3 at most, and only from a reproducing test | "A fix is ready for review" |
+| deployed-verified | The intended revision reached production | What the earlier evidence earned, usually E2 or E3. Not E4 | "The fix is live; we are checking it works for you." Not "fixed" |
+| observed-stable | The signal stayed away in production | E4 only when the signal stopped, or the reporter confirmed it works | "Fixed" |
 
 ## Verdicts
 

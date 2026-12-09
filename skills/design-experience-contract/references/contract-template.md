@@ -41,6 +41,9 @@ reality:
   read_your_writes: true
   conflict_policy: "<what happens on a conflict>"
   idempotency: "<how a repeat counts once>"
+  displays:                         # every number, status or success word this action changes (N4)
+    - shows: "<the value or word on screen, and where>"
+      source_of_truth: "<the one table, view, function or service it comes from>"
 side_effects:
   - "<every hidden side effect, and whether the user sees it before acting>"
 
@@ -97,7 +100,7 @@ assumptions:
 
 # Seams the user judges by
 seams:
-  - what: "<a boundary shown on purpose: syncing, AI confidence, offline, last checked>"
+  - what: "<a boundary shown on purpose: syncing, offline, last checked, how much evidence the AI has>"
     why: "<what the user can decide by seeing it>"
 
 # Repair path (see EXPERIENCE-LENSES.md, Repair)
@@ -127,6 +130,7 @@ reduces: []
 - `relation`: embodiment (input, camera, editor), hermeneutic (dashboards, totals, maps), alterity (AI assistants, automated fixes), background (sync, notifications, backups).
 - `expectation.wait`: past 1 s show progress or a skeleton; past 10 s move the work to the background and notify when done.
 - `reality.idempotency`: a client-generated UUID or an idempotency key, backed by a unique constraint.
+- `reality.displays`: one row per number, status or success word the action changes. `shows` says what and where; `source_of_truth` names the one table, view, function or service it comes from. Write `displays: "n/a: <reason>"` when the action shows nothing. This field is this pack's addition to Mushi Mushi's template; the linter in `scripts/lint-experience-contract.mjs` requires it.
 - `failures[].recovery`: one of retry, reauth, edit_input, contact, none_needed. The same value goes in the API error body.
 - `reversibility.level`: r0 undo on the spot; r1 reversible with effort; r2 irreversible (money, data loss, something sent outside).
 - `absence`: not loaded, empty, failed and forbidden must look different. The API keeps them apart too: `200` with `items: []` for empty, an error body for failed, `403` for forbidden.
