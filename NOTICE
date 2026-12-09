@@ -11,3 +11,15 @@ License, Version 2.0 (see LICENSE-APACHE):
   - skills/design-canvas/         (adapted from anthropics/skills/skills/canvas-design)
 
 The original Apache-2.0 code is © 2025 Anthropic, PBC.
+
+The experience framework text copied into docs/EXPERIENCE-LENSES.md and
+skills/design-experience-contract/references/lenses-quick.md (the breakdown
+codes, decision order, border rules and evidence levels E0-E4), and the
+contract template that docs/EXPERIENCE-CONTRACT.md follows, come from Mushi Mushi's docs/experience/
+(https://github.com/kensaurus/mushi-mushi/tree/master/docs/experience),
+© 2026 kensaurus LLC, licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+Copied blocks are marked with the upstream commit and are unchanged; this
+pack adds its own definitions, examples, the reality.displays field, the
+priority rule and the completion-judge mapping of rungs to evidence levels. docs/experience-canonical.lock.json records the
+commit the copies match.

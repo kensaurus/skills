@@ -1,0 +1,36 @@
+{
+  "$comment": "Written by: node scripts/check-experience-sync.mjs --refresh <mushi-mushi checkout> --ref <ref>. Do not edit by hand.",
+  "label": "v1.1",
+  "license": "CC BY 4.0 (kensaurus LLC, Mushi Mushi docs/experience, ADR 0135)",
+  "source": {
+    "repo": "kensaurus/mushi-mushi",
+    "ref": "origin/master",
+    "sha": "b60cace6af50084759b84d5b3c6854e80e2d66ac"
+  },
+  "blocks": {
+    "codes": {
+      "file": "docs/experience/breakdowns.md",
+      "section": "The codes",
+      "sha256": "0f0fdeb2aef048644426842c10dbf4355c6e6024de0097fde68918c346e7a019"
+    },
+    "decision-order": {
+      "file": "docs/experience/breakdowns.md",
+      "section": "Decision order",
+      "sha256": "e0e70cfd1347fc8da51fc670e8d060a58f7a1df98f37d975bc77717342b3080d"
+    },
+    "border-rules": {
+      "file": "docs/experience/breakdowns.md",
+      "section": "Border rules",
+      "sha256": "130bf5794eaeb1beaa7570cd6db6930dc713d95a94ea46f50bf87e43229a3c40"
+    },
+    "evidence-levels": {
+      "file": "docs/experience/confidence.md",
+      "section": "The evidence ladder",
+      "sha256": "060cc19e3bc8bf6cdc36a98437886b9bbe32078b29fcdeb76b33034d6d1eec83"
+    }
+  },
+  "copies": [
+    "docs/EXPERIENCE-LENSES.md",
+    "skills/design-experience-contract/references/lenses-quick.md"
+  ]
+}
