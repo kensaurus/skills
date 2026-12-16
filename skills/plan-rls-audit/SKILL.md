@@ -165,7 +165,7 @@ severity, and a remediation *direction* (not the SQL — that's execution).
 1. evidenced-not-assumed: every table has `relrowsecurity` + policy set from MCP/migrations/advisor; unseen tables listed
 2. plan-only: no `ALTER TABLE`, no `CREATE POLICY`, no widening access to "verify"
 3. severity/phase justified: RLS-off / `USING (true)` / inverted / client `service_role` = Critical even if the fix is one line
-4. right-owner: rotate exposed `service_role` → `plan-secrets-audit`; app-layer session/route gates → `audit-auth-flows`; schema design → `audit-db-schema`
+4. right-owner: rotate exposed `service_role` → `plan-secrets-audit`; app-layer session/route gates → `audit-auth-flows`; schema design → `audit-db-schema`; tenant isolation in app code → `audit-multitenancy`
 5. no-false-safety: client `.eq('user_id', …)` is not RLS; anon key is public; "works in the demo" is not secure
 
 ---

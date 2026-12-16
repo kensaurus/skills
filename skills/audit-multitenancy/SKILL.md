@@ -75,8 +75,8 @@ clear before filing.
 ### T1. Tenant resolved once, from trusted input
 
 ```bash
-rg -n "(body|query|params|searchParams|headers)\??\.(get\()?['\"]?(tenant|org|organization|account|workspace|team|company|project)_?[iI]d" -t ts -t js
-rg -n "user_metadata|raw_user_meta_data|userMetadata" -t ts -t js -t sql
+rg -n "(body|query|params|searchParams|headers)\??\.(get\()?['\"]?(tenant|org|organization|account|workspace|team|company|project)_?[iI]d" -t ts -t js -g '!*.test.*' -g '!__tests__' . | head -150
+rg -n "user_metadata|raw_user_meta_data|userMetadata" -t ts -t js -t sql -g '!*.test.*' -g '!__tests__' . | head -60
 ```
 
 Passes: the tenant comes from the verified token (Supabase `app_metadata` or a
@@ -105,7 +105,9 @@ Guards: a path id checked against membership on the same path passes. Operator r
 ### T2. Every query scoped
 
 ```bash
-rg -n "\.from\(['\"]\w+['\"]\)|find(Many|First|Unique)|(update|delete)Many|\.query\(|\\\$queryRaw|\\\$executeRaw|sql\`|\.raw\(" -t ts -t js
+# TENANT_TABLES from Phase 0, e.g. TENANT_TABLES='invoices|expenses|employees'
+rg -n "(prisma|db|tx|client)\.($TENANT_TABLES)\.(find\w*|update\w*|delete\w*|upsert|count|aggregate|groupBy)\(|\.from\(['\"]($TENANT_TABLES)['\"]\)" -t ts -t js -g '!*.test.*' -g '!__tests__' . | head -200
+rg -n "\\\$queryRaw|\\\$executeRaw|sql\`|\.raw\(" -t ts -t js -g '!*.test.*' -g '!__tests__' . | head -100
 ```
 
 Passes: queries on tenant tables go through one repository or helper that
@@ -124,7 +126,7 @@ tenant passes: cite the policy's migration file.
 ### T3. Tenant prefix on cache, file and search keys
 
 ```bash
-rg -n "redis|kv\.(get|set)|cache\.(get|set)|unstable_cache|revalidateTag|storage\.from|putObject|upload\(|Key:|meilisearch|algolia|typesense|pinecone|namespace|match_documents" -t ts -t js -t sql
+rg -n "redis|kv\.(get|set)|cache\.(get|set)|unstable_cache|revalidateTag|storage\.from\(|putObject|meilisearch|algolia|typesense|pinecone|match_documents" -t ts -t js -t sql -g '!*.test.*' -g '!__tests__' . | head -150
 ```
 
 Passes: every cache key, storage path, search index filter and vector
@@ -141,7 +143,7 @@ Guards: content-addressed keys over public content and caches of global data are
 ### T4. Jobs carry the tenant
 
 ```bash
-rg -n "queue\.(add|enqueue|send)|inngest|trigger\.dev|bullmq|cron\.schedule|waitUntil|functions\.invoke|setTimeout\(" -t ts -t js -t sql
+rg -n "queue\.(add|enqueue|send)|inngest|trigger\.dev|bullmq|cron\.schedule|waitUntil|functions\.invoke" -t ts -t js -t sql -g '!*.test.*' -g '!__tests__' . | head -150
 ```
 
 Passes: the payload carries the tenant id; the worker checks it first, sets
@@ -158,7 +160,7 @@ Guards: jobs meant to span all tenants (billing roll-ups, retention sweeps) are 
 ### T5. Offboarding
 
 ```bash
-rg -n "(delete|remove|close).{0,20}(tenant|org|organization|account|workspace|company)|offboard|export" -t ts -t js -t sql
+rg -n "(delete|remove|close|purge)\w{0,20}(Tenant|Org|Organization|Account|Workspace|Company)\b|offboard|(data|tenant|account)[_-]?export|export[_-]?(job|data|tenant|account)" -i -t ts -t js -t sql -g '!*.test.*' -g '!__tests__' . | head -100
 ```
 
 Passes: deleting a tenant deletes or anonymizes every tenant table (a foreign
@@ -176,7 +178,8 @@ Guards: records the law keeps (invoices, audit logs) are kept on purpose when th
 ### T6. Per-tenant rate limits and metering
 
 ```bash
-rg -n "rateLimit|ratelimit|limiter|quota|usage|meter|throttle" -t ts -t js -t sql
+rg -n "rateLimit|ratelimit|RateLimit|limiter|throttle" -t ts -t js -t sql -g '!*.test.*' -g '!__tests__' . | head -100
+rg -ln "quota|metering|usage_events|recordUsage|meterEvent" -t ts -t js -t sql -g '!*.test.*' -g '!__tests__' . | head -40
 ```
 
 Passes: expensive signed-in routes (AI, export, search, upload) are limited
@@ -227,7 +230,10 @@ Learned on live catalogs, where each of these was filed by mistake first:
 
 ## Output format
 
-A short summary (model, server paths, counts), then one fenced JSON block:
+A short summary in plain sentences (model, server paths, counts), then
+exactly one fenced `json` block, last. Put no other fenced block anywhere in
+the answer: a reader takes the first fence as the findings, so quoted code
+goes only in each finding's `code` field.
 
 ```json
 {
@@ -235,7 +241,7 @@ A short summary (model, server paths, counts), then one fenced JSON block:
   "findings": [
     { "check": "T1", "severity": "critical", "file": "app/api/invoices/route.ts", "line": 14,
       "code": "const orgId = body.orgId", "what": "the caller picks the org", "who": "every org's invoices",
-      "howToSee": "POST with another org's id", "fix": "take orgId from the caller's membership" }
+      "howToSee": "as a member of org A, request an org B invoice; expect 403", "fix": "take orgId from the caller's membership" }
   ],
   "byDesign": [], "notJudged": []
 }
