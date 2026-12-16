@@ -150,7 +150,7 @@ source ~/skills/shell-aliases/cursor-helpers.sh
 
 ```
 skills/
-├── skills/             # 163 Agent Skills (SKILL.md each)
+├── skills/             # 164 Agent Skills (SKILL.md each)
 ├── skills-cursor/      # Cursor's built-in skills, ported for Claude Code
 ├── commands/           # 63 slash commands
 ├── commands-portable/  # commands ported to Codex and Gemini

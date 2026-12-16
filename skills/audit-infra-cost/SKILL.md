@@ -1,9 +1,9 @@
 ---
 name: audit-infra-cost
 description: >
-  Read-only audit of hosting, database, storage, egress, and serverless spend
-  (Supabase, Vercel, S3/R2, edge). Use when "hosting bill is high", "cut infra
-  costs", or a bill jumps. CI minutes → audit-cicd. LLM tokens →
+  Audit hosting, database, storage, egress and serverless spend (Supabase,
+  Vercel, S3/R2, edge). Use when "hosting bill is high", "cut infra costs", or
+  a bill jumps. CI minutes → audit-cicd. LLM tokens →
   plan-llm-cost-guardrails.
 license: MIT
 effort: high

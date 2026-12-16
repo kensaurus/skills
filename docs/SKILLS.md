@@ -1,6 +1,6 @@
 # Every skill, in plain English
 
-_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. Do not edit by hand. **175 skills.**_
+_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. Do not edit by hand. **176 skills.**_
 
 You do not memorize names. Describe the job in chat and the matching skill runs. Exact trigger phrases are in [CATALOG.md](CATALOG.md); the prefix and stage table is in [CATALOG.md — Skill Taxonomy](CATALOG.md#skill-taxonomy).
 
@@ -10,7 +10,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 
 | Family | Count | In one sentence |
 |:-------|------:|:----------------|
-| [Audit — inspect; some then fix](#audit--inspect-some-then-fix-32) | **32** | Check the codebase: security, UX, analytics, IAP, the skill pack |
+| [Audit — inspect; some then fix](#audit--inspect-some-then-fix-33) | **33** | Check the codebase: security, UX, analytics, IAP, the skill pack |
 | [Plan — audit first, change only after you approve](#plan--audit-first-change-only-after-you-approve-23) | **23** | Write a fix plan you approve before any code changes |
 | [Enhance — improve what already exists](#enhance--improve-what-already-exists-23) | **23** | Polish UI, forms, motion, SEO, PWA, email deliverability |
 | [Design — build something new](#design--build-something-new-11) | **11** | Create new UI, APIs, emails, themes from scratch |
@@ -30,40 +30,41 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | [Third-party (upstream-maintained)](#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
 | [Core & cross-cutting](#core--cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
 | [Cursor IDE skills](#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **175** |  |
+| **Total** | **176** |  |
 
-### Audit — inspect; some then fix (32)
+### Audit — inspect; some then fix (33)
 
 | Skill | What it does |
 |:------|:-------------|
 | `audit-accessibility` | WCAG 2.2 AA audit via playwright-cli: axe-core, keyboard, contrast, target size, focus, ARIA |
 | `audit-agent-speed` | Measure and fix a slow coding-agent setup: status line, hooks, instruction bloat, effort, worktree pile-up, antivirus and indexer scans |
-| `audit-analytics` | Read-only audit of product-analytics events (PostHog, Amplitude, Mixpanel, GA4): taxonomy, funnels, consent-gated firing, dead or duplicate… |
-| `audit-auth-flows` | Read-only audit of app-layer auth: route×gate matrix, session lifecycle, OAuth, provider traps (getSession vs getUser, middleware-only… |
-| `audit-backend-architecture` | Read-only backend-architecture audit and pattern advisor, gated by stack |
+| `audit-analytics` | Audit product-analytics events (PostHog, Amplitude, Mixpanel, GA4): taxonomy, funnels, consent-gated firing, dead or duplicate events |
+| `audit-auth-flows` | Audit app-layer auth: route×gate matrix, session lifecycle, OAuth, provider traps (getSession vs getUser, middleware-only gates,… |
+| `audit-backend-architecture` | Audit backend architecture and advise on patterns, gated by stack |
 | `audit-bundle-size` | Analyse and shrink a web app's JavaScript bundle |
 | `audit-cicd` | Audit GitHub Actions CI/CD for cost, speed, and safety |
 | `audit-code-quality` | Detect and fix repo-wide anti-patterns and consistency drift (naming, organisation, repeated smells) |
 | `audit-code-review` | Review a PR or diff for correctness, security, and maintainability |
 | `audit-codemod-safety` | Read-only check that a codemod or bulk transform preserved behavior — compiling is not proof |
 | `audit-db-schema` | Audit a database schema: constraints, naming, indexes, migrations |
-| `audit-doctrine` | Read-only audit of custom lint and ratchet rules: is each rule right on the merits, not just enforced |
+| `audit-doctrine` | Audit custom lint and ratchet rules: is each rule right on the merits, not just enforced |
 | `audit-env-parity` | Read-only audit of config parity across dev, staging, and prod: missing or misnamed vars, drifted flags, hardcoded values, reused secrets |
 | `audit-fe-api` | Audit frontend API calls against backend implementation for contract alignment and network shape |
 | `audit-gate-logic` | Read-only audit of CI gate logic: silent bypass, ratchet gaming, required-but-not, duplicate gates |
 | `audit-i18n` | Audit and fix internationalisation in web or mobile apps |
-| `audit-infra-cost` | Read-only audit of hosting, database, storage, egress, and serverless spend (Supabase, Vercel, S3/R2, edge) |
+| `audit-infra-cost` | Audit hosting, database, storage, egress and serverless spend (Supabase, Vercel, S3/R2, edge) |
 | `audit-langfuse-llm` | PDCA quality audit of LLM features: traces, prompts, costs, evals, grounding, hallucination |
 | `audit-llm-security` | Read-only OWASP LLM Top 10 audit of app-facing AI: prompt injection, data leakage, unsafe output or agency, RAG risks, unbounded spend |
-| `audit-monetization-iap` | Read-only audit of mobile IAP and subscriptions (StoreKit 2, Play Billing, RevenueCat): receipt validation, restore, lifecycle sync, grace… |
-| `audit-payment-system` | Read-only audit of payment and money-movement code, scoped from Stripe Checkout to in-house ledgers |
+| `audit-monetization-iap` | Audit mobile IAP and subscriptions (StoreKit 2, Play Billing, RevenueCat): receipt validation, restore, lifecycle sync, grace periods,… |
+| `audit-multitenancy` | Audit tenant isolation in code: tenant source, scoped queries, tenant-keyed caches, files and jobs, offboarding, per-tenant limits |
+| `audit-payment-system` | Audit payment and money-movement code, from Stripe Checkout to in-house ledgers |
 | `audit-performance` | Audit and fix runtime performance (Core Web Vitals, load priority) |
 | `audit-realworld` | Read-only conformance audit of a full-stack app against RealWorld ("Conduit"): API spec, shared E2E suite, closest-stack reference |
-| `audit-registry-listing` | Read-only audit of where a repo is found: README first screen, npm/PyPI metadata and tarball, GitHub topics, social preview, plugin… |
+| `audit-registry-listing` | Audit where a repo is found: README first screen, npm/PyPI metadata, GitHub topics, social preview, plugin manifests |
 | `audit-resilience` | Read-only production-resilience audit: timeouts, bounded retries, circuit breakers, idempotency, rate limits, graceful degradation, PII in… |
 | `audit-responsive` | Audit and fix layouts at every breakpoint; desktop is not a wide phone |
 | `audit-security` | Audit and fix app code against OWASP (injection, headers, dependencies) |
-| `audit-skill-conflicts` | Read-only audit of a skill pack for contradictory directives, overlapping triggers, stale cross-refs, and context bloat |
+| `audit-skill-conflicts` | Audit a skill pack for contradictory directives, overlapping triggers, stale cross-refs and context bloat |
 | `audit-ui-states` | Audit unhappy-path UI states (empty, loading, error, offline, permission, overflow) and plan fixes |
 | `audit-uiux-design-system` | Audit visual-system coherence: tokens, component variants, color, type, spacing, dark mode |
 | `audit-ux` | Per-page UX audit with NN/g heuristics, microcopy review, and Google HEART |
@@ -102,18 +103,18 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | Skill | What it does |
 |:------|:-------------|
 | `enhance-agent-guardrails` | Install guardrails as code so AI sessions cannot reintroduce leaked secrets, injection, or untested code |
-| `enhance-arch-boundaries` | Enforce architecture boundaries in CI with dependency-cruiser or eslint-boundaries: layer direction, feature isolation, forbidden imports |
+| `enhance-arch-boundaries` | Enforce architecture boundaries in CI (dependency-cruiser, eslint-boundaries): layer direction, feature isolation, forbidden imports |
 | `enhance-capacitor-ui` | Separate desktop and mobile UI in hybrid apps shipped as PWA + iOS + Android (Capacitor, Tauri, Expo Web, Ionic) |
 | `enhance-email-deliverability` | Audit and fix email deliverability: SPF, DKIM, DMARC, reputation, bounces and complaints, list hygiene, unsubscribe compliance |
 | `enhance-growth-loops` | Add growth loops to a live product: a "powered by" badge, shareable artifacts, invites and referral credit, each with K-factor events |
-| `enhance-lifecycle-email` | Lifecycle email from product events: activation nudges, trial expiry by activated vs stalled, limit-reached upgrades, win-back, with exits… |
+| `enhance-lifecycle-email` | Lifecycle email from product events: activation nudges, trial expiry, limit-reached upgrades, win-back, with exits and consent |
 | `enhance-mobile-native-feel` | Make an existing Expo/RN or Capacitor app feel native: system tabs, sheets, edge-to-edge, back, haptics, springs, lists |
 | `enhance-motion` | Audit an existing web app's motion, then apply one coherent, reduced-motion-safe pass |
 | `enhance-onboarding` | Activation pass: define the activation event, cut steps to first value, add templates, sample data, a short checklist, and signup →… |
 | `enhance-pwa` | Add or upgrade PWA features: manifest, service worker, offline mode, install prompt, push, background sync |
-| `enhance-readability` | Audit and fix how easily content is understood: line length (CPL), reading level, grouping, deadspace, icons or tables that cut verbosity |
+| `enhance-readability` | Audit and fix how easily content reads: line length, reading level, grouping, deadspace, tables or icons that cut words |
 | `enhance-readme` | Enhance an existing README: theme-aware hero, feature tour, screenshots or GIF, accurate badges, synced content |
-| `enhance-skill-prompts` | Upgrade how an existing SKILL.md instructs, not what it does: freedom, a classification contract, one worked example, an evidence rubric,… |
+| `enhance-skill-prompts` | Upgrade how an existing SKILL.md instructs, not what it does: freedom, a classification contract, a worked example, an evidence rubric,… |
 | `enhance-ux-laws` | Measured fix pass on one screen or flow against seven Laws of UX: Fitts, Hick, Miller, Jakob, Zeigarnik, Goal-Gradient, Von Restorff |
 | `enhance-web-conversion` | Conversion pass for landing, pricing, and upgrade paths: positioned hero, one CTA, real proof, anchored tiers, upgrade prompts at value… |
 | `enhance-web-forms` | Build or upgrade web forms: accessible structure, schema-driven validation, client↔server parity |
@@ -186,7 +187,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `housekeep-backlog` | Inventory parked work — unfinished plans, deferred phases, TODO/FIXME, skipped tests, open findings — into a living BACKLOG.md that diffs… |
 | `housekeep-dead-code` | Remove dead code by category — one commit each, typecheck and tests between, bisect on red — then add a Knip ratchet |
 | `housekeep-design` | Consolidate a drifted design system into one token and component source of truth |
-| `housekeep-files` | Copy-not-move organizer for document trees: hash inventory, dry run, labeled copies, search catalog, verify every source survived |
+| `housekeep-files` | Copy-not-move organizer for document trees: hash inventory, dry run, labeled copies, a catalog, every source verified |
 | `housekeep-gates` | Consolidate accreted CI gates, ratchets, and hooks into one required aggregator check |
 
 ### Workflows — multi-step recipes (22)
@@ -198,12 +199,12 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `workflow-environment-ready` | Prove runtimes, installs, tools, services, env names, and the repo's verification commands work before a long run |
 | `workflow-feature-flag` | Plan and run a feature-flag rollout |
 | `workflow-feedback-to-closure` | Turn raw feedback — bug reports, review comments, Sentry, QA, audit output — into deduplicated tickets and drive each to verified closure |
-| `workflow-fix-and-ship` | One bug-fix lifecycle: triage, reproduce, debug, regression test, fix, live check, PR, optional deploy verify |
+| `workflow-fix-and-ship` | One bug-fix lifecycle: triage, reproduce, debug, regression test, fix, live check, PR, deploy verify |
 | `workflow-git-commit` | Create one conventional commit from an already-scoped change: stage the named files or hunks, write the message, commit, never push |
 | `workflow-green-repo` | Drive a repository to a green baseline — typecheck, lint, tests, and build passing from a clean checkout — when fixing is authorized |
 | `workflow-grilling` | Interview the user about a plan, decision, or idea one question at a time until you agree |
 | `workflow-gtm` | Take a shipped repo to market: plan-gtm audit and interview, approval, then measure, message, activate, get found, launch, and a weekly loop |
-| `workflow-housekeep` | Repository maintenance: sync the README, remove confirmed dead artifacts, update dependencies safely |
+| `workflow-housekeep` | Repo maintenance: sync the README, remove dead artifacts, update dependencies safely |
 | `workflow-launch-ready` | Launch-preparation sweep for a new app or major release |
 | `workflow-merge-conflicts` | Resolve an in-progress merge or rebase conflict by tracing each side back to its intent |
 | `workflow-mobile-native-uiux` | Full native UI/UX run on a Capacitor, Expo, or RN app: plumbing, native feel, a11y, device QA, PR |

@@ -1,10 +1,10 @@
 ---
 name: enhance-readability
 description: >
-  Audit and fix how easily content is understood: line length (CPL), reading
-  level, grouping, deadspace, icons or tables that cut verbosity. Use when
-  "hard to read", "too dense", "reading level", "cognitive load", or "turn
-  this prose into a table".
+  Audit and fix how easily content reads: line length, reading level,
+  grouping, deadspace, tables or icons that cut words. Use when "hard to
+  read", "too dense", "reading level", "cognitive load", or "turn this prose
+  into a table".
 license: MIT
 ---
 

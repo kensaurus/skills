@@ -6,6 +6,32 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.15.0] — 2026-12-16
+
+### Added
+
+- `audit-multitenancy`: a read-only audit of tenant isolation in application
+  code. Six checks with `file:line` evidence, a severity rubric and
+  false-positive guards:
+  - T1, the tenant resolved once from the token or host (Supabase
+    `app_metadata`, never `user_metadata`);
+  - T2, every query scoped, with raw SQL flagged;
+  - T3, cache, file and search keys prefixed with the tenant;
+  - T4, jobs that carry, check and log the tenant;
+  - T5, offboarding;
+  - T6, per-tenant rate limits and metering.
+
+  It works from code and migrations alone, and ends with a JSON findings
+  block, so Mushi Mushi's read-only audit steps can run it. Its guards come
+  from tuning Mushi Mushi's catalog tenancy rules on live databases. It is
+  in the `backend` profile.
+
+### Changed
+
+- Fourteen skill descriptions are shorter, so the Claude Code skill listing
+  stays under its cap with the new skill (ADR-0010). "Read-only audit of X"
+  becomes "Audit X": audits present findings first by default.
+
 ## [2.14.0] — 2026-12-09
 
 ### Changed

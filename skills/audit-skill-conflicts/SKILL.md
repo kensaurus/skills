@@ -1,10 +1,10 @@
 ---
 name: audit-skill-conflicts
 description: >
-  Read-only audit of a skill pack for contradictory directives, overlapping
-  triggers, stale cross-refs, and context bloat. Use when "audit my skills",
-  "conflicting skills", "wrong skill triggered", or after adding a batch.
-  Authoring → meta-skill-creator.
+  Audit a skill pack for contradictory directives, overlapping triggers, stale
+  cross-refs and context bloat. Use when "audit my skills", "conflicting
+  skills", "wrong skill triggered", or after adding a batch. Authoring →
+  meta-skill-creator.
 license: MIT
 effort: high
 ---
