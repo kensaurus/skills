@@ -1,10 +1,10 @@
 ---
 name: enhance-lifecycle-email
 description: >
-  Lifecycle email from product events: activation nudges, trial expiry by
-  activated vs stalled, limit-reached upgrades, win-back, with exits and
-  consent. Use when "onboarding emails", "drip sequence", or "win-back
-  email". Templates → design-email.
+  Lifecycle email from product events: activation nudges, trial expiry,
+  limit-reached upgrades, win-back, with exits and consent. Use when
+  "onboarding emails", "drip sequence", or "win-back email". Templates →
+  design-email.
 license: MIT
 ---
 

@@ -1,8 +1,8 @@
 ---
 name: enhance-arch-boundaries
 description: >
-  Enforce architecture boundaries in CI with dependency-cruiser or
-  eslint-boundaries: layer direction, feature isolation, forbidden imports.
+  Enforce architecture boundaries in CI (dependency-cruiser,
+  eslint-boundaries): layer direction, feature isolation, forbidden imports.
   Use when "enforce module boundaries" or "stop spaghetti imports". Advice
   only → audit-backend-architecture.
 license: MIT

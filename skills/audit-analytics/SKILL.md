@@ -1,9 +1,9 @@
 ---
 name: audit-analytics
 description: >
-  Read-only audit of product-analytics events (PostHog, Amplitude, Mixpanel,
-  GA4): taxonomy, funnels, consent-gated firing, dead or duplicate events. Use
-  when "audit our analytics", "are we tracking the right events", or "funnel
+  Audit product-analytics events (PostHog, Amplitude, Mixpanel, GA4):
+  taxonomy, funnels, consent-gated firing, dead or duplicate events. Use when
+  "audit our analytics", "are we tracking the right events", or "funnel
   instrumentation".
 license: MIT
 effort: high

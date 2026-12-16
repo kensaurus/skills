@@ -102,6 +102,7 @@
         "audit-infra-cost",
         "audit-langfuse-llm",
         "audit-llm-security",
+        "audit-multitenancy",
         "audit-payment-system",
         "audit-realworld",
         "audit-resilience",

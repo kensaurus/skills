@@ -2,8 +2,8 @@
 name: design-email
 description: >
   Design and build transactional and marketing email templates. Use when
-  "build an email template", "welcome email", "password reset email", "React
-  Email", "MJML", "dark mode email", or "email copy review". Spam/SPF →
+  "build an email template", "welcome email", "React Email", "MJML", "dark
+  mode email", or "email copy review". Spam/SPF →
   enhance-email-deliverability.
 license: MIT
 ---
