@@ -1,10 +1,10 @@
 ---
 name: audit-payment-system
 description: >
-  Read-only audit of payment and money-movement code, scoped from Stripe
-  Checkout to in-house ledgers. Use when "audit payment system", "double
-  charge / idempotency", "ledger / reconciliation", or "webhook / 3DS / PCI".
-  IAP → audit-monetization-iap.
+  Audit payment and money-movement code, from Stripe Checkout to in-house
+  ledgers. Use when "audit payment system", "double charge / idempotency",
+  "ledger / reconciliation", or "webhook / 3DS / PCI". IAP →
+  audit-monetization-iap.
 license: MIT
 effort: high
 ---

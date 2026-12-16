@@ -1,8 +1,8 @@
 ---
 name: audit-backend-architecture
 description: >
-  Read-only backend-architecture audit and pattern advisor, gated by stack.
-  Use when "audit backend architecture", "which pattern should I use", "am I
+  Audit backend architecture and advise on patterns, gated by stack. Use when
+  "audit backend architecture", "which pattern should I use", "am I
   over-engineering", or "sync vs event-driven". Enforced boundaries →
   enhance-arch-boundaries.
 license: MIT

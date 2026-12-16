@@ -1,9 +1,9 @@
 ---
 name: audit-monetization-iap
 description: >
-  Read-only audit of mobile IAP and subscriptions (StoreKit 2, Play Billing,
-  RevenueCat): receipt validation, restore, lifecycle sync, grace periods,
-  entitlements. Use when "audit our IAP" or "restore purchases broken". Web →
+  Audit mobile IAP and subscriptions (StoreKit 2, Play Billing, RevenueCat):
+  receipt validation, restore, lifecycle sync, grace periods, entitlements.
+  Use when "audit our IAP" or "restore purchases broken". Web →
   audit-payment-system.
 license: MIT
 effort: high

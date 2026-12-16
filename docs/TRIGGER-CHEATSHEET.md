@@ -50,6 +50,7 @@ You don't have to type the skill name. Just describe the task in plain language.
 | "audit i18n", "fix translations", "the Japanese feels like Google Translate", "hardcoded strings" | `audit-i18n` |
 | "audit LLM quality", "check Langfuse", "audit prompts", "check AI quality", "check traces" | `audit-langfuse-llm` |
 | "audit LLM security", "prompt injection", "jailbreak my chatbot", "is my AI safe", "OWASP LLM" | `audit-llm-security` |
+| "tenant isolation", "multi-tenant audit", "can one customer see another's data" | `audit-multitenancy` |
 | "audit our analytics", "are we tracking the right events", "funnel instrumentation", "consent-gated analytics" | `audit-analytics` |
 | "check empty/error states", "audit loading states", "what happens when this fails", "zero-results" | `audit-ui-states` |
 | "audit our IAP", "check subscriptions", "restore purchases broken", "are purchases validated" | `audit-monetization-iap` |

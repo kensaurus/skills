@@ -26,6 +26,7 @@
         "audit-langfuse-llm",
         "audit-llm-security",
         "audit-monetization-iap",
+        "audit-multitenancy",
         "audit-payment-system",
         "audit-performance",
         "audit-realworld",

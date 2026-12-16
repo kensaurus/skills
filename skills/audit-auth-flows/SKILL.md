@@ -1,10 +1,10 @@
 ---
 name: audit-auth-flows
 description: >
-  Read-only audit of app-layer auth: route×gate matrix, session lifecycle,
-  OAuth, provider traps (getSession vs getUser, middleware-only gates,
-  CVE-2025-29927). Use when "audit our auth" or "check middleware protection".
-  RLS → plan-rls-audit.
+  Audit app-layer auth: route×gate matrix, session lifecycle, OAuth, provider
+  traps (getSession vs getUser, middleware-only gates, CVE-2025-29927). Use
+  when "audit our auth" or "check middleware protection". RLS →
+  plan-rls-audit.
 license: MIT
 effort: high
 ---

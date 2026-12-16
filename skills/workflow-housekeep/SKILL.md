@@ -1,10 +1,10 @@
 ---
 name: workflow-housekeep
 description: >
-  Repository maintenance: sync the README, remove confirmed dead artifacts,
-  update dependencies safely. Use when "housekeep", "clean up repo", "update
-  README", or "update dependencies". Unused exports → plan-dead-code. Parked
-  work → housekeep-backlog.
+  Repo maintenance: sync the README, remove dead artifacts, update
+  dependencies safely. Use when "housekeep", "clean up repo", "update README",
+  or "update dependencies". Unused exports → plan-dead-code. Parked work →
+  housekeep-backlog.
 license: MIT
 ---
 

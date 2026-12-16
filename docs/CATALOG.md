@@ -33,7 +33,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 ---
 
-## Skills (163)
+## Skills (164)
 
 ### Enhance
 
@@ -498,6 +498,11 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 **Triggers:** "audit LLM security", "prompt injection", "jailbreak my chatbot", "is my AI safe", "OWASP LLM"
 **What it does:** Read-only OWASP LLM Top 10 audit of *app-facing* AI features — injection, disclosure, supply chain, poisoning, unsafe output, excessive agency, system-prompt leak, RAG/embedding, misinformation, unbounded consumption. Quality/evals → `audit-langfuse-llm`. Coding-agent policy → `enhance-agent-guardrails`.
 **Related:** `audit-langfuse-llm`, `plan-llm-cost-guardrails`, `plan-input-validation`, `enhance-agent-guardrails`, `test-red-team`, `audit-security`
+
+#### `audit-multitenancy`
+**Triggers:** "tenant isolation", "multi-tenant audit", "can one customer see another's data", "SaaS data leak between accounts"
+**What it does:** Read-only audit of tenant isolation in application code: the tenant resolved once from the token or host (Supabase `app_metadata`, never `user_metadata`), every query scoped and raw SQL flagged, cache, file and search keys prefixed with the tenant, jobs that carry and check the tenant, offboarding, per-tenant rate limits and metering. Each finding cites `file:line`; ends with a JSON findings block. Database RLS and policies → `plan-rls-audit`.
+**Related:** `plan-rls-audit`, `audit-auth-flows`, `audit-security`, `audit-llm-security`, `plan-llm-cost-guardrails`, `audit-db-schema`
 
 #### `audit-agent-speed`
 **Triggers:** "Claude is slow", "CPU is pinned with several agents", "speed up my agent setup", "why are my hooks slow"
