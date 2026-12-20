@@ -149,7 +149,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `backend-db-performance` | Optimize slow queries, indexes, and N+1s |
 | `backend-error-handling` | Implement error-handling patterns: boundaries, toasts, one API error shape |
 | `backend-observability` | Implement correlated errors, traces, and structured logs with PII redaction |
-| `backend-patterns` | Apply backend patterns — queues, caching, rate limits, serverless/edge |
+| `backend-patterns` | Write server actions, queues, caching, rate limits and edge functions |
 | `backend-realtime` | Implement real-time features with WebSockets, Supabase Realtime, or Server-Sent Events |
 
 ### Mobile — React Native / Capacitor (5)

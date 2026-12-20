@@ -46,8 +46,12 @@ current workspace — and print the path.
 
 ## Contents
 
-- State: what was attempted, what is done, what is verified vs merely edited.
+- Objective: what the user asked for and the scope they approved.
+- State: what is done, with the command and result that prove it, and what is merely edited.
+- Decisions: what was decided and why, in one line each.
+- Tried and failed: each approach that did not work, with the reason.
 - Next steps: the concrete remaining work, in order, with file paths.
+- Waiting for approval: anything the next session must ask about before doing.
 - Suggested skills: which skills the next agent should invoke, and for what.
 - Pointers, not copies: do not duplicate content already captured in other
   artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path

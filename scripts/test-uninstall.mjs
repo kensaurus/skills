@@ -107,7 +107,7 @@ roundTrip("every target over the user's own files, installed twice", {
   uninstall: ["--uninstall"],
 });
 roundTrip("--auto over the user's own files", { seed: true, installs: [["--auto"]], uninstall: ["--uninstall", "--auto"] });
-roundTrip("a profile, then the full pack", { seed: true, installs: [["--claude", "--profile", "core"], ["--claude"]], uninstall: ["--uninstall", "--claude"] });
+roundTrip("a profile, then the full pack", { seed: true, installs: [["--claude", "--profile", "core"], ["--claude", "--profile", "all"]], uninstall: ["--uninstall", "--claude"] });
 
 // One agent at a time: removing Claude Code leaves Cursor whole, then the rest goes.
 {

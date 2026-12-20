@@ -160,7 +160,7 @@ export function directoryText(rel, source, missing) {
     return `${head} >-\n  ${kept.join(" ")}`;
   });
   // The generated index: one line per skill.
-  if (rel === "skills/kenji/references/index.md") {
+  if (/^skills\/kenji\/references\/index-[a-z]+\.md$/.test(rel)) {
     text = text.split("\n").filter((l) => !(/^- `/.test(l) && hit(l.match(/^- `[^`]+`/)[0]))).join("\n").replace(/^## (?!Contents).*\n+(?=## |$(?![\s\S]))/gm, "");
     const heads = new Set([...text.matchAll(/^## (.*)$/gm)].map((m) => m[1]));
     text = text.split("\n").filter((l) => !/^- \[/.test(l) || heads.has(l.match(/^- \[(.*?)\]/)[1])).join("\n");

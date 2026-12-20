@@ -60,7 +60,7 @@
  *
  * Profiles (profiles.json at the package root):
  *   --profile <csv> installs the named profiles' skills from skills/, plus core.
- *   all is the default and installs everything. skills-cursor/ is not filtered.
+ *   A first install without --profile gets core; all installs everything. skills-cursor/ is not filtered.
  *   A command that names only skills outside the profile is skipped.
  *   A profile install is a merge. --prune removes the pack's skills outside
  *   the profile; it never removes a folder this pack does not ship.
@@ -114,15 +114,65 @@ const __dir = fileURLToPath(new URL('..', import.meta.url));
 const argv = process.argv.slice(2);
 
 // ---- tiny arg parser (supports `--flag`, `--key value`, `--key=value`) ----
+// Strict on purpose: a bare run installs, so a typo (`--dryrun`) or a stray word
+// (`doctor`) that was skipped used to become a real install.
+const BOOLEAN_FLAGS = [
+  'help', 'h', 'auto', 'cursor', 'claude', 'codex', 'codex-prompts', 'gemini', 'antigravity', 'all',
+  'clean', 'mirror', 'force', 'no-backup', 'prune', 'list-profiles', 'link', 'dry-run', 'verify',
+  'uninstall', 'yes', 'verbose', 'quiet', 'q', 'no-agents-mirror',
+];
+const VALUE_FLAGS = ['only', 'skill', 'profile'];                  // need a value
+const OPTIONAL_VALUE_FLAGS = ['restore', 'typecheck-hook'];        // may take one
+const ONLY_GROUPS = ['skills', 'commands', 'agents', 'rules', 'hooks', 'statusline'];
+const KNOWN_FLAGS = [...BOOLEAN_FLAGS, ...VALUE_FLAGS, ...OPTIONAL_VALUE_FLAGS];
 const flags = new Set();
 const opts = {};
+
+/** Levenshtein distance, for "did you mean". */
+function editDistance(a, b) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    row = next;
+  }
+  return row[b.length];
+}
+function usageError(message, word) {
+  console.error(`✗ ${message}`);
+  if (word) {
+    const [best] = KNOWN_FLAGS.filter((f) => f.length > 1)
+      .map((f) => ({ f, d: editDistance(word.replace(/^-+/, ''), f) })).sort((x, y) => x.d - y.d);
+    if (best.d <= 2) console.error(`  Did you mean --${best.f}?`);
+  }
+  console.error('  Nothing was installed or changed. See every option: npx @kensaurus/skills --help');
+  process.exit(1);
+}
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
-  if (!a.startsWith('--')) continue;
-  const [k, inlineVal] = a.slice(2).split('=');
-  if (inlineVal !== undefined) { opts[k] = inlineVal; continue; }
+  if (a === '--') continue;
+  if (a === '-h' || a === '-q') { flags.add(a.slice(1)); continue; }
+  if (!a.startsWith('--')) usageError(`Unexpected word: ${a}`, a);
+  const eq = a.indexOf('=');
+  const k = eq === -1 ? a.slice(2) : a.slice(2, eq);
+  if (!KNOWN_FLAGS.includes(k)) usageError(`Unknown option: --${k}`, k);
+  if (BOOLEAN_FLAGS.includes(k)) {
+    if (eq !== -1) usageError(`--${k} does not take a value.`);
+    flags.add(k);
+    continue;
+  }
+  if (eq !== -1) { opts[k] = a.slice(eq + 1); continue; }
   const next = argv[i + 1];
-  if (next && !next.startsWith('--')) { opts[k] = next; i++; } else { flags.add(k); }
+  if (next && !next.startsWith('-')) { opts[k] = next; i++; } else { flags.add(k); }
+}
+for (const k of ['only', 'skill']) {
+  if (flags.has(k) || opts[k] === '') usageError(`--${k} needs a value.`);
+}
+if (opts.only !== undefined) {
+  const bad = opts.only.split(',').map((s) => s.trim()).filter((s) => s && !ONLY_GROUPS.includes(s));
+  if (bad.length) usageError(`--only does not know: ${bad.join(', ')}. Groups: ${ONLY_GROUPS.join(', ')}.`);
 }
 const has = (...names) => names.some((n) => flags.has(n) || n in opts);
 
@@ -171,15 +221,16 @@ Flags:
                       statusline (Claude Code only).
   --skill <name>      Install a single skill (implies --only skills). Wins over --profile.
   --profile <csv>     Install only the named profiles' skills from skills/, plus core.
-                      Names come from profiles.json; all (the default) installs
-                      everything. skills-cursor/ skills install as before. A command
-                      that names only skills outside the profile is skipped. Also
+                      Names come from profiles.json; all installs everything.
+                      Without --profile, a first install gets core, and a computer
+                      that already has more of the pack gets everything. skills-cursor/ skills install as before. A command
+                      whose main skill is outside the profile is skipped. Also
                       applies to --verify. A merge: skills already installed stay.
   --prune             With --profile: remove the pack's skills outside the profile
                       from each skills directory written, by folder name. Each
                       removed folder is first copied to .kenji-pruned/<stamp>/
                       beside the skills directory (skip with --no-backup).
-                      Commands that only name pruned skills go the same way,
+                      Commands whose main skill is pruned go the same way,
                       unless you edited them.
                       Folders this pack does not ship are never touched.
   --list-profiles     Print each profile's name, title, skill count and description.
@@ -273,12 +324,14 @@ if (has('list-profiles')) {
     process.exit(1);
   }
   const width = Math.max(3, ...Object.keys(profiles).map((n) => n.length));
-  console.log('Profiles for --profile <name>[,<name>]. core is part of every profile.\n');
+  console.log('Profiles for --profile <name>[,<name>]. core is part of every profile, and is what a first install gets.\n');
   for (const [name, profile] of Object.entries(profiles)) {
     const count = profileSkillList(profile).length;
-    console.log(`  ${name.padEnd(width)}  ${profile.title ?? name} — ${count} skill${count === 1 ? '' : 's'}. ${profile.description ?? ''}`.trimEnd());
+    const total = new Set([...profileSkillList(profiles.core), ...profileSkillList(profile)]).size;
+    const withCore = name === 'core' ? '' : ` (${total} with core)`;
+    console.log(`  ${name.padEnd(width)}  ${profile.title ?? name} — ${count} skill${count === 1 ? '' : 's'}${withCore}. ${profile.description ?? ''}`.trimEnd());
   }
-  console.log(`  ${'all'.padEnd(width)}  Everything in skills/. The default.`);
+  console.log(`  ${'all'.padEnd(width)}  Everything in skills/.`);
   process.exit(0);
 }
 
@@ -712,17 +765,42 @@ function packSkillDirNames() {
   return packSkillDirCache;
 }
 
-/** True when a command names pack skills in backticks and none is selected. */
-function commandOutsideProfile(file) {
-  const body = stripFrontmatter(readFileSync(file, 'utf8'));
-  let named = false;
-  for (const m of body.matchAll(/`([^`\n]+)`/g)) {
-    const token = m[1].trim();
-    if (!packSkillDirNames().has(token)) continue;
-    if (profileSkills.has(token)) return false;
-    named = true;
+/** Skills directories the selected tools read. */
+function targetSkillDirs() {
+  return [
+    wantCursor && join(cursorBase, 'skills'),
+    wantClaude && join(claudeBase, 'skills'),
+    (wantCodex || wantGemini) && join(agentsBase, 'skills'),
+    wantAntigravity && antigravitySkillsDir,
+  ].filter(Boolean);
+}
+// No --profile: a first install gets core (ADR-0020). A computer that already
+// has a pack skill outside core keeps getting everything, so an update never
+// leaves part of an older full install behind. --link is for work on the pack.
+let impliedCore = false;
+if (!has('profile') && !skillName && !useLink && !has('uninstall')) {
+  const profiles = loadProfiles();
+  const core = new Set(profileSkillList(profiles?.core));
+  const hasMore = targetSkillDirs().some((dir) => existsSync(dir)
+    && readdirSync(dir).some((n) => packSkillDirNames().has(n) && !core.has(n)));
+  if (core.size && !hasMore) {
+    impliedCore = true;
+    profileNames = ['core'];
+    profileSkills = core;
   }
-  return named;
+}
+
+/** True when the profile leaves out what a command runs. A command's main skill
+ *  is the first pack skill in bold (**`name`**; validate-skills checks it). A
+ *  router (`metadata.router: "true"`, e.g. /test) picks between several, so one
+ *  installed skill is enough. A command with no bold skill runs none: keep it. */
+function commandOutsideProfile(file) {
+  const text = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  const bold = [...stripFrontmatter(text).matchAll(/\*\*`([^`\n]+)`\*\*/g)]
+    .map((m) => m[1].trim()).filter((n) => packSkillDirNames().has(n));
+  if (!bold.length) return false;
+  const isRouter = /^---\n[\s\S]*?^\s+router:\s*"true"\s*$[\s\S]*?^---$/m.test(text);
+  return isRouter ? !bold.some((n) => profileSkills.has(n)) : !profileSkills.has(bold[0]);
 }
 
 /** --prune: remove the pack's skills/ folders outside the profile from one
@@ -778,7 +856,7 @@ function pruneCommandsOutsideProfile(commandsDest, label) {
     }
     removed++;
   }
-  console.log(`  ${isDryRun ? '[dry-run] would prune' : '✓ pruned'} ${removed} ${label} command(s) that only name skills outside the profile`);
+  console.log(`  ${isDryRun ? '[dry-run] would prune' : '✓ pruned'} ${removed} ${label} command(s) whose main skill is outside the profile`);
 }
 const managedDests = [...new Set(DIRS.map((d) => d.dest))];
 
@@ -1912,7 +1990,17 @@ if (isDryRun) {
   if (wantCodex) console.log('Codex CLI loads ~/.codex/AGENTS.md and ~/.agents/skills on start; type $ or /skills to pick a skill.');
   if (wantAntigravity) console.log('Antigravity CLI loads ~/.gemini/config/skills on start; each skill is also a /name command there.');
   if (wantGemini) console.log('Gemini CLI loads ~/.gemini/GEMINI.md and ~/.agents/skills on start; in a running session use /memory reload and /skills reload.');
+  if (skillsSelected && !skillName) {
+    const ask = [
+      (wantCursor || wantClaude || wantAntigravity) && '/kenji orient me in this repo',
+      wantCodex && '$kenji orient me in this repo   (Codex CLI)',
+      wantGemini && 'use the kenji skill to orient me in this repo   (Gemini CLI)',
+    ].filter(Boolean);
+    console.log(`\nFirst thing to try, inside one of your repos:\n  ${ask.join('\n  ')}`);
+  }
 }
-if (profileSkills && !doPrune && skillsSelected) {
+if (impliedCore && skillsSelected && !isVerifyOnly) {
+  console.log(`\nThis is the core set: ${profileSkills.size} skills for everyday work. For all ${packSkillDirNames().size}, add --profile all. To see the other sets: --list-profiles`);
+} else if (profileSkills && !doPrune && skillsSelected) {
   console.log(`Profile ${profileNames.join(',')}: skills installed earlier that are outside the profile were left in place. Add --prune to remove them.`);
 }

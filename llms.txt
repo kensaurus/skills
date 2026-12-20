@@ -1,10 +1,10 @@
 # kenji
 
-> Say the job; your AI agent follows the written steps. Skills for Claude Code, Cursor, Codex CLI, and Gemini CLI: 164 agent skills, 63 slash commands, 6 subagents, and MCP templates. Each skill asks first, tests first, and proves the result. Tuned for React, Next.js, and Supabase.
+> Say the job; your AI agent follows the written steps. Skills for Claude Code, Cursor, Codex CLI, and Gemini CLI: 164 agent skills, 63 slash commands, 6 subagents, and MCP templates. Each skill says what to check, and what to show before it says done. Tuned for React, Next.js, and Supabase.
 >
-> One command to remember after install: `/kenji <the job in your own words>` picks the playbook and runs it. A smaller install: `npx @kensaurus/skills --auto --profile core` (32 skills; profiles are core, web, backend, mobile, growth, maintain).
+> One command to remember after install: `/kenji <the job in your own words>` picks the playbook and runs it. Install: `npx @kensaurus/skills --auto` (a first install gets the core profile, 32 skills; `--profile all` gets every skill; profiles are core, web, backend, mobile, growth, maintain).
 >
-> Full pack: `npx @kensaurus/skills --all` (skills + commands; kenji `--all` = four tools). Skills only: `npx skills add kensaurus/skills` (that CLI's `--all` means every skill to every agent). Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Re-check: `npx @kensaurus/skills --verify --all`.
+> Full pack: `npx @kensaurus/skills --all --profile all` (skills + commands; kenji `--all` = four tools). Skills only: `npx skills add kensaurus/skills` (that CLI's `--all` means every skill to every agent). Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Re-check: `npx @kensaurus/skills --verify` plus the target flags you installed with, for example `--verify --auto`.
 
 Validated against the [Agent Skills specification](https://agentskills.io/specification) on every commit. npm package: `@kensaurus/skills`.
 

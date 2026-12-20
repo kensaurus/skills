@@ -3,6 +3,17 @@
   "notGrouped": "bottom",
   "groupings": [
     {
+      "title": "Start here",
+      "description": "kenji picks a skill for your job; install the skills it picks from too.",
+      "skills": [
+        "kenji",
+        "workflow-onboard",
+        "workflow-green-repo",
+        "complete-everything",
+        "workflow-build-feature"
+      ]
+    },
+    {
       "title": "Audit",
       "description": "Inspect the repo; some skills then fix.",
       "skills": [
@@ -80,6 +91,7 @@
         "enhance-email-deliverability",
         "enhance-growth-loops",
         "enhance-lifecycle-email",
+        "enhance-mobile-native-feel",
         "enhance-motion",
         "enhance-onboarding",
         "enhance-pwa",
@@ -172,21 +184,18 @@
       "title": "Workflows",
       "description": "Multi-step recipes.",
       "skills": [
-        "workflow-build-feature",
         "workflow-coding-discipline",
         "workflow-environment-ready",
         "workflow-feature-flag",
         "workflow-feedback-to-closure",
         "workflow-fix-and-ship",
         "workflow-git-commit",
-        "workflow-green-repo",
         "workflow-grilling",
         "workflow-gtm",
         "workflow-housekeep",
         "workflow-launch-ready",
         "workflow-merge-conflicts",
         "workflow-mobile-native-uiux",
-        "workflow-onboard",
         "workflow-parallel-agents",
         "workflow-pr",
         "workflow-quality-gate",
@@ -273,7 +282,6 @@
       "description": "Cross-cutting closure and research.",
       "skills": [
         "burndown-full",
-        "complete-everything",
         "handoff",
         "research"
       ]

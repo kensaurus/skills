@@ -57,17 +57,17 @@ You need [Node.js](https://nodejs.org) 18 or newer. Which one are you?
 
 **See it before you run it.** Add `--dry-run` to list every file it would write and change nothing. The installer opens no network connection after the download, and it keeps your own skills. For Claude Code and Cursor it also adds [a stop check](docs/INSTALL.md#the-stop-hook), and for Claude Code [desktop notifications and a status line](docs/INSTALL.md#notifications-and-the-status-line). To leave those out, add `--only skills,commands,agents,rules`.
 
-**Want a smaller install?** Add `--profile core` for the daily set, or combine sets: `--profile web,mobile`.
+**What you get.** A first install gets `core`, the 32 skills for everyday work. Add `--profile all` for every skill, or pick sets: `--profile web,mobile`. A computer that already has the full pack keeps getting all of it.
 
-| Profile | Skills | What it covers |
-|:--------|-------:|:---------------|
-| `core` | 32 | Orient, grill, build, fix, review, test, ship. Part of every profile. |
-| `web` | 45 | Design, polish, and audit web front ends |
-| `backend` | 36 | APIs, databases, auth, resilience, LLM features |
-| `mobile` | 16 | React Native, Capacitor, emulators, store readiness |
-| `growth` | 22 | Go to market, onboarding, SEO, pricing, launch copy |
-| `maintain` | 28 | CI gates, dead code, docs sync, agent setup, pack authoring |
-| `all` | 164 | Everything. The default. |
+| Profile | Skills | Installed, with `core` | What it covers |
+|:--------|-------:|----------------------:|:---------------|
+| `core` | 32 | 32 | Orient, grill, build, fix, review, test, ship. Part of every profile. |
+| `web` | 48 | 77 | Design, polish, and audit web front ends |
+| `backend` | 36 | 67 | APIs, databases, auth, resilience, LLM features |
+| `mobile` | 17 | 49 | React Native, Capacitor, emulators, store readiness |
+| `growth` | 24 | 56 | Go to market, onboarding, SEO, pricing, launch copy |
+| `maintain` | 28 | 60 | CI gates, dead code, docs sync, agent setup, pack authoring |
+| `all` | 164 | 164 | Everything |
 
 [Every flag, every path, update and uninstall →](docs/INSTALL.md) · [A first session, step by step →](docs/GETTING-STARTED.md)
 
@@ -100,12 +100,12 @@ The capture is real output; only the `agent` line was added. [How it works](docs
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/shield.png" width="28" height="28" alt="" align="absmiddle"> Proof, not promises
 
-We send the same request with the pack and without it, and a judge model grades each reply. Version 2.10.0, three runs per case, 2026-12-06:
+We send the same request with the pack and without it, and a judge model grades each reply. Three runs per case: the server action on 2.16.0 (2026-12-20), the rest on 2.10.0 (2026-12-06):
 
 | Case | With the pack | Without it |
 |:--|:--|:--|
 | Debug a crash after signup | 3 of 3 | 2 of 3 |
-| Write a secure server action | 0 of 3 | 0 of 3 |
+| Write a secure server action | 3 of 3 | 0 of 3 |
 | Auth audit, direct coding, database access rules, React Native list | 3 of 3 each | 3 of 3 each |
 
 Current models already handle most of these short tasks alone, and three runs is a small sample. [All the numbers, and how to run them yourself](docs/PROOF.md).
@@ -114,7 +114,7 @@ Current models already handle most of these short tasks alone, and three runs is
 
 **Known gaps:**
 
-- The server-action case above still fails.
+- The server-action skill was fixed after reading that case's failed replies, so its 3 of 3 says little about other forms.
 - The pack is not on the Cursor Marketplace. We applied on 2026-09-09 and are waiting for review.
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/inside.png" width="28" height="28" alt="" align="absmiddle"> What's inside

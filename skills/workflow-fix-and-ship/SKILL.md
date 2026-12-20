@@ -60,8 +60,9 @@ The turn ends at the Done criteria (Phase 6 only when a deploy is in scope) or a
 ## Running the chain  [LOW freedom — run exactly]
 
 - Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
-- End each phase with one short result: what it produced, the evidence, and the next phase. That line is what carries the chain through a compaction.
-- If this sequence is no longer in view after a compaction, load this skill again and resume at the first unfinished phase.
+- End each phase with one short result in plain words: what it produced, the evidence, and the next phase.
+- From the second phase on, keep `.cursor/workflow-fix-and-ship-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file; delete it when the run is done.
+- After a compaction, or in a new session, load this skill again, read that file, check it against `git status` and the diff, and resume at the first unfinished phase. Only the user's own words are an approval: quote them in the file when they give one, and ask again when the file has no quote.
 - A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
 
 ## Phase 1: Triage  [HIGH freedom]
