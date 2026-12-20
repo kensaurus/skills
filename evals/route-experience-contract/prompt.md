@@ -1,7 +1,7 @@
 ---
 description: A plain request to promise one user action before building it loads the design-experience-contract skill.
 tags: [routing]
-max_turns: 3
+max_turns: 4
 allowed_tools: [Skill, Read, Glob, Grep]
 ---
 

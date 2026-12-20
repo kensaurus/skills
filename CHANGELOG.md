@@ -6,6 +6,14 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+### Fixed
+
+- The routing evals run in a small git repo, not an empty folder, so they test
+  the skill descriptions. Three new cases ask for the same jobs in other words.
+  `evals/README.md` lists the two skills that still do not load from a plain
+  request, `debug-error` and `workflow-onboard`. Two new cases compare their
+  answers with and without the pack.
+
 ## [2.16.0] — 2026-12-20
 
 ### Changed

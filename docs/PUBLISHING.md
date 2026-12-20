@@ -25,7 +25,7 @@ npm test
 This runs skill spec validation, count sync, README skill-index sync, secret-scanner self-test, MCP pin check, docs-facts check, skill cross-ref check, markdown fence check, completion-gate tests, install smoke test, and the Knip dead-code ratchet (`knip.jsonc`, `--max-issues 0` in default and production mode).
 
 4. Update derived counts if needed: `npm run fix:skills`
-5. If any skill `description:` changed, run the trigger evals: `claude plugin eval . --case "route-*" --runs 1` (real model calls; see [evals/README.md](../evals/README.md))
+5. If any skill `description:` changed, run the trigger evals: `claude plugin eval . --case "route-*" --runs 1 --scaffold --ablation none` (real model calls; the misses listed there are known; see [evals/README.md](../evals/README.md))
 6. Refresh pinned versions (`scripts/lib/pack-scan.mjs`, then `npm run fix:launchers`)
 
 ## Ship
