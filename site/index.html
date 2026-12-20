@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>kenji — Say the job. Your AI agent follows the written steps.</title>
-  <meta name="description" content="164 agent skills, 63 slash commands, 6 subagents for Claude Code, Cursor, Codex CLI, and Gemini CLI. Each skill asks first, tests first, and proves the result. One install.">
+  <meta name="description" content="164 agent skills, 63 slash commands, 6 subagents for Claude Code, Cursor, Codex CLI, and Gemini CLI. Each skill says what to check, and what to show before it says done. One install.">
   <link rel="canonical" href="https://kensaurus.github.io/skills/">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
   <meta property="og:title" content="kenji — Say the job. Your AI agent follows the written steps.">
-  <meta property="og:description" content="Agent skills for Claude Code, Cursor, Codex CLI, and Gemini CLI. They ask first, test first, and prove the result.">
+  <meta property="og:description" content="Agent skills for Claude Code, Cursor, Codex CLI, and Gemini CLI. They say what to check, and what to show before saying done.">
   <meta property="og:url" content="https://kensaurus.github.io/skills/">
   <meta property="og:image" content="https://raw.githubusercontent.com/kensaurus/skills/main/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="kenji — Say the job. Your AI agent follows the written steps.">
-  <meta name="twitter:description" content="Agent skills for Claude Code, Cursor, Codex CLI, and Gemini CLI. They ask first, test first, and prove the result.">
+  <meta name="twitter:description" content="Agent skills for Claude Code, Cursor, Codex CLI, and Gemini CLI. They say what to check, and what to show before saying done.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/kensaurus/skills/main/assets/og.png">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
     "license": "https://github.com/kensaurus/skills/blob/main/LICENSE",
     "url": "https://kensaurus.github.io/skills/",
     "downloadUrl": "https://www.npmjs.com/package/@kensaurus/skills",
-    "description": "Agent skills, slash commands, and subagents for Claude Code, Cursor, Codex CLI, and Gemini CLI. Each skill asks first, tests first, and proves the result.",
+    "description": "Agent skills, slash commands, and subagents for Claude Code, Cursor, Codex CLI, and Gemini CLI. Each skill says what to check, and what to show before it says done.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "author": {
       "@type": "Organization",
@@ -126,12 +126,12 @@
     <img class="hero" src="./sizes-chart-en.svg" width="1200" height="582" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte safety line. The largest, mobile-rn-screen, goes from 23,448 to 16,530 bytes.">
     <h2>OTHER WAYS TO INSTALL</h2>
     <ul>
-      <li>A smaller install, the 32 skills of the daily loop: <code>npx @kensaurus/skills --auto --profile core</code></li>
+      <li>A first install gets the 32 skills of the daily loop. Every skill: <code>npx @kensaurus/skills --auto --profile all</code></li>
     </ul>
     <ul>
       <li>Skills only: <code>npx skills add kensaurus/skills</code></li>
       <li>Claude Code plugin: <code>/plugin marketplace add kensaurus/skills</code></li>
-      <li>Check an install: <code>npx @kensaurus/skills --verify --all</code></li>
+      <li>Check an install: <code>npx @kensaurus/skills --verify --auto</code></li>
     </ul>
     <h2>MORE FROM KENSAURUS</h2>
     <ul class="apps">

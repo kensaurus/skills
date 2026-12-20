@@ -36,9 +36,9 @@ Any of these works: [Claude Code](https://code.claude.com), [Cursor](https://cur
 npx @kensaurus/skills --auto
 ```
 
-That finds the agents on your machine and installs the playbooks for each one, then checks every copied file. Windows works too. To see what it would write first, add `--dry-run`.
+That finds the agents on your machine and installs the playbooks for each one, then checks every copied file. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills --verify --auto`.
 
-**Want less?** The full pack is 164 skills. `npx @kensaurus/skills --auto --profile core` installs the 32 that cover the daily loop. You can add `web`, `backend`, `mobile`, `growth`, or `maintain` later; `--list-profiles` shows them.
+**Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 164 skills: `npx @kensaurus/skills --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
 
 **Skills only** (no `/commands` — Vercel skills CLI, current project by default):
 
@@ -56,7 +56,7 @@ cd skills
 ./install.sh
 ```
 
-From a clone you can also run `node bin/install.mjs --all`. Re-check anytime with `npx @kensaurus/skills --verify --all`.
+From a clone you can also run `node bin/install.mjs --all`. That writes to all four tools, so check it with `npx @kensaurus/skills --verify --all`.
 
 **Claude Code as a plugin** (this repo as a marketplace — not the Anthropic community catalog until they list it):
 
@@ -163,9 +163,11 @@ Full phrase list → [TRIGGER-CHEATSHEET.md](TRIGGER-CHEATSHEET.md). Plan loops 
 ## Updating
 
 ```bash
-npx @kensaurus/skills --all
-npx @kensaurus/skills --verify --all
+npx @kensaurus/skills --auto
+npx @kensaurus/skills --verify --auto
 ```
+
+Use the same options you installed with, for example `--claude --profile core`.
 
 The installer merge-overwrites same-name files and hash-checks them. Extra personal skills are left alone.
 

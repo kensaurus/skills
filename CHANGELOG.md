@@ -6,6 +6,46 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.16.0] — 2026-12-20
+
+### Changed
+
+- A first install gets the `core` profile, 32 skills. Add `--profile all` for
+  every skill. A computer that already has more of the pack keeps getting all
+  of it, so an update works as before (ADR-0020).
+- The installer stops on an option or word it does not know, suggests the
+  closest option and writes nothing. Before, `--dryrun` was skipped and the
+  install ran.
+- A profile installs a slash command only when it has the skill the command
+  runs. `--profile core` no longer installs `/perf-plan` and similar commands.
+- `workflow-gtm` no longer chains to `iterate-gtm-weekly`, which only the user
+  can start; its last step tells the user to type `/iterate-gtm-weekly`.
+  `metadata.chain` is one step shorter for tools that read it.
+- The seven chained workflows keep a state file, `.cursor/<workflow>-state.md`,
+  from the second phase on: scope, decisions, evidence, failed attempts, next
+  action, pending approvals. `/handoff` covers the same points.
+- `workflow-git-commit` drafts and stops when you ask only for a message. It
+  stages and commits when you ask for a commit.
+- `/kenji` reads one of five short index files, not one 22 KB file.
+- The install ends with a first request to try.
+- The pack's descriptions no longer say every skill "asks first, tests first
+  and proves the result": some skills do not.
+
+### Fixed
+
+- `backend-patterns` loads when you ask for a server action, and changes the form
+  with it so the user sees the error. Its eval went from 0 of 3 to 3 of 3.
+- The `web`, `mobile` and `growth` profiles include every skill their workflows
+  need: `design-api`, `backend-error-handling` and `audit-db-schema`;
+  `audit-accessibility`; `enhance-pwa` and `audit-i18n`.
+- On Codex CLI, the six skills only you should start (`deploy-npm`, `handoff`,
+  `iterate-gtm-weekly`, `kenji`, `mushi-health`, `mushi-integration`) no longer
+  start on their own.
+- The skills.sh page opens with a "Start here" group that has `kenji`, and
+  `enhance-mobile-native-feel` is in a group.
+- The site, llms.txt and the getting-started guide check an `--auto` install
+  with `--verify --auto`; `--verify --all` fails unless all four tools are set up.
+
 ## [2.15.0] — 2026-12-16
 
 ### Added

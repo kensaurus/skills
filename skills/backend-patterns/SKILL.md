@@ -1,9 +1,9 @@
 ---
 name: backend-patterns
 description: >
-  Apply backend patterns — queues, caching, rate limits, serverless/edge.
-  Use when "queue jobs", "caching layer", "rate limiting", "server
-  actions", or "edge function". Which architecture to pick →
+  Write server actions, queues, caching, rate limits and edge functions. Use
+  when "write the server action", "save this form", "queue jobs", "caching
+  layer" or "rate limiting". Which architecture to pick →
   audit-backend-architecture.
 license: MIT
 ---
@@ -70,6 +70,7 @@ Next.js 16: Turbopack default; `'use cache'` + `cacheComponents`; `reactCompiler
 
 - Order inside every action: auth check → Zod `safeParse` → execute → map known errors (Prisma `P2002`) → generic failure message.
 - Return `ActionResult<T>`: `{ success: true, data }` or `{ success: false, error, fieldErrors? }`; never throw to the client. Expected errors (validation, signed out, conflict) are return values read with `useActionState`; only unexpected failures throw to `error.tsx` (https://nextjs.org/docs/app/getting-started/error-handling).
+- A form that passes the action straight to `<form action={...}>` drops the return value, and Next.js hides a thrown message in production, so the user sees no reason. Write both files: the action takes `(prevState, formData)` and returns the result, and the form reads it with `useActionState`. Do not offer that as a later step.
 - Auth check uses the server-side user (`supabase.auth.getUser()` or the repo's `auth()`) inside the action; Zod runs on the server; never trust a user id sent by the client.
 - Before writing the action, add a failing test for the signed-out and invalid-input results; run it with the repo's test command.
 - `revalidatePath` after a successful write.

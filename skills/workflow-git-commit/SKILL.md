@@ -18,15 +18,20 @@ Create one clear, meaningful conventional commit. This skill owns
 deliberate staging + commit wording, not release preparation, pushing, or
 PR creation. The change must already be logically scoped.
 
+Do only what was asked. "Write a commit message", "draft a message" or "what
+should this commit say" asks for text: skip Steps 2 and 6, reply with the
+message, and stage or commit nothing. "Commit this" or "commit these files"
+asks for the commit: run every step.
+
 Copy this checklist and tick items as you go:
 
 ```
 - [ ] Step 1: Analyze changes; stop if the scope is not already named
-- [ ] Step 2: Stage only the named paths or hunks; no git add . or -A
+- [ ] Step 2: Only if asked to commit: stage the named paths or hunks; no git add . or -A
 - [ ] Step 3: Identify type and scope from the actual diff
 - [ ] Step 4: Write the subject line: imperative, 50 chars max, no period
 - [ ] Step 5: Write the body if needed; split multiple changes
-- [ ] Step 6: Commit; never push or open a PR from this skill
+- [ ] Step 6: Commit if asked to, else reply with the message; never push or open a PR
 ```
 
 ## How to reason
@@ -46,6 +51,7 @@ Copy this checklist and tick items as you go:
 ## Self-critique before reporting
 
 - No widen: did not `git add .` / `-A`
+- No surprise: a request for a message left the index and history unchanged
 - One concern: mixed feat+fix was split or refused
 - Conventional: type + imperative subject, no trailing period
 - Right owner: whole dirty tree → `workflow-release-prep`; push/PR → `workflow-pr`
@@ -98,7 +104,7 @@ git status --short
 ```
 
 If the intended scope is not already clear, stop and ask the caller to name
-the files or hunks. Stage only those paths/hunks. Never widen scope with
+the files or hunks. When asked to commit, stage only those paths/hunks. Never widen scope with
 `git add .` or `git add -A`, and never push from this skill.
 
 ### 2. Identify Type and Scope  [HIGH freedom]

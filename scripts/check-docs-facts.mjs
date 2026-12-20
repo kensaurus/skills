@@ -48,6 +48,26 @@ for (const [rel, pick] of [
   if (found !== version) errors.push(`${rel}: version ${found} does not match package.json ${version}`);
 }
 
+// The installer rejects options it does not know, so every option the docs show
+// after the package name has to be one it has.
+{
+  const source = read("bin/install.mjs");
+  const known = new Set(["BOOLEAN_FLAGS", "VALUE_FLAGS", "OPTIONAL_VALUE_FLAGS"].flatMap((n) =>
+    [...(source.match(new RegExp(`^const ${n} = \\[([\\s\\S]*?)\\];`, "m"))?.[1] ?? "").matchAll(/'([a-z-]+)'/g)].map((m) => m[1])));
+  if (known.size < 10) errors.push("bin/install.mjs: could not read the option lists");
+  const under = (dir) => readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? under(`${dir}/${e.name}`) : /\.(md|mdc|sh|ya?ml)$/.test(e.name) ? [`${dir}/${e.name}`] : []);
+  const pages = ["README.md", "AGENTS.md", "llms.txt", "site/index.html", "package.json", "install.sh",
+    ...["docs", "skills", "skills-cursor", "commands", "rules", "agents", "shell-aliases", ".github"].flatMap(under)];
+  for (const rel of pages) {
+    for (const call of read(rel).matchAll(/(?:npx(?: -y)? @kensaurus\/skills|node (?:\.\/)?bin\/install\.mjs|\.\/install\.sh)((?: +[^\s`<|#]+)*)/g)) {
+      for (const flag of call[1].matchAll(/(?:^| )--([a-z-]+)/g)) {
+        if (!known.has(flag[1])) errors.push(`${rel}: shows --${flag[1]}, which bin/install.mjs does not have`);
+      }
+    }
+  }
+}
+
 // The README profile table states a skill count per profile; it must match
 // profiles.json, which is what the installer reads.
 const profilesText = read("profiles.json");

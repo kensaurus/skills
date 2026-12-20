@@ -1,5 +1,5 @@
 {
-  "$comment": "Install profiles for bin/install.mjs --profile <name>[,<name>]. core is part of every profile. A skill in no named profile belongs to maintain. all (the default) installs everything. Checked by scripts/validate-skills.mjs.",
+  "$comment": "Install profiles for bin/install.mjs --profile <name>[,<name>]. core is part of every profile. A skill in no named profile belongs to maintain. all installs everything. A first install without --profile gets core. Checked by scripts/validate-skills.mjs.",
   "profiles": {
     "core": {
       "title": "Core",
@@ -45,6 +45,7 @@
       "skills": [
         "audit-accessibility",
         "audit-bundle-size",
+        "audit-db-schema",
         "audit-fe-api",
         "audit-i18n",
         "audit-performance",
@@ -53,8 +54,10 @@
         "audit-uiux-design-system",
         "audit-ux",
         "audit-ux-journeys",
+        "backend-error-handling",
         "data-visualization",
         "debug-fe-be-integration",
+        "design-api",
         "design-canvas",
         "design-experience-contract",
         "design-frontend",
@@ -136,6 +139,7 @@
       "title": "Mobile",
       "description": "React Native, Capacitor, emulators, store readiness.",
       "skills": [
+        "audit-accessibility",
         "audit-monetization-iap",
         "audit-responsive",
         "audit-ui-states",
@@ -159,6 +163,7 @@
       "description": "Go to market, onboarding, SEO, pricing, launch copy.",
       "skills": [
         "audit-analytics",
+        "audit-i18n",
         "audit-payment-system",
         "audit-registry-listing",
         "design-email",
@@ -168,6 +173,7 @@
         "enhance-growth-loops",
         "enhance-lifecycle-email",
         "enhance-onboarding",
+        "enhance-pwa",
         "enhance-readme",
         "enhance-web-conversion",
         "enhance-web-landing",

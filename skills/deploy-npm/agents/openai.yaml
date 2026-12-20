@@ -1,0 +1,3 @@
+# Codex CLI does not read disable-model-invocation from SKILL.md.
+policy:
+  allow_implicit_invocation: false

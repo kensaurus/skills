@@ -55,8 +55,9 @@ Pre-release trio: `housekeep-backlog` (what's parked) → this skill
 ## Running the chain  [LOW freedom — run exactly]
 
 - Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
-- End each phase with one short result: what it produced, the evidence, and the next phase. That line is what carries the chain through a compaction.
-- If this sequence is no longer in view after a compaction, load this skill again and resume at the first unfinished phase.
+- End each phase with one short result in plain words: what it produced, the evidence, and the next phase.
+- From the second phase on, keep `.cursor/workflow-release-prep-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file; delete it when the run is done.
+- After a compaction, or in a new session, load this skill again, read that file, check it against `git status` and the diff, and resume at the first unfinished phase. Only the user's own words are an approval: quote them in the file when they give one, and ask again when the file has no quote.
 - A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
 
 ## Phase 0 — Snapshot the working tree  [LOW freedom — run exactly]
@@ -137,7 +138,7 @@ surface it before Phase 3:
 ## Phase 3 — Commit  [LOW freedom — run exactly]
 
 Stage deliberately (`git add` the intended files — not blanket
-`git add .` if untracked cruft exists). Hand message-writing to
+`git add .` if untracked cruft exists, and never a `.cursor/*-state.md` file). Hand message-writing to
 **`workflow-git-commit`** for conventional-commit format. One commit per
 logical change; a split PR set gets its own commits per PR. Never bundle
 unrelated changes in one commit.

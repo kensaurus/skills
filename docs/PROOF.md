@@ -12,7 +12,11 @@ One run is noise, so we ran each case three times on 2.9.0 and again on 2.10.0 (
 | Write a secure server action | 1 of 3 | 0 of 3 | 0 of 3 / 0 of 3 |
 | Auth audit, direct coding, RLS policy, React Native list | 3 of 3 each | 3 of 3 each | 3 of 3 each |
 
-Most cases pass with or without the pack: current models already handle them. The 2.9.0 miss on the debugging case had the right diagnosis but no way to reproduce it, so 2.10.0 tells the agent to write the reproduce and confirm steps even when it cannot run commands. The run without the pack moved by the same amount the other way, so three runs cannot show that change caused the 3 of 3. The server-action case mostly fails (1 of 3 with 2.9.0, 0 of 3 with 2.10.0, none without the pack): the agent throws errors where the form needs them returned, and in two of the three 2.10.0 runs it made no tool call, so no skill loaded. Three runs per case is a small sample. To run them yourself: `claude plugin eval . --case "task-*" --runs 3`. Each set makes real model calls; ours cost about $4.40.
+Most cases pass with or without the pack: current models already handle them. The 2.9.0 miss on the debugging case had the right diagnosis but no way to reproduce it, so 2.10.0 tells the agent to write the reproduce and confirm steps even when it cannot run commands. The run without the pack moved by the same amount the other way, so three runs cannot show that change caused the 3 of 3. The server-action case mostly fails (1 of 3 with 2.9.0, 0 of 3 with 2.10.0, none without the pack): the agent throws errors where the form needs them returned, and in two of the three 2.10.0 runs it made no tool call, so no skill loaded. Three runs per case is a small sample.
+
+**2.16.0, 2026-12-20.** Every failed server-action reply was secure, but it threw the validation message, which Next.js hides in production, and none followed the pack's own rule to return it. `backend-patterns` now names that job in its description and says to change the form too. The case went from 0 of 3 to 3 of 3 with the pack, and stays 0 of 3 without it. The skill was fixed after reading this case's replies, so the result shows the fix works here, not on every form. A new case, `task-commit-draft`, passes 3 of 3 with the pack and without it: it guards a boundary and shows no gain.
+
+To run them yourself: `claude plugin eval . --case "task-*" --runs 3`. Each set makes real model calls; ours cost about $4.40.
 
 ## Lean enough to stay whole
 

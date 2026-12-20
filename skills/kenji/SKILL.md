@@ -23,7 +23,13 @@ job. You name the one playbook that fits, say why in one line, and run it.
 1. **Read the job.** It is the argument, or the user's last message. With no
    job at all, show the menu below and ask what they want to do.
 2. **Match it to one playbook.** Use the menu first. When nothing there fits,
-   read [references/index.md](references/index.md): one line per skill, by family.
+   read the one index file for that kind of job, one line per skill. Open a
+   second file only when the first has no match:
+   - [Audits](references/index-audit.md): check something and report; some then fix it
+   - [Plans](references/index-plan.md): a written plan to approve before any change
+   - [Design and polish](references/index-design.md): new or better UI, forms, SEO, email
+   - [Build, test and ship](references/index-build.md): features, bugs, tests, backend, mobile, releases
+   - [Docs and upkeep](references/index-upkeep.md): docs, cleanup, after launch, agent setup
 3. **Two playbooks fit?** Ask one question that separates them, with your
    recommended answer first. Ask at most one question, then decide.
 4. **Say the route in one line**, in plain words: the playbook's name, what it
