@@ -17,7 +17,7 @@ docs on 2026-12-20. The reasons for the changes are in
 | The router loads a 22 KB index | 21,994 bytes | Five files of 2,920 to 6,316 bytes |
 | "Each skill asks first, tests first" is not true of every skill | 9 files | Reworded |
 | `--auto` then `--verify --all` | `--verify --all` fails when one tool is installed (`test-install`) | `--verify --auto` |
-| The server-action eval passed 0 of 3 | No skill loaded, and the reply threw errors the user never sees | `backend-patterns` description and one rule: 3 of 3 on 2026-12-20 |
+| The server-action eval passed 0 of 3 | The replies threw errors the user never sees and did not follow the pack's own rule | `backend-patterns` description and one rule: 3 of 3 on 2026-12-20 |
 | Web profile says 45, installs 74 | `profiles.json` | README and `--list-profiles` show both numbers |
 
 The owner also approved `core` for first installs
