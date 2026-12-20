@@ -30,6 +30,7 @@ install, and Codex CLI did not know which skills are user-only.
 
 | Item | Why it waits |
 |:--|:--|
+| Five routes often do not load their skill | 2026-12-20: `build-feature`, `debug-error`, `onboard` and `research` failed their one run, as they did in the full run of 2026-12-08; `release-prep` loaded in 1 of 4 runs (1 of 1 on 2026-12-08). Their descriptions did not change. Each case runs in an empty folder with a 3-turn limit, so check the cases before the descriptions |
 | Names-only routing test for Codex CLI 0.176 | That version leaves descriptions out by default. Codex CLI is not installed on this computer |
 | Near-miss routing cases, and descriptions | ADR-0016 wants evals before description changes; each run costs money |
 | README headline "Your AI agent said done. Was it?" | Positioning. The stop check works only in Claude Code and Cursor, so the claim needs that limit beside it |
