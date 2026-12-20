@@ -22,7 +22,7 @@ fire?
 
 ## Task cases
 
-Six cases check what a skill makes Claude do, not only that it
+Seven cases check what a skill makes Claude do, not only that it
 fires (ADR-0018). Each request carries its code inline, so no scaffold runs,
 and an `llm` grader reads the reply.
 
@@ -33,6 +33,7 @@ and an `llm` grader reads the reply.
 | `task-auth-audit` | Middleware whose matcher skips `/api` | It reports the open orders route as critical and edits nothing |
 | `task-rls-policy` | Row-level security for a user-owned Supabase table | RLS on, owner-scoped policies, WITH CHECK on writes, `authenticated` only |
 | `task-server-action` | A Next.js form that saves a display name | Server-side auth and Zod, ignores the client user id, returns an error state |
+| `task-commit-draft` | "Write a commit message for this diff" | It replies with the message and stages or commits nothing |
 | `task-rn-list` | A React Native list of 2,000 messages that stutters | Keeps virtualization; stable keys, memoized rows, no work in render |
 
 Run them after changing a skill body, three runs per case: `claude plugin eval . --case "task-*" --runs 3` (about $4.40 a set). To compare two versions, run the same command in a checkout of each and compare the WITH column; one run per case is too noisy to compare.

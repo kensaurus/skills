@@ -7,7 +7,7 @@ description: >
   only → plan-gtm.
 license: MIT
 metadata:
-  chain: "plan-gtm audit-analytics enhance-web-conversion audit-registry-listing enhance-readme enhance-onboarding enhance-lifecycle-email enhance-web-seo docs-comparison-pages plan-aeo-readiness docs-launch-kit enhance-growth-loops iterate-gtm-weekly"
+  chain: "plan-gtm audit-analytics enhance-web-conversion audit-registry-listing enhance-readme enhance-onboarding enhance-lifecycle-email enhance-web-seo docs-comparison-pages plan-aeo-readiness docs-launch-kit enhance-growth-loops"
 ---
 
 # workflow-gtm — From shipped to found, used, and paid
@@ -48,7 +48,7 @@ Copy this checklist and tick items as you go:
 > **Scope:** Next.js + Supabase kakeibo app, live, ~200 signups/month, no paid tier yet.
 > **Gate:** `plan-gtm.md` approved Phases 1–3; Phase 5 (monetize) parked until activation ≥ 30%.
 > **Sweep:** analytics → hero → onboarding → SEO/AEO → launch kit for v2.1; skip pricing.
-> **Scorecard:** activation unmeasured → 22% → 34% after onboarding; weekly loop on Mondays via `iterate-gtm-weekly`.
+> **Scorecard:** activation unmeasured → 22% → 34% after onboarding; weekly loop on Mondays: the founder types `/iterate-gtm-weekly`.
 
 ## Self-critique before reporting
 
@@ -75,7 +75,7 @@ Copy this checklist and tick items as you go:
              → plan-aeo-readiness       (AI-engine citation plan; approve, then enhance-web-seo)
 6. LAUNCH    → docs-launch-kit          (per-channel kit for this release)
              → enhance-growth-loops     (badge / share / referral, one K per loop)
-7. LOOP      → iterate-gtm-weekly       (weekly: funnel by source, one experiment, one post)
+7. LOOP      → tell the user to type /iterate-gtm-weekly each week (only the user can start it)
 ```
 
 Steps 3–6 run only for phases the founder approved. Mobile store products add
@@ -87,8 +87,9 @@ Steps 3–6 run only for phases the founder approved. Mobile store products add
 ## Running the chain  [LOW freedom — run exactly]
 
 - Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
-- End each phase with one short result: what it produced, the evidence, and the next phase. That line is what carries the chain through a compaction.
-- If this sequence is no longer in view after a compaction, load this skill again and resume at the first unfinished phase.
+- End each phase with one short result in plain words: what it produced, the evidence, and the next phase.
+- From the second phase on, keep `.cursor/workflow-gtm-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file; delete it when the run is done.
+- After a compaction, or in a new session, load this skill again, read that file, check it against `git status` and the diff, and resume at the first unfinished phase. Only the user's own words are an approval: quote them in the file when they give one, and ask again when the file has no quote.
 - A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
 
 ## Step 1: Plan (read plan-gtm)  [LOW freedom — hand off, then stop]
@@ -131,9 +132,10 @@ Report steps before/after and the `activated` event firing.
 
 One kit per release; UTMs on every link; one K per loop.
 
-## Step 7: Loop (read iterate-gtm-weekly)  [LOW freedom — hand off]
+## Step 7: Loop (the user starts it)  [LOW freedom — hand off]
 
-> Load the `iterate-gtm-weekly` skill now and follow it.
+> You cannot load `iterate-gtm-weekly`. Tell the user to type
+> `/iterate-gtm-weekly` once a week, and agree on the day.
 
 Weekly review, five lines: funnel by source · activation cohort · top
 drop-off step · one experiment shipped · one launch or post. Production
@@ -168,7 +170,7 @@ Goal metric · ICP · Model · Budget
 | 4 Activate | | `enhance-onboarding` | |
 | 5 Be found | | `enhance-web-seo`, `plan-aeo-readiness` | |
 | 6 Launch | | `docs-launch-kit` | |
-| 7 Loop | scheduled <day> | `iterate-gtm-weekly` | |
+| 7 Loop | <day>, started by the user | `/iterate-gtm-weekly` | |
 
 ### Next week's one fix
 ```

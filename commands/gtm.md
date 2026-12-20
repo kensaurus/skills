@@ -14,7 +14,8 @@ approved `plan-gtm.md` already exists — then execute the named phase:
 3. **Activate** → `enhance-onboarding`
 4. **Be found** → `enhance-web-seo`, `plan-aeo-readiness`
 5. **Launch** → `docs-launch-kit`
-6. **Loop** → `iterate-post-launch`
+6. **Loop** → the user types `/iterate-gtm-weekly` once a week; production
+   bugs go to `iterate-post-launch`
 
 Nothing from Step 2 onward runs before its phase is approved. End with the
 GTM scorecard (funnel before/after, skips named, next week's one fix).

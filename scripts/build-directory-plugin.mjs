@@ -128,7 +128,7 @@ writeFileSync(
 // What the plugin can ask Claude to do, found in the text it ships rather than
 // typed here: the README must disclose everything the plugin runs or sends.
 const units = [
-  ...skills.map((n) => ({ name: n, text: walkFiles(join(out, "skills", n)).filter((f) => !/[\\/]kenji[\\/]references[\\/]index\.md$/.test(f)).map(readText).join("\n") })), // the index only describes other skills
+  ...skills.map((n) => ({ name: n, text: walkFiles(join(out, "skills", n)).filter((f) => !/[\\/]kenji[\\/]references[\\/]index-[a-z]+\.md$/.test(f)).map(readText).join("\n") })), // the index only describes other skills
   ...agents.map((f) => ({ name: f.replace(/\.md$/, ""), text: readText(join(out, "agents", f)) })),
 ];
 const actionLines = disclosure(units).map((a) => `- ${a.what}: ${a.users.map((u) => "`" + u + "`").join(", ")}`);

@@ -38,8 +38,8 @@ gh release create "$TAG" --title "$TAG" --notes "$(cat <<EOF
 - …
 
 ## Install
-npx @kensaurus/skills --all
-npx @kensaurus/skills --verify --all
+npx @kensaurus/skills --auto
+npx @kensaurus/skills --verify --auto
 EOF
 )"
 ```

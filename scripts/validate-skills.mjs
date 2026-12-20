@@ -32,7 +32,16 @@
  *   - every shipped .ps1/.psm1/.psd1 is ASCII or starts with a UTF-8 BOM
  *     (Windows PowerShell 5.1 decodes BOM-less scripts with the ANSI code page)
  *   - profiles.json: every named skill has skills/<name>/SKILL.md, every
- *     skills/ folder is in at least one profile, and `core` is not empty
+ *     skills/ folder is in at least one profile, `core` is not empty, and each
+ *     profile plus core holds every skill its members chain to
+ *   - a `metadata.chain` never names a user-only skill: the model cannot load it
+ *   - a user-only skill ships agents/openai.yaml with
+ *     `allow_implicit_invocation: false`, because Codex CLI does not read
+ *     `disable-model-invocation`; no other skill ships that policy
+ *   - a top-level command that names pack skills puts its main skill first in
+ *     bold (**`name`**): install.mjs keeps the command only when the profile has
+ *     that skill. `metadata.router: "true"` keeps it when any bold skill is there
+ *   - skills.sh.json puts every skill in exactly one group
  *   - (ADR-0018) a first-party SKILL.md stays <= BODY_MAX_BYTES, so Claude
  *     Code re-attaches all of it after compaction (first 5,000 tokens kept);
  *     a `## Worked example` is <= WORKED_MAX_CHARS and <= WORKED_MAX_STEPS
@@ -90,6 +99,8 @@ const LISTING_MAX_CHARS = 39_000;            // ratchet: measured total rounded 
 const LISTING_DESC_CAP = 1536;
 // Commands are the `/` surface; the skill twin carries the auto-route.
 const MODEL_INVOCABLE_COMMANDS = new Set(["gtm-weekly", "fix-issue", "mcp-guide"]);
+// Commands that mention a skill in passing but run none.
+const COMMANDS_WITHOUT_SKILL = new Set(["mcp-guide"]);
 const listing = { skills: 0, "skills-cursor": 0, commands: 0 };
 let listingEntries = 0;
 let agentDescChars = 0;
@@ -154,6 +165,21 @@ function checkRoutingKeys(id, front, desc, { agent = false } = {}) {
 const SKILL_DIRS = new Set(
   readdirSync(join(repoRoot, "skills")).filter((d) => statSync(join(repoRoot, "skills", d)).isDirectory()),
 );
+/** Skills only the user may start. */
+const USER_ONLY = new Set(
+  [...SKILL_DIRS].filter((d) => {
+    const file = join(repoRoot, "skills", d, "SKILL.md");
+    return existsSync(file) && fmScalar(frontmatterOf(readFileSync(file, "utf8")) ?? "", "disable-model-invocation") === "true";
+  }),
+);
+// Codex CLI decides on its own unless agents/openai.yaml says otherwise
+// (learn.chatgpt.com/docs/build-skills, read 2026-12-20).
+for (const dir of SKILL_DIRS) {
+  const file = join(repoRoot, "skills", dir, "agents", "openai.yaml");
+  const blocked = existsSync(file) && /^policy:[ \t]*\r?\n(?:[ \t]+.*\r?\n)*?[ \t]+allow_implicit_invocation:[ \t]*false[ \t]*$/m.test(readFileSync(file, "utf8"));
+  if (USER_ONLY.has(dir) && !blocked) errors.push(`skills/${dir}: user-only, but agents/openai.yaml does not set policy.allow_implicit_invocation: false, so Codex CLI may start it on its own`);
+  if (!USER_ONLY.has(dir) && blocked) errors.push(`skills/${dir}: agents/openai.yaml blocks implicit invocation but SKILL.md has no disable-model-invocation: true`);
+}
 function checkChain(id, dir, front) {
   const lines = front.split("\n");
   const start = lines.findIndex((l) => /^metadata:/.test(l));
@@ -172,6 +198,7 @@ function checkChain(id, dir, front) {
     for (const slug of slugs) {
       if (slug === dir) errors.push(`${id}: metadata.chain lists the skill itself`);
       else if (!SKILL_DIRS.has(slug)) errors.push(`${id}: metadata.chain slug '${slug}' is not a directory under skills/`);
+      else if (USER_ONLY.has(slug)) errors.push(`${id}: metadata.chain slug '${slug}' is user-only (disable-model-invocation); tell the user to type /${slug} instead`);
       if (seen.has(slug)) errors.push(`${id}: metadata.chain repeats '${slug}'`);
       seen.add(slug);
     }
@@ -459,6 +486,14 @@ function listCommandFiles(dir) {
     if (topLevel && dmi !== "true" && !MODEL_INVOCABLE_COMMANDS.has(name)) {
       errors.push(`${rel}: add \`disable-model-invocation: true\` — commands are the / surface and the skill twin carries the auto-route (ADR-0008); list it in MODEL_INVOCABLE_COMMANDS only if the model must invoke it`);
     }
+    if (topLevel) {
+      const text = readFileSync(file, "utf8");
+      const named = [...text.matchAll(/`([a-z0-9-]+)`/g)].some((m) => SKILL_DIRS.has(m[1]));
+      const main = [...text.matchAll(/\*\*`([a-z0-9-]+)`\*\*/g)].some((m) => SKILL_DIRS.has(m[1]));
+      if (named && !main && !COMMANDS_WITHOUT_SKILL.has(name)) {
+        errors.push(`${rel}: names pack skills but none in bold — write its main skill first as **\`name\`** so install.mjs --profile knows what it needs`);
+      }
+    }
     if (topLevel && desc && dmi !== "true") listing.commands += listingEntry(name, desc, front);
   }
   const portableDir = join(repoRoot, "commands-portable");
@@ -532,17 +567,20 @@ function listCommandFiles(dir) {
       if (!Array.isArray(profiles.core?.skills) || profiles.core.skills.length === 0) {
         errors.push("profiles.json: profile 'core' is empty — it is installed with every profile");
       } else {
-        // A core-only install must be able to run each core workflow end to
-        // end, so core holds every pack skill its members chain to.
-        const coreSet = new Set(profiles.core.skills);
-        for (const skill of coreSet) {
-          const file = join(repoRoot, "skills", skill, "SKILL.md");
-          if (!existsSync(file)) continue;
-          const chain = readFileSync(file, "utf8").match(/^\s+chain:\s*["']?([^"'\n]+)/m);
-          if (!chain) continue;
-          for (const next of chain[1].trim().split(/\s+/)) {
-            if (existsSync(join(repoRoot, "skills", next, "SKILL.md")) && !coreSet.has(next)) {
-              errors.push(`profiles.json: core skill '${skill}' chains to '${next}', which is not in core — add it to core`);
+        // Any profile must be able to run each of its workflows end to end, so
+        // the profile plus core holds every pack skill its members chain to.
+        for (const [name, profile] of Object.entries(profiles)) {
+          if (!Array.isArray(profile?.skills)) continue;
+          const installed = new Set([...profiles.core.skills, ...profile.skills]);
+          for (const skill of profile.skills) {
+            const file = join(repoRoot, "skills", skill, "SKILL.md");
+            if (!existsSync(file)) continue;
+            const chain = readFileSync(file, "utf8").match(/^\s+chain:\s*["']([^"'\n]+)/m);
+            if (!chain) continue;
+            for (const next of chain[1].trim().split(/\s+/)) {
+              if (SKILL_DIRS.has(next) && !installed.has(next)) {
+                errors.push(`profiles.json: '${skill}' in profile '${name}' chains to '${next}', which that profile and core do not install`);
+              }
             }
           }
         }
@@ -555,6 +593,22 @@ function listCommandFiles(dir) {
       errors.push("profiles.json: no 'profiles' object");
     }
   }
+}
+
+// ---- skills.sh.json: the groups on the skills.sh page ----
+// A skill in no group lands under "Other skills"; in two, the first wins
+// (skills.sh/docs/customize, read 2026-12-20).
+{
+  const seen = new Map();
+  for (const g of JSON.parse(readFileSync(join(repoRoot, "skills.sh.json"), "utf8")).groupings ?? []) {
+    for (const s of g.skills ?? []) {
+      if (seen.has(s)) errors.push(`skills.sh.json: '${s}' is in both '${seen.get(s)}' and '${g.title}'`);
+      seen.set(s, g.title);
+    }
+  }
+  const all = groups.flatMap((g) => readdirSync(join(repoRoot, g)).filter((d) => existsSync(join(repoRoot, g, d, "SKILL.md"))));
+  for (const s of all) if (!seen.has(s)) errors.push(`skills.sh.json: '${s}' is in no group, so skills.sh lists it under "Other skills"`);
+  for (const s of seen.keys()) if (!all.includes(s)) errors.push(`skills.sh.json: '${s}' is not a skill in this repo`);
 }
 
 const listingTotal =

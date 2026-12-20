@@ -5,8 +5,8 @@
     "email": "kensaurus@gmail.com"
   },
   "metadata": {
-    "description": "Written steps your coding agent follows from a plain request. They ask first, test first, and prove the result.",
-    "version": "2.15.0"
+    "description": "Written steps your coding agent follows from a plain request. They say what to check, and what to show before saying done.",
+    "version": "2.16.0"
   },
   "plugins": [
     {
@@ -46,7 +46,7 @@
       ]
     }
   ],
-  "description": "kenji: written steps your coding agent follows from a plain request. They ask first, test first, and prove the result.",
+  "description": "kenji: written steps your coding agent follows from a plain request. They say what to check, and what to show before saying done.",
   "renames": {
     "cursor-kenji": "kenji"
   }

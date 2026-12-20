@@ -59,7 +59,7 @@ The skills are text, so they run nothing by themselves. Your agent runs what the
 - check a live deployment, and roll it back if it fails (15)
 - look up current docs (web search and fetch, or the Context7 and Firecrawl MCP servers if you connected them) (37)
 - save a summary of the current conversation to your system's temp folder, when you ask for a handoff (1)
-- write progress files in the repo (`.cursor/*-state.md`) (7)
+- write progress files in the repo (`.cursor/*-state.md`) (14)
 <!-- ACTIONS:END -->
 
 Tools your project installs itself, such as `vitest`, `eslint` and `expo`, are called with `npx --no`, which never downloads them.

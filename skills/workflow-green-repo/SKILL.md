@@ -92,7 +92,9 @@ Baseline captured: <date>
 - <gate>: <command> → <result>
 ```
 
-State the totals: "N failing gates across M areas. Driving all to green."
+Say what fails and what you will look at first, in plain words: "Three billing
+tests and the typecheck still fail. I will check how the tests handle dates
+first."
 Mirror the worklist into the native task list for UI visibility; the state
 file wins after context compaction.
 

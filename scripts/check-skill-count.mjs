@@ -110,8 +110,8 @@ function applyReadmeRules(src, label = "README.md") {
     ...coreRules,
     ...Object.entries(profiles).map(([name, p]) => ({
       name: `profile table ${name} row`,
-      re: new RegExp(`\\| \`${name}\` \\| \\d+ \\|`, "g"),
-      to: `| \`${name}\` | ${p.skills.length} |`,
+      re: new RegExp(`\\| \`${name}\` \\| \\d+ \\| \\d+ \\|`, "g"),
+      to: `| \`${name}\` | ${p.skills.length} | ${new Set([...profiles.core.skills, ...p.skills]).size} |`,
     })),
     {
       name: "full pack size",
@@ -120,8 +120,8 @@ function applyReadmeRules(src, label = "README.md") {
     },
     {
       name: "profile table all row",
-      re: /\| `all` \| \d+ \|/g,
-      to: `| \`all\` | ${count} |`,
+      re: /\| `all` \| \d+ \| \d+ \|/g,
+      to: `| \`all\` | ${count} | ${count} |`,
     },
     {
       name: "intro ships",
@@ -348,7 +348,7 @@ let packageResult = { src: "", mismatches: [] };
 if (existsSync(packagePath)) {
   const pkg = JSON.parse(readFileSync(packagePath, "utf8"));
   // npm keeps the first 255 characters of a description, so this stays shorter.
-  const nextDesc = `Say the job; your AI agent follows the written steps. ${count} agent skills, ${commandCount} slash commands, ${agentCount} subagents and MCP templates for Claude Code, Cursor, Codex CLI and Gemini CLI. Each skill asks first, tests first and proves the result.`;
+  const nextDesc = `Say the job; your AI agent follows the written steps. ${count} agent skills, ${commandCount} slash commands, ${agentCount} subagents and MCP templates for Claude Code, Cursor, Codex CLI and Gemini CLI. Each skill says what to check, and what to show before it says done.`;
   if (pkg.description !== nextDesc) {
     packageResult.mismatches.push({
       file: "package.json",

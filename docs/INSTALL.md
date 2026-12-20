@@ -4,15 +4,18 @@ The short version is in the [README](../README.md). This page has every flag, ev
 
 ## Install a profile
 
-The full pack is 164 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick a near-miss. If you want less, install a profile:
+The full pack is 164 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick a near-miss. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
 
 ```bash
 npx @kensaurus/skills --list-profiles           # show the profiles
 npx @kensaurus/skills --auto --profile core     # the 32 skills of the daily loop
 npx @kensaurus/skills --auto --profile web,mobile   # core plus two more sets
+npx @kensaurus/skills --auto --profile all      # every skill
 ```
 
 The profiles and their sizes are in the [README](../README.md#-install).
+
+A profile installs every skill its workflows need, and a slash command only when the skill it runs is included. `/test` and `/uiux` choose between several skills, so they stay when at least one is there.
 
 A profile install is a merge: skills you installed earlier stay. Add `--prune` to remove this pack's skills that are outside the profile. It removes by folder name and first copies each removed folder to `.kenji-pruned/<timestamp>/` beside the skills folder, so an edit you made in place is not lost. Folders this pack does not ship are never touched. Commands that only point at skills outside the profile are skipped, and `--prune` removes the ones an earlier install left. The lists live in [`profiles.json`](../profiles.json).
 
@@ -129,6 +132,8 @@ The other global rules (`verification-before-completion`, `approved-plan-executi
 To install without the global rules: `npx @kensaurus/skills --all --only skills,commands,agents`. This also skips the Stop hook, the Notification hook, the status line, and the MCP template. To drop a single rule, delete its file after installing. A later install without `--only` puts it back.
 
 ## Verify, update, uninstall
+
+**A mistyped option stops the installer.** It prints the closest option and changes nothing.
 
 **Verify.** `npx @kensaurus/skills --verify` plus the target flags you installed with (`--auto`, `--all`, `--codex`, …). It makes no changes. It fails if a packaged file is missing or differs from the package, and lists each one. Extra files of your own are allowed. Line endings are normalized before hashing, so CRLF copies on Windows still match.
 
