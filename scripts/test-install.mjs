@@ -428,6 +428,149 @@ try {
     expect(existsSync(join(sandbox6, tool, "kenji-hooks", legacyGate)), `missing ${tool}/kenji-hooks/${legacyGate}`);
   }
 
+  // --verify checks that the hooks are registered, not only that the scripts
+  // match: a missing or emptied hooks.json / settings.json used to pass.
+  const regHome = join(sandbox, "hook-registration");
+  const regManaged = join(regHome, "managed-policy");
+  mkdirSync(regManaged, { recursive: true });
+  const regRun = (args) => spawnSync(process.execPath, [installer, ...args], {
+    env: { ...process.env, HOME: regHome, USERPROFILE: regHome, KENJI_CLAUDE_MANAGED_DIR: regManaged },
+    stdio: "pipe",
+  });
+  const regFlags = ["--cursor", "--claude", "--profile", "core"];
+  expect(regRun(regFlags).status === 0, "hook-registration fixture install failed");
+  const regCursorPath = join(regHome, ".cursor", "hooks.json");
+  const regClaudePath = join(regHome, ".claude", "settings.json");
+  const regCursorGood = readFileSync(regCursorPath, "utf8");
+  const regClaudeGood = readFileSync(regClaudePath, "utf8");
+  const regReset = () => {
+    writeFileSync(regCursorPath, regCursorGood);
+    writeFileSync(regClaudePath, regClaudeGood);
+    rmSync(regManaged, { recursive: true, force: true });
+    mkdirSync(regManaged, { recursive: true });
+  };
+  const regVerify = (args = regFlags) => regRun(["--verify", ...args]);
+  const good = regVerify();
+  expect(good.status === 0, `--verify failed on a fresh install: ${good.stderr}`);
+  expect(String(good.stdout).includes("hooks are registered"), "--verify success line does not say the hooks are registered");
+
+  const claudeGood = JSON.parse(regClaudeGood);
+  const cursorGood = JSON.parse(regCursorGood);
+  const brokenCursor = [
+    ["missing", null],
+    ["empty object", "{}"],
+    ["invalid JSON", "{ \"version\": 1, "],
+    ["byte-order mark", "\uFEFF" + regCursorGood],
+    ["version 2", JSON.stringify({ ...cursorGood, version: 2 })],
+    ["empty stop", JSON.stringify({ version: 1, hooks: { stop: [] } })],
+    ["only a user stop hook", JSON.stringify({ version: 1, hooks: { stop: [{ command: "node mine.mjs" }] } })],
+    ["legacy folder", JSON.stringify({ version: 1, hooks: { stop: [{ command: "node cursor-kenji-hooks/completion-gate.mjs --host=cursor" }] } })],
+    ["prompt type", JSON.stringify({ version: 1, hooks: { stop: [{ type: "prompt", command: "node kenji-hooks/completion-gate.mjs --host=cursor" }] } })],
+  ];
+  for (const [label, text] of brokenCursor) {
+    regReset();
+    if (text === null) rmSync(regCursorPath); else writeFileSync(regCursorPath, text);
+    const r = regVerify();
+    expect(r.status !== 0, `--verify passed with a Cursor hooks.json that is ${label}`);
+    expect(String(r.stderr).includes("Cursor completion gate is not registered"), `--verify did not name the Cursor gate (${label})`);
+    // The Claude-config copy does not stand in for the native Cursor entry.
+    expect(regVerify(["--claude", "--profile", "core"]).status === 0, `--verify --claude failed on a Cursor-only problem (${label})`);
+  }
+
+  const gateCmd = (s) => (s.hooks.Stop ?? []).flatMap((g) => g.hooks ?? []).find((h) => String(h.command).includes("completion-gate.mjs")).command;
+  const brokenClaude = [
+    ["missing", null, "completion gate"],
+    ["empty object", "{}", "completion gate"],
+    ["invalid JSON", "{ \"hooks\": ", "completion gate"],
+    ["no Stop hooks", JSON.stringify({ ...claudeGood, hooks: { ...claudeGood.hooks, Stop: [] } }), "completion gate"],
+    ["gate in another folder", JSON.stringify({ ...claudeGood, hooks: { ...claudeGood.hooks, Stop: [
+      { hooks: [{ type: "command", command: gateCmd(claudeGood).replace("/kenji-hooks/", "/cursor-kenji-hooks/") }] },
+    ] } }), "completion gate"],
+  ];
+  for (const [label, text, what] of brokenClaude) {
+    regReset();
+    if (text === null) rmSync(regClaudePath); else writeFileSync(regClaudePath, text);
+    const r = regVerify();
+    expect(r.status !== 0, `--verify passed with a Claude settings.json that is ${label}`);
+    expect(String(r.stderr).includes(`Claude Code ${what} is not registered`), `--verify did not name the Claude ${what} (${label}): ${r.stderr}`);
+  }
+
+  // The desktop alert is optional (INSTALL.md says how to remove it): a
+  // missing Notification entry warns and passes.
+  regReset();
+  writeFileSync(regClaudePath, JSON.stringify({ ...claudeGood, hooks: { ...claudeGood.hooks, Notification: [] } }));
+  const noNotify = regVerify();
+  expect(noNotify.status === 0, `--verify failed with only the notification hook removed: ${noNotify.stderr}`);
+  expect(String(noNotify.stderr).includes("notification hook is not registered"), "--verify did not warn that the notification hook is gone");
+
+  // The user's own hooks beside ours still pass.
+  regReset();
+  writeFileSync(regClaudePath, JSON.stringify({ ...claudeGood, hooks: { ...claudeGood.hooks,
+    Stop: [{ hooks: [{ type: "command", command: "node my-stop.mjs" }] }, ...claudeGood.hooks.Stop] } }));
+  writeFileSync(regCursorPath, JSON.stringify({ ...cursorGood, hooks: { ...cursorGood.hooks,
+    stop: [{ command: "node my-cursor-stop.mjs" }, ...cursorGood.hooks.stop] } }));
+  expect(regVerify().status === 0, "--verify failed with the user's own stop hooks beside ours");
+
+  // Registered but switched off: a warning that names the file, not a failure.
+  regReset();
+  writeFileSync(regClaudePath, JSON.stringify({ ...claudeGood, disableAllHooks: true }));
+  mkdirSync(join(regManaged, "managed-settings.d"), { recursive: true });
+  writeFileSync(join(regManaged, "managed-settings.d", "10-hooks.json"), JSON.stringify({ allowManagedHooksOnly: true }));
+  const off = regVerify();
+  expect(off.status === 0, `--verify failed when hooks are registered but disabled: ${off.stderr}`);
+  expect(String(off.stderr).includes("disableAllHooks"), "--verify did not warn about disableAllHooks");
+  expect(String(off.stderr).includes("allowManagedHooksOnly") && String(off.stderr).includes("10-hooks.json"),
+    "--verify did not warn about a managed allowManagedHooksOnly drop-in");
+
+  // --only without hooks does not ask for a registration it never wrote.
+  regReset();
+  rmSync(regCursorPath);
+  rmSync(regClaudePath);
+  expect(regVerify([...regFlags, "--only", "skills"]).status === 0, "--verify --only skills asked for hook registration");
+
+  // Install with a settings.json that is not JSON fails instead of reporting success.
+  regReset();
+  writeFileSync(regClaudePath, "{ not json");
+  const badInstall = regRun(regFlags);
+  expect(badInstall.status !== 0, "install passed although settings.json is not valid JSON and the gate was not registered");
+  expect(String(badInstall.stderr).includes("settings.json is not valid JSON"), "failed install did not name settings.json");
+  expect(readFileSync(regClaudePath, "utf8") === "{ not json", "install rewrote a settings.json it could not parse");
+  regReset();
+  writeFileSync(regCursorPath, "{ not json");
+  const badCursor = regRun(regFlags);
+  expect(badCursor.status !== 0 && String(badCursor.stderr).includes("Cursor completion gate is not registered"),
+    `install passed although hooks.json is not valid JSON: ${badCursor.stderr}`);
+  expect(readFileSync(regCursorPath, "utf8") === "{ not json", "install rewrote a hooks.json it could not parse");
+
+  // A failed install still records what it wrote, so fixing the file,
+  // installing again and uninstalling leaves the home as it was.
+  const ledgerHome = join(sandbox, "ledger-after-failure");
+  mkdirSync(join(ledgerHome, ".claude"), { recursive: true });
+  writeFileSync(join(ledgerHome, ".claude", "settings.json"), "{ not json");
+  const ledgerRun = (args) => spawnSync(process.execPath, [installer, ...args], {
+    env: { ...process.env, HOME: ledgerHome, USERPROFILE: ledgerHome, KENJI_CLAUDE_MANAGED_DIR: regManaged },
+    stdio: "pipe",
+  });
+  expect(ledgerRun(["--claude", "--profile", "core"]).status !== 0, "fixture: install with invalid settings.json did not fail");
+  expect(existsSync(join(ledgerHome, ".kenji", "install-ledger.json")), "a failed install wrote files but no install ledger");
+  const fixedSettings = JSON.stringify({ theme: "dark" }, null, 2) + "\n";
+  writeFileSync(join(ledgerHome, ".claude", "settings.json"), fixedSettings);
+  expect(ledgerRun(["--claude", "--profile", "core"]).status === 0, "install after fixing settings.json failed");
+  const unRun = ledgerRun(["--uninstall", "--claude", "--yes"]);
+  expect(unRun.status === 0, `uninstall after a failed then fixed install failed: ${unRun.stderr}`);
+  const left = [];
+  const walkLeft = (dir, rel = "") => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) { left.push(`${r}/`); walkLeft(join(dir, e.name), r); } else left.push(r);
+    }
+  };
+  walkLeft(ledgerHome);
+  expect(JSON.stringify(left) === JSON.stringify([".claude/", ".claude/settings.json"]),
+    `uninstall after a failed install left: ${left.join(", ")}`);
+  expect(readFileSync(join(ledgerHome, ".claude", "settings.json"), "utf8") === fixedSettings,
+    "uninstall did not put back the settings.json the user had fixed");
+
   // --typecheck-hook writes a per-repo asyncRewake Stop hook, idempotently,
   // keeps the user's hooks, flags a blocking typecheck hook, and refuses a
   // repo with no typecheck script.
@@ -913,6 +1056,37 @@ try {
       `--list-profiles: no full line for ${name}`);
   }
   expect(readdirSync(listHome).length === 0, "--list-profiles wrote files");
+
+  // --recommend picks the smallest profile set that holds every matched skill
+  // (exact enumeration), writes nothing, and says when a job matched nothing.
+  const recHome = join(sandbox, "recommend");
+  mkdirSync(recHome, { recursive: true });
+  const coreOnly = profiles.core.skills[0];
+  const webOnly = profiles.web.skills.find((s) => !profiles.core.skills.includes(s)
+    && Object.entries(profiles).every(([n, p]) => n === "web" || n === "core" || !p.skills.includes(s)));
+  expect(Boolean(webOnly), "fixture: no skill is only in the web profile");
+  const recCore = spawnAs(recHome, ["--recommend", coreOnly]);
+  expect(recCore.status === 0 && String(recCore.stdout).includes("--profile core"),
+    `--recommend of a core skill did not suggest core: ${recCore.stdout}${recCore.stderr}`);
+  const recWeb = spawnAs(recHome, ["--recommend", `${coreOnly}; ${webOnly}; 原因だけ`]);
+  expect(recWeb.status === 0 && String(recWeb.stdout).includes("--profile web\n"),
+    `--recommend did not pick web as the smallest set for ${webOnly}: ${recWeb.stdout}`);
+  expect(String(recWeb.stdout).includes("no match"), "--recommend did not report a job that matched nothing");
+  const recText = spawnAs(recHome, ["--recommend", "review my changes before the PR"]);
+  expect(String(recText.stdout).includes("→ audit-code-review"), `--recommend did not match a plain request: ${recText.stdout}`);
+  expect(spawnAs(recHome, ["--recommend"]).status !== 0, "--recommend without jobs did not fail");
+  expect(readdirSync(recHome).length === 0, "--recommend wrote files");
+
+  // Codex 0.176.0+ hides skill descriptions: the installer says how to bring
+  // them back, once, and never edits config.toml itself.
+  const codexHome = join(sandbox, "codex-hint");
+  mkdirSync(codexHome, { recursive: true });
+  const codexFirst = spawnAs(codexHome, ["--codex", "--profile", "core"]);
+  expect(String(codexFirst.stdout).includes("omit_skill_descriptions = false"), "--codex did not print the description hint");
+  expect(!existsSync(join(codexHome, ".codex", "config.toml")), "--codex wrote config.toml");
+  writeFileSync(join(codexHome, ".codex", "config.toml"), "[features]\nomit_skill_descriptions = false\n");
+  const codexAgain = spawnAs(codexHome, ["--codex", "--profile", "core"]);
+  expect(!String(codexAgain.stdout).includes("omit_skill_descriptions"), "--codex repeated the hint after config.toml set the key");
 
   // Official npm bin is the .js wrapper (Windows cmd-shim friendly).
   expect(existsSync(join(repoRoot, "bin", "kenji.js")), "missing bin/kenji.js");
