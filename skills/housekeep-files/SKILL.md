@@ -142,7 +142,7 @@ folders in `count-only.txt` so the verify gate proves they were untouched.
 Windows (PowerShell 5.1+):
 
 ```powershell
-$S = "$HOME\.cursor\skills\housekeep-files\scripts\housekeep-files.ps1"
+$S = "<skill-dir>\scripts\housekeep-files.ps1"   # <skill-dir>: the folder this SKILL.md was loaded from
 & $S -Mode inventory -Plan .\plan.tsv -Out .\work -CountOnly .\count-only.txt
 & $S -Mode dry-run   -Plan .\plan.tsv -Out .\work      # read work\preview.tsv, fix the plan, rerun
 & $S -Mode apply     -Plan .\plan.tsv -Out .\work
@@ -152,7 +152,7 @@ $S = "$HOME\.cursor\skills\housekeep-files\scripts\housekeep-files.ps1"
 macOS / Linux (bash, `shasum` or `sha256sum`):
 
 ```bash
-S="$HOME/.cursor/skills/housekeep-files/scripts/housekeep-files.sh"
+S="<skill-dir>/scripts/housekeep-files.sh"   # <skill-dir>: the folder this SKILL.md was loaded from
 "$S" inventory plan.tsv work count-only.txt
 "$S" dry-run   plan.tsv work
 "$S" apply     plan.tsv work

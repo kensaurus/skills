@@ -16,7 +16,7 @@ This skill includes upstream `data/` CSV databases and `scripts/search.py` (Pyth
 
 1. In a temp directory: `npx uipro-cli@latest init --ai cursor`
 2. Copy `data/` and `scripts/` from the generated `.cursor/skills/ui-ux-pro-max/`.
-3. Merge `SKILL.md` changes; preserve `thirdparty-` prefix, attribution, and script paths pointing to `~/.cursor/skills/thirdparty-ui-ux-pro-max/`.
+3. Merge `SKILL.md` changes; preserve `thirdparty-` prefix, attribution, and script paths written as `<skill-dir>/scripts/` (not a fixed home path; see SKILL.md) instead of `~/.cursor/skills/thirdparty-ui-ux-pro-max/`.
 4. Run `./install.sh` or `cursor-sync`.
 
 Do **not** add Kenji-specific "Check Existing First" sections to upstream content.

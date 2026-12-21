@@ -47,7 +47,7 @@ place of their tools.
    - In the kenji pack's own repo, a description edit first runs
      `npm run eval:routing` (free, offline); drop a candidate that ranks
      fewer route cases first.
-   - Then `claude plugin eval . --case "<cases>" --runs 3 --scaffold` on
+   - Then `claude plugin eval . --case "<cases>" --runs 3 --scaffold --no-publish` on
      tuning and held-out cases, and
      `node <this skill>/scripts/eval-score.mjs` from the same folder for net
      improvement, cost per success and guard failures.

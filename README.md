@@ -9,13 +9,13 @@ kenji skills is a free pack of 164 skills for AI coding agents such as Claude Co
 Try it on one agent first, and look before it writes anything:
 
 ```bash
-npx @kensaurus/skills --claude --dry-run   # lists every file it would write, changes nothing
-npx @kensaurus/skills --claude             # installs for Claude Code only
+npx @kensaurus/skills@latest --claude --dry-run   # lists every file it would write, changes nothing
+npx @kensaurus/skills@latest --claude             # installs for Claude Code only
 ```
 
 - **Where it writes:** only in your home folder, here `~/.claude/`. Use `--cursor`, `--codex` or `--gemini` for another agent, or `--auto` for every agent it finds.
 - **It doesn't ask first**, so run the dry run. Files with the same name are replaced, and your own skills stay. In `settings.json` it backs the file up, then adds the stop check, a desktop-notification hook and a status line (only if you have none).
-- **Uninstall:** `npx @kensaurus/skills --uninstall` lists what it will remove and asks first. It puts back the files you had, such as `settings.json`, exactly as they were. [Details](docs/INSTALL.md#verify-update-uninstall).
+- **Uninstall:** `npx @kensaurus/skills@latest --uninstall` lists what it will remove and asks first. It puts back the files you had, such as `settings.json`, exactly as they were. [Details](docs/INSTALL.md#verify-update-uninstall).
 
 Then restart your agent, and type `/kenji` and the job. `/kenji` picks the skill that fits:
 
@@ -47,17 +47,17 @@ You need [Node.js](https://nodejs.org) 18 or newer. Which one are you?
 
 | You use | Run this | Then type |
 |:--|:--|:--|
-| **Claude Code** | `npx @kensaurus/skills --claude` | `/kenji` and the job |
-| **Cursor** | `npx @kensaurus/skills --cursor` | `/kenji` and the job |
-| **Codex CLI** | `npx @kensaurus/skills --codex` | `$kenji` and the job |
-| **Gemini CLI** | `npx @kensaurus/skills --gemini` | "use the kenji skill" and the job |
-| **Antigravity CLI** | `npx @kensaurus/skills --antigravity` | `/kenji` and the job |
+| **Claude Code** | `npx @kensaurus/skills@latest --claude` | `/kenji` and the job |
+| **Cursor (Grok Build)** | `npx @kensaurus/skills@latest --cursor` | `/kenji` and the job |
+| **Codex CLI** | `npx @kensaurus/skills@latest --codex` | `$kenji` and the job |
+| **Gemini CLI** | `npx @kensaurus/skills@latest --gemini` | "use the kenji skill" and the job |
+| **Antigravity CLI** | `npx @kensaurus/skills@latest --antigravity` | `/kenji` and the job |
 | **GitHub Copilot, OpenCode, others** | `npx skills add kensaurus/skills` | the job, in your own words |
-| **Several of these** | `npx @kensaurus/skills --auto` | as above |
+| **Several of these** | `npx @kensaurus/skills@latest --auto` | as above |
 
 **See it before you run it.** Add `--dry-run` to list every file it would write and change nothing. The installer opens no network connection after the download, and it keeps your own skills. For Claude Code and Cursor it also adds [a stop check](docs/INSTALL.md#the-stop-hook), and for Claude Code [desktop notifications and a status line](docs/INSTALL.md#notifications-and-the-status-line). To leave those out, add `--only skills,commands,agents,rules`.
 
-**What you get.** A first install gets `core`, the 32 skills for everyday work. Add `--profile all` for every skill, or pick sets: `--profile web,mobile`. A computer that already has the full pack keeps getting all of it. Not sure which sets? `npx @kensaurus/skills --recommend "fix flaky tests; speed up the landing page"` names a skill for each job and the smallest set that has them all, and writes nothing.
+**What you get.** A first install gets `core`, the 32 skills for everyday work. Add `--profile all` for every skill, or pick sets: `--profile web,mobile`. A computer that already has the full pack keeps getting all of it. Not sure which sets? `npx @kensaurus/skills@latest --recommend "fix flaky tests; speed up the landing page"` names a skill for each job and the smallest set that has them all, and writes nothing.
 
 | Profile | Skills | Installed, with `core` | What it covers |
 |:--------|-------:|----------------------:|:---------------|

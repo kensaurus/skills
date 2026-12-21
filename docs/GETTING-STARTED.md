@@ -33,12 +33,12 @@ Any of these works: [Claude Code](https://code.claude.com), [Cursor](https://cur
 ## Step 2: Install kenji
 
 ```bash
-npx @kensaurus/skills --auto
+npx @kensaurus/skills@latest --auto
 ```
 
-That finds the agents on your machine and installs the playbooks for each one, then checks every copied file and that the stop check is registered. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills --verify --auto`.
+That finds the agents on your machine and installs the playbooks for each one, then checks every copied file and that the stop check is registered. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills@latest --verify --auto`.
 
-**Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 164 skills: `npx @kensaurus/skills --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
+**Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 164 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
 
 **Skills only** (no `/commands` — Vercel skills CLI, current project by default):
 
@@ -56,7 +56,7 @@ cd skills
 ./install.sh
 ```
 
-From a clone you can also run `node bin/install.mjs --all`. That writes to all four tools, so check it with `npx @kensaurus/skills --verify --all`.
+From a clone you can also run `node bin/install.mjs --all`. That writes to all four tools, so check it with `npx @kensaurus/skills@latest --verify --all`.
 
 **Claude Code as a plugin** (this repo as a marketplace — not the Anthropic community catalog until they list it):
 
@@ -163,8 +163,8 @@ Full phrase list → [TRIGGER-CHEATSHEET.md](TRIGGER-CHEATSHEET.md). Plan loops 
 ## Updating
 
 ```bash
-npx @kensaurus/skills --auto
-npx @kensaurus/skills --verify --auto
+npx @kensaurus/skills@latest --auto
+npx @kensaurus/skills@latest --verify --auto
 ```
 
 Use the same options you installed with, for example `--claude --profile core`.
@@ -189,7 +189,7 @@ We test it. The same request goes to the agent with the pack and without it, and
 <img src="screenshots/capture-evals.svg" width="100%" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The auth audit and the direct-coding case score 1.00 both ways.">
 
 **Can I remove skills I don't need?**
-Yes. `npx @kensaurus/skills --auto --profile core --prune` keeps the core set and removes the rest of this pack's skills, after copying them to a `.kenji-pruned/` backup folder. It removes by folder name, so a skill of yours with a name this pack does not ship is never touched.
+Yes. `npx @kensaurus/skills@latest --auto --profile core --prune` keeps the core set and removes the rest of this pack's skills, after copying them to a `.kenji-pruned/` backup folder. It removes by folder name, so a skill of yours with a name this pack does not ship is never touched.
 
 **Which AI model should I use?**
 Any current one. The playbooks do not depend on a model. In Claude Code the default (Opus 5.5 at medium effort) suits most work; pick a stronger model or `/effort high` only for the hardest jobs. [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md) has a table.
@@ -198,7 +198,7 @@ Any current one. The playbooks do not depend on a model. In Claude Code the defa
 Yes. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 **Does this work with Claude, Codex, or Gemini?**
-Yes. `npx @kensaurus/skills --all` installs the full pack for Cursor and Claude Code. Codex CLI and Gemini CLI get the skills (in `~/.agents/skills`, the user skills folder both read), and the rules merged into `AGENTS.md` / `GEMINI.md`. Gemini CLI also gets a few portable commands. Which agent gets what: [README](INSTALL.md#which-agents-are-supported). Skills-only: `npx skills add kensaurus/skills`. Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Both hosts read the same skill text. On Claude Code each skill's `effort:` key sets how hard it thinks (audits and plans high, implementation at the session default); other hosts ignore that key and run at the model you pick. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
+Yes. `npx @kensaurus/skills@latest --all` installs the full pack for Cursor and Claude Code. Codex CLI and Gemini CLI get the skills (in `~/.agents/skills`, the user skills folder both read), and the rules merged into `AGENTS.md` / `GEMINI.md`. Gemini CLI also gets a few portable commands. Which agent gets what: [README](INSTALL.md#which-agents-are-supported). Skills-only: `npx skills add kensaurus/skills`. Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Both hosts read the same skill text. On Claude Code each skill's `effort:` key sets how hard it thinks (audits and plans high, implementation at the session default); other hosts ignore that key and run at the model you pick. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
 
 **Is it free?**
 Yes, MIT licensed.
