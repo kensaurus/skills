@@ -22,10 +22,10 @@ No long-lived `NPM_TOKEN` is required when OIDC is configured.
 npm test
 ```
 
-This runs skill spec validation, count sync, README skill-index sync, secret-scanner self-test, MCP pin check, docs-facts check, skill cross-ref check, markdown fence check, completion-gate tests, install smoke test, and the Knip dead-code ratchet (`knip.jsonc`, `--max-issues 0` in default and production mode).
+This runs skill spec validation, count sync, README skill-index sync, the offline routing ratchet for the `/kenji` index, secret-scanner self-test, MCP pin check, docs-facts check, skill cross-ref check, markdown fence check, completion-gate tests, install smoke test, and the Knip dead-code ratchet (`knip.jsonc`, `--max-issues 0` in default and production mode).
 
 4. Update derived counts if needed: `npm run fix:skills`
-5. If any skill `description:` changed, run the trigger evals: `claude plugin eval . --case "route-*" --runs 1 --scaffold --ablation none` (real model calls; the misses listed there are known; see [evals/README.md](../evals/README.md))
+5. If any skill `description:` changed, run `npm run eval:routing` first (offline, free), then the trigger evals: `claude plugin eval . --case "route-*" --runs 1 --scaffold --ablation none` (real model calls; the misses listed there are known; see [evals/README.md](../evals/README.md)). If a skill body changed, run its task cases and `npm run eval:score`, and put the net improvement and cost per success in the release notes
 6. Refresh pinned versions (`scripts/lib/pack-scan.mjs`, then `npm run fix:launchers`)
 
 ## Ship

@@ -58,7 +58,7 @@ Claude Code の `context: fork`(スキルを別のエージェントで動かす
 
 ```bash
 npx @kensaurus/skills --auto            # このマシンのエージェントごとに入れる
-npx @kensaurus/skills --auto --verify   # 入れたファイルをすべて照合する
+npx @kensaurus/skills --auto --verify   # 入れたファイルをすべて照合し、停止チェックの登録も確認する
 ```
 
 あとは `/kenji` と、やりたいことを自分の言葉で打つだけです。
