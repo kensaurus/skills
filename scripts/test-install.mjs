@@ -1232,6 +1232,39 @@ try {
     expect(existsSync(join(realSkills, "my-own", "SKILL.md")), `${label}: --uninstall deleted the user's own skill through the link`);
   }
 
+  // --restore merges into a skills folder that is also ~/.agents/skills, so a
+  // rollback brings everything in the backup back and removes nothing.
+  const linkKind = process.platform === "win32" ? "junction" : "dir";
+  for (const [label, base, installArgs, restoreArgs, mine] of [
+    ["claude-shared", ".claude", ["--claude", "--clean", "--profile", "core"], ["--restore", "--claude"], "my-claude"],
+    ["cursor-legacy-shared", ".cursor", ["--cursor", "--clean", "--no-agents-mirror", "--profile", "core"], ["--restore"], "my-own"],
+  ]) {
+    const home = join(sandbox, `restore-${label}`);
+    const realSkills = join(home, base, "skills");
+    mineSkill(realSkills, mine, `---\nname: ${mine}\ndescription: mine\n---\n`);
+    mineSkill(realSkills, "codex-thing", "---\nname: codex-thing\ndescription: another tool's\n---\n");
+    mkdirSync(join(home, ".agents"), { recursive: true });
+    symlinkSync(realSkills, join(home, ".agents", "skills"), linkKind);
+    expect(spawnAs(home, installArgs).status === 0, `${label}: --clean install failed`);
+    const r = spawnAs(home, restoreArgs);
+    expect(r.status === 0 && String(r.stdout).includes("merged"), `${label}: --restore did not merge: ${r.stdout}${r.stderr}`);
+    expect(existsSync(join(realSkills, mine, "SKILL.md")) && existsSync(join(realSkills, "codex-thing", "SKILL.md")),
+      `${label}: --restore did not bring back the skills in the backup`);
+  }
+
+  // A 2.17-era ledger names one folder twice once the folders are linked:
+  // --uninstall removes it once and finishes.
+  const twice = join(sandbox, "uninstall-twice");
+  mineSkill(join(twice, ".cursor", "skills"), "research", "---\nname: research\ndescription: x\n---\n");
+  symlinkSync(join(twice, ".cursor"), join(twice, ".agents"), linkKind);
+  mkdirSync(join(twice, ".kenji"), { recursive: true });
+  writeFileSync(join(twice, ".kenji", "install-ledger.json"), JSON.stringify({ version: 1, targets: ["cursor"], paths: {
+    [join(twice, ".cursor", "skills", "research")]: { kind: "item", existed: false },
+    [join(twice, ".agents", "skills", "research")]: { kind: "item", existed: false },
+  } }));
+  const twiceRun = spawnAs(twice, ["--uninstall", "--cursor", "--yes"]);
+  expect(twiceRun.status === 0, `--uninstall with one folder named twice failed: ${twiceRun.stderr}`);
+
   // One skill folder linked to the other (a per-skill junction): neither copy
   // of it may be deleted.
   const perSkill = join(sandbox, "alias-per-skill");

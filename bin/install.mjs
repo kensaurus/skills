@@ -798,10 +798,21 @@ if (has('restore')) {
   for (const dest of readdirSync(snap)) {
     const from = join(snap, dest);
     const to = join(restoreBase, dest);
-    // ~/.cursor/skills linked to ~/.agents/skills (or the reverse) holds the
-    // user's skills and every other tool's: never replace it wholesale.
+    // A skills folder that is also ~/.agents/skills (one linked to the other)
+    // holds skills of other tools and newer ones of the user's: the backup is
+    // merged back into it, and nothing in it is removed.
     if (dest === 'skills' && sameFolder(to, join(agentsBase, 'skills'))) {
-      console.log(`  skipped ${to}: it is the same folder as ${join(agentsBase, 'skills')}, so restoring it would remove skills that are not in the backup`);
+      if (isDryRun) {
+        console.log(`  [dry-run] merge ${from} → ${to} (shared with ${join(agentsBase, 'skills')}: nothing removed)`);
+      } else {
+        for (const entry of readdirSync(from)) {
+          const target = join(to, entry);
+          if (lstatOrNull(target)?.isSymbolicLink()) rmSync(target, { force: true });
+          cpSync(join(from, entry), target, { recursive: true });
+        }
+        console.log(`  merged ${from} into ${to}: it is the same folder as ${join(agentsBase, 'skills')}, so skills not in the backup stay`);
+      }
+      restored++;
       continue;
     }
     if (isDryRun) {
@@ -2014,7 +2025,10 @@ if (has('uninstall')) {
   const done = new Set();
   for (const s of plan) {
     if (s.op === 'remove') {
-      const st = lstatSync(s.path);
+      // One folder can be in the plan twice, under two linked names; the
+      // second is already gone.
+      const st = lstatOrNull(s.path);
+      if (!st) { done.add(s.path); continue; }
       if (st.isSymbolicLink() || !st.isDirectory()) rmSync(s.path, { force: true });
       else rmSync(s.path, { recursive: true, force: true });
       done.add(s.path);

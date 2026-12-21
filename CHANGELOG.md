@@ -37,8 +37,10 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
   by `--link`; the link is removed and its target is left alone.
 - `--uninstall` no longer deletes your own skill through linked skills folders
   (`~/.agents` and `~/.cursor` as one folder) when the old mirror had recorded
-  a copy of it; 2.17.1 had this too. `--restore` never replaces
-  `~/.cursor/skills` when it is the same folder as `~/.agents/skills`.
+  a copy of it, and no longer stops when one folder is in its plan under two
+  linked names; 2.17.1 had both. When the skills folder `--restore` brings
+  back is also `~/.agents/skills`, it merges the backup into it instead of
+  replacing the folder, so skills that are not in the backup stay.
 - A folder in `~/.agents/skills` named like a skill Cursor ships itself is
   copied aside before it is removed; before, it was deleted outright.
 - `workflow-onboard` returns its tour in the same turn (`background: false`).
