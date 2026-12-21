@@ -233,6 +233,7 @@ function main() {
   const message = [
     `Completion gate: ${count} actionable checklist item${count === 1 ? "" : "s"} remain (follow-up ${followUp} of ${NO_PROGRESS_LIMIT} while nothing closes).`,
     "Re-read the durable state file, continue with the next safe item, record fresh evidence, and update the checklist.",
+    "A missing tool (no shell, browser or network) blocks only the checks that need it: make the changes first, then mark just those checks blocked.",
     sample,
     count > 5 ? `- …and ${count - 5} more` : "",
     'If an item waits on a person, mark it "blocked by: <who or what>" or move it under Human gates. If another agent owns this checklist, leave the file unchanged, because the marker would silence that agent\'s gate too. Either way, say so in one line and stop.',

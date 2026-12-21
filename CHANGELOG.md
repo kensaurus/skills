@@ -4,10 +4,63 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
-## [Unreleased]
+## [2.17.0] — 2026-12-21
+
+### Added
+
+- `npm run eval:score` scores eval results by outcome: net improvement,
+  (cases rescued − cases broken) / paired cases, and cost per success with and
+  without the pack. A run that edits or commits when the request said not to
+  fails whatever its answer (ADR-0022). The script ships in
+  `enhance-skill-prompts/scripts/`, so it works in any plugin's repo.
+- `npm run eval:routing` ranks every skill against the route cases offline,
+  for names only, summaries, trigger phrases and full descriptions. `npm test`
+  fails if the `/kenji` index ranks fewer cases first than its floor.
+- `--recommend "<job>; <job>"` matches each job to a skill and prints the
+  smallest set of profiles that has them all, with the install command. It
+  writes nothing.
+- Six intent cases: "cause only", "look into it", "fix but don't commit", the
+  same in Japanese, and a typo-laden mixed-language request. All six pass with
+  and without the pack today; they catch a skill that breaks the boundary.
+- `enhance-skill-prompts` has an optional Phase 4: tune a skill against its
+  evals with bounded candidates and a held-out gate, keeping a change only if
+  nothing breaks.
+- A Codex install says how to bring skill descriptions back on Codex CLI
+  0.176.0 and later, which shows the model names only.
+
+### Changed
+
+- Each line of the `/kenji` index now carries the phrases users type for that
+  skill as well as its summary. Offline it ranks the right skill first in 10
+  of 16 route cases, against 7 with summaries alone.
+- `debug-error` stops at the cause when the request asks only for the cause,
+  and loads its fix, verify and prevent phases from a reference when a fix is
+  asked for (10,536 → 9,113 bytes for a diagnosis). `research` loads its
+  web-search detail only when the docs do not answer (13,543 → 10,636 bytes).
+- The `complete-everything` state file records what the user authorized, the
+  next action, and what was rejected and why, so a run resumed after a
+  restart or a compaction knows where it stands.
+- The evals need Claude Code 2.1.299 or newer, which stopped counting runs the
+  API refused as passes.
 
 ### Fixed
 
+- A `complete-everything` run with no shell marked every item blocked and
+  changed nothing, because a missing tool read as a blocker for all the work.
+  The skill and the completion gate's follow-up now say a missing tool blocks
+  only the checks that need it. Found by the new `task-resume-from-state`
+  case: 0 of 1 with the pack before, 2 of 2 after (2 of 2 without the pack),
+  read per result folder.
+- `--verify` checks that the hooks are registered, not only that the hook
+  scripts match. Before, it passed with `~/.cursor/hooks.json` or
+  `~/.claude/settings.json` deleted or emptied, so the completion gate could be
+  off while verify said everything matched. It now fails and names the file. A
+  registered gate that `disableAllHooks` or a managed policy switches off gets
+  a warning, and so does a removed desktop-notification entry, which is
+  optional. An install that cannot register the gate, because a config is not
+  valid JSON, now exits 1 instead of printing a warning and passing
+  (ADR-0021). An install that fails its final check still saves the install
+  ledger first, so `--uninstall` removes what it wrote.
 - The routing evals run in a small git repo, not an empty folder, so they test
   the skill descriptions. Three new cases ask for the same jobs in other words.
   `evals/README.md` lists the two skills that still do not load from a plain

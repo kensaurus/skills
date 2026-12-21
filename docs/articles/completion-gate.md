@@ -207,7 +207,7 @@ This pack differs in three ways:
 
 - **It checks "done" from outside.** superpowers also has a `verification-before-completion` skill that asks the agent to run verification before claiming success. The idea is the same. The difference is that this pack adds a Stop hook that checks the moment of stopping mechanically, and a second agent that compares the evidence at the end. superpowers' hook config registers only a session-start hook (checked 2026-11-17).
 - **It covers more ground.** Besides building, it has audits, plans, tests, releases, post-launch loops, and go-to-market work. That breadth raises the risk of picking the wrong skill, which is why profiles exist.
-- **The installer shows its work.** It lists every file before writing and hash-checks every file after.
+- **The installer shows its work.** It lists every file before writing, hash-checks every file after, and checks that each host's config runs the gate.
 
 If you want to start small, superpowers or mattpocock/skills may suit you better. If you want a check that holds the agent to finishing, this pack may help. You can use both; the installer never removes other skills.
 
@@ -218,7 +218,7 @@ You need Node.js 18 or newer.
 ```bash
 npx @kensaurus/skills --auto --dry-run   # list every file it would write
 npx @kensaurus/skills --auto             # install for each agent it finds
-npx @kensaurus/skills --auto --verify    # hash-check every installed file
+npx @kensaurus/skills --auto --verify    # hash-check every installed file and check the gate is registered
 ```
 
 For a smaller install:

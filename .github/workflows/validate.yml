@@ -40,6 +40,8 @@ jobs:
         run: node scripts/check-skill-count.mjs
       - name: README skill index sync check
         run: node scripts/generate-skill-index.mjs --check
+      - name: Offline routing ratchet for the /kenji index
+        run: node scripts/eval-routing-offline.mjs --check
       - name: Secret scanner self-test
         run: node scripts/scan-secrets.mjs --self-test
       - name: MCP pin check

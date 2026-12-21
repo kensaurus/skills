@@ -33,6 +33,8 @@ purpose.
 | [0018](0018-say-routing-once-and-fit-the-compaction-budget.md) | Say routing once, and fit every skill in the compaction budget | Accepted | Description + one `Neighbors:` line, no table; `SKILL.md` ≤18,000 bytes, worked example ≤600 chars and 5 steps; bold/em-dash tone ratchet; chains load one phase at a time (no `context: fork`); act on a default, ask only about costly forks |
 | [0019](0019-declared-dependencies-and-user-only-skills.md) | Installed sets are complete, and user-only skills stay user-only on every host | Accepted | Each profile plus core is closed under `metadata.chain`; a command follows its main skill; user-only skills leave chains and ship `agents/openai.yaml`; unknown installer options are errors; chained workflows keep `.cursor/<workflow>-state.md` |
 | [0020](0020-first-install-gets-core.md) | A first install gets core | Accepted | Without `--profile`, a first install gets `core`; a computer with more of the pack keeps getting everything; `--profile all` asks for it |
+| [0021](0021-verify-checks-hook-registration.md) | Verify checks that the hooks are registered | Accepted | `--verify` and post-install read `hooks.json` / `settings.json`; exact command match; Claude copy does not count for Cursor; install exits 1 when it cannot register; disabled hooks warn |
+| [0022](0022-score-the-pack-by-outcome.md) | Score the pack by outcome, and measure routing text before changing it | Accepted | `eval:score` net improvement + cost per success, guards fail runs; `eval:routing` BM25 picks the `/kenji` index text, floor in `npm test`; descriptions still need live evals; on-demand references for optional phases |
 
 ## Conventions
 
