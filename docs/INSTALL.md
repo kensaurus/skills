@@ -34,7 +34,7 @@ A profile install is a merge: skills you installed earlier stay. Add `--prune` t
 
 How each path was chosen:
 
-- **Codex CLI** reads user skills from `$HOME/.agents/skills` ([Codex skills docs](https://developers.openai.com/codex/skills), "Where Codex loads local skills"). It reads global instructions from `~/.codex/AGENTS.md` ([AGENTS.md docs](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). Codex has deprecated custom prompts ([custom prompts page](https://learn.chatgpt.com/docs/custom-prompts)), and a Codex maintainer says they were removed in codex-cli 0.117.0 ([openai/codex#15941](https://github.com/openai/codex/issues/15941)). So the installer no longer writes them. On current Codex, use the skills. For a Codex release older than 0.117.0, add `--codex-prompts`.
+- **Codex CLI** reads user skills from `$HOME/.agents/skills` ([Codex skills docs](https://developers.openai.com/codex/skills), "Where Codex loads local skills"). It reads global instructions from `~/.codex/AGENTS.md` ([AGENTS.md docs](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). Codex has deprecated custom prompts ([custom prompts page](https://learn.chatgpt.com/docs/custom-prompts)), and a Codex maintainer says they were removed in codex-cli 0.117.0 ([openai/codex#15941](https://github.com/openai/codex/issues/15941)). So the installer no longer writes them. On current Codex, use the skills. For a Codex release older than 0.117.0, add `--codex-prompts`. Codex 0.176.0 and later show the model skill names without descriptions; to let it choose by description, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart Codex ([build skills](https://learn.chatgpt.com/docs/build-skills)). The installer prints this hint and does not edit the file.
 - **Antigravity CLI** replaced Gemini CLI for most users in June 2026. It reads user skills from `~/.gemini/config/skills/` ([Antigravity skills docs](https://antigravity.google/docs/skills)) and turns each skill into a `/name` command. `--auto` installs for it when `~/.gemini/config` exists. It is not part of `--all`.
 - **Gemini CLI** reads user skills from `~/.gemini/skills/` or the `~/.agents/skills/` alias. Within the user tier, the alias takes precedence ([Gemini CLI skills docs](https://geminicli.com/docs/cli/skills/), "Discovery tiers"). It reads global context from `~/.gemini/GEMINI.md` ([GEMINI.md docs](https://geminicli.com/docs/cli/gemini-md)).
 - **Codex and Gemini share one copy in `~/.agents/skills/`.** It is written once per run, and other skills already in that folder are left alone, even by `--clean`.
@@ -67,7 +67,7 @@ The installer is one Node script, [`bin/install.mjs`](../bin/install.mjs). It ha
 | `~/.claude/settings.json`, `~/.cursor/hooks.json` | One Stop hook entry. For Claude Code also one Notification hook entry, `statusLine` (only if you have none) and `skillListingBudgetFraction` (only if unset) | Merged in one write. Your other settings and hooks are kept. A backup is written when the file changes. If the file is not valid JSON, the merge is skipped with a warning. |
 | `~/.cursor/mcp.json` | MCP server template | Written only if missing. Never overwritten. |
 
-A normal run **merges**: it adds or overwrites this pack's files and never deletes your own. It also removes leftovers that this pack itself renamed or stopped installing. After every write, the installer hash-checks each copied file.
+A normal run **merges**: it adds or overwrites this pack's files and never deletes your own. It also removes leftovers that this pack itself renamed or stopped installing. After every write, the installer hash-checks each copied file and checks that the hooks are registered.
 
 **`--clean` is different.** It deletes the whole `skills/`, `commands/`, `agents/`, and `rules/` folders under each targeted `~/.cursor` and `~/.claude`, **your own files in them included**, and then installs fresh. It first copies those folders to `<base>/.kenji-backups/<timestamp>/`, unless you pass `--no-backup`. It does not touch `AGENTS.md`, `GEMINI.md`, or the Codex and Gemini command files. In `~/.agents/skills/` it removes only this pack's skill folders.
 
@@ -87,7 +87,7 @@ npx @kensaurus/skills --list-profiles   # show the profiles and exit
 npx @kensaurus/skills --antigravity     # skills for Antigravity CLI (~/.gemini/config/skills)
 npx @kensaurus/skills --codex --codex-prompts  # also write prompts, for Codex CLI before 0.117.0
 npx @kensaurus/skills --dry-run         # preview, no writes
-npx @kensaurus/skills --verify          # read-only hash check (add the same target flags)
+npx @kensaurus/skills --verify          # read-only: files match, hooks registered (add the same target flags)
 npx @kensaurus/skills --clean           # delete skills/commands/agents/rules folders first, yours too (backed up)
 npx @kensaurus/skills --restore [stamp] # put a --clean backup back (latest if no stamp)
 npx @kensaurus/skills --link            # symlink instead of copy, for editing skills in a clone
@@ -135,7 +135,7 @@ To install without the global rules: `npx @kensaurus/skills --all --only skills,
 
 **A mistyped option stops the installer.** It prints the closest option and changes nothing.
 
-**Verify.** `npx @kensaurus/skills --verify` plus the target flags you installed with (`--auto`, `--all`, `--codex`, …). It makes no changes. It fails if a packaged file is missing or differs from the package, and lists each one. Extra files of your own are allowed. Line endings are normalized before hashing, so CRLF copies on Windows still match.
+**Verify.** `npx @kensaurus/skills --verify` plus the target flags you installed with (`--auto`, `--all`, `--codex`, …). It makes no changes. It fails if a packaged file is missing or differs from the package, or if `~/.cursor/hooks.json` or `~/.claude/settings.json` does not run the completion gate, and lists each problem. Extra files and hooks of your own are allowed. If hooks are registered but switched off (`disableAllHooks`, or a managed policy that allows only its own hooks), it warns and names the file. Line endings are normalized before hashing, so CRLF copies on Windows still match.
 
 **Update.** Run the same install command again. Unchanged files are left as they are, and renamed skills from older releases are removed.
 

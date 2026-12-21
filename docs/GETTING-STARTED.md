@@ -169,7 +169,7 @@ npx @kensaurus/skills --verify --auto
 
 Use the same options you installed with, for example `--claude --profile core`.
 
-The installer merge-overwrites same-name files and hash-checks them. Extra personal skills are left alone.
+The installer merge-overwrites same-name files, hash-checks them, and checks that the completion gate is registered. Extra personal skills are left alone.
 
 Skills-only refresh: `npx skills add kensaurus/skills` (does not update slash commands).
 

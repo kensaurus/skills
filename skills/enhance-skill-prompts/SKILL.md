@@ -157,6 +157,18 @@ Do not silently rewrite. Present, per skill:
 Apply on approval. For a batch, finish one skill as reference, get
 sign-off, then proceed.
 
+## Phase 4 — Optional: tune against evals  [author-side]
+
+When the skill's evals fail or cost more than running without it, measure
+before rewriting again. Collect sanitized failures, write two to four
+bounded candidates, score each with `claude plugin eval` and this skill's
+`scripts/eval-score.mjs`, and keep one only
+if held-out cases do as well or better with nothing broken. The loop and the
+keep-or-discard rule are in
+[references/offline-optimization.md](references/offline-optimization.md).
+Optional, and run by a maintainer: it makes paid calls and adds nothing to
+the pack's runtime.
+
 ## Definition of Done
 
 - [ ] Skill classified before editing

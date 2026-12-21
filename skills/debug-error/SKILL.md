@@ -34,7 +34,8 @@ Systematic approach to debugging errors and unexpected behavior. Works with any 
 
 - Red loop first: a failing command existed before the hypothesis
 - Root, not symptom: no `?.` / swallowed catch as the sole fix
-- Green loop: the same command was re-run and passed
+- Green loop, when you fixed it: the same command was re-run and passed
+- Cause only, when that was the ask: no file changed
 
 ## Pre-debug checks
 
@@ -212,65 +213,18 @@ Write each candidate cause as hypothesis, predicts, test: what you would observe
 
 ---
 
-## Phase 5: Fix
+## Phases 5 to 7: only when a fix was asked for
 
-### Anti-Pattern Checklist
+Read the request again. **"Why", "find out", "look into" and "原因だけ" ask
+for the cause:** stop after Phase 4 and change no file. Report the root cause
+with its evidence, the reproduce step, and the check that would confirm a fix,
+then offer the fix in one line.
 
-Do NOT apply these as the sole fix:
-- Adding `?.` to suppress a TypeError → fix why the value is null
-- Wrapping in try/catch and swallowing → fix the underlying error
-- Adding `?? []` fallback → handle loading/error states explicitly
-- Adding `if` guards at the consumer → fix the producer
-
-### Fix Principles
-
-1. Fix at the root cause layer, not the crash site (unless they're the same)
-2. Make invalid state unrepresentable
-3. Follow existing project conventions
-4. If the fix touches a shared function, verify all callers
-5. Fix this bug only. Pre-existing bugs you notice go in the report as follow-ups, not in the diff. The feedback-loop script stays out of the repo unless it becomes the Phase-6 regression test in a place the repo already keeps tests. Edit surgically; do not rewrite files.
-
----
-
-## Phase 6: Verify
-
-### Test the Fix
-
-- [ ] Phase 1 feedback loop re-run and now green (paste the invocation + output)
-- [ ] Minimised repro converted into a regression test at a correct seam — one
-      that exercises the real bug pattern; if no correct seam exists, document
-      that as an architectural finding instead of writing a false-confidence test
-- [ ] Test suite run where one exists, output pasted
-
-### Regression Check
-
-```bash
-# Run the repo's own test script first (package.json scripts, Makefile, CI workflow)
-npm test
-# Or framework-specific
-pytest
-cargo test
-go test ./...
-```
-
----
-
-## Phase 7: Prevent
-
-### Add Monitoring
-
-If the bug could recur in a different form, add monitoring:
-- Custom Sentry context for the affected code path
-- Breadcrumbs for key user actions
-- Structured logging for data flow checkpoints
-
-### Document Non-Obvious Fixes
-
-If the bug was caused by a non-obvious interaction, add a comment explaining the constraint:
-```typescript
-// Profile can be null for users who haven't completed onboarding.
-// The API returns null (not 404) in this case. See: ISSUE-123.
-```
+**A request to fix it** ("fix", "直して") continues: read
+[references/fix-verify-prevent.md](references/fix-verify-prevent.md) before
+the first edit. It holds the fix rules (root layer, no `?.`-only fixes), the
+green re-run and regression test, and prevention. A limit in the request,
+such as "don't commit", holds through every phase.
 
 ---
 
@@ -291,13 +245,5 @@ If the bug was caused by a non-obvious interaction, add a comment explaining the
 - [ ] Research completed (Firecrawl/Context7)
 - [ ] Root cause identified and stated
 
-**Fix:**
-- [ ] Fix addresses root cause (not symptoms)
-- [ ] No anti-patterns used as sole fix
-- [ ] Side effects checked (other callers)
-- [ ] Tests pass
-
-**Prevention:**
-- [ ] Monitoring added (if applicable)
-- [ ] Documentation updated (if non-obvious)
+**Fix and prevention:** the checklist in references/fix-verify-prevent.md.
 ```

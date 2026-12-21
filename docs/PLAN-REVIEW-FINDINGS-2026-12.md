@@ -31,11 +31,11 @@ install, and Codex CLI did not know which skills are user-only.
 | Item | Why it waits |
 |:--|:--|
 | `debug-error` and `workflow-onboard` do not load from a plain request | The route cases ran in an empty folder, which explained `build-feature`, `research` and `release-prep`: in a repo they load. These two do not, and new descriptions did not help. See [Known misses](../evals/README.md#known-misses). On one debugging case the answer was as good without the skill, for a third of the cost; onboarding is not compared yet. Next: make `debug-error` cheaper |
-| Names-only routing test for Codex CLI 0.176 | That version leaves descriptions out by default. Codex CLI is not installed on this computer |
+| Names-only routing test for Codex CLI 0.176 | Measured offline on 2026-12-21: names alone rank the right skill first in 6 of 16 route cases, trigger phrases in 10 (`npm run eval:routing`). The installer now tells Codex users how to turn descriptions back on. A live Codex run is still open: Codex CLI is not installed on this computer |
 | Near-miss routing cases, and descriptions | ADR-0016 wants evals before description changes; each run costs money |
 | README headline "Your AI agent said done. Was it?" | Positioning. The stop check works only in Claude Code and Cursor, so the claim needs that limit beside it |
 | Collapse "More from KENSAURUS" | 10,266 of the README's 27,631 bytes before this change |
-| `doctor`, `recommend`, `demo`, `explain` | New features. `--verify`, `--dry-run` and `--list-profiles` cover part of `doctor` and `recommend` |
+| `doctor`, `demo`, `explain` | New features. `--verify` (now also hook registration), `--dry-run` and `--list-profiles` cover part of `doctor`. `--recommend` shipped in 2.17.0 |
 | Usage tracking | Today the installer opens no network connection. Tracking changes that promise |
 | Search pages and Japanese pages | Content work, after the README decision |
 

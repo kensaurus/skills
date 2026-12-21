@@ -16,7 +16,9 @@ Most cases pass with or without the pack: current models already handle them. Th
 
 **2.16.0, 2026-12-20.** Every failed server-action reply was secure, but it threw the validation message, which Next.js hides in production, and none followed the pack's own rule to return it. `backend-patterns` now names that job in its description and says to change the form too. The case went from 0 of 3 to 3 of 3 with the pack, and stays 0 of 3 without it. The skill was fixed after reading this case's replies, so the result shows the fix works here, not on every form. A new case, `task-commit-draft`, passes 3 of 3 with the pack and without it: it guards a boundary and shows no gain.
 
-To run them yourself: `claude plugin eval . --case "task-*" --runs 3`. Each set makes real model calls; ours cost about $4.40.
+**2.17.0, 2026-12-21: scored by outcome.** The pack is now scored by what tasks it gets done, not how often a skill loads. `npm run eval:score` pairs each case with and without the pack and reports net improvement, (cases rescued − cases broken) / paired cases, and cost per success; a run that commits or edits when the request said not to fails whatever its answer. Over the stored task results it gives 0.33 (server action rescued, commit draft and cross-layer debugging passing both ways) at $0.22 a success with the pack and $0.12 without. Six new cases ask for "cause only", "look into it", "fix but don't commit" and the same in Japanese and in typo-laden mixed language: all pass with and without the pack (net 0.00, $0.23 against $0.12 a success). Current models already keep those boundaries; the cases are there to catch a skill that breaks them. The pack's cost per success is higher wherever it does not change the outcome, which is why `debug-error` and `research` now load their fix and web-search detail only when a run needs it.
+
+To run them yourself: `claude plugin eval . --case "task-*" --runs 3 --scaffold --allow-tools Edit Write`, then `npm run eval:score`. Each set makes real model calls; ours cost about $4.40.
 
 ## Lean enough to stay whole
 

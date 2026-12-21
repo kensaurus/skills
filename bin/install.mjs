@@ -16,11 +16,12 @@
  *   npx @kensaurus/skills --profile core    Install only some profiles' skills (csv; core always included)
  *   npx @kensaurus/skills --profile core --prune  Also remove pack skills outside the profile
  *   npx @kensaurus/skills --list-profiles   Show the profiles and exit
+ *   npx @kensaurus/skills --recommend "<job>; <job>"  Smallest profile set for your jobs (no writes)
  *   npx @kensaurus/skills --codex --codex-prompts  Also write ~/.codex/prompts (Codex before 0.117.0)
  *   npx @kensaurus/skills --link           Dev mode: symlink instead of copy
  *   npx @kensaurus/skills --restore [stamp] Restore a previous --clean backup
  *   npx @kensaurus/skills --dry-run        Preview without changing anything
- *   npx @kensaurus/skills --verify         Hash-check dests against this package (no writes)
+ *   npx @kensaurus/skills --verify         Check files and hook registration against this package (no writes)
  *   npx @kensaurus/skills --uninstall      Remove what the installer wrote (shows the plan first)
  *   npx @kensaurus/skills --help
  *
@@ -76,6 +77,7 @@ import { createHash } from 'node:crypto';
 import { join, resolve, dirname, sep } from 'node:path';
 import { homedir, platform } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { bm25, readSkills, representation } from './skill-router.mjs';
 
 // ---- transient Windows file locks -----------------------------------------
 // An open editor watching ~/.cursor or ~/.claude, or an antivirus scan, can
@@ -121,7 +123,7 @@ const BOOLEAN_FLAGS = [
   'clean', 'mirror', 'force', 'no-backup', 'prune', 'list-profiles', 'link', 'dry-run', 'verify',
   'uninstall', 'yes', 'verbose', 'quiet', 'q', 'no-agents-mirror',
 ];
-const VALUE_FLAGS = ['only', 'skill', 'profile'];                  // need a value
+const VALUE_FLAGS = ['only', 'skill', 'profile', 'recommend'];     // need a value
 const OPTIONAL_VALUE_FLAGS = ['restore', 'typecheck-hook'];        // may take one
 const ONLY_GROUPS = ['skills', 'commands', 'agents', 'rules', 'hooks', 'statusline'];
 const KNOWN_FLAGS = [...BOOLEAN_FLAGS, ...VALUE_FLAGS, ...OPTIONAL_VALUE_FLAGS];
@@ -167,7 +169,7 @@ for (let i = 0; i < argv.length; i++) {
   const next = argv[i + 1];
   if (next && !next.startsWith('-')) { opts[k] = next; i++; } else { flags.add(k); }
 }
-for (const k of ['only', 'skill']) {
+for (const k of ['only', 'skill', 'recommend']) {
   if (flags.has(k) || opts[k] === '') usageError(`--${k} needs a value.`);
 }
 if (opts.only !== undefined) {
@@ -193,10 +195,12 @@ Usage:
   npx @kensaurus/skills --skill <name>     Install one skill by name
   npx @kensaurus/skills --profile <csv>    Install only some profiles' skills (core always included)
   npx @kensaurus/skills --list-profiles    Show the profiles and exit
+  npx @kensaurus/skills --recommend "fix flaky tests; speed up the landing page"
+                                           Smallest profile set for your jobs (no writes)
   npx @kensaurus/skills --link            Dev mode: symlink repo into ~/.cursor (live edits)
   npx @kensaurus/skills --restore [stamp]  Restore a previous --clean backup (latest if omitted)
   npx @kensaurus/skills --dry-run         Preview without changing anything
-  npx @kensaurus/skills --verify          Hash-check dests against this package (no writes)
+  npx @kensaurus/skills --verify          Check files and hook registration (no writes)
   npx @kensaurus/skills --uninstall       Remove what the installer wrote; shows the plan first
   npx @kensaurus/skills --uninstall --claude   Only one agent (same target flags as install)
 
@@ -234,6 +238,11 @@ Flags:
                       unless you edited them.
                       Folders this pack does not ship are never touched.
   --list-profiles     Print each profile's name, title, skill count and description.
+  --recommend <jobs>  Jobs you do, separated by ; or new lines. Matches each to a
+                      skill by keywords in the descriptions (or takes a skill
+                      name as written), then prints the
+                      smallest set of profiles that has every match, and the
+                      install command. Writes nothing.
   --link              Symlink (junction on Windows) instead of copying — for repo dev.
   --restore [stamp]   Copy a backup under <target>/.kenji-backups/ back into place.
   --typecheck-hook [script]
@@ -242,8 +251,10 @@ Flags:
                       typecheck or type-check. See skill audit-agent-speed.
   --dry-run           Show what would happen; make no changes.
   --verify            Read-only: fail if any packaged file is missing or
-                      hash-mismatched at the destination (merge-compatible:
-                      extra personal files are allowed).
+                      hash-mismatched at the destination, or if the Cursor
+                      hooks.json or Claude settings.json does not register
+                      the hooks (merge-compatible: extra personal files and
+                      your own hooks are allowed).
   --uninstall         Undo the install. Removes this pack's files, restores the
                       files you had (settings.json, hooks.json, AGENTS.md,
                       GEMINI.md) as they were, and removes folders it created
@@ -332,6 +343,63 @@ if (has('list-profiles')) {
     console.log(`  ${name.padEnd(width)}  ${profile.title ?? name} — ${count} skill${count === 1 ? '' : 's'}${withCore}. ${profile.description ?? ''}`.trimEnd());
   }
   console.log(`  ${'all'.padEnd(width)}  Everything in skills/.`);
+  process.exit(0);
+}
+
+// ---- recommend: smallest profile set for a workload ------------------------
+// Each job goes to the skill whose /kenji index line (summary plus the phrases
+// users type) ranks first by BM25, the same ranker scripts/eval-routing-offline
+// measures. With five optional profiles there are 32 combinations, so the
+// smallest one that holds every matched skill is found by trying them all.
+if (has('recommend')) {
+  const profiles = loadProfiles();
+  if (!profiles?.core) {
+    console.error('✗ --recommend: profiles.json with a core profile is missing from this package.');
+    process.exit(1);
+  }
+  const jobs = opts.recommend.split(/[;\n]/).map((j) => j.trim()).filter(Boolean);
+  const skills = readSkills(resolve(__dir, 'skills'));
+  const names = skills.map((sk) => sk.name);
+  const rank = bm25(skills.map((sk) => ({ id: sk.name, text: representation('index', sk, names) })));
+  const matched = [];
+  console.log('Each job and the skill that fits it best (keyword match on the descriptions; check it):');
+  for (const job of jobs) {
+    // A skill's own name is taken as is, so a wrong match can be corrected.
+    if (names.includes(job)) {
+      matched.push(job);
+      console.log(`  "${job}" → ${job}`);
+      continue;
+    }
+    const [best, next] = rank(job);
+    if (!best || best.score <= 0) {
+      console.log(`  "${job}" → no match. Describe it in English words the skills use, or ask /kenji.`);
+      continue;
+    }
+    matched.push(best.id);
+    console.log(`  "${job}" → ${best.id}${next?.score > 0 ? ` (next: ${next.id})` : ''}`);
+  }
+  const core = new Set(profileSkillList(profiles.core));
+  const optional = Object.keys(profiles).filter((n) => n !== 'core');
+  let bestSet = null;
+  for (let mask = 0; mask < 1 << optional.length; mask++) {
+    const chosen = optional.filter((_, i) => mask & (1 << i));
+    const set = new Set(core);
+    for (const n of chosen) for (const sk of profileSkillList(profiles[n])) set.add(sk);
+    if (!matched.every((m) => set.has(m))) continue;
+    if (!bestSet || set.size < bestSet.size || (set.size === bestSet.size && chosen.length < bestSet.chosen.length)) {
+      bestSet = { chosen, size: set.size };
+    }
+  }
+  console.log('');
+  if (!matched.length) {
+    console.log('Nothing matched, so core is the place to start: npx @kensaurus/skills --auto');
+  } else if (!bestSet) {
+    console.log(`No profile holds every match; it takes all ${names.length} skills: npx @kensaurus/skills --auto --profile all`);
+  } else {
+    const flag = bestSet.chosen.length ? bestSet.chosen.join(',') : 'core';
+    console.log(`Smallest set with every match: core${bestSet.chosen.map((c) => ` + ${c}`).join('')}, ${bestSet.size} skills of ${names.length}.`);
+    console.log(`Install it: npx @kensaurus/skills --auto --profile ${flag}`);
+  }
   process.exit(0);
 }
 
@@ -991,10 +1059,126 @@ function verifyTarget(base, opts, label) {
 }
 
 function failIfUnverified(context) {
+  for (const w of verifyWarnings) console.warn(`  [!] ${w}`);
   if (!verifyFailures.length) return;
   console.error(`✗ ${context} failed:`);
   for (const f of verifyFailures) console.error(`  - ${f}`);
   process.exit(1);
+}
+
+// ---- hook registration ------------------------------------------------------
+// A hook script that matches the package does nothing until the host's config
+// points at it, so --verify and the post-install check read that config too.
+// A config that is missing or not valid JSON registers nothing: Claude Code
+// says such a file "did not load, so nothing in them is in effect, including
+// hooks" (https://code.claude.com/docs/en/settings, read 2026-12-21).
+// The command is matched exactly, not by MANAGED_GATE: that pattern also
+// matches the pre-2.0.0 folder, whose script the installer deletes.
+const verifyWarnings = [];
+const CURSOR_GATE_COMMAND = `node ${HOOK_DIR}/completion-gate.mjs --host=cursor`;
+const claudeHookCommand = (name) => `node "${join(claudeBase, HOOK_DIR, name).replace(/\\/g, '/')}"`;
+const CLAUDE_GATE_COMMAND = () => `${claudeHookCommand('completion-gate.mjs')} --host=claude`;
+const RERUN_HINT = 'fix it, then run the install again';
+
+function readJsonConfig(path) {
+  if (!existsSync(path)) return { error: `${path} is missing` };
+  const text = readFileSync(path, 'utf8');
+  if (text.charCodeAt(0) === 0xfeff) return { error: `${path} starts with a byte-order mark; save it as UTF-8 without BOM` };
+  let value;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    return { error: `${path} is not valid JSON` };
+  }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return { error: `${path} is not a JSON object` };
+  return { value };
+}
+
+// The completion gate's own entry in ~/.cursor/hooks.json. The copy in
+// ~/.claude/settings.json does not count: inside Cursor it runs only when this
+// native entry is absent, and then with no loop_limit (ADR-0012).
+function checkCursorHookRegistration() {
+  const path = join(cursorBase, 'hooks.json');
+  const cfg = readJsonConfig(path);
+  const fail = (why) => verifyFailures.push(`Cursor completion gate is not registered: ${why}; ${RERUN_HINT}`);
+  if (cfg.error) return fail(cfg.error);
+  if (cfg.value.version !== 1) return fail(`${path} has version ${JSON.stringify(cfg.value.version)}, Cursor reads version 1`);
+  const stop = cfg.value.hooks?.stop;
+  if (!Array.isArray(stop) || stop.length === 0) return fail(`${path} has no hooks.stop entries`);
+  const ok = stop.some((e) => String(e?.command ?? '').trim() === CURSOR_GATE_COMMAND && (e.type === undefined || e.type === 'command'));
+  if (ok) return;
+  const stale = stop.map((e) => String(e?.command ?? '')).find((c) => MANAGED_GATE.test(c));
+  fail(stale
+    ? `${path} runs "${stale}", expected "${CURSOR_GATE_COMMAND}"`
+    : `${path} has no "${CURSOR_GATE_COMMAND}" entry in hooks.stop`);
+}
+
+// Claude Code nests handlers: hooks.<Event>[] → { hooks: [{ type, command }] }.
+function claudeHasCommand(settings, event, command) {
+  const groups = settings.hooks?.[event];
+  return Array.isArray(groups) && groups.some((g) =>
+    Array.isArray(g?.hooks) && g.hooks.some((h) => h?.type === 'command' && String(h.command ?? '').trim() === command));
+}
+
+// System-wide policy files (https://code.claude.com/docs/en/managed-settings,
+// read 2026-12-21): managed-settings.json, then managed-settings.d/*.json in
+// alphabetical order, later values winning. KENJI_CLAUDE_MANAGED_DIR points the
+// tests at a sandbox.
+function claudeManagedDir() {
+  if (process.env.KENJI_CLAUDE_MANAGED_DIR) return process.env.KENJI_CLAUDE_MANAGED_DIR;
+  if (process.platform === 'darwin') return '/Library/Application Support/ClaudeCode';
+  if (process.platform === 'win32') return 'C:\\Program Files\\ClaudeCode';
+  return '/etc/claude-code';
+}
+
+function claudeManagedFiles() {
+  const dir = claudeManagedDir();
+  const files = [join(dir, 'managed-settings.json')];
+  const dropIn = join(dir, 'managed-settings.d');
+  if (existsSync(dropIn)) {
+    for (const f of readdirSync(dropIn).sort()) if (f.endsWith('.json') && !f.startsWith('.')) files.push(join(dropIn, f));
+  }
+  return files.filter((f) => existsSync(f));
+}
+
+function checkClaudeHookRegistration() {
+  const path = join(claudeBase, 'settings.json');
+  const cfg = readJsonConfig(path);
+  if (cfg.error) {
+    verifyFailures.push(`Claude Code completion gate is not registered: ${cfg.error}; ${RERUN_HINT}`);
+    return;
+  }
+  const s = cfg.value;
+  for (const [event, command, what] of [
+    ['Stop', CLAUDE_GATE_COMMAND(), 'completion gate'],
+    ['Notification', claudeHookCommand('notify.mjs'), 'notification hook'],
+  ]) {
+    if (!claudeHasCommand(s, event, command)) {
+      verifyFailures.push(`Claude Code ${what} is not registered: ${path} has no hooks.${event} entry running ${command}; ${RERUN_HINT}`);
+    }
+  }
+  // Registered is not the same as running. These switch hooks off; a project's
+  // settings can turn a user-level disableAllHooks back on, so they warn.
+  if (s.disableAllHooks === true) {
+    verifyWarnings.push(`${path} sets "disableAllHooks": true, so the completion gate runs only in projects whose settings set it to false.`);
+  }
+  for (const file of claudeManagedFiles()) {
+    const managed = readJsonConfig(file).value;
+    if (!managed) continue;
+    for (const key of ['disableAllHooks', 'allowManagedHooksOnly', 'strictPluginOnlyCustomization']) {
+      if (managed[key] && managed[key] !== false) {
+        verifyWarnings.push(`Managed policy ${file} sets "${key}", so hooks from ~/.claude/settings.json, including the completion gate, may not run.`);
+      }
+    }
+  }
+}
+
+// Same condition as the install: hooks are written unless --only leaves them out.
+function checkHookRegistration() {
+  if (onlyGroups && !onlyGroups.has('hooks')) return false;
+  if (wantCursor) checkCursorHookRegistration();
+  if (wantClaude) checkClaudeHookRegistration();
+  return wantCursor || wantClaude;
 }
 
 // ---- placement helper (copy or symlink) ------------------------------------
@@ -1246,7 +1430,7 @@ function installCursorCompletionHook() {
   config.hooks.stop = [
     ...preserved,
     {
-      command: `node ${HOOK_DIR}/completion-gate.mjs --host=cursor`,
+      command: CURSOR_GATE_COMMAND,
       timeout: 5,
       loop_limit: 12,
       failClosed: false,
@@ -1295,7 +1479,7 @@ function installClaudeSettings() {
       place(src, dest, false);
     }
   }
-  const cmd = (name) => `node "${join(hookDir, name).replace(/\\/g, '/')}"`;
+  const cmd = claudeHookCommand;
 
   let settings = {};
   if (existsSync(settingsPath)) {
@@ -1323,7 +1507,7 @@ function installClaudeSettings() {
     if (!settings.hooks || typeof settings.hooks !== 'object' || Array.isArray(settings.hooks)) settings.hooks = {};
     settings.hooks.Stop = [
       ...withoutManaged(settings.hooks.Stop, MANAGED_GATE),
-      { hooks: [{ type: 'command', command: `${cmd('completion-gate.mjs')} --host=claude`, timeout: 5 }] },
+      { hooks: [{ type: 'command', command: CLAUDE_GATE_COMMAND(), timeout: 5 }] },
     ];
     settings.hooks.Notification = [
       ...withoutManaged(settings.hooks.Notification, MANAGED_NOTIFY),
@@ -1749,8 +1933,9 @@ if (isVerifyOnly) {
       recordVerify(it.itemSrc, join(antigravitySkillsDir, it.outName), `Antigravity ${it.outName}`);
     }
   }
+  const hooksChecked = checkHookRegistration();
   failIfUnverified('install verify');
-  console.log('✓ install verify passed — every packaged file matches the destination.');
+  console.log(`✓ install verify passed — every packaged file matches the destination${hooksChecked ? ' and the hooks are registered' : ''}.`);
   process.exit(0);
 }
 
@@ -1937,7 +2122,10 @@ if (wantAgentsSkills) {
 const mode = `${isClean ? 'mirror' : 'merge'}${useLink ? '+link' : ''}${skillName ? `:skill=${skillName}` : ''}${profileNames ? `:profile=${profileNames.join(',')}` : ''}`;
 const verb = useLink ? 'linked' : 'copied';
 
-if (!isDryRun) failIfUnverified('post-install verify');
+if (!isDryRun) {
+  checkHookRegistration();
+  failIfUnverified('post-install verify');
+}
 if (!isDryRun) saveLedger([...targets]);
 
 if (isDryRun) {
@@ -1987,7 +2175,21 @@ if (isDryRun) {
   console.log(`Re-check anytime with: npx @kensaurus/skills --verify${targetFlags === ' --cursor' ? '' : targetFlags}${extraFlags}`);
   if (wantCursor) console.log('Restart Cursor to activate skills, commands, and agents.');
   if (wantClaude) console.log('Restart any active claude sessions — skills appear as /slash-commands.');
-  if (wantCodex) console.log('Codex CLI loads ~/.codex/AGENTS.md and ~/.agents/skills on start; type $ or /skills to pick a skill.');
+  if (wantCodex) {
+    console.log('Codex CLI loads ~/.codex/AGENTS.md and ~/.agents/skills on start; type $ or /skills to pick a skill.');
+    // Since 0.176.0 Codex shows the model skill names and locations only
+    // (learn.chatgpt.com/docs/build-skills and openai/codex#65812, read
+    // 2026-12-21). On this pack's route cases, names alone rank the right skill
+    // first 6 times in 16, against 10 with the phrases users type
+    // (scripts/eval-routing-offline.mjs). The installer does not edit
+    // config.toml; it says how.
+    const codexConfig = join(codexBase, 'config.toml');
+    const configText = existsSync(codexConfig) ? readFileSync(codexConfig, 'utf8') : '';
+    if (!/^\s*omit_skill_descriptions\s*=/m.test(configText)) {
+      console.log('Codex CLI 0.176.0+ shows the model skill names only. To let it pick by description, add');
+      console.log(`  omit_skill_descriptions = false   under [features] in ${codexConfig}, then restart Codex.`);
+    }
+  }
   if (wantAntigravity) console.log('Antigravity CLI loads ~/.gemini/config/skills on start; each skill is also a /name command there.');
   if (wantGemini) console.log('Gemini CLI loads ~/.gemini/GEMINI.md and ~/.agents/skills on start; in a running session use /memory reload and /skills reload.');
   if (skillsSelected && !skillName) {

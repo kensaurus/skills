@@ -68,7 +68,10 @@ Only these may block execution:
 - a genuine product decision with materially different valid outcomes.
 
 Ask one precise question immediately when blocked. Effort, context length, an
-uncertain implementation approach, or a failing test are not blockers.
+uncertain implementation approach, or a failing test are not blockers. A
+blocker stops only what depends on it: with no shell, browser or network, make
+every change you can without it, then mark only the checks that need it
+`blocked by: <what is missing>` and name the commands still owed.
 Your turn ends in one of two shapes: the Phase 4 report after completion-judge PASS, or a single precise question on a real blocker. It does not end with "should I continue?", with a summary of the remaining items, with "I'll pick this up next", or with a partial ladder run. Before ending your turn, read your last paragraph: if it describes work you could do now, do it.
 
 ## Phase 0 — Recover scope and establish a baseline
@@ -107,6 +110,8 @@ Create `.cursor/complete-everything-state.md` as the durable source of truth:
 Plan: <path or conversation>
 Baseline: <commands and pre-existing failures>
 Verify: typecheck=`...` lint=`...` test=`...` build=`...` e2e=`...|none`
+Authorized: <what the user allowed: edit, commit, push, deploy, spend> · Not authorized: <what they ruled out>
+Next action: <the one step a fresh session takes first>
 
 ## Plan items
 - [ ] <item> — acceptance: <observable proof>
@@ -133,7 +138,16 @@ Verify: typecheck=`...` lint=`...` test=`...` build=`...` e2e=`...|none`
 
 ## Evidence and decisions
 - <timestamp or milestone>: <command/result or decision/rationale>
+
+## Rejected, and why
+- <approach not taken or tried and failed>: <the reason, one line>
 ```
+
+The header and the last two sections are what a session resumed after a
+restart or a compaction needs: what it may do, what to do next, what was
+proved, and what not to try again. Keep `Next action` current at every
+milestone. Write decisions and facts, not your reasoning. Plain bullets only
+outside the checklists: every `- [ ]` line counts as open work.
 
 A ladder rung the repo cannot run (no typecheck, no build, no UI) is written
 `- [-] <rung> — n/a: <evidence it is absent>` when the Phase 0 baseline shows

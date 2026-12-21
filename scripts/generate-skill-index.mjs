@@ -16,6 +16,7 @@
  *   node scripts/generate-skill-index.mjs --check    # exit 1 if either is stale
  */
 import { readdirSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { indexLine, summarize } from "../bin/skill-router.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -92,25 +93,7 @@ function parseSkill(dir, name) {
   // a reference-only skill is hidden from the / menu.
   const slashOnly = /^disable-model-invocation:\s*true\s*$/m.test(block);
   const refOnly = /^user-invocable:\s*false\s*$/m.test(block);
-  return { name, summary: summarize(description), slashOnly, refOnly };
-}
-
-/** First sentence / clause of the description, before the trigger list; capped. */
-function summarize(desc) {
-  if (!desc) return "";
-  let s = desc;
-  // Cut at the trigger boilerplate that follows the summary.
-  const cut = s.search(/\s(?:Use when|Use for|Use this|Use to|Use PROACTIVELY|Triggers?:|Auto-detects|Detects the user)/i);
-  if (cut > 0) s = s.slice(0, cut);
-  // Keep only the first sentence, unless it is too short (40 chars or less) to
-  // stand alone; then the following sentence stays too.
-  const period = s.indexOf(". ");
-  if (period > 40) s = s.slice(0, period);
-  s = s.replace(/[.\s—-]+$/, "").trim();
-  if (s.length > 140) {
-    s = s.slice(0, 140).replace(/\s+\S*$/, "") + "…";
-  }
-  return s;
+  return { name, summary: summarize(description), asked: indexLine({ description }), slashOnly, refOnly };
 }
 
 function collect(dir) {
@@ -239,7 +222,7 @@ function build() {
       ...rows.flatMap((row) => [
         `## ${row.title}`,
         "",
-        ...row.items.map((s) => `- \`${s.name}\`: ${s.summary}`),
+        ...row.items.map((s) => `- \`${s.name}\`: ${s.asked}`),
         "",
       ]),
     ].join("\n"));
