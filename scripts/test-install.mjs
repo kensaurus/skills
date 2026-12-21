@@ -19,6 +19,7 @@ import {
   statSync,
   cpSync,
   symlinkSync,
+  lstatSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -1120,6 +1121,9 @@ try {
   expect(existsSync(join(mirrorDir, "my-dup-untracked", "SKILL.md")), "a copy the ledger does not record was removed");
   expect(existsSync(join(mirrorDir, "my-dup-edited", "SKILL.md")), "a copy that differs from the original was removed");
   expect(String(moveRun.stdout).includes("removed 1 copy(ies) of your own Cursor skills"), `the mirror cleanup was not reported: ${moveRun.stdout}`);
+  const mirrorAside = join(moveHome, ".agents", ".kenji-pruned");
+  expect(existsSync(mirrorAside) && readdirSync(mirrorAside).some((st) => existsSync(join(mirrorAside, st, "mirror-copies", "my-dup", "SKILL.md"))),
+    "the removed mirror copy was not kept aside");
   expect(existsSync(join(moveHome, ".agents", "skills", "research", "SKILL.md")), "upgrade did not put research in ~/.agents/skills");
   const movedCopies = existsSync(join(moveHome, ".cursor", ".kenji-pruned"))
     ? readdirSync(join(moveHome, ".cursor", ".kenji-pruned")).map((st) => join(moveHome, ".cursor", ".kenji-pruned", st, "cursor-skills-moved", "research", "SKILL.md"))
@@ -1177,15 +1181,23 @@ try {
   // Someone who removed the old duplicates by linking one skills folder to the
   // other has one folder under two names: nothing may be moved or removed
   // there, in either direction, even with a ledger entry for their own skill.
-  for (const [label, linkFrom, linkTo] of [
-    ["agents-is-link", [".agents", "skills"], [".cursor", "skills"]],
-    ["cursor-is-link", [".cursor", "skills"], [".agents", "skills"]],
-  ]) {
+  // On Windows a junction's target may be typed in another case (c:\users\…):
+  // the same folder under a different spelling must still count as one.
+  const respell = (p) => (process.platform === "win32" ? p[0].toLowerCase() + p.slice(1) : p);
+  const aliasCases = [
+    ["agents-is-link", [".agents", "skills"], [".cursor", "skills"], (p) => p],
+    ["cursor-is-link", [".cursor", "skills"], [".agents", "skills"], (p) => p],
+  ];
+  if (process.platform === "win32") {
+    aliasCases.push(["agents-is-link-respelled", [".agents", "skills"], [".cursor", "skills"], respell]);
+    aliasCases.push(["cursor-is-link-respelled", [".cursor", "skills"], [".agents", "skills"], respell]);
+  }
+  for (const [label, linkFrom, linkTo, spell] of aliasCases) {
     const home = join(sandbox, `alias-${label}`);
     const real = join(home, ...linkTo);
     mineSkill(real, "my-own", "---\nname: my-own\ndescription: mine\n---\n");
     mkdirSync(join(home, linkFrom[0]), { recursive: true });
-    symlinkSync(real, join(home, ...linkFrom), process.platform === "win32" ? "junction" : "dir");
+    symlinkSync(spell(real), join(home, ...linkFrom), process.platform === "win32" ? "junction" : "dir");
     mkdirSync(join(home, ".kenji"), { recursive: true });
     writeFileSync(join(home, ".kenji", "install-ledger.json"), JSON.stringify({ version: 1, targets: ["cursor"], paths: {
       [join(home, ".agents", "skills", "my-own")]: { kind: "item", existed: false },
@@ -1198,6 +1210,22 @@ try {
     const v = spawnAs(home, ["--verify", "--cursor", "--profile", "core"]);
     expect(v.status === 0 && !String(v.stderr).includes("still holds"), `${label}: --verify over linked folders: ${v.stderr}`);
   }
+
+  // One skill folder linked to the other (a per-skill junction): neither copy
+  // of it may be deleted.
+  const perSkill = join(sandbox, "alias-per-skill");
+  const oldResearch = join(perSkill, ".cursor", "skills", "research");
+  cpSync(join(repoRoot, "skills", "research"), oldResearch, { recursive: true });
+  mkdirSync(join(perSkill, ".agents", "skills"), { recursive: true });
+  symlinkSync(respell(oldResearch), join(perSkill, ".agents", "skills", "research"), process.platform === "win32" ? "junction" : "dir");
+  const perSkillRun = spawnAs(perSkill, ["--cursor", "--profile", "core"]);
+  expect(perSkillRun.status === 0, `per-skill link: install failed: ${perSkillRun.stderr}`);
+  const agentsResearch = join(perSkill, ".agents", "skills", "research");
+  expect(existsSync(join(agentsResearch, "SKILL.md")) && !lstatSync(agentsResearch).isSymbolicLink(),
+    "per-skill link: ~/.agents/skills/research is not a real copy");
+  const perSkillAside = join(perSkill, ".cursor", ".kenji-pruned");
+  expect(existsSync(perSkillAside) && readdirSync(perSkillAside).some((st) => existsSync(join(perSkillAside, st, "cursor-skills-moved", "research", "SKILL.md"))),
+    "per-skill link: the old research folder was not kept aside");
 
   // --no-agents-mirror keeps the old layout: skills in ~/.cursor/skills, nothing in ~/.agents.
   const legacyHome = join(sandbox, "cursor-legacy-layout");

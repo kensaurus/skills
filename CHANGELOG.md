@@ -19,10 +19,11 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
   `~/.agents/skills`. Copies the old mirror made of them are removed only when
   the install record shows the installer made them, the original is
   identical, and neither Codex nor Gemini (which read only `~/.agents/skills`)
-  is set up. A link left by `--link` is unlinked; its target is untouched.
+  is set up, and each is kept in `~/.agents/.kenji-pruned/` first. A link left by `--link` is unlinked; its target is untouched.
   `--clean` no longer wipes `~/.cursor/skills`, which holds only your own
-  skills now. If the two folders are one (one linked to the other), nothing is
-  moved or removed. `--no-agents-mirror` keeps the old layout.
+  skills now. If the two folders are one (one linked to the other, however the
+  link's target is spelled), nothing is moved or removed. A link where the
+  installer writes a skill is replaced by a copy; its target is left alone. `--no-agents-mirror` keeps the old layout.
 - Skills that run their own scripts (`thirdparty-ui-ux-pro-max`,
   `housekeep-files`, `enhance-readme`) use `<skill-dir>`, the folder the
   skill was loaded from, instead of a fixed `~/.cursor/skills` path that was

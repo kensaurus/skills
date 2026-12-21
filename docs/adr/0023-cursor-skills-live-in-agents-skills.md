@@ -42,8 +42,9 @@ reported it missing.
    when nothing can be lost**: the install ledger records that the installer
    made the copy, the original in `~/.cursor/skills/` is identical, and neither
    Codex nor Gemini is set up (they read only `~/.agents/skills/`, so there the
-   copy is the only one). Paths are compared by their real location: when the
-   two folders are one (one linked to the other), nothing is moved or removed.
+   copy is the only one). Folders are compared by identity (volume and file id), not by how a path is
+   spelled: when the two are one (one linked to the other), nothing is moved or
+   removed. A removed mirror copy is still kept aside first.
 4. **`--no-agents-mirror` keeps the old layout** (skills in
    `~/.cursor/skills/`, nothing in `~/.agents/skills/`) for a user who wants
    the pack synced to Cloud Agents.

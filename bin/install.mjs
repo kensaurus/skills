@@ -1060,9 +1060,25 @@ function dualSkillCommandNames() {
 // writes ~/.agents/skills too), so it is copied aside before it goes; a link is
 // unlinked and what it points to is left alone.
 const lstatOrNull = (p) => { try { return lstatSync(p); } catch { return null; } };
-// Two paths that resolve to one folder (a link anywhere on the way) are one copy.
-const realOrNull = (p) => { try { return realpathSync(p); } catch { return null; } };
-const sameFolder = (a, b) => { const x = realOrNull(a); return x !== null && x === realOrNull(b); };
+// Two paths to one folder (a link anywhere on the way) are one copy. Compare
+// which folder they are, by volume and file id, not how they are spelled: on
+// Windows a junction typed as c:\users\... resolves to a different string from
+// C:\Users\..., and realpathSync keeps that spelling.
+const statOrNull = (p) => { try { return statSync(p, { bigint: true }); } catch { return null; } };
+const nativeReal = (p) => {
+  try {
+    const r = realpathSync.native(p);
+    return process.platform === 'win32' || process.platform === 'darwin' ? r.toLowerCase() : r;
+  } catch { return null; }
+};
+const sameFolder = (a, b) => {
+  const x = statOrNull(a);
+  const y = statOrNull(b);
+  if (!x || !y) return false;
+  if (x.ino !== 0n && y.ino !== 0n) return x.dev === y.dev && x.ino === y.ino;
+  const ra = nativeReal(a);
+  return ra !== null && ra === nativeReal(b);
+};
 function removeCursorBuiltinCopies(skillsDir, label) {
   if (skillName || isDryRun || !existsSync(skillsDir)) return;
   for (const name of CURSOR_MANAGED_BUILTIN_SKILLS) {
@@ -1234,6 +1250,9 @@ function place(src, dest, isDir) {
       linkFallbacks++;
     }
   } else {
+    // A link at the destination (an earlier --link install, or a user's
+    // junction) is replaced by a copy; what it points to is left alone.
+    if (lstatOrNull(dest)?.isSymbolicLink()) rmSync(dest, { force: true });
     cpSync(src, dest, { recursive: true });
   }
   recordVerify(src, dest, dest);
@@ -1745,13 +1764,19 @@ function moveCursorSkillsOut() {
     if (lstatOrNull(copy)?.isSymbolicLink() || lstatOrNull(original)?.isSymbolicLink() || sameFolder(copy, original)) continue;
     if (!treesMatch(original, copy).ok || !treesMatch(copy, original).ok) continue;
     if (!isDryRun) {
+      // Copied aside all the same: if a check above is ever wrong, nothing is lost.
+      if (!noBackup) {
+        const aside = join(agentsBase, PRUNED_DIR, pruneStamp, 'mirror-copies', name);
+        mkdirSync(dirname(aside), { recursive: true });
+        cpSync(copy, aside, { recursive: true });
+      }
       rmSync(copy, { recursive: true, force: true });
       if (ledger?.paths) delete ledger.paths[resolve(copy)];
       else { ledger = recorded; delete ledger.paths[resolve(copy)]; }
     }
     dropped++;
   }
-  if (dropped) console.log(`  ${isDryRun ? '[dry-run] would remove' : '✓ removed'} ${dropped} copy(ies) of your own Cursor skills that the old mirror put in ${agentsSkillsDir}; the originals in ${dir} stay`);
+  if (dropped) console.log(`  ${isDryRun ? '[dry-run] would remove' : '✓ removed'} ${dropped} copy(ies) of your own Cursor skills that the old mirror put in ${agentsSkillsDir}; the originals in ${dir} stay${!isDryRun && !noBackup ? ` (copies kept in ${join(agentsBase, PRUNED_DIR, pruneStamp, 'mirror-copies')})` : ''}`);
 }
 
 // Codex CLI removed custom prompts in 0.117.0 (openai/codex#15941), so the
