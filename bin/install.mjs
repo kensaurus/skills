@@ -116,6 +116,27 @@ const cpSync = retryLocked(cpSyncOnce);
 const rmSync = retryLocked(rmSyncOnce);
 const writeFileSync = retryLocked(writeFileSyncOnce);
 
+const lstatOrNull = (p) => { try { return lstatSync(p); } catch { return null; } };
+// Two paths to one folder (a link anywhere on the way) are one copy. Compare
+// which folder they are, by volume and file id, not how they are spelled: on
+// Windows a junction typed as c:\users\... resolves to a different string from
+// C:\Users\..., and realpathSync keeps that spelling.
+const statOrNull = (p) => { try { return statSync(p, { bigint: true }); } catch { return null; } };
+const nativeReal = (p) => {
+  try {
+    const r = realpathSync.native(p);
+    return process.platform === 'win32' || process.platform === 'darwin' ? r.toLowerCase() : r;
+  } catch { return null; }
+};
+const sameFolder = (a, b) => {
+  const x = statOrNull(a);
+  const y = statOrNull(b);
+  if (!x || !y) return false;
+  if (x.ino !== 0n && y.ino !== 0n) return x.dev === y.dev && x.ino === y.ino;
+  const ra = nativeReal(a);
+  return ra !== null && ra === nativeReal(b);
+};
+
 const __dir = fileURLToPath(new URL('..', import.meta.url));
 const argv = process.argv.slice(2);
 
@@ -777,6 +798,12 @@ if (has('restore')) {
   for (const dest of readdirSync(snap)) {
     const from = join(snap, dest);
     const to = join(restoreBase, dest);
+    // ~/.cursor/skills linked to ~/.agents/skills (or the reverse) holds the
+    // user's skills and every other tool's: never replace it wholesale.
+    if (dest === 'skills' && sameFolder(to, join(agentsBase, 'skills'))) {
+      console.log(`  skipped ${to}: it is the same folder as ${join(agentsBase, 'skills')}, so restoring it would remove skills that are not in the backup`);
+      continue;
+    }
     if (isDryRun) {
       console.log(`  [dry-run] restore ${from} → ${to}`);
     } else {
@@ -1059,26 +1086,6 @@ function dualSkillCommandNames() {
 // show twice. A folder by that name may still be someone else's (another tool
 // writes ~/.agents/skills too), so it is copied aside before it goes; a link is
 // unlinked and what it points to is left alone.
-const lstatOrNull = (p) => { try { return lstatSync(p); } catch { return null; } };
-// Two paths to one folder (a link anywhere on the way) are one copy. Compare
-// which folder they are, by volume and file id, not how they are spelled: on
-// Windows a junction typed as c:\users\... resolves to a different string from
-// C:\Users\..., and realpathSync keeps that spelling.
-const statOrNull = (p) => { try { return statSync(p, { bigint: true }); } catch { return null; } };
-const nativeReal = (p) => {
-  try {
-    const r = realpathSync.native(p);
-    return process.platform === 'win32' || process.platform === 'darwin' ? r.toLowerCase() : r;
-  } catch { return null; }
-};
-const sameFolder = (a, b) => {
-  const x = statOrNull(a);
-  const y = statOrNull(b);
-  if (!x || !y) return false;
-  if (x.ino !== 0n && y.ino !== 0n) return x.dev === y.dev && x.ino === y.ino;
-  const ra = nativeReal(a);
-  return ra !== null && ra === nativeReal(b);
-};
 function removeCursorBuiltinCopies(skillsDir, label) {
   if (skillName || isDryRun || !existsSync(skillsDir)) return;
   for (const name of CURSOR_MANAGED_BUILTIN_SKILLS) {
@@ -1915,6 +1922,13 @@ if (has('uninstall')) {
       if (e.kind === 'dir') { if (e.existed) { if (selected(p)) plan.push({ path: p, op: 'forget' }); } else plan.push({ path: p, op: 'rmdir' }); continue; }
       if (!selected(p)) continue;
       if (!exists(p)) { plan.push({ path: p, op: 'forget' }); continue; }
+      // A copy the old mirror made of a user's skill, when the two skills
+      // folders are one: removing "the copy" would remove the skill itself.
+      if (e.kind === 'item' && dirname(p) === resolve(agentsSkillsDir) && !packSkillNames().has(p.slice(dirname(p).length + 1))
+        && sameFolder(p, join(cursorBase, 'skills', p.slice(dirname(p).length + 1)))) {
+        plan.push({ path: p, op: 'forget' });
+        continue;
+      }
       const step = e.kind === 'item' ? { path: p, op: 'remove' } : planMerged(p, e);
       plan.push(step);
       decided.set(p, step.op);
@@ -2108,7 +2122,9 @@ if (wantCursor) {
       if (isDryRun) { console.log(`  [dry-run] wipe   ${p}`); continue; }
       if (st.isSymbolicLink()) { rmSync(p, { force: true }); continue; }
       if (!noBackup) {
-        const to = join(agentsBase, BACKUPS_DIR, stamp, 'skills', name);
+        // Outside .kenji-backups on purpose: --restore replaces whole folders
+        // from there, and these are only the pack's folders.
+        const to = join(agentsBase, PRUNED_DIR, stamp, 'clean-skills', name);
         mkdirSync(dirname(to), { recursive: true });
         cpSync(p, to, { recursive: true });
       }

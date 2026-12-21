@@ -108,7 +108,7 @@ The installer is one Node script, [`bin/install.mjs`](../bin/install.mjs). It ha
 
 A normal run **merges**: it adds or overwrites this pack's files and does not delete your own. It also removes leftovers that this pack itself renamed or stopped installing, and, for Cursor, the copies described above: duplicates it made itself, and folders named like Cursor's own skills, which it copies aside first. After every write, the installer hash-checks each copied file and checks that the hooks are registered.
 
-**`--clean` is different.** It deletes the whole `skills/`, `commands/`, `agents/`, and `rules/` folders under each targeted `~/.cursor` and `~/.claude`, **your own files in them included**, and then installs fresh. The exception is `~/.cursor/skills/`: it holds only your own skills now, so `--clean` leaves it alone unless you also pass `--no-agents-mirror`. It first copies those folders to `<base>/.kenji-backups/<timestamp>/`, unless you pass `--no-backup`. It does not touch `AGENTS.md`, `GEMINI.md`, or the Codex and Gemini command files. In `~/.agents/skills/` it removes only this pack's skill folders, copying them to `~/.agents/.kenji-backups/<timestamp>/` first.
+**`--clean` is different.** It deletes the whole `skills/`, `commands/`, `agents/`, and `rules/` folders under each targeted `~/.cursor` and `~/.claude`, **your own files in them included**, and then installs fresh. The exception is `~/.cursor/skills/`: it holds only your own skills now, so `--clean` leaves it alone unless you also pass `--no-agents-mirror`. It first copies those folders to `<base>/.kenji-backups/<timestamp>/`, unless you pass `--no-backup`. It does not touch `AGENTS.md`, `GEMINI.md`, or the Codex and Gemini command files. In `~/.agents/skills/` it removes only this pack's skill folders, copying them to `~/.agents/.kenji-pruned/<timestamp>/clean-skills/` first.
 
 <details>
 <summary><b>All installer flags</b></summary>
@@ -180,7 +180,7 @@ To install without the global rules: `npx @kensaurus/skills --all --only skills,
 **Update.** Run the same install command again, with `@latest` after the package name: `npx @kensaurus/skills@latest --auto`. Without it, `npx` can run an older copy from its cache; the installer's first line names the version that ran. Unchanged files are left as they are, and renamed skills from older releases are removed.
 
 **Roll back.**
-- `--clean` runs keep a backup. Restore it with `npx @kensaurus/skills --restore` (Cursor) or `--restore --claude`, plus a stamp from `.kenji-backups/` to pick an older one. The pack folders `--clean` removes from `~/.agents/skills/` are copied to `~/.agents/.kenji-backups/<timestamp>/skills/`, which `--restore` does not read; a normal install writes them again.
+- `--clean` runs keep a backup. Restore it with `npx @kensaurus/skills --restore` (Cursor) or `--restore --claude`, plus a stamp from `.kenji-backups/` to pick an older one. The pack folders `--clean` removes from `~/.agents/skills/` are copied to `~/.agents/.kenji-pruned/<timestamp>/clean-skills/`, which `--restore` does not read; a normal install writes them again. `--restore` never replaces `~/.cursor/skills/` when it is the same folder as `~/.agents/skills/`.
 - `AGENTS.md`, `GEMINI.md`, `settings.json`, `hooks.json`, and the Codex/Gemini command files keep `.bak-<timestamp>` copies next to them. Copy one back by hand.
 - A normal merge does **not** back up skill, command, agent, or rule files it overwrites. If you edited one of this pack's files in place, copy it somewhere first.
 

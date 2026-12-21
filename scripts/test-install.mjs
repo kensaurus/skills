@@ -1211,6 +1211,27 @@ try {
     expect(v.status === 0 && !String(v.stderr).includes("still holds"), `${label}: --verify over linked folders: ${v.stderr}`);
   }
 
+  // With ~/.agents and ~/.cursor as one folder (either linked to the other),
+  // --clean then --restore, and --uninstall, keep the user's own skill.
+  for (const [label, linkName, realName] of [["agents-parent-link", ".agents", ".cursor"], ["cursor-parent-link", ".cursor", ".agents"]]) {
+    const home = join(sandbox, `parent-alias-${label}`);
+    const realSkills = join(home, realName, "skills");
+    mineSkill(realSkills, "my-own", "---\nname: my-own\ndescription: mine\n---\n");
+    symlinkSync(join(home, realName), join(home, linkName), process.platform === "win32" ? "junction" : "dir");
+    mkdirSync(join(home, ".kenji"), { recursive: true });
+    writeFileSync(join(home, ".kenji", "install-ledger.json"), JSON.stringify({ version: 1, targets: ["cursor"], paths: {
+      [join(home, ".agents", "skills", "my-own")]: { kind: "item", existed: false },
+    } }));
+    expect(spawnAs(home, ["--cursor", "--profile", "core"]).status === 0, `${label}: install failed`);
+    expect(spawnAs(home, ["--cursor", "--profile", "core", "--clean"]).status === 0, `${label}: --clean failed`);
+    const restore = spawnAs(home, ["--restore", "--cursor"]);
+    expect(restore.status === 0, `${label}: --restore failed: ${restore.stderr}`);
+    expect(existsSync(join(realSkills, "my-own", "SKILL.md")), `${label}: --clean then --restore deleted the user's own skill`);
+    const un = spawnAs(home, ["--uninstall", "--cursor", "--yes"]);
+    expect(un.status === 0, `${label}: --uninstall failed: ${un.stderr}`);
+    expect(existsSync(join(realSkills, "my-own", "SKILL.md")), `${label}: --uninstall deleted the user's own skill through the link`);
+  }
+
   // One skill folder linked to the other (a per-skill junction): neither copy
   // of it may be deleted.
   const perSkill = join(sandbox, "alias-per-skill");
