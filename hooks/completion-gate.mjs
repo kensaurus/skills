@@ -231,7 +231,7 @@ function main() {
     .join("\n");
 
   const message = [
-    `Completion gate: ${count} actionable checklist item${count === 1 ? "" : "s"} remain (follow-up ${followUp} of ${NO_PROGRESS_LIMIT} while nothing closes).`,
+    `Completion gate: ${count} actionable checklist ${count === 1 ? "item remains" : "items remain"} (follow-up ${followUp} of ${NO_PROGRESS_LIMIT} while nothing closes).`,
     "Re-read the durable state file, continue with the next safe item, record fresh evidence, and update the checklist.",
     "A missing tool (no shell, browser or network) blocks only the checks that need it: make the changes first, then mark just those checks blocked.",
     sample,

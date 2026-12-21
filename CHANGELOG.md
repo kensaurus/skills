@@ -4,6 +4,21 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
+## [2.17.1] — 2026-12-21
+
+### Fixed
+
+- The README, site, `llms.txt`, getting-started, distribution and publishing
+  docs, and both completion-gate and lean-skills articles (English and
+  Japanese) now describe 2.17.0: `--verify` checks the stop check's
+  registration as well as the files, `--recommend` picks profiles, and the
+  README's proof section reports the outcome score and cost per success.
+- The completion gate says "1 actionable checklist item remains", not
+  "item remain".
+- Install notes: on npm 12, `npx github:kensaurus/skills#<tag>` fails with
+  EALLOWGIT because `allow-git` defaults to `none`; install from the
+  registry, `npx -y @kensaurus/skills@<version>`.
+
 ## [2.17.0] — 2026-12-21
 
 ### Added

@@ -36,7 +36,7 @@ Any of these works: [Claude Code](https://code.claude.com), [Cursor](https://cur
 npx @kensaurus/skills --auto
 ```
 
-That finds the agents on your machine and installs the playbooks for each one, then checks every copied file. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills --verify --auto`.
+That finds the agents on your machine and installs the playbooks for each one, then checks every copied file and that the stop check is registered. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills --verify --auto`.
 
 **Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 164 skills: `npx @kensaurus/skills --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
 
