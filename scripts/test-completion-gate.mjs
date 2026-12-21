@@ -118,6 +118,8 @@ try {
   // A dev server or a recurring cron never ends: neither may switch the gate off.
   expect(paused({ background_tasks: [{ id: "t2", type: "shell", status: "running", command: "npm run dev" }], session_crons: [] }).decision === "block", "a background shell task switched the gate off");
   expect(paused({ background_tasks: [], session_crons: [{ id: "c2", recurring: true }] }).decision === "block", "a recurring cron switched the gate off");
+  expect(paused({ background_tasks: [{ id: "t3", type: "monitor", status: "running" }], session_crons: [] }).decision === "block", "a monitor switched the gate off");
+  expect(paused({ background_tasks: [{ id: "t4", type: "MCP task", status: "running" }], session_crons: [] }).decision === undefined, "gate blocked a session waiting on an MCP task");
   state("## Work\n- [x] done\n");
   expect(runClaude(sandbox).decision === undefined, "Claude gate blocked a completed state");
 

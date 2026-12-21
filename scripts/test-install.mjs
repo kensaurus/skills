@@ -1174,6 +1174,31 @@ try {
   expect(existsSync(builtinKept) && readdirSync(builtinKept).some((st) => existsSync(join(builtinKept, st, "agents-cursor-builtins", "canvas", "SKILL.md"))),
     "the builtin-named folder was removed without a copy");
 
+  // Someone who removed the old duplicates by linking one skills folder to the
+  // other has one folder under two names: nothing may be moved or removed
+  // there, in either direction, even with a ledger entry for their own skill.
+  for (const [label, linkFrom, linkTo] of [
+    ["agents-is-link", [".agents", "skills"], [".cursor", "skills"]],
+    ["cursor-is-link", [".cursor", "skills"], [".agents", "skills"]],
+  ]) {
+    const home = join(sandbox, `alias-${label}`);
+    const real = join(home, ...linkTo);
+    mineSkill(real, "my-own", "---\nname: my-own\ndescription: mine\n---\n");
+    mkdirSync(join(home, linkFrom[0]), { recursive: true });
+    symlinkSync(real, join(home, ...linkFrom), process.platform === "win32" ? "junction" : "dir");
+    mkdirSync(join(home, ".kenji"), { recursive: true });
+    writeFileSync(join(home, ".kenji", "install-ledger.json"), JSON.stringify({ version: 1, targets: ["cursor"], paths: {
+      [join(home, ".agents", "skills", "my-own")]: { kind: "item", existed: false },
+    } }));
+    const r = spawnAs(home, ["--cursor", "--profile", "core"]);
+    expect(r.status === 0, `${label}: install over linked skills folders failed: ${r.stderr}`);
+    expect(String(r.stdout).includes("are one folder (a link)"), `${label}: the install did not say the folders are one`);
+    expect(existsSync(join(real, "my-own", "SKILL.md")), `${label}: the user's own skill was deleted`);
+    expect(existsSync(join(real, "research", "SKILL.md")), `${label}: the pack was deleted after it was written`);
+    const v = spawnAs(home, ["--verify", "--cursor", "--profile", "core"]);
+    expect(v.status === 0 && !String(v.stderr).includes("still holds"), `${label}: --verify over linked folders: ${v.stderr}`);
+  }
+
   // --no-agents-mirror keeps the old layout: skills in ~/.cursor/skills, nothing in ~/.agents.
   const legacyHome = join(sandbox, "cursor-legacy-layout");
   mkdirSync(legacyHome, { recursive: true });

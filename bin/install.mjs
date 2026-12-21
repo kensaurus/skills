@@ -74,7 +74,7 @@
 
 import {
   existsSync, mkdirSync, cpSync as cpSyncOnce, rmSync as rmSyncOnce, symlinkSync,
-  readdirSync, statSync, lstatSync, rmdirSync, readFileSync, writeFileSync as writeFileSyncOnce,
+  readdirSync, statSync, lstatSync, realpathSync, rmdirSync, readFileSync, writeFileSync as writeFileSyncOnce,
 } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { createHash } from 'node:crypto';
@@ -896,8 +896,12 @@ function pruneOutsideProfile(skillsDest, label) {
   for (const name of packSkillDirNames()) {
     if (profileSkills.has(name) || existsSync(join(shippedElsewhere, name))) continue;
     const stale = join(skillsDest, name);
-    if (!existsSync(stale)) continue;
+    const st = lstatOrNull(stale);
+    if (!st) continue;
     if (!isDryRun) {
+      // A link (from --link) is unlinked; what it points to is not this
+      // install's to back up or remove.
+      if (st.isSymbolicLink()) { rmSync(stale, { force: true }); removed++; continue; }
       if (!noBackup) {
         mkdirSync(backupDir, { recursive: true });
         cpSync(stale, join(backupDir, name), { recursive: true });
@@ -1056,6 +1060,9 @@ function dualSkillCommandNames() {
 // writes ~/.agents/skills too), so it is copied aside before it goes; a link is
 // unlinked and what it points to is left alone.
 const lstatOrNull = (p) => { try { return lstatSync(p); } catch { return null; } };
+// Two paths that resolve to one folder (a link anywhere on the way) are one copy.
+const realOrNull = (p) => { try { return realpathSync(p); } catch { return null; } };
+const sameFolder = (a, b) => { const x = realOrNull(a); return x !== null && x === realOrNull(b); };
 function removeCursorBuiltinCopies(skillsDir, label) {
   if (skillName || isDryRun || !existsSync(skillsDir)) return;
   for (const name of CURSOR_MANAGED_BUILTIN_SKILLS) {
@@ -1681,6 +1688,13 @@ function installSharedAgentsSkills() {
 function moveCursorSkillsOut() {
   const dir = join(cursorBase, 'skills');
   if (!existsSync(dir)) return;
+  // Someone who removed the old duplicates by linking one folder to the other
+  // has one folder under two names: moving "out" of it would delete the pack
+  // just written and the user's own skills with it.
+  if (sameFolder(dir, agentsSkillsDir)) {
+    console.log(`  ${dir} and ${agentsSkillsDir} are one folder (a link), so nothing is moved or removed there.`);
+    return;
+  }
   const backupDir = join(cursorBase, PRUNED_DIR, pruneStamp, 'cursor-skills-moved');
   let moved = 0;
   for (const name of packSkillNames()) {
@@ -1688,6 +1702,7 @@ function moveCursorSkillsOut() {
     const old = join(dir, name);
     const st = lstatOrNull(old);
     if (!st) continue;
+    if (sameFolder(old, join(agentsSkillsDir, name))) continue;
     // A --link install left a link (a junction on Windows): remove the link
     // only. Its target, usually a clone of this repo, keeps every file.
     if (st.isSymbolicLink()) {
@@ -1727,7 +1742,7 @@ function moveCursorSkillsOut() {
     const original = join(dir, name);
     const entry = recorded.paths[resolve(copy)];
     if (!entry || entry.kind !== 'item' || entry.existed || !existsSync(original)) continue;
-    if (lstatOrNull(copy)?.isSymbolicLink() || lstatOrNull(original)?.isSymbolicLink()) continue;
+    if (lstatOrNull(copy)?.isSymbolicLink() || lstatOrNull(original)?.isSymbolicLink() || sameFolder(copy, original)) continue;
     if (!treesMatch(original, copy).ok || !treesMatch(copy, original).ok) continue;
     if (!isDryRun) {
       rmSync(copy, { recursive: true, force: true });
@@ -2004,7 +2019,7 @@ if (isVerifyOnly) {
   }
   if (wantCursor) {
     verifyTarget(cursorBase, { skipCursorBuiltins: true, skipSkills: cursorMirrorRuns }, 'Cursor');
-    if (cursorMirrorRuns) {
+    if (cursorMirrorRuns && !sameFolder(join(cursorBase, 'skills'), agentsSkillsDir)) {
       const left = [...packSkillNames()].filter((n) => (!skillName || n === skillName) && existsSync(join(cursorBase, 'skills', n)));
       if (left.length) verifyWarnings.push(`${join(cursorBase, 'skills')} still holds ${left.length} pack skill(s), the layout before 2.18.0 or a --no-agents-mirror install, so Cursor may list them twice. Run the install again without --no-agents-mirror to move them out.`);
     }

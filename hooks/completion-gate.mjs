@@ -202,13 +202,15 @@ const pass = () => {
 // with every Stop, so a hook can tell "done" from "paused until background
 // work wakes it" (https://code.claude.com/docs/en/hooks#stop-input, read
 // 2026-12-21). A paused session is not stopping early: let it wait.
-// Only work that ends and wakes the session counts: a shell task such as a dev
-// server or `tail -f` may never end, and a recurring cron fires forever, so
-// either would switch the gate off for the rest of the session.
+// Only work that ends and then wakes the session counts: a subagent, a
+// workflow or an MCP task, and a one-shot wakeup. A shell task (a dev server,
+// `tail -f`), a monitor, a teammate, a cloud session or a recurring cron may
+// run for the rest of the session, and must not switch the gate off for it.
+const ENDING_TASKS = new Set(["subagent", "workflow", "MCP task"]);
 function waitingOnBackgroundWork(input) {
   const tasks = Array.isArray(input.background_tasks) ? input.background_tasks : [];
   const crons = Array.isArray(input.session_crons) ? input.session_crons : [];
-  return tasks.some((t) => t && t.type !== "shell") || crons.some((c) => c && c.recurring === false);
+  return tasks.some((t) => ENDING_TASKS.has(t?.type)) || crons.some((c) => c && c.recurring === false);
 }
 
 function main() {

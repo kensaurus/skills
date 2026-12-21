@@ -21,15 +21,19 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
   identical, and neither Codex nor Gemini (which read only `~/.agents/skills`)
   is set up. A link left by `--link` is unlinked; its target is untouched.
   `--clean` no longer wipes `~/.cursor/skills`, which holds only your own
-  skills now. `--no-agents-mirror` keeps the old layout.
+  skills now. If the two folders are one (one linked to the other), nothing is
+  moved or removed. `--no-agents-mirror` keeps the old layout.
 - Skills that run their own scripts (`thirdparty-ui-ux-pro-max`,
   `housekeep-files`, `enhance-readme`) use `<skill-dir>`, the folder the
   skill was loaded from, instead of a fixed `~/.cursor/skills` path that was
   wrong for Claude Code and would now be wrong for Cursor.
 - The completion gate lets a Claude Code session wait while a subagent, a
-  workflow or another task that ends is running, or a one-shot wakeup is
-  scheduled, instead of sending it back to work. A background shell task such
-  as a dev server, or a recurring cron, does not switch the gate off.
+  workflow or an MCP task is running, or a one-shot wakeup is scheduled,
+  instead of sending it back to work. A shell task such as a dev server, a
+  monitor, a teammate, a cloud session or a recurring cron does not switch the
+  gate off.
+- `--prune` no longer stops with EPERM on a skill folder that is a link left
+  by `--link`; the link is removed and its target is left alone.
 - A folder in `~/.agents/skills` named like a skill Cursor ships itself is
   copied aside before it is removed; before, it was deleted outright.
 - `workflow-onboard` returns its tour in the same turn (`background: false`).
