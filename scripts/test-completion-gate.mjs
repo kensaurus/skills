@@ -76,6 +76,7 @@ try {
   expect(pending.followup_message?.includes("1 actionable checklist item"), "gate did not continue an actionable state");
   expect(pending.followup_message?.includes("implement the next item"), "gate omitted the pending item");
   expect(pending.followup_message?.includes(`follow-up 1 of ${LOOP_LIMIT}`), "gate did not say how many follow-ups remain");
+  expect(/\b1 actionable checklist item remains\b|\b\d+ actionable checklist items remain\b/.test(pending.followup_message ?? ""), "gate message has the wrong number agreement");
   expect(pending.followup_message?.includes("blocked by: <who or what>"), "gate did not say how to stand down legitimately");
   expect(pending.followup_message?.includes("another agent owns this checklist, leave the file unchanged"), "gate told a non-owner to mark items in a shared checklist");
 

@@ -1,5 +1,5 @@
 {
   "name": "kenji",
-  "version": "2.17.0",
+  "version": "2.17.1",
   "description": "Say the job; your AI agent follows the written steps. Agent skills with written steps and checks: build, fix, audit, test, ship. Tuned for React, Next.js, and Supabase; most of it works on any stack."
 }
