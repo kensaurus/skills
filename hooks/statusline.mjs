@@ -66,7 +66,10 @@ const parts = [];
 
 // Model and effort together: a skill cannot read the model, and effort is what
 // sets cost and depth on every current Claude model, so the user should see
-// both at a glance and lower effort before switching model.
+// both at a glance and lower effort before switching model. effort.level is
+// the session's level; a skill's own effort: does not show here
+// (code.claude.com/docs/en/statusline). context_window.used_percentage counts
+// toward the auto-compact point since Claude Code 2.1.336, as /context does.
 const model = d.model?.display_name || d.model?.id;
 const effort = typeof d.effort?.level === "string" ? d.effort.level : "";
 if (model) parts.push(c("1", model) + (effort ? dim(` ${effort}`) : "") + (d.fast_mode ? " ⚡" : ""));

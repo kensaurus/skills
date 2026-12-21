@@ -364,7 +364,8 @@ for (const group of groups) {
 //
 // Snapshot 2026-09-22 — primary names and documented aliases from:
 //   https://code.claude.com/docs/en/commands
-//   https://cursor.com/docs/cli/reference/slash-commands
+//   https://cursor.com/docs/cli/reference/slash-commands (since moved to
+//   https://docs.grok.com/build/modes-and-commands#core-tui-commands)
 //   https://geminicli.com/docs/reference/commands/
 // Names since dropped from those tables (migrate-installer, todos) stay
 // reserved so an older host does not regress.

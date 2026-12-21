@@ -25,10 +25,14 @@
  *   npx @kensaurus/skills --uninstall      Remove what the installer wrote (shows the plan first)
  *   npx @kensaurus/skills --help
  *
- * Why two Cursor paths?
- *   ~/.cursor/skills/   — read by the Cursor agent at runtime
- *   ~/.agents/skills/   — historically indexed by the Cursor Skills UI panel
- *   Default still mirrors both. Pass --no-agents-mirror to skip the UI copy.
+ * Where Cursor (Grok Build) gets its skills (ADR-0023):
+ *   ~/.agents/skills/   — the pack's skills, one copy. Both Grok Build surfaces
+ *                         (Agents Window, Terminal UI) read it, and so do Codex
+ *                         and Gemini. Cursor 3.35 reads it too.
+ *   ~/.cursor/skills/   — left to the user. Older releases put the pack here as
+ *                         well; an install moves those copies out (backed up),
+ *                         because both folders are read and cloud sync moves
+ *                         this one away. --no-agents-mirror keeps the old layout.
  *   skills-cursor names that Cursor already ships as managed builtins are not
  *   copied into ~/.cursor/skills (Claude still gets the portable copies).
  *   RENAMED_SKILLS prunes old skill directories after a rename so existing
@@ -70,7 +74,7 @@
 
 import {
   existsSync, mkdirSync, cpSync as cpSyncOnce, rmSync as rmSyncOnce, symlinkSync,
-  readdirSync, statSync, lstatSync, rmdirSync, readFileSync, writeFileSync as writeFileSyncOnce,
+  readdirSync, statSync, lstatSync, realpathSync, rmdirSync, readFileSync, writeFileSync as writeFileSyncOnce,
 } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { createHash } from 'node:crypto';
@@ -111,6 +115,27 @@ function retryLocked(fn) {
 const cpSync = retryLocked(cpSyncOnce);
 const rmSync = retryLocked(rmSyncOnce);
 const writeFileSync = retryLocked(writeFileSyncOnce);
+
+const lstatOrNull = (p) => { try { return lstatSync(p); } catch { return null; } };
+// Two paths to one folder (a link anywhere on the way) are one copy. Compare
+// which folder they are, by volume and file id, not how they are spelled: on
+// Windows a junction typed as c:\users\... resolves to a different string from
+// C:\Users\..., and realpathSync keeps that spelling.
+const statOrNull = (p) => { try { return statSync(p, { bigint: true }); } catch { return null; } };
+const nativeReal = (p) => {
+  try {
+    const r = realpathSync.native(p);
+    return process.platform === 'win32' || process.platform === 'darwin' ? r.toLowerCase() : r;
+  } catch { return null; }
+};
+const sameFolder = (a, b) => {
+  const x = statOrNull(a);
+  const y = statOrNull(b);
+  if (!x || !y) return false;
+  if (x.ino !== 0n && y.ino !== 0n) return x.dev === y.dev && x.ino === y.ino;
+  const ra = nativeReal(a);
+  return ra !== null && ra === nativeReal(b);
+};
 
 const __dir = fileURLToPath(new URL('..', import.meta.url));
 const argv = process.argv.slice(2);
@@ -265,13 +290,14 @@ Flags:
   --yes               Apply --uninstall without asking.
   --verbose           With --uninstall, list every path in the plan.
   --quiet             Suppress install logs (errors still print).
-  --no-agents-mirror  Write nothing to ~/.agents/skills. That is Cursor's optional
-                      mirror AND the Codex/Gemini skills directory, so with
-                      --codex or --gemini those tools get no kenji skills.
+  --no-agents-mirror  Write nothing to ~/.agents/skills: Cursor's skills go to
+                      ~/.cursor/skills instead (the layout before 2.18.0, which
+                      Grok Build's cloud sync can move away). With --codex or
+                      --gemini those tools then get no kenji skills.
 
 What gets installed (Cursor):
-  ~/.cursor/skills/       ← agent skills at runtime (skills/ + non-builtin skills-cursor/)
-  ~/.agents/skills/       ← optional Skills UI mirror (same content; skip with --no-agents-mirror)
+  ~/.agents/skills/       ← skills (skills/ + non-builtin skills-cursor/), shared with Codex and Gemini
+  ~/.cursor/skills/       ← only with --no-agents-mirror; older pack copies are moved out
   ~/.cursor/commands/     ← slash commands
   ~/.cursor/agents/       ← subagent definitions
   ~/.cursor/rules/        ← project rules starter pack
@@ -406,6 +432,9 @@ if (has('recommend')) {
 if (has('quiet', 'q')) {
   console.log = () => {};
 }
+// Name the version first: `npx @kensaurus/skills` without @latest can run an
+// older copy from the npx cache, and this line shows which one ran.
+console.log(`kenji installer ${JSON.parse(readFileSync(resolve(__dir, 'package.json'), 'utf8')).version} (@kensaurus/skills)`);
 
 const isDryRun = has('dry-run');
 const isVerifyOnly = has('verify');
@@ -769,6 +798,23 @@ if (has('restore')) {
   for (const dest of readdirSync(snap)) {
     const from = join(snap, dest);
     const to = join(restoreBase, dest);
+    // A skills folder that is also ~/.agents/skills (one linked to the other)
+    // holds skills of other tools and newer ones of the user's: the backup is
+    // merged back into it, and nothing in it is removed.
+    if (dest === 'skills' && sameFolder(to, join(agentsBase, 'skills'))) {
+      if (isDryRun) {
+        console.log(`  [dry-run] merge ${from} → ${to} (shared with ${join(agentsBase, 'skills')}: nothing removed)`);
+      } else {
+        for (const entry of readdirSync(from)) {
+          const target = join(to, entry);
+          if (lstatOrNull(target)?.isSymbolicLink()) rmSync(target, { force: true });
+          cpSync(join(from, entry), target, { recursive: true });
+        }
+        console.log(`  merged ${from} into ${to}: it is the same folder as ${join(agentsBase, 'skills')}, so skills not in the backup stay`);
+      }
+      restored++;
+      continue;
+    }
     if (isDryRun) {
       console.log(`  [dry-run] restore ${from} → ${to}`);
     } else {
@@ -833,12 +879,13 @@ function packSkillDirNames() {
   return packSkillDirCache;
 }
 
-/** Skills directories the selected tools read. */
+/** Skills directories the selected tools read. Cursor's includes
+ *  ~/.cursor/skills, where releases before 2.18.0 put the pack. */
 function targetSkillDirs() {
   return [
     wantCursor && join(cursorBase, 'skills'),
     wantClaude && join(claudeBase, 'skills'),
-    (wantCodex || wantGemini) && join(agentsBase, 'skills'),
+    ((wantCursor && !noAgentsMirror) || wantCodex || wantGemini) && join(agentsBase, 'skills'),
     wantAntigravity && antigravitySkillsDir,
   ].filter(Boolean);
 }
@@ -887,8 +934,12 @@ function pruneOutsideProfile(skillsDest, label) {
   for (const name of packSkillDirNames()) {
     if (profileSkills.has(name) || existsSync(join(shippedElsewhere, name))) continue;
     const stale = join(skillsDest, name);
-    if (!existsSync(stale)) continue;
+    const st = lstatOrNull(stale);
+    if (!st) continue;
     if (!isDryRun) {
+      // A link (from --link) is unlinked; what it points to is not this
+      // install's to back up or remove.
+      if (st.isSymbolicLink()) { rmSync(stale, { force: true }); removed++; continue; }
       if (!noBackup) {
         mkdirSync(backupDir, { recursive: true });
         cpSync(stale, join(backupDir, name), { recursive: true });
@@ -984,9 +1035,10 @@ const shadowedCommandNames = () => (shadowedCommandCache ??= new Set(
   dualSkillCommandNames().filter((n) => !profileSkills || !packSkillDirNames().has(n) || profileSkills.has(n)),
 ));
 
-function listInstallItems({ renameMdc = false, skipCursorBuiltins = false, skipShadowedCommands = false } = {}) {
+function listInstallItems({ renameMdc = false, skipCursorBuiltins = false, skipShadowedCommands = false, skipSkills = false } = {}) {
   const items = [];
   for (const { src, dest } of DIRS) {
+    if (skipSkills && dest === 'skills') continue;
     const srcPath = resolve(__dir, src);
     if (!existsSync(srcPath)) continue;
     for (const item of readdirSync(srcPath)) {
@@ -1039,6 +1091,26 @@ function dualSkillCommandNames() {
     .map((f) => f.slice(0, -3))
     .filter((n) => skillNames.has(n))
     .sort();
+}
+
+// Cursor ships these skills itself, so a copy in a skills folder it reads would
+// show twice. A folder by that name may still be someone else's (another tool
+// writes ~/.agents/skills too), so it is copied aside before it goes; a link is
+// unlinked and what it points to is left alone.
+function removeCursorBuiltinCopies(skillsDir, label) {
+  if (skillName || isDryRun || !existsSync(skillsDir)) return;
+  for (const name of CURSOR_MANAGED_BUILTIN_SKILLS) {
+    const stale = join(skillsDir, name);
+    const st = lstatOrNull(stale);
+    if (!st) continue;
+    if (st.isSymbolicLink()) { rmSync(stale, { force: true }); continue; }
+    if (!noBackup) {
+      const backupDir = join(dirname(skillsDir), PRUNED_DIR, pruneStamp, `${label.toLowerCase()}-cursor-builtins`);
+      mkdirSync(backupDir, { recursive: true });
+      cpSync(stale, join(backupDir, name), { recursive: true });
+    }
+    rmSync(stale, { recursive: true, force: true });
+  }
 }
 
 function assertNoCursorBuiltins(skillsDir) {
@@ -1196,18 +1268,22 @@ function place(src, dest, isDir) {
       linkFallbacks++;
     }
   } else {
+    // A link at the destination (an earlier --link install, or a user's
+    // junction) is replaced by a copy; what it points to is left alone.
+    if (lstatOrNull(dest)?.isSymbolicLink()) rmSync(dest, { force: true });
     cpSync(src, dest, { recursive: true });
   }
   recordVerify(src, dest, dest);
 }
 
 // ---- mirror mode: back up, then wipe managed dirs under a target base ------
-function backupAndWipe(base) {
+function backupAndWipe(base, keep = []) {
   let wiped = 0;
   let backupRoot = null;
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   backupRoot = join(base, BACKUPS_DIR, stamp);
   for (const dest of managedDests) {
+    if (keep.includes(dest)) continue;
     const p = join(base, dest);
     if (!existsSync(p)) continue;
     if (isDryRun) {
@@ -1551,7 +1627,16 @@ function installContextTool(spec) {
 
   let rulesStatus = 'skipped';
   if (doRules) {
-    rulesStatus = writeManagedFile(join(base, rulesFile), buildMergedRules(label, rulesLoadPath));
+    const text = buildMergedRules(label, rulesLoadPath);
+    rulesStatus = writeManagedFile(join(base, rulesFile), text);
+    // Codex reads AGENTS.md files up to project_doc_max_bytes in total, 32 KiB
+    // by default (learn.chatgpt.com/docs/agent-configuration/agents-md, read
+    // 2026-12-21), and a repo's own AGENTS.md shares that budget.
+    const cap = Number(process.env.KENJI_CODEX_DOC_MAX_BYTES) || 32 * 1024;
+    const size = Buffer.byteLength(text);
+    if (spec === CODEX_SPEC && size > cap / 2) {
+      console.warn(`  [!] ${rulesFile} is ${size.toLocaleString('en-US')} bytes, over half of Codex's ${cap.toLocaleString('en-US')}-byte limit for all AGENTS.md files together; a long project AGENTS.md may be cut off. Raise project_doc_max_bytes in ~/.codex/config.toml if it is.`);
+    }
   }
   let cmdCount = 0;
   if (doCommands) {
@@ -1588,19 +1673,17 @@ function verifyContextTool(spec) {
   }
 }
 
-// ---- shared ~/.agents/skills (Codex CLI + Gemini CLI) ------------------------
-// Codex and Gemini both read user skills from ~/.agents/skills, Cursor's
-// optional mirror writes there, and other installers (`npx skills add -g -a
-// codex`) do too. One copy serves every tool, and the folder itself is never
-// removed. The Codex/Gemini path below writes only the skill folders this pack
-// ships; the Cursor mirror copies all of ~/.cursor/skills, personal skills
-// included (skip it with --no-agents-mirror).
+// ---- shared ~/.agents/skills (Cursor, Codex CLI, Gemini CLI) ---------------
+// Cursor (Grok Build), Codex and Gemini all read user skills from
+// ~/.agents/skills, and other installers (`npx skills add -g -a codex`) write
+// there too. One copy serves every tool (ADR-0023). Only the skill folders this
+// pack ships are written; other folders, and the folder itself, are left alone.
 const agentsSkillsDir = join(agentsBase, 'skills');
 const skillsSelected = !onlyGroups || onlyGroups.has('skills');
-// The Cursor mirror writes the same set (skills/ minus Cursor builtins) when it runs.
+// Cursor's skills live here unless --no-agents-mirror asks for ~/.cursor/skills.
 const cursorMirrorRuns = wantCursor && !noAgentsMirror && skillsSelected;
 const wantAgentsSkills = (wantCodex || wantGemini) && skillsSelected && !noAgentsMirror;
-const agentsSkillTools = [wantCodex && 'Codex CLI', wantGemini && 'Gemini CLI'].filter(Boolean).join(' + ');
+const agentsSkillTools = [cursorMirrorRuns && 'Cursor', wantCodex && 'Codex CLI', wantGemini && 'Gemini CLI'].filter(Boolean).join(' + ');
 
 function agentsSkillItems() {
   return listInstallItems({ skipCursorBuiltins: true }).filter((it) => it.dest === 'skills');
@@ -1628,8 +1711,90 @@ function installSharedAgentsSkills() {
   for (const it of items) place(it.itemSrc, join(agentsSkillsDir, it.outName), it.isDir);
   pruneRenamedSkills(agentsSkillsDir, 'Agents');
   pruneOutsideProfile(agentsSkillsDir, 'Agents');
+  if (cursorMirrorRuns) removeCursorBuiltinCopies(agentsSkillsDir, 'Agents');
   const verbed = isDryRun ? `[dry-run] would ${useLink ? 'link' : 'copy'}` : `✓ ${useLink ? 'linked' : 'copied'}`;
   console.log(`  ${verbed} ${items.length} skill(s); other folders in ${agentsSkillsDir} are left alone`);
+  return items.length;
+}
+
+// Releases before 2.18.0 also put the pack in ~/.cursor/skills. Cursor and Grok
+// Build read that folder and ~/.agents/skills both, so the old copies would show
+// twice, and Grok Build's cloud sync moves ~/.cursor/skills away (ADR-0023).
+// Each pack folder there is copied aside, then removed; the user's own skills
+// are not touched.
+function moveCursorSkillsOut() {
+  const dir = join(cursorBase, 'skills');
+  if (!existsSync(dir)) return;
+  // Someone who removed the old duplicates by linking one folder to the other
+  // has one folder under two names: moving "out" of it would delete the pack
+  // just written and the user's own skills with it.
+  if (sameFolder(dir, agentsSkillsDir)) {
+    console.log(`  ${dir} and ${agentsSkillsDir} are one folder (a link), so nothing is moved or removed there.`);
+    return;
+  }
+  const backupDir = join(cursorBase, PRUNED_DIR, pruneStamp, 'cursor-skills-moved');
+  let moved = 0;
+  for (const name of packSkillNames()) {
+    if (skillName && name !== skillName) continue;
+    const old = join(dir, name);
+    const st = lstatOrNull(old);
+    if (!st) continue;
+    if (sameFolder(old, join(agentsSkillsDir, name))) continue;
+    // A --link install left a link (a junction on Windows): remove the link
+    // only. Its target, usually a clone of this repo, keeps every file.
+    if (st.isSymbolicLink()) {
+      if (!isDryRun) rmSync(old, { force: true });
+      moved++;
+      continue;
+    }
+    if (!isDryRun) {
+      if (!noBackup) {
+        mkdirSync(backupDir, { recursive: true });
+        cpSync(old, join(backupDir, name), { recursive: true });
+      }
+      rmSync(old, { recursive: true, force: true });
+    }
+    moved++;
+  }
+  if (moved) {
+    const kept = !isDryRun && !noBackup ? ` (copies kept in ${backupDir})` : '';
+    console.log(`  ${isDryRun ? '[dry-run] would move' : '✓ moved'} ${moved} pack skill(s) out of ${dir}: Cursor now reads them from ${agentsSkillsDir}${kept}`);
+  }
+  // The old mirror also copied the user's own Cursor skills into
+  // ~/.agents/skills, so Cursor now sees those twice. A copy goes only when the
+  // ledger says this installer created it and the original in ~/.cursor/skills
+  // is still there with the same content; nothing that exists once is removed.
+  // Codex and Gemini read only ~/.agents/skills, so there the copy is the
+  // only one they have: the cleanup runs only when neither is set up here.
+  const recorded = readLedger();
+  if (!recorded || skillName || !existsSync(agentsSkillsDir)) return;
+  const tools = detectTools();
+  const otherReaders = wantCodex || wantGemini || tools.has('codex') || tools.has('gemini')
+    || (recorded.targets ?? []).some((t) => t === 'codex' || t === 'gemini');
+  if (otherReaders) return;
+  let dropped = 0;
+  for (const name of readdirSync(agentsSkillsDir)) {
+    if (packSkillNames().has(name)) continue;
+    const copy = join(agentsSkillsDir, name);
+    const original = join(dir, name);
+    const entry = recorded.paths[resolve(copy)];
+    if (!entry || entry.kind !== 'item' || entry.existed || !existsSync(original)) continue;
+    if (lstatOrNull(copy)?.isSymbolicLink() || lstatOrNull(original)?.isSymbolicLink() || sameFolder(copy, original)) continue;
+    if (!treesMatch(original, copy).ok || !treesMatch(copy, original).ok) continue;
+    if (!isDryRun) {
+      // Copied aside all the same: if a check above is ever wrong, nothing is lost.
+      if (!noBackup) {
+        const aside = join(agentsBase, PRUNED_DIR, pruneStamp, 'mirror-copies', name);
+        mkdirSync(dirname(aside), { recursive: true });
+        cpSync(copy, aside, { recursive: true });
+      }
+      rmSync(copy, { recursive: true, force: true });
+      if (ledger?.paths) delete ledger.paths[resolve(copy)];
+      else { ledger = recorded; delete ledger.paths[resolve(copy)]; }
+    }
+    dropped++;
+  }
+  if (dropped) console.log(`  ${isDryRun ? '[dry-run] would remove' : '✓ removed'} ${dropped} copy(ies) of your own Cursor skills that the old mirror put in ${agentsSkillsDir}; the originals in ${dir} stay${!isDryRun && !noBackup ? ` (copies kept in ${join(agentsBase, PRUNED_DIR, pruneStamp, 'mirror-copies')})` : ''}`);
 }
 
 // Codex CLI removed custom prompts in 0.117.0 (openai/codex#15941), so the
@@ -1768,6 +1933,13 @@ if (has('uninstall')) {
       if (e.kind === 'dir') { if (e.existed) { if (selected(p)) plan.push({ path: p, op: 'forget' }); } else plan.push({ path: p, op: 'rmdir' }); continue; }
       if (!selected(p)) continue;
       if (!exists(p)) { plan.push({ path: p, op: 'forget' }); continue; }
+      // A copy the old mirror made of a user's skill, when the two skills
+      // folders are one: removing "the copy" would remove the skill itself.
+      if (e.kind === 'item' && dirname(p) === resolve(agentsSkillsDir) && !packSkillNames().has(p.slice(dirname(p).length + 1))
+        && sameFolder(p, join(cursorBase, 'skills', p.slice(dirname(p).length + 1)))) {
+        plan.push({ path: p, op: 'forget' });
+        continue;
+      }
       const step = e.kind === 'item' ? { path: p, op: 'remove' } : planMerged(p, e);
       plan.push(step);
       decided.set(p, step.op);
@@ -1853,7 +2025,10 @@ if (has('uninstall')) {
   const done = new Set();
   for (const s of plan) {
     if (s.op === 'remove') {
-      const st = lstatSync(s.path);
+      // One folder can be in the plan twice, under two linked names; the
+      // second is already gone.
+      const st = lstatOrNull(s.path);
+      if (!st) { done.add(s.path); continue; }
       if (st.isSymbolicLink() || !st.isDirectory()) rmSync(s.path, { force: true });
       else rmSync(s.path, { recursive: true, force: true });
       done.add(s.path);
@@ -1896,7 +2071,11 @@ if (isVerifyOnly) {
     }
   }
   if (wantCursor) {
-    verifyTarget(cursorBase, { skipCursorBuiltins: true }, 'Cursor');
+    verifyTarget(cursorBase, { skipCursorBuiltins: true, skipSkills: cursorMirrorRuns }, 'Cursor');
+    if (cursorMirrorRuns && !sameFolder(join(cursorBase, 'skills'), agentsSkillsDir)) {
+      const left = [...packSkillNames()].filter((n) => (!skillName || n === skillName) && existsSync(join(cursorBase, 'skills', n)));
+      if (left.length) verifyWarnings.push(`${join(cursorBase, 'skills')} still holds ${left.length} pack skill(s), the layout before 2.18.0 or a --no-agents-mirror install, so Cursor may list them twice. Run the install again without --no-agents-mirror to move them out.`);
+    }
     if (!noAgentsMirror && (!onlyGroups || onlyGroups.has('skills'))) {
       const agentsSkillsDest = join(agentsBase, 'skills');
       for (const it of listInstallItems({ skipCursorBuiltins: true })) {
@@ -1943,14 +2122,37 @@ const results = [];
 
 // ---- Cursor ----------------------------------------------------------------
 if (wantCursor) {
-  const clean = isClean ? backupAndWipe(cursorBase) : null;
-  const counts = installDirs(cursorBase, { skipCursorBuiltins: true });
+  // --clean wipes the folders this pack fills. With the pack in ~/.agents/skills
+  // (ADR-0023), ~/.cursor/skills holds only the user's own skills, so it stays;
+  // in ~/.agents/skills only the pack's folders go, each copied aside first.
+  const clean = isClean ? backupAndWipe(cursorBase, cursorMirrorRuns ? ['skills'] : []) : null;
+  if (isClean && cursorMirrorRuns) {
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    for (const name of packSkillNames()) {
+      if (skillName && name !== skillName) continue;
+      const p = join(agentsSkillsDir, name);
+      const st = lstatOrNull(p);
+      if (!st) continue;
+      if (isDryRun) { console.log(`  [dry-run] wipe   ${p}`); continue; }
+      if (st.isSymbolicLink()) { rmSync(p, { force: true }); continue; }
+      if (!noBackup) {
+        // Outside .kenji-backups on purpose: --restore replaces whole folders
+        // from there, and these are only the pack's folders.
+        const to = join(agentsBase, PRUNED_DIR, stamp, 'clean-skills', name);
+        mkdirSync(dirname(to), { recursive: true });
+        cpSync(p, to, { recursive: true });
+      }
+      rmSync(p, { recursive: true, force: true });
+    }
+  }
+  const counts = installDirs(cursorBase, { skipCursorBuiltins: true, skipSkills: cursorMirrorRuns });
+  if (cursorMirrorRuns) {
+    counts.copiedDirs += installSharedAgentsSkills();
+    moveCursorSkillsOut();
+  }
   if (!skillName && !isDryRun) {
     const cursorSkills = join(cursorBase, 'skills');
-    for (const name of CURSOR_MANAGED_BUILTIN_SKILLS) {
-      const stale = join(cursorSkills, name);
-      if (existsSync(stale)) rmSync(stale, { recursive: true, force: true });
-    }
+    removeCursorBuiltinCopies(cursorSkills, 'Cursor');
     assertNoCursorBuiltins(cursorSkills);
   }
   pruneRenamedSkills(join(cursorBase, 'skills'), 'Cursor');
@@ -1966,44 +2168,6 @@ if (wantCursor) {
   if (skillName && counts.copiedDirs + counts.copiedFiles === 0) {
     console.error(`✗ Skill '${skillName}' not found in skills/ or skills-cursor/.`);
     process.exit(1);
-  }
-
-  // Also write skills to ~/.agents/skills/ (Cursor Skills UI historically reads here).
-  if (!noAgentsMirror && (!onlyGroups || onlyGroups.has('skills'))) {
-    const agentsSkillsDest = join(agentsBase, 'skills');
-    const cursorSkillsSrc = join(cursorBase, 'skills');
-    if (isDryRun) {
-      console.log(`  [dry-run] sync ${cursorSkillsSrc} → ${agentsSkillsDest}`);
-    } else if (existsSync(cursorSkillsSrc)) {
-      // Shared with Codex, Gemini and other installers: a mirror run clears only
-      // the skill folders this pack ships, never the whole directory.
-      if (isClean) {
-        for (const name of packSkillNames()) rmSync(join(agentsSkillsDest, name), { recursive: true, force: true });
-      }
-      trackParents(agentsSkillsDest);
-      mkdirSync(agentsSkillsDest, { recursive: true });
-      for (const item of readdirSync(cursorSkillsSrc)) {
-        if (skillName && item !== skillName) continue;
-        const from = join(cursorSkillsSrc, item);
-        const to = join(agentsSkillsDest, item);
-        // The mirror copies every folder in ~/.cursor/skills, the user's own
-        // included. A copy made here is tracked; a folder already present is not
-        // this pack's, unless the pack ships that name.
-        if (existsSync(to) && !packSkillNames().has(item)) { cpSync(from, to, { recursive: true }); recordVerify(from, to, `Agents ${item}`); continue; }
-        track(to, 'item');
-        cpSync(from, to, { recursive: true });
-        recordVerify(from, to, `Agents ${item}`);
-      }
-      if (!skillName) {
-        for (const name of CURSOR_MANAGED_BUILTIN_SKILLS) {
-          const stale = join(agentsSkillsDest, name);
-          if (existsSync(stale)) rmSync(stale, { recursive: true, force: true });
-        }
-        assertNoCursorBuiltins(agentsSkillsDest);
-      }
-      pruneRenamedSkills(agentsSkillsDest, 'Agents');
-    }
-    pruneOutsideProfile(agentsSkillsDest, 'Agents');
   }
 
   // MCP config template (only if missing; never overwritten).
@@ -2112,7 +2276,7 @@ if (wantAntigravity && skillsSelected) {
 
 if (wantAgentsSkills) {
   if (cursorMirrorRuns) {
-    console.log(`\nSkills for ${agentsSkillTools}: shared with the Cursor mirror at ${agentsSkillsDir} (written above).`);
+    console.log(`\nSkills for ${agentsSkillTools}: one shared copy in ${agentsSkillsDir} (written above).`);
   } else {
     installSharedAgentsSkills();
   }
@@ -2146,9 +2310,8 @@ if (isDryRun) {
       console.log(`✓ Backed up previous ${r.base}/{${managedDests.join(',')}} → ${r.clean.backupRoot}`);
     }
     console.log(`\n✓ kenji installed for ${r.target} (${mode}) — ${r.copiedDirs} directories and ${r.copiedFiles} files ${verb} to ${r.base}`);
-    if (r.target === 'Cursor' && (!onlyGroups || onlyGroups.has('skills'))) {
-      const agentsCount = existsSync(join(agentsBase, 'skills')) ? readdirSync(join(agentsBase, 'skills')).length : 0;
-      console.log(`✓ Skills synced to ${join(agentsBase, 'skills')} (${agentsCount} skills — Cursor UI path)`);
+    if (r.target === 'Cursor' && cursorMirrorRuns) {
+      console.log(`✓ Cursor reads the skills from ${agentsSkillsDir}, the folder Grok Build's Agents Window and Terminal UI share.`);
     }
     if (r.mcpInstalled) console.log(`✓ MCP template written to ${join(r.base, 'mcp.json')} — edit it to add your API keys.`);
     if (r.hookStatus && !r.hookStatus.startsWith('skip') && (!r.claudeSettings || r.claudeSettings.gate === 'installed')) {
@@ -2200,7 +2363,7 @@ if (isDryRun) {
       wantCodex && '$kenji orient me in this repo   (Codex CLI)',
       wantGemini && 'use the kenji skill to orient me in this repo   (Gemini CLI)',
     ].filter(Boolean);
-    console.log(`\nFirst thing to try, inside one of your repos:\n  ${ask.join('\n  ')}`);
+    console.log(`\nFirst thing to try: open one of your repos in the agent, and type this in its chat box (not in this terminal):\n  ${ask.join('\n  ')}`);
   }
 }
 if (impliedCore && skillsSelected && !isVerifyOnly) {

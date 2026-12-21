@@ -121,7 +121,7 @@ docs(readme): animated guided-tour GIF (~5 MB, 9s @ 800px)
 
 - Add docs/screenshots/tour.gif: 4-stop scroll tour of the live demo
 - Embed under the static hero so first-paint stays fast on slow connections
-- Recorded via ~/.cursor/skills/enhance-readme/scripts/record-readme-tour.mjs
+- Recorded via <skill-dir>/scripts/record-readme-tour.mjs
 ```
 
 ## Common gotchas

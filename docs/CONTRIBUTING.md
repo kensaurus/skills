@@ -295,7 +295,7 @@ docs(skills): add cross-references to enhance-web-web3d
 
 ### In Cursor
 
-1. Copy skill to `~/.cursor/skills/` or run `./install.sh`
+1. Copy skill to `~/.agents/skills/` or run `./install.sh`
 2. Start a conversation that should trigger the skill
 3. Verify Cursor uses the skill appropriately
 4. Check that code suggestions match the skill's patterns

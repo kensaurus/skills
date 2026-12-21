@@ -35,6 +35,7 @@ purpose.
 | [0020](0020-first-install-gets-core.md) | A first install gets core | Accepted | Without `--profile`, a first install gets `core`; a computer with more of the pack keeps getting everything; `--profile all` asks for it |
 | [0021](0021-verify-checks-hook-registration.md) | Verify checks that the hooks are registered | Accepted | `--verify` and post-install read `hooks.json` / `settings.json`; exact command match; Claude copy does not count for Cursor; install exits 1 when it cannot register; disabled hooks warn |
 | [0022](0022-score-the-pack-by-outcome.md) | Score the pack by outcome, and measure routing text before changing it | Accepted | `eval:score` net improvement + cost per success, guards fail runs; `eval:routing` BM25 picks the `/kenji` index text, floor in `npm test`; descriptions still need live evals; on-demand references for optional phases |
+| [0023](0023-cursor-skills-live-in-agents-skills.md) | Cursor's copy of the pack lives in ~/.agents/skills only | Accepted | Grok Build and Cursor 3.35 read ~/.agents/skills; pack moved out of ~/.cursor/skills (backed up); `--no-agents-mirror` keeps the old layout; skills use `<skill-dir>`, never a home path |
 
 ## Conventions
 

@@ -4,6 +4,67 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
+## [2.18.0] — 2026-12-21
+
+### Changed
+
+- **Cursor's skills now live in `~/.agents/skills` only** (ADR-0023). Cursor
+  is now Grok Build, and both its Agents Window and Terminal UI read that
+  folder, as Cursor 3.35 already does; Codex and Gemini read it too. Releases
+  before this one also wrote `~/.cursor/skills`, so a skill could show up to
+  three times, and Grok Build's cloud sync moved that folder away. An install
+  now moves the pack's folders out of `~/.cursor/skills`, copying each to
+  `~/.cursor/.kenji-pruned/<stamp>/cursor-skills-moved/` first, and leaves your
+  own skills there alone; your own Cursor skills are no longer copied into
+  `~/.agents/skills`. Copies the old mirror made of them are removed only when
+  the install record shows the installer made them, the original is
+  identical, and neither Codex nor Gemini (which read only `~/.agents/skills`)
+  is set up, and each is kept in `~/.agents/.kenji-pruned/` first. A link left by `--link` is unlinked; its target is untouched.
+  `--clean` no longer wipes `~/.cursor/skills`, which holds only your own
+  skills now. If the two folders are one (one linked to the other, however the
+  link's target is spelled), nothing is moved or removed. A link where the
+  installer writes a skill is replaced by a copy; its target is left alone. `--no-agents-mirror` keeps the old layout.
+- Skills that run their own scripts (`thirdparty-ui-ux-pro-max`,
+  `housekeep-files`, `enhance-readme`) use `<skill-dir>`, the folder the
+  skill was loaded from, instead of a fixed `~/.cursor/skills` path that was
+  wrong for Claude Code and would now be wrong for Cursor.
+- The completion gate lets a Claude Code session wait while a subagent, a
+  workflow or an MCP task is running, or a one-shot wakeup is scheduled,
+  instead of sending it back to work. A shell task such as a dev server, a
+  monitor, a teammate, a cloud session or a recurring cron does not switch the
+  gate off.
+- `--prune` no longer stops with EPERM on a skill folder that is a link left
+  by `--link`; the link is removed and its target is left alone.
+- `--uninstall` no longer deletes your own skill through linked skills folders
+  (`~/.agents` and `~/.cursor` as one folder) when the old mirror had recorded
+  a copy of it, and no longer stops when one folder is in its plan under two
+  linked names; 2.17.1 had both. When the skills folder `--restore` brings
+  back is also `~/.agents/skills`, it merges the backup into it instead of
+  replacing the folder, so skills that are not in the backup stay.
+- A folder in `~/.agents/skills` named like a skill Cursor ships itself is
+  copied aside before it is removed; before, it was deleted outright.
+- `workflow-onboard` returns its tour in the same turn (`background: false`).
+- The installer prints its version first, says to type `/kenji` in the
+  agent's chat rather than the terminal, and warns when the merged Codex
+  `AGENTS.md` passes half of Codex's 32 KiB default limit.
+- Docs use `npx @kensaurus/skills@latest`: without `@latest`, `npx` can run
+  an older copy from its cache.
+
+### Fixed
+
+- The Claude plugin loaded `commands/native-rn-monorepo/`, a per-project
+  bundle, as plugin commands (73 instead of 63, its README included). The
+  manifest now lists the top-level command files, and `check:skills` keeps the
+  list in sync.
+- Docs: Cursor is named Grok Build, its moved docs are linked, and INSTALL
+  says how to stop duplicate skills from Grok Build's Claude Code import and
+  what Cloud Agents get. The status line's context percentage counts toward
+  auto-compact (Claude Code 2.1.336), and the effort it shows is the session's,
+  not a skill's. Codex has Stop hooks now; the pack does not register one
+  until it can be tested there. Every documented `claude plugin eval` command
+  has `--no-publish`.
+- CI cancels a superseded PR run; runs on `main` are never cancelled.
+
 ## [2.17.1] — 2026-12-21
 
 ### Fixed

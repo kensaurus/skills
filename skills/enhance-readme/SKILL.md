@@ -121,7 +121,7 @@ Run from the repo root:
 node <skill-dir>/scripts/generate-readme-blocks.mjs --demo-url=https://your-live-demo.example.com/
 ```
 
-`<skill-dir>` is the folder this SKILL.md was installed to (`~/.cursor/skills/enhance-readme` in Cursor, `~/.claude/skills/enhance-readme` or the plugin's skills folder in Claude Code).
+`<skill-dir>` is the folder this SKILL.md was installed to (`~/.agents/skills/enhance-readme` for Cursor, Codex and Gemini, `~/.claude/skills/enhance-readme` or the plugin's skills folder in Claude Code).
 
 Optional flags:
 
