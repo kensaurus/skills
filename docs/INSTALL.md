@@ -11,7 +11,10 @@ npx @kensaurus/skills --list-profiles           # show the profiles
 npx @kensaurus/skills --auto --profile core     # the 32 skills of the daily loop
 npx @kensaurus/skills --auto --profile web,mobile   # core plus two more sets
 npx @kensaurus/skills --auto --profile all      # every skill
+npx @kensaurus/skills --recommend "fix flaky tests; speed up the landing page"   # smallest set for your jobs, no writes
 ```
+
+`--recommend` matches each job to a skill by the words in the descriptions (or takes a skill name as written), then tries every combination of profiles and prints the smallest one that holds them all, with its install command. Check the matches it prints: it is a keyword match, and a job in Japanese or in words the descriptions do not use matches nothing.
 
 The profiles and their sizes are in the [README](../README.md#-install).
 
@@ -84,6 +87,7 @@ npx @kensaurus/skills --skill audit-ux  # one skill
 npx @kensaurus/skills --profile core    # only some profiles' skills (core is always included)
 npx @kensaurus/skills --profile core --prune   # also remove this pack's skills outside the profile
 npx @kensaurus/skills --list-profiles   # show the profiles and exit
+npx @kensaurus/skills --recommend "<job>; <job>"   # smallest profile set for your jobs, no writes
 npx @kensaurus/skills --antigravity     # skills for Antigravity CLI (~/.gemini/config/skills)
 npx @kensaurus/skills --codex --codex-prompts  # also write prompts, for Codex CLI before 0.117.0
 npx @kensaurus/skills --dry-run         # preview, no writes
@@ -114,7 +118,7 @@ Claude Code only. These are merged into `~/.claude/settings.json` in the same si
 - **Status line.** [`hooks/statusline.mjs`](../hooks/statusline.mjs) shows model and effort level, folder, branch, context used, session cost, five-hour usage and session name. It is set only when you have no `statusLine`; your own is never replaced. It runs no commands: the branch is read from `.git/HEAD`, so large repos do not slow it down. Source: [status line docs](https://code.claude.com/docs/en/statusline).
 - **Skill-listing budget.** Claude Code shows the model a listing of your skills against 1% of the context window and, over budget, keeps only the names of the least-used ones. A full install of this pack goes over (a `--profile` install does not, and leaves the setting alone), so `skillListingBudgetFraction` is set to `0.03` when it is unset. A value you set is kept. The installer prints the listing size against the budget in force. Source: [skills docs](https://code.claude.com/docs/en/skills).
 - **Skip them:** `--only skills,commands,agents,rules` installs no hooks and no status line. `--only hooks` installs the Stop and Notification hooks without the status line; `--only statusline` installs only the status line. The budget rides with the `skills` group, because that is what fills the listing.
-- **Remove them later:** in `~/.claude/settings.json`, delete the `hooks.Notification` entry whose command contains `kenji-hooks/notify.mjs`, the `statusLine` key if its command contains `kenji-hooks/statusline.mjs`, and `skillListingBudgetFraction`. A later install without `--only` adds them back.
+- **Remove them later:** in `~/.claude/settings.json`, delete the `hooks.Notification` entry whose command contains `kenji-hooks/notify.mjs`, the `statusLine` key if its command contains `kenji-hooks/statusline.mjs`, and `skillListingBudgetFraction`. A later install without `--only` adds them back. With the notification entry gone, `--verify` warns that desktop alerts are off and still passes.
 
 ### The stack-specific parts, and how to skip them
 
@@ -135,7 +139,7 @@ To install without the global rules: `npx @kensaurus/skills --all --only skills,
 
 **A mistyped option stops the installer.** It prints the closest option and changes nothing.
 
-**Verify.** `npx @kensaurus/skills --verify` plus the target flags you installed with (`--auto`, `--all`, `--codex`, …). It makes no changes. It fails if a packaged file is missing or differs from the package, or if `~/.cursor/hooks.json` or `~/.claude/settings.json` does not run the completion gate, and lists each problem. Extra files and hooks of your own are allowed. If hooks are registered but switched off (`disableAllHooks`, or a managed policy that allows only its own hooks), it warns and names the file. Line endings are normalized before hashing, so CRLF copies on Windows still match.
+**Verify.** `npx @kensaurus/skills --verify` plus the target flags you installed with (`--auto`, `--all`, `--codex`, …). It makes no changes. It fails if a packaged file is missing or differs from the package, or if `~/.cursor/hooks.json` or `~/.claude/settings.json` does not run the completion gate, and lists each problem. Extra files and hooks of your own are allowed. If hooks are registered but switched off (`disableAllHooks`, or a managed policy that allows only its own hooks), or the optional notification hook is gone, it warns and names the file. Line endings are normalized before hashing, so CRLF copies on Windows still match.
 
 **Update.** Run the same install command again. Unchanged files are left as they are, and renamed skills from older releases are removed.
 

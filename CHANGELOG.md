@@ -49,14 +49,18 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
   changed nothing, because a missing tool read as a blocker for all the work.
   The skill and the completion gate's follow-up now say a missing tool blocks
   only the checks that need it. Found by the new `task-resume-from-state`
-  case: 0 of 1 with the pack before, 2 of 2 after (2 of 2 without the pack).
+  case: 0 of 1 with the pack before, 2 of 2 after (2 of 2 without the pack),
+  read per result folder.
 - `--verify` checks that the hooks are registered, not only that the hook
   scripts match. Before, it passed with `~/.cursor/hooks.json` or
   `~/.claude/settings.json` deleted or emptied, so the completion gate could be
   off while verify said everything matched. It now fails and names the file. A
   registered gate that `disableAllHooks` or a managed policy switches off gets
-  a warning. An install that cannot register the gate, because a config is not
-  valid JSON, now exits 1 instead of printing a warning and passing (ADR-0021).
+  a warning, and so does a removed desktop-notification entry, which is
+  optional. An install that cannot register the gate, because a config is not
+  valid JSON, now exits 1 instead of printing a warning and passing
+  (ADR-0021). An install that fails its final check still saves the install
+  ledger first, so `--uninstall` removes what it wrote.
 - The routing evals run in a small git repo, not an empty folder, so they test
   the skill descriptions. Three new cases ask for the same jobs in other words.
   `evals/README.md` lists the two skills that still do not load from a plain

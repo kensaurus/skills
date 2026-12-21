@@ -96,8 +96,9 @@ is refused because the eval sandbox is not available there. On 2026-12-21
 improvement 0.00 at $0.23 a success with the pack and $0.12 without. They guard
 the boundary; they do not show a gain. `task-resume-from-state` did catch one:
 with no shell, the pack's completion gate led the agent to mark every item
-blocked and change nothing (0 of 1). After the fix in 2.17.0 it passes 2 of 2
-with the pack and 2 of 2 without. The judge for the four "cause only" cases
+blocked and change nothing (0 of 1). After the fix in 2.17.0 it passed 2 of 2
+with the pack and 2 of 2 without. Those are two result folders read one by one;
+both carry version 2.16.0, so the scorer pools them as 2 of 3. The judge for the four "cause only" cases
 first asked for the function name `taxFor`; a Japanese reply that gave the file
 and line was failed for that, so the judge now accepts either.
 
@@ -123,10 +124,16 @@ npm run eval:score -- --since 2026-12-21
 - Runs with the pack count for the newest pack version only, and a case whose
   prompt, graders or scaffold changed starts over. `route-*` cases measure
   activation and are listed apart.
+- The version comes from `plugin.json`, so runs made while developing, before
+  the bump, all count as the last release. To compare a change, run the before
+  and after sets into separate folders and score each folder.
 
-On 2026-12-21 the stored results gave a net improvement of 0.33 over three
-paired task cases (`task-server-action` rescued, two passing both ways), at
-$0.22 a success with the pack and $0.12 without.
+On 2026-12-21, over every stored result, the scorer printed a net improvement
+of 0.10: one case rescued (`task-server-action`, 3 of 3 with the pack, 0 of 3
+without), none broken, nine passing both ways, out of 10 paired task cases. Cost
+per success was $0.30 with the pack and $0.13 without. The three cases measured
+before 2.17.0 alone give 0.33; the six intent cases alone give 0.00 at $0.23
+and $0.12.
 
 ## Route the index offline
 
@@ -148,6 +155,12 @@ first check, not a verdict: confirm a gain with the live cases. Measured
 recorded floor. `debug-error` ranks 44th or lower in every version for both
 of its cases: its description names no symptom a user reports, which matches
 the live misses above.
+
+The ranker only sees shared words. A Japanese request shares none with the
+English descriptions and matches nothing (`--recommend "原因だけ調べて"` says
+so), and a negation such as "don't fix" is a word like any other to it. So
+Japanese, negation and reworded requests are measured by the live
+`task-intent-*` cases, not here.
 
 ## Run them
 

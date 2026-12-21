@@ -51,5 +51,6 @@ at about half the text, while the generated `/kenji` index dropped them.
 
 The proof pages report cost per success next to pass rates, including where
 the pack costs more for the same result. Six intent cases pass both ways
-today and are kept as guards. The index files grow from about 18,000 to
-30,000 characters in total, read one file at a time.
+today and are kept as guards. The index text grows from about 18,000 to
+30,000 characters across all skills (34,031 bytes in the five index files),
+and a lookup reads one file at a time.

@@ -483,7 +483,6 @@ try {
     ["empty object", "{}", "completion gate"],
     ["invalid JSON", "{ \"hooks\": ", "completion gate"],
     ["no Stop hooks", JSON.stringify({ ...claudeGood, hooks: { ...claudeGood.hooks, Stop: [] } }), "completion gate"],
-    ["no Notification hooks", JSON.stringify({ ...claudeGood, hooks: { ...claudeGood.hooks, Notification: [] } }), "notification hook"],
     ["gate in another folder", JSON.stringify({ ...claudeGood, hooks: { ...claudeGood.hooks, Stop: [
       { hooks: [{ type: "command", command: gateCmd(claudeGood).replace("/kenji-hooks/", "/cursor-kenji-hooks/") }] },
     ] } }), "completion gate"],
@@ -495,6 +494,14 @@ try {
     expect(r.status !== 0, `--verify passed with a Claude settings.json that is ${label}`);
     expect(String(r.stderr).includes(`Claude Code ${what} is not registered`), `--verify did not name the Claude ${what} (${label}): ${r.stderr}`);
   }
+
+  // The desktop alert is optional (INSTALL.md says how to remove it): a
+  // missing Notification entry warns and passes.
+  regReset();
+  writeFileSync(regClaudePath, JSON.stringify({ ...claudeGood, hooks: { ...claudeGood.hooks, Notification: [] } }));
+  const noNotify = regVerify();
+  expect(noNotify.status === 0, `--verify failed with only the notification hook removed: ${noNotify.stderr}`);
+  expect(String(noNotify.stderr).includes("notification hook is not registered"), "--verify did not warn that the notification hook is gone");
 
   // The user's own hooks beside ours still pass.
   regReset();
@@ -528,6 +535,41 @@ try {
   expect(badInstall.status !== 0, "install passed although settings.json is not valid JSON and the gate was not registered");
   expect(String(badInstall.stderr).includes("settings.json is not valid JSON"), "failed install did not name settings.json");
   expect(readFileSync(regClaudePath, "utf8") === "{ not json", "install rewrote a settings.json it could not parse");
+  regReset();
+  writeFileSync(regCursorPath, "{ not json");
+  const badCursor = regRun(regFlags);
+  expect(badCursor.status !== 0 && String(badCursor.stderr).includes("Cursor completion gate is not registered"),
+    `install passed although hooks.json is not valid JSON: ${badCursor.stderr}`);
+  expect(readFileSync(regCursorPath, "utf8") === "{ not json", "install rewrote a hooks.json it could not parse");
+
+  // A failed install still records what it wrote, so fixing the file,
+  // installing again and uninstalling leaves the home as it was.
+  const ledgerHome = join(sandbox, "ledger-after-failure");
+  mkdirSync(join(ledgerHome, ".claude"), { recursive: true });
+  writeFileSync(join(ledgerHome, ".claude", "settings.json"), "{ not json");
+  const ledgerRun = (args) => spawnSync(process.execPath, [installer, ...args], {
+    env: { ...process.env, HOME: ledgerHome, USERPROFILE: ledgerHome, KENJI_CLAUDE_MANAGED_DIR: regManaged },
+    stdio: "pipe",
+  });
+  expect(ledgerRun(["--claude", "--profile", "core"]).status !== 0, "fixture: install with invalid settings.json did not fail");
+  expect(existsSync(join(ledgerHome, ".kenji", "install-ledger.json")), "a failed install wrote files but no install ledger");
+  const fixedSettings = JSON.stringify({ theme: "dark" }, null, 2) + "\n";
+  writeFileSync(join(ledgerHome, ".claude", "settings.json"), fixedSettings);
+  expect(ledgerRun(["--claude", "--profile", "core"]).status === 0, "install after fixing settings.json failed");
+  const unRun = ledgerRun(["--uninstall", "--claude", "--yes"]);
+  expect(unRun.status === 0, `uninstall after a failed then fixed install failed: ${unRun.stderr}`);
+  const left = [];
+  const walkLeft = (dir, rel = "") => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) { left.push(`${r}/`); walkLeft(join(dir, e.name), r); } else left.push(r);
+    }
+  };
+  walkLeft(ledgerHome);
+  expect(JSON.stringify(left) === JSON.stringify([".claude/", ".claude/settings.json"]),
+    `uninstall after a failed install left: ${left.join(", ")}`);
+  expect(readFileSync(join(ledgerHome, ".claude", "settings.json"), "utf8") === fixedSettings,
+    "uninstall did not put back the settings.json the user had fixed");
 
   // --typecheck-hook writes a per-repo asyncRewake Stop hook, idempotently,
   // keeps the user's hooks, flags a blocking typecheck hook, and refuses a

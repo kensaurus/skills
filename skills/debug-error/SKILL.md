@@ -220,7 +220,8 @@ for the cause:** stop after Phase 4 and change no file. Report the root cause
 with its evidence, the reproduce step, and the check that would confirm a fix,
 then offer the fix in one line.
 
-**A request to fix it** ("fix", "直して") continues: read
+**A request to fix it** ("fix", "直して"), or one that names no stopping
+point ("debug this error", a pasted stack trace), continues: read
 [references/fix-verify-prevent.md](references/fix-verify-prevent.md) before
 the first edit. It holds the fix rules (root layer, no `?.`-only fixes), the
 green re-run and regression test, and prevention. A limit in the request,

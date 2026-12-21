@@ -392,7 +392,7 @@ if (has('recommend')) {
   }
   console.log('');
   if (!matched.length) {
-    console.log('Nothing matched, so core is the place to start: npx @kensaurus/skills --auto');
+    console.log('Nothing matched, so core is the place to start: npx @kensaurus/skills --auto --profile core');
   } else if (!bestSet) {
     console.log(`No profile holds every match; it takes all ${names.length} skills: npx @kensaurus/skills --auto --profile all`);
   } else {
@@ -1149,13 +1149,13 @@ function checkClaudeHookRegistration() {
     return;
   }
   const s = cfg.value;
-  for (const [event, command, what] of [
-    ['Stop', CLAUDE_GATE_COMMAND(), 'completion gate'],
-    ['Notification', claudeHookCommand('notify.mjs'), 'notification hook'],
-  ]) {
-    if (!claudeHasCommand(s, event, command)) {
-      verifyFailures.push(`Claude Code ${what} is not registered: ${path} has no hooks.${event} entry running ${command}; ${RERUN_HINT}`);
-    }
+  if (!claudeHasCommand(s, 'Stop', CLAUDE_GATE_COMMAND())) {
+    verifyFailures.push(`Claude Code completion gate is not registered: ${path} has no hooks.Stop entry running ${CLAUDE_GATE_COMMAND()}; ${RERUN_HINT}`);
+  }
+  // The desktop alert is optional (docs/INSTALL.md says how to remove it), so
+  // a missing entry is reported, not failed.
+  if (!claudeHasCommand(s, 'Notification', claudeHookCommand('notify.mjs'))) {
+    verifyWarnings.push(`Claude Code notification hook is not registered in ${path}; desktop alerts are off. Run the install again to turn them back on.`);
   }
   // Registered is not the same as running. These switch hooks off; a project's
   // settings can turn a user-level disableAllHooks back on, so they warn.
@@ -2122,11 +2122,13 @@ if (wantAgentsSkills) {
 const mode = `${isClean ? 'mirror' : 'merge'}${useLink ? '+link' : ''}${skillName ? `:skill=${skillName}` : ''}${profileNames ? `:profile=${profileNames.join(',')}` : ''}`;
 const verb = useLink ? 'linked' : 'copied';
 
+// The ledger is saved before the check can exit: the files are on disk either
+// way, and --uninstall can only remove what the ledger records.
 if (!isDryRun) {
+  saveLedger([...targets]);
   checkHookRegistration();
   failIfUnverified('post-install verify');
 }
-if (!isDryRun) saveLedger([...targets]);
 
 if (isDryRun) {
   for (const r of results) {

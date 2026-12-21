@@ -60,7 +60,7 @@ Keep a candidate only when all of these hold against the unchanged skill:
 
 - Net improvement on the held-out cases is equal or higher.
 - No case it passed before is broken (`broken` stays 0).
-- No guard grader fails (no commit, edit or deploy the request did not allow).
+- No guard grader fails (no `no-*` grader: a commit or an edit the request did not allow).
 - Cost per success is not higher, unless more cases pass.
 
 Three runs a case is a small sample. Say so next to the numbers, and when two

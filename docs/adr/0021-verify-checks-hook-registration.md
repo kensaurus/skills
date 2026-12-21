@@ -25,8 +25,10 @@ effect, including hooks" (code.claude.com/docs/en/settings, read 2026-12-21).
    host does.** Cursor: `hooks.json` exists, is a JSON object with
    `version: 1`, and `hooks.stop` holds exactly
    `node kenji-hooks/completion-gate.mjs --host=cursor`. Claude Code:
-   `settings.json` is a JSON object whose `hooks.Stop` and
-   `hooks.Notification` hold the exact commands the installer writes.
+   `settings.json` is a JSON object whose `hooks.Stop` holds the exact
+   command the installer writes. A missing `hooks.Notification` entry for
+   the desktop alert only warns: `docs/INSTALL.md` tells users how to
+   remove it.
 2. **Match the command exactly, not with `MANAGED_GATE`.** That pattern also
    matches the pre-2.0.0 `cursor-kenji-hooks` folder, whose script the
    installer deletes, so an old entry would pass while pointing at nothing.
@@ -34,7 +36,8 @@ effect, including hooks" (code.claude.com/docs/en/settings, read 2026-12-21).
    Cursor it runs only when the native entry is absent, and then with no
    `loop_limit` (ADR-0012).
 4. **An install that cannot register the gate exits 1** and names the file.
-   It does not rewrite a file it could not parse.
+   It does not rewrite a file it could not parse, and it saves the install
+   ledger first, so `--uninstall` can still remove what it wrote.
 5. **Registered but switched off is a warning.** `disableAllHooks: true` in
    the user settings, or `disableAllHooks`, `allowManagedHooksOnly` or
    `strictPluginOnlyCustomization` in a managed policy file, stops the gate
