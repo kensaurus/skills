@@ -112,9 +112,12 @@ try {
   // A session paused on background work or a scheduled wakeup is not stopping
   // early: the gate lets it wait, then gates again once nothing is pending.
   const paused = (extra) => exec(hook, ["--host=claude"], { hook_event_name: "Stop", cwd: sandbox, session_id: fresh(), stop_hook_active: false, ...extra });
-  expect(paused({ background_tasks: [{ id: "t1", type: "local_agent", status: "running" }], session_crons: [] }).decision === undefined, "gate blocked a session waiting on a background task");
-  expect(paused({ background_tasks: [], session_crons: [{ id: "c1" }] }).decision === undefined, "gate blocked a session waiting on a scheduled wakeup");
+  expect(paused({ background_tasks: [{ id: "t1", type: "subagent", status: "running" }], session_crons: [] }).decision === undefined, "gate blocked a session waiting on a subagent");
+  expect(paused({ background_tasks: [], session_crons: [{ id: "c1", recurring: false }] }).decision === undefined, "gate blocked a session waiting on a one-shot wakeup");
   expect(paused({ background_tasks: [], session_crons: [] }).decision === "block", "gate stood aside with nothing pending");
+  // A dev server or a recurring cron never ends: neither may switch the gate off.
+  expect(paused({ background_tasks: [{ id: "t2", type: "shell", status: "running", command: "npm run dev" }], session_crons: [] }).decision === "block", "a background shell task switched the gate off");
+  expect(paused({ background_tasks: [], session_crons: [{ id: "c2", recurring: true }] }).decision === "block", "a recurring cron switched the gate off");
   state("## Work\n- [x] done\n");
   expect(runClaude(sandbox).decision === undefined, "Claude gate blocked a completed state");
 

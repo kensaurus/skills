@@ -18,6 +18,7 @@ import {
   writeFileSync,
   statSync,
   cpSync,
+  symlinkSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -1107,7 +1108,7 @@ try {
     [join(mirrorDir, "my-dup-edited")]: { kind: "item", existed: false },
   } }));
   const verifyBefore = spawnAs(moveHome, ["--verify", "--cursor", "--only", "skills"]);
-  expect(String(verifyBefore.stderr).includes("from a release before 2.18.0"), `--verify did not warn about pack skills left in ~/.cursor/skills: ${verifyBefore.stderr}`);
+  expect(String(verifyBefore.stderr).includes("the layout before 2.18.0"), `--verify did not warn about pack skills left in ~/.cursor/skills: ${verifyBefore.stderr}`);
   const moveRun = spawnAs(moveHome, ["--cursor", "--profile", "core"]);
   expect(moveRun.status === 0, `upgrade from the ~/.cursor/skills layout failed: ${moveRun.stderr}`);
   expect(String(moveRun.stdout).includes("moved 1 pack skill(s) out of"), `upgrade did not report the move: ${moveRun.stdout}`);
@@ -1126,6 +1127,53 @@ try {
   expect(movedCopies.some((f) => existsSync(f) && readFileSync(f, "utf8").includes("my edit")), "the moved copy (with the user's edit) was not backed up");
   const verifyAfter = spawnAs(moveHome, ["--verify", "--cursor", "--profile", "core"]);
   expect(verifyAfter.status === 0 && !String(verifyAfter.stderr).includes("before 2.18.0"), `--verify after the move: ${verifyAfter.stderr}`);
+  // A --link install left links (junctions on Windows) in ~/.cursor/skills:
+  // the upgrade removes the link only, and what it points to keeps every file.
+  const linkHome = join(sandbox, "cursor-link-upgrade");
+  const linkTarget = join(sandbox, "link-target-research");
+  cpSync(join(repoRoot, "skills", "research"), linkTarget, { recursive: true });
+  mkdirSync(join(linkHome, ".cursor", "skills"), { recursive: true });
+  symlinkSync(linkTarget, join(linkHome, ".cursor", "skills", "research"), process.platform === "win32" ? "junction" : "dir");
+  const targetFiles = readdirSync(linkTarget, { recursive: true }).length;
+  const linkRun = spawnAs(linkHome, ["--cursor", "--profile", "core"]);
+  expect(linkRun.status === 0, `upgrade over a linked skill failed: ${linkRun.stderr}`);
+  expect(!existsSync(join(linkHome, ".cursor", "skills", "research")), "the link in ~/.cursor/skills was not removed");
+  expect(readdirSync(linkTarget, { recursive: true }).length === targetFiles, "removing the link changed what it pointed to");
+
+  // --clean wipes the pack's folders in ~/.agents/skills and leaves
+  // ~/.cursor/skills, which now holds only the user's skills, even with --no-backup.
+  const cleanHome = join(sandbox, "cursor-clean");
+  mkdirSync(cleanHome, { recursive: true });
+  expect(spawnAs(cleanHome, ["--cursor", "--profile", "core"]).status === 0, "fixture install for --clean failed");
+  writeFileSync(join(cleanHome, ".agents", "skills", "research", "stale.txt"), "left by an old release");
+  mineSkill(join(cleanHome, ".cursor", "skills"), "my-precious", "---\nname: my-precious\ndescription: mine\n---\n");
+  expect(spawnAs(cleanHome, ["--cursor", "--profile", "core", "--clean", "--no-backup"]).status === 0, "--cursor --clean failed");
+  expect(!existsSync(join(cleanHome, ".agents", "skills", "research", "stale.txt")), "--clean left a stale file in a pack folder in ~/.agents/skills");
+  expect(existsSync(join(cleanHome, ".agents", "skills", "research", "SKILL.md")), "--clean did not reinstall research");
+  expect(existsSync(join(cleanHome, ".cursor", "skills", "my-precious", "SKILL.md")), "--clean --no-backup deleted the user's own Cursor skill");
+
+  // With Codex set up, a mirror copy is Codex's only copy of that skill: it stays.
+  const codexKeeps = join(sandbox, "mirror-copy-codex");
+  mineSkill(join(codexKeeps, ".cursor", "skills"), "my-dup", dupBody);
+  mineSkill(join(codexKeeps, ".agents", "skills"), "my-dup", dupBody);
+  mkdirSync(join(codexKeeps, ".codex"), { recursive: true });
+  mkdirSync(join(codexKeeps, ".kenji"), { recursive: true });
+  writeFileSync(join(codexKeeps, ".kenji", "install-ledger.json"), JSON.stringify({ version: 1, targets: ["cursor"], paths: {
+    [join(codexKeeps, ".agents", "skills", "my-dup")]: { kind: "item", existed: false },
+  } }));
+  expect(spawnAs(codexKeeps, ["--cursor", "--profile", "core"]).status === 0, "install with Codex set up failed");
+  expect(existsSync(join(codexKeeps, ".agents", "skills", "my-dup", "SKILL.md")), "the mirror cleanup removed a skill Codex reads");
+
+  // A folder named like a Cursor builtin in ~/.agents/skills may be another
+  // tool's: it is copied aside before it goes.
+  const builtinHome = join(sandbox, "builtin-name");
+  mineSkill(join(builtinHome, ".agents", "skills"), "canvas", "---\nname: canvas\ndescription: another tool's\n---\n");
+  expect(spawnAs(builtinHome, ["--cursor", "--profile", "core"]).status === 0, "install with a builtin-named folder failed");
+  expect(!existsSync(join(builtinHome, ".agents", "skills", "canvas")), "a Cursor builtin name stayed in ~/.agents/skills");
+  const builtinKept = join(builtinHome, ".agents", ".kenji-pruned");
+  expect(existsSync(builtinKept) && readdirSync(builtinKept).some((st) => existsSync(join(builtinKept, st, "agents-cursor-builtins", "canvas", "SKILL.md"))),
+    "the builtin-named folder was removed without a copy");
+
   // --no-agents-mirror keeps the old layout: skills in ~/.cursor/skills, nothing in ~/.agents.
   const legacyHome = join(sandbox, "cursor-legacy-layout");
   mkdirSync(legacyHome, { recursive: true });

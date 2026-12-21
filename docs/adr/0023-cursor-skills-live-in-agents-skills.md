@@ -33,14 +33,22 @@ reported it missing.
    Codex and Gemini use. Only this pack's skill folders are written; the
    user's own `~/.cursor/skills/` is no longer copied anywhere.
 2. **An install moves the pack's folders out of `~/.cursor/skills/`**, copying
-   each to `~/.cursor/.kenji-pruned/<stamp>/cursor-skills-moved/` first.
-   Folders the pack does not ship stay. `--verify` warns while old copies remain.
-3. **`--no-agents-mirror` keeps the old layout** (skills in
+   each to `~/.cursor/.kenji-pruned/<stamp>/cursor-skills-moved/` first; a link
+   left by `--link` is unlinked and its target is not touched. Folders the pack
+   does not ship stay. `--verify` warns while old copies remain. `--clean`
+   leaves `~/.cursor/skills/` alone and wipes only the pack's folders in
+   `~/.agents/skills/`, backed up.
+3. **Copies the old mirror made of the user's own skills are removed only
+   when nothing can be lost**: the install ledger records that the installer
+   made the copy, the original in `~/.cursor/skills/` is identical, and neither
+   Codex nor Gemini is set up (they read only `~/.agents/skills/`, so there the
+   copy is the only one).
+4. **`--no-agents-mirror` keeps the old layout** (skills in
    `~/.cursor/skills/`, nothing in `~/.agents/skills/`) for a user who wants
    the pack synced to Cloud Agents.
-4. **First-install detection counts `~/.agents/skills/`** for Cursor, so a
+5. **First-install detection counts `~/.agents/skills/`** for Cursor, so a
    full install is not narrowed to core after the move.
-5. **Skills never hard-code a home path to their own folder.** Scripts are run
+6. **Skills never hard-code a home path to their own folder.** Scripts are run
    from `<skill-dir>`, the folder the SKILL.md was loaded from.
 
 ## Rejected alternatives
