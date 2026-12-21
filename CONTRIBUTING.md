@@ -101,6 +101,8 @@ Every first-party `SKILL.md` stays under 18,000 bytes, its worked example under 
 
 A skill whose name starts with a family prefix (`audit-`, `plan-`, `data-`, `workflow-`, …) fails `npm test` without the **Degree of freedom** line, `## Worked example`, and `## Self-critique`. Every skill's `description` also counts toward a fixed skill-listing budget ([ADR-0010](docs/adr/0010-measure-the-skill-listing-like-the-client.md)). If a new skill pushes it over, shorten descriptions or mark a user-only ritual `disable-model-invocation: true`; never raise the cap.
 
+After a description change, run `npm run eval:routing`: it ranks every skill against the route cases offline, and `npm test` fails if the `/kenji` index ranks fewer of them first. A gain there is a first check; the live evals and `npm run eval:score`, which scores by outcome and cost per success, decide ([evals/README.md](evals/README.md), [ADR-0022](docs/adr/0022-score-the-pack-by-outcome.md)).
+
 See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for the full quality checklist.
 
 ---

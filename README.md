@@ -57,7 +57,7 @@ You need [Node.js](https://nodejs.org) 18 or newer. Which one are you?
 
 **See it before you run it.** Add `--dry-run` to list every file it would write and change nothing. The installer opens no network connection after the download, and it keeps your own skills. For Claude Code and Cursor it also adds [a stop check](docs/INSTALL.md#the-stop-hook), and for Claude Code [desktop notifications and a status line](docs/INSTALL.md#notifications-and-the-status-line). To leave those out, add `--only skills,commands,agents,rules`.
 
-**What you get.** A first install gets `core`, the 32 skills for everyday work. Add `--profile all` for every skill, or pick sets: `--profile web,mobile`. A computer that already has the full pack keeps getting all of it.
+**What you get.** A first install gets `core`, the 32 skills for everyday work. Add `--profile all` for every skill, or pick sets: `--profile web,mobile`. A computer that already has the full pack keeps getting all of it. Not sure which sets? `npx @kensaurus/skills --recommend "fix flaky tests; speed up the landing page"` names a skill for each job and the smallest set that has them all, and writes nothing.
 
 | Profile | Skills | Installed, with `core` | What it covers |
 |:--------|-------:|----------------------:|:---------------|
@@ -108,13 +108,14 @@ We send the same request with the pack and without it, and a judge model grades 
 | Write a secure server action | 3 of 3 | 0 of 3 |
 | Auth audit, direct coding, database access rules, React Native list | 3 of 3 each | 3 of 3 each |
 
-Current models already handle most of these short tasks alone, and three runs is a small sample. [All the numbers, and how to run them yourself](docs/PROOF.md).
+Current models already handle most of these short tasks alone, and three runs is a small sample. Since 2.17.0 the results are scored by outcome, not by how often a skill loads: over every stored result the pack rescued one of 10 paired task cases and broke none, at $0.30 a success against $0.13 without it. Six cases ask for "cause only", "fix but don't commit", and the same in Japanese; they pass with and without the pack. [All the numbers, and how to run them yourself](docs/PROOF.md).
 
 **You may not need this pack** if your jobs are mostly one-line edits, or if you already keep your own written steps and your agent follows them.
 
 **Known gaps:**
 
 - The server-action skill was fixed after reading that case's failed replies, so its 3 of 3 says little about other forms.
+- `debug-error` and `workflow-onboard` rarely load from a plain request: the agent does the job itself. To be sure of the playbook, type `/kenji` and the job ([known misses](evals/README.md#known-misses)).
 - The pack is not on the Cursor Marketplace. We applied on 2026-09-09 and are waiting for review.
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/inside.png" width="28" height="28" alt="" align="absmiddle"> What's inside
@@ -205,7 +206,7 @@ Copy `mcp/mcp.json.template` to `~/.cursor/mcp.json` and set the environment var
 
 ```bash
 mkdir -p skills/my-skill && $EDITOR skills/my-skill/SKILL.md
-npm test   # spec validation, counts, index, install tests, dead-code check
+npm test   # spec validation, counts, index, routing ratchet, install tests, dead-code check
 ```
 
 Each skill must pass [Agent Skills spec](https://agentskills.io/specification) validation (`npm run validate:skills`): `name` matches the folder, `description` is at most 320 characters, and the body is under 500 lines and 18,000 bytes. A worked example stays under 600 characters, and each skill names its neighbors once ([ADR-0018](docs/adr/0018-say-routing-once-and-fit-the-compaction-budget.md)). See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/README.md](docs/README.md), [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md), and [docs/TRIGGER-CHEATSHEET.md](docs/TRIGGER-CHEATSHEET.md). Releases: [docs/PUBLISHING.md](docs/PUBLISHING.md).

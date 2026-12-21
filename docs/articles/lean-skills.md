@@ -58,7 +58,7 @@ That was one run, so I ran each case three times, on 2.9.0 and again on 2.10.0, 
 
 ```bash
 npx @kensaurus/skills --auto            # install for each agent on this machine
-npx @kensaurus/skills --auto --verify   # check every installed file
+npx @kensaurus/skills --auto --verify   # check every installed file and the stop check
 ```
 
 Then type `/kenji` and the job in your own words.

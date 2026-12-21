@@ -193,6 +193,13 @@ To remove the Claude Code plugin, run `claude plugin uninstall kenji@kenji` ([do
 ## Troubleshooting
 
 <details>
+<summary><b><code>EALLOWGIT</code>: "Fetching packages of type git have been disabled"</b></summary>
+
+npm 12 sets `allow-git` to `none` by default, so it refuses a git address such as `github:kensaurus/skills#v2.17.0`. Install from the npm registry instead, with the version named so a cached older copy is not used: `npx -y @kensaurus/skills@<version> --auto`. To install a tag that is not on npm yet, add `--allow-git=all` to the command that names the git address; it allows git for that one run.
+
+</details>
+
+<details>
 <summary><b>Windows: <code>EPERM</code> or <code>EBUSY</code> during install</b></summary>
 
 Another program is holding a file, usually an open editor watching `~/.cursor` or `~/.claude`, or an antivirus scan. The installer retries each file for about 3 seconds, then stops and names the file. Close the editor and run the command again; a merge install is safe to repeat.

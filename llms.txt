@@ -4,7 +4,7 @@
 >
 > One command to remember after install: `/kenji <the job in your own words>` picks the playbook and runs it. Install: `npx @kensaurus/skills --auto` (a first install gets the core profile, 32 skills; `--profile all` gets every skill; profiles are core, web, backend, mobile, growth, maintain).
 >
-> Full pack: `npx @kensaurus/skills --all --profile all` (skills + commands; kenji `--all` = four tools). Skills only: `npx skills add kensaurus/skills` (that CLI's `--all` means every skill to every agent). Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Re-check: `npx @kensaurus/skills --verify` plus the target flags you installed with, for example `--verify --auto`.
+> Full pack: `npx @kensaurus/skills --all --profile all` (skills + commands; kenji `--all` = four tools). Skills only: `npx skills add kensaurus/skills` (that CLI's `--all` means every skill to every agent). Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Re-check files and the stop check's registration: `npx @kensaurus/skills --verify` plus the target flags you installed with, for example `--verify --auto`. Pick profiles for your jobs: `npx @kensaurus/skills --recommend "<job>; <job>"`.
 
 Validated against the [Agent Skills specification](https://agentskills.io/specification) on every commit. npm package: `@kensaurus/skills`.
 
