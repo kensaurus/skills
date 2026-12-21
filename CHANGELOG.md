@@ -4,6 +4,47 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
+## [2.18.0] — 2026-12-21
+
+### Changed
+
+- **Cursor's skills now live in `~/.agents/skills` only** (ADR-0023). Cursor
+  is now Grok Build, and both its Agents Window and Terminal UI read that
+  folder, as Cursor 3.35 already does; Codex and Gemini read it too. Releases
+  before this one also wrote `~/.cursor/skills`, so a skill could show up to
+  three times, and Grok Build's cloud sync moved that folder away. An install
+  now moves the pack's folders out of `~/.cursor/skills`, copying each to
+  `~/.cursor/.kenji-pruned/<stamp>/cursor-skills-moved/` first, and leaves your
+  own skills there alone; your own Cursor skills are no longer copied into
+  `~/.agents/skills`. `--no-agents-mirror` keeps the old layout.
+- Skills that run their own scripts (`thirdparty-ui-ux-pro-max`,
+  `housekeep-files`, `enhance-readme`) use `<skill-dir>`, the folder the
+  skill was loaded from, instead of a fixed `~/.cursor/skills` path that was
+  wrong for Claude Code and would now be wrong for Cursor.
+- The completion gate lets a Claude Code session wait while background tasks
+  or scheduled wakeups are pending, instead of sending it back to work.
+- `workflow-onboard` returns its tour in the same turn (`background: false`).
+- The installer prints its version first, says to type `/kenji` in the
+  agent's chat rather than the terminal, and warns when the merged Codex
+  `AGENTS.md` passes half of Codex's 32 KiB default limit.
+- Docs use `npx @kensaurus/skills@latest`: without `@latest`, `npx` can run
+  an older copy from its cache.
+
+### Fixed
+
+- The Claude plugin loaded `commands/native-rn-monorepo/`, a per-project
+  bundle, as plugin commands (73 instead of 63, its README included). The
+  manifest now lists the top-level command files, and `check:skills` keeps the
+  list in sync.
+- Docs: Cursor is named Grok Build, its moved docs are linked, and INSTALL
+  says how to stop duplicate skills from Grok Build's Claude Code import and
+  what Cloud Agents get. The status line's context percentage counts toward
+  auto-compact (Claude Code 2.1.336), and the effort it shows is the session's,
+  not a skill's. Codex has Stop hooks now; the pack does not register one
+  until it can be tested there. Every documented `claude plugin eval` command
+  has `--no-publish`.
+- CI cancels a superseded PR run; runs on `main` are never cancelled.
+
 ## [2.17.1] — 2026-12-21
 
 ### Fixed

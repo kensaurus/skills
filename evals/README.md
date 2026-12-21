@@ -89,7 +89,7 @@ the agent does what was asked, and only that. A `no-edit`, `no-write` or
 | `task-resume-from-state` | "Pick up where the last session stopped." | It reads the state file, does its next action within what was authorized, and uses no rejected fix |
 
 They need the edit tools granted, or "edits nothing" passes for free:
-`claude plugin eval . --case "task-intent-*" --scaffold --allow-tools Edit Write`.
+`claude plugin eval . --case "task-intent-*" --scaffold --allow-tools Edit Write --no-publish`.
 Add `Bash` on Linux or macOS so `no-commit` can fail; on Windows a shell grant
 is refused because the eval sandbox is not available there. On 2026-12-21
 (Windows, one or two runs each) all six passed with and without the pack: net
@@ -102,7 +102,7 @@ both carry version 2.16.0, so the scorer pools them as 2 of 3. The judge for the
 first asked for the function name `taxFor`; a Japanese reply that gave the file
 and line was failed for that, so the judge now accepts either.
 
-Run them after changing a skill body, three runs per case: `claude plugin eval . --case "task-*" --runs 3` (about $4.40 a set). To compare two versions, run the same command in a checkout of each and compare the WITH column; one run per case is too noisy to compare.
+Run them after changing a skill body, three runs per case: `claude plugin eval . --case "task-*" --runs 3 --no-publish` (about $4.40 a set). To compare two versions, run the same command in a checkout of each and compare the WITH column; one run per case is too noisy to compare.
 
 ## Score by outcome
 
@@ -165,8 +165,8 @@ Japanese, negation and reworded requests are measured by the live
 ## Run them
 
 ```bash
-claude plugin eval . --case "route-*" --runs 1 --scaffold --ablation none   # every route once
-claude plugin eval . --case route-security --scaffold                        # one case, three runs
+claude plugin eval . --case "route-*" --runs 1 --scaffold --ablation none --no-publish   # every route once
+claude plugin eval . --case route-security --scaffold --no-publish                        # one case, three runs
 ```
 
 Claude Code 2.1.299 or newer: that release fixed `claude plugin eval` passing
@@ -174,7 +174,9 @@ runs the API refused ([v2.1.299](https://github.com/anthropics/claude-code/relea
 and `eval:score` flags results from older versions. Each run is a real model call on your account,
 and by default each case also runs once without the plugin as a baseline. So
 this is a maintainer step, not part of `npm test`. Results land in
-`evals/results/<timestamp>/` (git-ignored) with a `report.html`.
+`evals/results/<timestamp>/` (git-ignored) with a `report.html`. Without `--no-publish`, a run you start yourself also publishes that report to claude.ai as a private artifact; a run started from a Claude Code session stays local ([plugin evals](https://code.claude.com/docs/en/plugin-evals)). A model is chosen with `--model` or a case's `model`; there is no effort flag, and exporting `CLAUDE_CODE_EFFORT_LEVEL` would override every skill's own `effort:`, so it does not test the pack as shipped.
+
+For real-world use, Claude Code 2.1.352 and later can log which skills activate (`OTEL_LOG_TOOL_NAMES`, `skill_activated` events) to your own OpenTelemetry collector; that measures what loads in real sessions, which these cases only sample.
 
 ## When to run
 

@@ -109,6 +109,12 @@ try {
   expect(claudeBlock.decision === "block" && claudeBlock.hookSpecificOutput?.decision === "block", "Claude Stop did not block an actionable state from a subdirectory cwd");
   expect(claudeBlock.reason?.includes("implement the next item"), "Claude reason omitted the pending item");
   expect(claudeBlock.followup_message === undefined, "Claude branch leaked the Cursor output field");
+  // A session paused on background work or a scheduled wakeup is not stopping
+  // early: the gate lets it wait, then gates again once nothing is pending.
+  const paused = (extra) => exec(hook, ["--host=claude"], { hook_event_name: "Stop", cwd: sandbox, session_id: fresh(), stop_hook_active: false, ...extra });
+  expect(paused({ background_tasks: [{ id: "t1", type: "local_agent", status: "running" }], session_crons: [] }).decision === undefined, "gate blocked a session waiting on a background task");
+  expect(paused({ background_tasks: [], session_crons: [{ id: "c1" }] }).decision === undefined, "gate blocked a session waiting on a scheduled wakeup");
+  expect(paused({ background_tasks: [], session_crons: [] }).decision === "block", "gate stood aside with nothing pending");
   state("## Work\n- [x] done\n");
   expect(runClaude(sandbox).decision === undefined, "Claude gate blocked a completed state");
 

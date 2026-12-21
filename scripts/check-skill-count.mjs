@@ -385,6 +385,28 @@ const claudePluginResult = applyFileRules(
   ".claude-plugin/plugin.json",
   claudeCountRules,
 );
+// The Claude plugin lists its command files one by one. `"commands":
+// ["./commands"]` loads the folder recursively, so the per-project bundles
+// (commands/<bundle>/, kept out of global installs) and their READMEs became
+// plugin commands too; a list of files replaces that scan
+// (code.claude.com/docs/en/plugins-reference, read 2026-12-21).
+{
+  const expected = readdirSync(commandsDir, { withFileTypes: true })
+    .filter((e) => e.isFile() && e.name.endsWith(".md"))
+    .map((e) => `./commands/${e.name}`)
+    .sort();
+  const manifest = JSON.parse(claudePluginResult.src);
+  if (JSON.stringify(manifest.commands) !== JSON.stringify(expected)) {
+    claudePluginResult.mismatches.push({
+      file: ".claude-plugin/plugin.json",
+      name: "plugin commands list",
+      hit: `${Array.isArray(manifest.commands) ? manifest.commands.length : 0} entries`,
+      to: `the ${expected.length} top-level commands/*.md files`,
+    });
+    manifest.commands = expected;
+    claudePluginResult.src = `${JSON.stringify(manifest, null, 2)}\n`;
+  }
+}
 const marketplaceResult = applyFileRules(
   marketplacePath,
   ".claude-plugin/marketplace.json",

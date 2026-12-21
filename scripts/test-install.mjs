@@ -17,6 +17,7 @@ import {
   readFileSync,
   writeFileSync,
   statSync,
+  cpSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -60,9 +61,12 @@ try {
   const repoCursorRules = repoRuleFiles.filter((f) => !f.endsWith(".md")).length;
   const repoClaudeRules = repoRuleFiles.length;
 
-  expect(countDir(join(cur, "skills")) === repoCursorSkills,
-    `cursor skills: expected ${repoCursorSkills}, got ${countDir(join(cur, "skills"))}`);
-  expect(existsSync(join(cur, "skills", "research")), "missing skills/research");
+  // Cursor (Grok Build) reads the pack from ~/.agents/skills, not ~/.cursor/skills (ADR-0023).
+  const curSkills = join(sandbox, ".agents", "skills");
+  expect(countDir(curSkills) === repoCursorSkills,
+    `cursor skills in ~/.agents/skills: expected ${repoCursorSkills}, got ${countDir(curSkills)}`);
+  expect(existsSync(join(curSkills, "research")), "missing skills/research");
+  expect(!existsSync(join(cur, "skills", "research")), "the pack was also written to ~/.cursor/skills");
   expect(existsSync(join(cur, "commands", "research.md")), "missing commands/research.md");
   expect(!existsSync(join(cur, "skills", "babysit")),
     "Cursor builtin babysit should not be copied into ~/.cursor/skills");
@@ -138,8 +142,8 @@ try {
     env: { ...process.env, HOME: sandbox2, USERPROFILE: sandbox2 },
     stdio: "pipe",
   });
-  expect(existsSync(join(sandbox2, ".cursor", "skills", "audit-ux")), "--skill did not install audit-ux");
-  expect(countDir(join(sandbox2, ".cursor", "skills")) === 1, "--skill installed more than one skill");
+  expect(existsSync(join(sandbox2, ".agents", "skills", "audit-ux")), "--skill did not install audit-ux");
+  expect(countDir(join(sandbox2, ".agents", "skills")) === 1, "--skill installed more than one skill");
 
   // --- Codex + Gemini: skills in ~/.agents/skills + context file + commands --
   // A fresh sandbox auto-detects nothing, so force both paths with explicit flags.
@@ -604,7 +608,7 @@ try {
 
   // Merge must overwrite same-name skills and commands (not leave stale text).
   const marker = "KENJI-OVERWRITE-PROBE-DO-NOT-SHIP";
-  const skillProbe = join(cur, "skills", "research", "SKILL.md");
+  const skillProbe = join(curSkills, "research", "SKILL.md");
   const cmdProbe = join(cur, "commands", "research.md");
   writeFileSync(skillProbe, marker);
   writeFileSync(cmdProbe, marker);
@@ -673,7 +677,7 @@ try {
   });
   expect(!existsSync(join(cur, "skills", oldName)), "Cursor did not prune renamed skill");
   expect(!existsSync(join(sandbox, ".agents", "skills", oldName)), "Agents mirror did not prune renamed skill");
-  expect(existsSync(join(cur, "skills", "research")), "rename prune removed the new skill");
+  expect(existsSync(join(curSkills, "research")), "rename prune removed the new skill");
 
   const sandboxSkill = join(sandbox, "rename-skill-scope");
   const scopedSkills = join(sandboxSkill, ".cursor", "skills");
@@ -784,8 +788,8 @@ try {
   expect(!existsSync(join(cur, "skills", "grilling")), "Cursor did not prune grilling");
   expect(!existsSync(join(sandbox, ".agents", "skills", "domain-modeling")), "Agents did not prune domain-modeling");
   expect(!existsSync(join(sandbox, ".agents", "skills", "grilling")), "Agents did not prune grilling");
-  expect(existsSync(join(cur, "skills", "docs-domain-modeling")), "docs-domain-modeling missing after rename prune");
-  expect(existsSync(join(cur, "skills", "workflow-grilling")), "workflow-grilling missing after rename prune");
+  expect(existsSync(join(curSkills, "docs-domain-modeling")), "docs-domain-modeling missing after rename prune");
+  expect(existsSync(join(curSkills, "workflow-grilling")), "workflow-grilling missing after rename prune");
 
   // An editor's file watcher or an antivirus scan can hold a just-written file
   // for a moment; Windows then fails the next copy over it with EPERM. A
@@ -887,11 +891,9 @@ try {
   mkdirSync(profileHome, { recursive: true });
   const profileRun = spawnAs(profileHome, ["--profile", "core"]);
   expect(profileRun.status === 0, `--profile core failed: ${profileRun.stderr}`);
-  const profileCursorSkills = join(profileHome, ".cursor", "skills");
+  const profileCursorSkills = join(profileHome, ".agents", "skills");
   expect(sameSet(profileCursorSkills, [...coreOnDisk, ...cursorExtraSkills]),
-    `--profile core: ~/.cursor/skills is not the core set plus skills-cursor (got ${countDir(profileCursorSkills)}, expected ${coreOnDisk.length + cursorExtraSkills.length})`);
-  expect(sameSet(join(profileHome, ".agents", "skills"), [...coreOnDisk, ...cursorExtraSkills]),
-    "--profile core: ~/.agents/skills is not the core set plus skills-cursor");
+    `--profile core: ~/.agents/skills is not the core set plus skills-cursor (got ${countDir(profileCursorSkills)}, expected ${coreOnDisk.length + cursorExtraSkills.length})`);
   const profileCommands = join(profileHome, ".cursor", "commands");
   for (const f of commandsOutsideCore) expect(!existsSync(join(profileCommands, f)), `--profile core installed ${f}, whose main skill is outside core`);
   for (const f of commandsNamingCore) expect(existsSync(join(profileCommands, f)), `--profile core skipped ${f}, whose main skill is in core`);
@@ -926,7 +928,7 @@ try {
   const unionHome = join(sandbox, "profile-union");
   mkdirSync(unionHome, { recursive: true });
   runAs(unionHome, ["--profile", `${firstOther}`, "--only", "skills"]);
-  expect(sameSet(join(unionHome, ".cursor", "skills"), [...packSkillDirs.filter((n) => unionNames.has(n)), ...cursorExtraSkills]),
+  expect(sameSet(join(unionHome, ".agents", "skills"), [...packSkillDirs.filter((n) => unionNames.has(n)), ...cursorExtraSkills]),
     `--profile ${firstOther}: skills are not ${firstOther} plus core plus skills-cursor`);
 
   // Claude Code: same filter; skills-cursor still lands; the listing budget is
@@ -953,9 +955,11 @@ try {
   const pruneHome = join(sandbox, "profile-prune");
   mkdirSync(pruneHome, { recursive: true });
   runAs(pruneHome, ["--all", "--profile", "all"]);
-  const pruneDirs = [".cursor", ".claude", ".agents"].map((d) => join(pruneHome, d, "skills"));
+  // The pack lives in ~/.claude/skills and ~/.agents/skills; ~/.cursor/skills
+  // holds only the user's own skills since 2.18.0 (ADR-0023).
+  const pruneDirs = [".claude", ".agents"].map((d) => join(pruneHome, d, "skills"));
   const personal = "my-own-personal-skill";
-  for (const dir of pruneDirs) {
+  for (const dir of [...pruneDirs, join(pruneHome, ".cursor", "skills")]) {
     mkdirSync(join(dir, personal), { recursive: true });
     writeFileSync(join(dir, personal, "SKILL.md"), `---\nname: ${personal}\ndescription: mine\n---\n`);
   }
@@ -973,6 +977,8 @@ try {
     expect(cursorExtraSkills.every((n) => existsSync(join(dir, n))), `--prune removed a skills-cursor skill from ${dir}`);
   }
   expect(pruneOut.includes(`pruned ${nonCore.length} `), "--prune did not log the removal count");
+  expect(existsSync(join(pruneHome, ".cursor", "skills", personal, "SKILL.md")), "--prune touched a personal skill in ~/.cursor/skills");
+  expect(readdirSync(join(pruneHome, ".cursor", "skills")).every((n) => n === personal), "pack skills are in ~/.cursor/skills");
   for (const f of commandsOutsideCore) {
     expect(!existsSync(join(pruneHome, ".cursor", "commands", f)), `--prune left command ${f}, which names only non-core skills`);
   }
@@ -1037,13 +1043,13 @@ try {
   const allHome = join(sandbox, "profile-all");
   mkdirSync(allHome, { recursive: true });
   runAs(allHome, ["--profile", "all"]);
-  expect(countDir(join(allHome, ".cursor", "skills")) === repoCursorSkills, "--profile all did not install every skill");
+  expect(countDir(join(allHome, ".agents", "skills")) === repoCursorSkills, "--profile all did not install every skill");
   expect(countDir(join(allHome, ".cursor", "commands")) === repoCommands, "--profile all did not install every command");
   expect(spawnAs(allHome, ["--verify"]).status === 0, "--verify failed after --profile all");
   const skillWins = join(sandbox, "profile-skill-wins");
   mkdirSync(skillWins, { recursive: true });
   runAs(skillWins, ["--skill", nonCore[0], "--profile", "core"]);
-  expect(sameSet(join(skillWins, ".cursor", "skills"), [nonCore[0]]), "--skill did not win over --profile");
+  expect(sameSet(join(skillWins, ".agents", "skills"), [nonCore[0]]), "--skill did not win over --profile");
 
   // --list-profiles prints every profile and writes nothing.
   const listHome = join(sandbox, "profile-list");
@@ -1076,6 +1082,69 @@ try {
   expect(String(recText.stdout).includes("→ audit-code-review"), `--recommend did not match a plain request: ${recText.stdout}`);
   expect(spawnAs(recHome, ["--recommend"]).status !== 0, "--recommend without jobs did not fail");
   expect(readdirSync(recHome).length === 0, "--recommend wrote files");
+
+  // 2.18.0 moves Cursor's copy of the pack from ~/.cursor/skills to
+  // ~/.agents/skills (ADR-0023): an upgrade moves the pack folders out, backs
+  // them up, keeps the user's own skills, and --verify warns about leftovers.
+  const moveHome = join(sandbox, "cursor-layout-upgrade");
+  const oldCursorSkills = join(moveHome, ".cursor", "skills");
+  mkdirSync(oldCursorSkills, { recursive: true });
+  cpSync(join(repoRoot, "skills", "research"), join(oldCursorSkills, "research"), { recursive: true });
+  writeFileSync(join(oldCursorSkills, "research", "SKILL.md"), readFileSync(join(repoRoot, "skills", "research", "SKILL.md"), "utf8") + "\nmy edit\n");
+  mkdirSync(join(oldCursorSkills, "my-cursor-skill"), { recursive: true });
+  writeFileSync(join(oldCursorSkills, "my-cursor-skill", "SKILL.md"), "---\nname: my-cursor-skill\ndescription: mine\n---\n");
+  // What the old mirror left: copies of the user's own skills in ~/.agents/skills.
+  const mirrorDir = join(moveHome, ".agents", "skills");
+  const mineSkill = (dir, name, body) => { mkdirSync(join(dir, name), { recursive: true }); writeFileSync(join(dir, name, "SKILL.md"), body); };
+  const dupBody = "---\nname: my-dup\ndescription: mine\n---\n";
+  for (const name of ["my-dup", "my-dup-untracked", "my-dup-edited"]) mineSkill(oldCursorSkills, name, dupBody);
+  mineSkill(mirrorDir, "my-dup", dupBody);
+  mineSkill(mirrorDir, "my-dup-untracked", dupBody);
+  mineSkill(mirrorDir, "my-dup-edited", dupBody + "edited in ~/.agents\n");
+  mkdirSync(join(moveHome, ".kenji"), { recursive: true });
+  writeFileSync(join(moveHome, ".kenji", "install-ledger.json"), JSON.stringify({ version: 1, targets: ["cursor"], paths: {
+    [join(mirrorDir, "my-dup")]: { kind: "item", existed: false },
+    [join(mirrorDir, "my-dup-edited")]: { kind: "item", existed: false },
+  } }));
+  const verifyBefore = spawnAs(moveHome, ["--verify", "--cursor", "--only", "skills"]);
+  expect(String(verifyBefore.stderr).includes("from a release before 2.18.0"), `--verify did not warn about pack skills left in ~/.cursor/skills: ${verifyBefore.stderr}`);
+  const moveRun = spawnAs(moveHome, ["--cursor", "--profile", "core"]);
+  expect(moveRun.status === 0, `upgrade from the ~/.cursor/skills layout failed: ${moveRun.stderr}`);
+  expect(String(moveRun.stdout).includes("moved 1 pack skill(s) out of"), `upgrade did not report the move: ${moveRun.stdout}`);
+  expect(!existsSync(join(oldCursorSkills, "research")), "upgrade left the pack's research in ~/.cursor/skills");
+  expect(existsSync(join(oldCursorSkills, "my-cursor-skill", "SKILL.md")), "upgrade removed the user's own Cursor skill");
+  expect(!existsSync(join(moveHome, ".agents", "skills", "my-cursor-skill")), "the user's own Cursor skill was copied to ~/.agents/skills");
+  expect(!existsSync(join(mirrorDir, "my-dup")), "the old mirror's identical copy of a user skill stayed in ~/.agents/skills");
+  expect(existsSync(join(oldCursorSkills, "my-dup", "SKILL.md")), "the original user skill in ~/.cursor/skills was removed");
+  expect(existsSync(join(mirrorDir, "my-dup-untracked", "SKILL.md")), "a copy the ledger does not record was removed");
+  expect(existsSync(join(mirrorDir, "my-dup-edited", "SKILL.md")), "a copy that differs from the original was removed");
+  expect(String(moveRun.stdout).includes("removed 1 copy(ies) of your own Cursor skills"), `the mirror cleanup was not reported: ${moveRun.stdout}`);
+  expect(existsSync(join(moveHome, ".agents", "skills", "research", "SKILL.md")), "upgrade did not put research in ~/.agents/skills");
+  const movedCopies = existsSync(join(moveHome, ".cursor", ".kenji-pruned"))
+    ? readdirSync(join(moveHome, ".cursor", ".kenji-pruned")).map((st) => join(moveHome, ".cursor", ".kenji-pruned", st, "cursor-skills-moved", "research", "SKILL.md"))
+    : [];
+  expect(movedCopies.some((f) => existsSync(f) && readFileSync(f, "utf8").includes("my edit")), "the moved copy (with the user's edit) was not backed up");
+  const verifyAfter = spawnAs(moveHome, ["--verify", "--cursor", "--profile", "core"]);
+  expect(verifyAfter.status === 0 && !String(verifyAfter.stderr).includes("before 2.18.0"), `--verify after the move: ${verifyAfter.stderr}`);
+  // --no-agents-mirror keeps the old layout: skills in ~/.cursor/skills, nothing in ~/.agents.
+  const legacyHome = join(sandbox, "cursor-legacy-layout");
+  mkdirSync(legacyHome, { recursive: true });
+  expect(spawnAs(legacyHome, ["--cursor", "--profile", "core", "--no-agents-mirror"]).status === 0, "--no-agents-mirror install failed");
+  expect(existsSync(join(legacyHome, ".cursor", "skills", "research", "SKILL.md")), "--no-agents-mirror did not write ~/.cursor/skills");
+  expect(!existsSync(join(legacyHome, ".agents")), "--no-agents-mirror wrote ~/.agents");
+  expect(spawnAs(legacyHome, ["--verify", "--cursor", "--profile", "core", "--no-agents-mirror"]).status === 0, "--verify --no-agents-mirror failed");
+
+  // The install names its version first and says where /kenji is typed.
+  expect(/^kenji installer \d+\.\d+\.\d+ \(@kensaurus\/skills\)/.test(String(moveRun.stdout)), `install did not print its version first: ${String(moveRun.stdout).slice(0, 120)}`);
+  expect(String(moveRun.stdout).includes("in its chat box (not in this terminal)"), "the closing hint does not say where to type /kenji");
+  // Codex reads AGENTS.md up to a byte limit: a merged file over half of it warns.
+  const capHome = join(sandbox, "codex-cap");
+  mkdirSync(capHome, { recursive: true });
+  const capRun = spawnSync(process.execPath, [installer, "--codex", "--profile", "core"], {
+    env: { ...process.env, HOME: capHome, USERPROFILE: capHome, KENJI_CODEX_DOC_MAX_BYTES: "2000" }, stdio: "pipe",
+  });
+  expect(String(capRun.stderr).includes("project_doc_max_bytes"), `no warning for an AGENTS.md near Codex's limit: ${capRun.stderr}`);
+  expect(!String(spawnAs(capHome, ["--codex", "--profile", "core"]).stderr).includes("project_doc_max_bytes"), "warned at the default 32 KiB limit");
 
   // Codex 0.176.0+ hides skill descriptions: the installer says how to bring
   // them back, once, and never edits config.toml itself.

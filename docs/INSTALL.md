@@ -29,8 +29,40 @@ A profile install is a merge: skills you installed earlier stay. Add `--prune` t
 | Agent | Install with | Skills | Slash commands | Subagents | Rules | Stop hook |
 |:------|:-------------|:-------|:---------------|:----------|:------|:----------|
 | **Claude Code** | `--claude` | `~/.claude/skills/` | `~/.claude/commands/` | `~/.claude/agents/` | `~/.claude/rules/` (`.md`) | yes, plus a Notification hook and a status line, in `~/.claude/settings.json` |
-| **Cursor** | bare command or `--cursor` | `~/.cursor/skills/`, plus a copy in `~/.agents/skills/` | `~/.cursor/commands/` | `~/.cursor/agents/` | `~/.cursor/rules/` (`.mdc`; see below) | yes, in `~/.cursor/hooks.json` |
-| **Codex CLI** | `--codex` | `~/.agents/skills/` | no; type `$` or `/skills` to pick a skill (see below) | no | merged into `~/.codex/AGENTS.md` | no |
+| **Cursor (Grok Build)** | bare command or `--cursor` | `~/.agents/skills/` (see below) | `~/.cursor/commands/` | `~/.cursor/agents/` | `~/.cursor/rules/` (`.mdc`; see below) | yes, in `~/.cursor/hooks.json` |
+| **Codex CLI** | `--codex` | `~/.agents/skills/` | no; type `# Install, update, uninstall
+
+The short version is in the [README](../README.md). This page has every flag, every path the installer writes, and how to undo it.
+
+## Install a profile
+
+The full pack is 164 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick a near-miss. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
+
+```bash
+npx @kensaurus/skills --list-profiles           # show the profiles
+npx @kensaurus/skills --auto --profile core     # the 32 skills of the daily loop
+npx @kensaurus/skills --auto --profile web,mobile   # core plus two more sets
+npx @kensaurus/skills --auto --profile all      # every skill
+npx @kensaurus/skills --recommend "fix flaky tests; speed up the landing page"   # smallest set for your jobs, no writes
+```
+
+`--recommend` matches each job to a skill by the words in the descriptions (or takes a skill name as written), then tries every combination of profiles and prints the smallest one that holds them all, with its install command. Check the matches it prints: it is a keyword match, and a job in Japanese or in words the descriptions do not use matches nothing.
+
+The profiles and their sizes are in the [README](../README.md#-install).
+
+A profile installs every skill its workflows need, and a slash command only when the skill it runs is included. `/test` and `/uiux` choose between several skills, so they stay when at least one is there.
+
+A profile install is a merge: skills you installed earlier stay. Add `--prune` to remove this pack's skills that are outside the profile. It removes by folder name and first copies each removed folder to `.kenji-pruned/<timestamp>/` beside the skills folder, so an edit you made in place is not lost. Folders this pack does not ship are never touched. Commands that only point at skills outside the profile are skipped, and `--prune` removes the ones an earlier install left. The lists live in [`profiles.json`](../profiles.json).
+
+> **Note:** the default install also adds an opt-in **Stop hook** to Claude Code and Cursor. It does nothing until you start a `complete-everything` or `burndown-full` run. For Claude Code it also adds a desktop **Notification hook**, a **status line** (only if you have none) and a skill-listing budget. To skip the hooks and the status line, add `--only skills,commands,agents,rules`. Details: [The Stop hook](#the-stop-hook) and [Notifications and the status line](#notifications-and-the-status-line).
+
+## Which agents are supported
+
+| Agent | Install with | Skills | Slash commands | Subagents | Rules | Stop hook |
+|:------|:-------------|:-------|:---------------|:----------|:------|:----------|
+| **Claude Code** | `--claude` | `~/.claude/skills/` | `~/.claude/commands/` | `~/.claude/agents/` | `~/.claude/rules/` (`.md`) | yes, plus a Notification hook and a status line, in `~/.claude/settings.json` |
+| **Cursor (Grok Build)** | bare command or `--cursor` | `~/.agents/skills/` (see below) | `~/.cursor/commands/` | `~/.cursor/agents/` | `~/.cursor/rules/` (`.mdc`; see below) | yes, in `~/.cursor/hooks.json` |
+ or `/skills` to pick a skill (see below) | no | merged into `~/.codex/AGENTS.md` | not yet: Codex has Stop hooks, but the pack does not register one until it is tested there |
 | **Antigravity CLI** | `--antigravity` | `~/.gemini/config/skills/` | each skill is a `/name` command | no | no | no |
 | **Gemini CLI** | `--gemini` | `~/.agents/skills/` | portable commands in `~/.gemini/commands/` | no | merged into `~/.gemini/GEMINI.md` | no |
 | **Any agent that reads `SKILL.md`** | `npx skills add kensaurus/skills` | that agent's skills folder | no | no | no | no |
@@ -42,8 +74,11 @@ How each path was chosen:
 - **Gemini CLI** reads user skills from `~/.gemini/skills/` or the `~/.agents/skills/` alias. Within the user tier, the alias takes precedence ([Gemini CLI skills docs](https://geminicli.com/docs/cli/skills/), "Discovery tiers"). It reads global context from `~/.gemini/GEMINI.md` ([GEMINI.md docs](https://geminicli.com/docs/cli/gemini-md)).
 - **Codex and Gemini share one copy in `~/.agents/skills/`.** It is written once per run, and other skills already in that folder are left alone, even by `--clean`.
   - With only `--codex` or `--gemini`, the installer writes just this pack's skill folders.
-  - When Cursor is also a target, Cursor's mirror fills the folder instead, and the installer reuses that copy. The mirror copies everything in `~/.cursor/skills/`, so your own Cursor skills also become visible to Codex and Gemini. To avoid that, install Cursor in a separate run with `--no-agents-mirror`.
-- **Cursor** reads skills from `~/.cursor/skills/`. Its [rules docs](https://cursor.com/docs/rules) describe project rules in a repo's `.cursor/rules/` and user rules in Customize → Rules. They do not mention `~/.cursor/rules/`, where the installer puts the global rules. If a rule does not seem to apply in Cursor, copy the `.mdc` file into your project's `.cursor/rules/`.
+  - Cursor (Grok Build) reads the same folder, so with Cursor as a target it is still one copy. Only this pack's skill folders are written there; your own Cursor skills are not copied.
+- **Cursor is now Grok Build**, and its docs moved to docs.grok.com. Its Agents Window reads user skills from `~/.agents/skills/` and `~/.cursor/skills/`, and "for compatibility" also from `~/.claude/skills/` and `~/.codex/skills/`; its Terminal UI reads `~/.agents/skills/` and `~/.grok/skills/` ([skills docs](https://docs.grok.com/build/agents-window/skills)). Cursor 3.35 already reads the same folders. So the installer puts Cursor's copy of the pack in `~/.agents/skills/`, the one folder both surfaces read, and nowhere else (ADR-0023). Releases before 2.18.0 also wrote `~/.cursor/skills/`; an install moves those pack folders out, copying each to `~/.cursor/.kenji-pruned/<timestamp>/cursor-skills-moved/` first, and leaves your own skills there alone.
+  - **Seeing a skill twice?** With Claude Code installed too, Grok Build also reads the pack from `~/.claude/skills/`. Its docs do not say how it treats two skills with one name. If you see duplicates, turn off **Include Third-Party Plugins, Skills, and Other Configs** under Settings → Agents → Third-Party Imports. That also stops Grok Build from running Claude Code hooks; the Cursor completion gate in `~/.cursor/hooks.json` keeps working.
+  - **Cloud Agents.** Only `~/.cursor/skills/` syncs to Cloud Agents, and shared (multiplayer) agents load no personal skills. The pack in `~/.agents/skills/` stays on your machine. For a team, commit the skills you need to the repo's `.agents/skills/` or `.cursor/skills/`. `--no-agents-mirror` puts the pack back in `~/.cursor/skills/` (the old layout); turning sync on then moves it into cloud storage, and `--verify` will report it missing.
+  - **Rules.** The [rules docs](https://docs.grok.com/build/agents-window/rules) describe project rules in a repo's `.cursor/rules/` and user rules in Customize → Rules. They do not mention `~/.cursor/rules/`, where the installer puts the global rules. If a rule does not seem to apply, copy the `.mdc` file into your project's `.cursor/rules/`.
 - **Claude Code** loads every file in `~/.claude/rules/` in every project, except rules with a `paths:` field, which load only when matching files are open ([Claude Code memory docs](https://code.claude.com/docs/en/memory)).
 - **Other agents.** The [skills CLI](https://github.com/vercel-labs/skills) copies `SKILL.md` folders into the folder each agent reads, for example GitHub Copilot, OpenCode, or Antigravity CLI. Pass `-g` for your user folder and `-a <agent-id>` for the agent. The IDs are in the skills CLI README under "Supported Agents". Example: `npx skills add kensaurus/skills -g -a github-copilot`. You get the skills in `skills/` only, without commands, subagents, rules, or the hook.
 - **Claude Code plugin.** Instead of the installer, you can run `/plugin marketplace add kensaurus/skills` and then `/plugin install kenji@kenji`.
@@ -57,8 +92,9 @@ The installer is one Node script, [`bin/install.mjs`](../bin/install.mjs). It ha
 
 | Path | What | When it exists already |
 |:-----|:-----|:-----------------------|
-| `~/.cursor/skills/<name>/`, `~/.claude/skills/<name>/` | One folder per skill | Same-named files are overwritten. Your other skills stay. |
-| `~/.agents/skills/<name>/` | Skills for Codex and Gemini, and Cursor's mirror (which copies all of `~/.cursor/skills/`, yours included) | Same as above. Skip it with `--no-agents-mirror`, which also means Codex and Gemini get no skills. |
+| `~/.claude/skills/<name>/` | One folder per skill | Same-named files are overwritten. Your other skills stay. |
+| `~/.agents/skills/<name>/` | Skills for Cursor (Grok Build), Codex and Gemini: one shared copy of this pack's skills | Same as above. `--no-agents-mirror` writes nothing here: Cursor's skills go to `~/.cursor/skills/` instead, and Codex and Gemini get none. |
+| `~/.cursor/skills/<name>/` | Only with `--no-agents-mirror`. Otherwise an install moves this pack's folders out of it (backed up) | Your own skills there are never touched. |
 | `~/.cursor/commands/`, `~/.claude/commands/` | Slash commands (`.md`). Claude Code does not get a command whose name is also a skill, because the skill wins there. | Same-named files are overwritten. |
 | `~/.cursor/agents/`, `~/.claude/agents/` | Subagent definitions | Same-named files are overwritten. |
 | `~/.cursor/rules/`, `~/.claude/rules/` | Global rules (`.mdc` for Cursor, `.md` for Claude Code) | Same-named files are overwritten. |
@@ -95,7 +131,7 @@ npx @kensaurus/skills --verify          # read-only: files match, hooks register
 npx @kensaurus/skills --clean           # delete skills/commands/agents/rules folders first, yours too (backed up)
 npx @kensaurus/skills --restore [stamp] # put a --clean backup back (latest if no stamp)
 npx @kensaurus/skills --link            # symlink instead of copy, for editing skills in a clone
-npx @kensaurus/skills --no-agents-mirror  # write nothing to ~/.agents/skills
+npx @kensaurus/skills --no-agents-mirror  # old layout: Cursor's skills in ~/.cursor/skills, nothing in ~/.agents/skills
 npx @kensaurus/skills --help            # full help
 ```
 
@@ -115,7 +151,7 @@ The completion gate, [`hooks/completion-gate.mjs`](../hooks/completion-gate.mjs)
 Claude Code only. These are merged into `~/.claude/settings.json` in the same single write as the Stop hook.
 
 - **Desktop notifications.** [`hooks/notify.mjs`](../hooks/notify.mjs) is registered as a `Notification` hook for `permission_prompt` (a tool call has waited about six seconds for approval), `idle_prompt` (Claude finished about a minute ago and you have not typed), `agent_needs_input` and `agent_completed` (background sessions). It calls `notify-send` on Linux, `osascript` on macOS and a WinRT toast on Windows, spawns no shell, and always exits 0. If the notifier is missing, nothing happens. Source: [hooks reference](https://code.claude.com/docs/en/hooks).
-- **Status line.** [`hooks/statusline.mjs`](../hooks/statusline.mjs) shows model and effort level, folder, branch, context used, session cost, five-hour usage and session name. It is set only when you have no `statusLine`; your own is never replaced. It runs no commands: the branch is read from `.git/HEAD`, so large repos do not slow it down. Source: [status line docs](https://code.claude.com/docs/en/statusline).
+- **Status line.** [`hooks/statusline.mjs`](../hooks/statusline.mjs) shows model and effort level, folder, branch, context used, session cost, five-hour usage and session name. The context percentage counts toward the auto-compact point, the same number `/context` shows, since Claude Code 2.1.336. The effort is the session's level: a skill's own `effort:` does not show there. It is set only when you have no `statusLine`; your own is never replaced. It runs no commands: the branch is read from `.git/HEAD`, so large repos do not slow it down. Source: [status line docs](https://code.claude.com/docs/en/statusline).
 - **Skill-listing budget.** Claude Code shows the model a listing of your skills against 1% of the context window and, over budget, keeps only the names of the least-used ones. A full install of this pack goes over (a `--profile` install does not, and leaves the setting alone), so `skillListingBudgetFraction` is set to `0.03` when it is unset. A value you set is kept. The installer prints the listing size against the budget in force. Source: [skills docs](https://code.claude.com/docs/en/skills).
 - **Skip them:** `--only skills,commands,agents,rules` installs no hooks and no status line. `--only hooks` installs the Stop and Notification hooks without the status line; `--only statusline` installs only the status line. The budget rides with the `skills` group, because that is what fills the listing.
 - **Remove them later:** in `~/.claude/settings.json`, delete the `hooks.Notification` entry whose command contains `kenji-hooks/notify.mjs`, the `statusLine` key if its command contains `kenji-hooks/statusline.mjs`, and `skillListingBudgetFraction`. A later install without `--only` adds them back. With the notification entry gone, `--verify` warns that desktop alerts are off and still passes.
@@ -141,7 +177,7 @@ To install without the global rules: `npx @kensaurus/skills --all --only skills,
 
 **Verify.** `npx @kensaurus/skills --verify` plus the target flags you installed with (`--auto`, `--all`, `--codex`, …). It makes no changes. It fails if a packaged file is missing or differs from the package, or if `~/.cursor/hooks.json` or `~/.claude/settings.json` does not run the completion gate, and lists each problem. Extra files and hooks of your own are allowed. If hooks are registered but switched off (`disableAllHooks`, or a managed policy that allows only its own hooks), or the optional notification hook is gone, it warns and names the file. Line endings are normalized before hashing, so CRLF copies on Windows still match.
 
-**Update.** Run the same install command again. Unchanged files are left as they are, and renamed skills from older releases are removed.
+**Update.** Run the same install command again, with `@latest` after the package name: `npx @kensaurus/skills@latest --auto`. Without it, `npx` can run an older copy from its cache; the installer's first line names the version that ran. Unchanged files are left as they are, and renamed skills from older releases are removed.
 
 **Roll back.**
 - `--clean` runs keep a backup. Restore it with `npx @kensaurus/skills --restore` (Cursor) or `--restore --claude`, plus a stamp from `.kenji-backups/` to pick an older one.

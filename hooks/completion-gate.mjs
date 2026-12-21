@@ -198,8 +198,18 @@ const pass = () => {
   process.exit(0);
 };
 
+// Claude Code sends the background tasks and scheduled wakeups still pending
+// with every Stop, so a hook can tell "done" from "paused until background
+// work wakes it" (https://code.claude.com/docs/en/hooks#stop-input, read
+// 2026-12-21). A paused session is not stopping early: let it wait.
+function waitingOnBackgroundWork(input) {
+  const pending = (list) => Array.isArray(list) && list.length > 0;
+  return pending(input.background_tasks) || pending(input.session_crons);
+}
+
 function main() {
   const input = parseInput();
+  if (waitingOnBackgroundWork(input)) pass();
   const inCursor = runningInCursor(input);
 
   let roots = [];

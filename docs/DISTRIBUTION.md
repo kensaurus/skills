@@ -79,7 +79,7 @@ Re-check a kenji install without writing: `npx @kensaurus/skills --verify` (add 
 
 The installer merges into:
 
-- `~/.cursor/skills/` and `~/.agents/skills/` — agent skills (runtime)
+- `~/.agents/skills/` — agent skills, read by Cursor (Grok Build), Codex and Gemini (`~/.cursor/skills/` only with `--no-agents-mirror`)
 - `~/.cursor/commands/` — slash commands
 - `~/.cursor/agents/` — subagents
 - `~/.cursor/hooks.json` + `~/.cursor/kenji-hooks/` — safely merged (2.0.0+ migrates a pre-2.0.0 `cursor-kenji-hooks/`)

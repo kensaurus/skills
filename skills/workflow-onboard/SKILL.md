@@ -7,6 +7,7 @@ description: >
 license: MIT
 context: fork
 agent: Explore
+background: false
 ---
 
 # workflow-onboard — Codebase Orientation
