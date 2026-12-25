@@ -1,10 +1,9 @@
 ---
 name: docs-writer
 description: >
-  Write developer docs: README content, API references, code comments,
-  changelog entries. Use when "write docs", "document this API", or "explain
-  for contributors". README visuals → enhance-readme. Co-authored specs →
-  docs-coauthor.
+  Write docs, or humanize a README or article: API references, code comments,
+  changelogs. Use when "write docs", "humanize this", or "document this API".
+  README visuals → enhance-readme. Co-authored specs → docs-coauthor.
 license: MIT
 ---
 
@@ -38,7 +37,29 @@ Rules that follow from this:
 - **Show, don't just tell.** Every abstract capability gets a concrete, copy-pasteable example.
 - **Write the sentence you'd say out loud** to a smart colleague who's never seen the project. Mannered prose is the anti-pattern — sentences that perform writing instead of saying something: throat-clearing openers, stacked hedges, "it's worth noting", triplets for rhythm, a closing line that restates the paragraph. One plain sentence per idea.
 
-Everything else in this skill (templates, API docs, comments) serves this principle — structure and polish never substitute for orienting the reader first.
+Everything else in this skill (templates, API docs, comments) serves this principle: orient the reader first, then add structure and polish.
+
+## Humanize an existing text
+
+For "humanize this", "sounds like AI", "hard to read". Works on a README, an
+article, app copy or a message.
+
+1. List the facts first: names, numbers, commands, limits, dates. They all stay.
+2. Find the point: what the reader wants to know or do. Move it to the first two
+   sentences. In an article, open with the real situation that raised it, if the
+   text or the author gives one. Do not invent a story, a quote or a feeling.
+3. Rewrite sentence by sentence against
+   [references/plain-language-ste.md](references/plain-language-ste.md) §AI
+   tells. Swapping the words is not enough: also break up equal-length
+   sentences, headings over two-line sections, and bullets that should be prose.
+4. State limits and bad news as plainly as the good news.
+5. Keep the author's voice and language. Japanese stays natural Japanese, not a
+   translation of the English version.
+6. Check the result twice. Against the list from step 1: nothing lost, softened
+   or added. Against the AI tells: search for each one, "whether you're"
+   included, and rewrite what is left.
+
+Skip the pre-documentation statement below for this job.
 
 ## How to reason
 

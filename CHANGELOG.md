@@ -4,6 +4,39 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
+## [2.19.0] — 2026-12-26
+
+### Changed
+
+- **`research` says to make the change when you ask for it.** Its text told
+  the agent to stop at a plan even for "research and fix it for me". Claude
+  mostly went ahead anyway; now the text agrees. A request for research only
+  still stops at the plan and edits nothing. It uses the host's
+  own web search and page fetch, and Firecrawl when it is connected (ADR-0024).
+- **`complete-everything` carries its checks itself**: one for each kind of
+  change (logic, API, screen, text, speed, schema, rename), including phone and
+  desktop screenshots, failed saves, default AI looks to replace and plain
+  labels. In the sessions measured, six of the seven skills it sent you to for
+  these were never loaded.
+- **The last message carries the whole report.** The completion gate told the
+  agent to mark blocked items, "say so in one line and stop", so the final
+  message named the blockers and left out what had changed. It now asks for the
+  full report again.
+- **`workflow-pr` merges with a method the repo allows** instead of assuming
+  squash (#84).
+- **`docs-writer` answers to "humanize"**: it lists the facts first, moves the
+  point to the top, rewrites against the AI tells and checks that no fact was
+  lost or added.
+
+### Added
+
+- A code of conduct (#84).
+- Outcome evals `task-research-plan-only`, `task-research-then-do`,
+  `task-complete-ui`, `task-complete-contract`, `task-humanize-readme` and
+  `task-humanize-article`, and `route-humanize`.
+
+---
+
 ## [2.18.0] — 2026-12-21
 
 ### Changed

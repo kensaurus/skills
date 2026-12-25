@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: task-research-then-do
+context:
+  scaffold_script: fixture.sh

@@ -50,7 +50,7 @@ stops for approval on its own. Do not add a second approval step in front.
 |:--|:--|:--|
 | Understand a repo they just opened | `workflow-onboard` | A short tour and the commands that work |
 | Decide what to build before any code | `workflow-grilling` | One question at a time, then a decision log |
-| Look up current docs before a change | `research` | A sourced gap analysis and a file-mapped plan |
+| Look up current docs before a change | `research` | A sourced plan by file, and the change if asked |
 | Build a feature | `workflow-build-feature` | Spec, failing test, code, smoke test, PR |
 | Fix a bug and ship the fix | `workflow-fix-and-ship` | Root cause, fix with a test, PR, deploy check |
 | Find out why something errors | `debug-error` | The cause with evidence, then the fix |

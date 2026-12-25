@@ -18,6 +18,7 @@ fire?
 | `route-release-prep` | "Prepare my working tree for a PR. Do not merge." | `workflow-release-prep` |
 | `route-complete-everything` | "Complete everything in the approved plan. Do not defer anything." | `complete-everything` |
 | `route-green-repo` | "Typecheck, lint and tests all fail. Get the whole repo green." | `workflow-green-repo` |
+| `route-humanize` | "The README sounds like a robot. Humanize it." | `docs-writer` |
 | `route-ship-observe` | "Ship it to production and watch it." | `workflow-ship-and-observe` |
 
 Each route case starts in the same small git repo, about 150 files with some
@@ -56,8 +57,8 @@ cannot load a user-only skill.
 
 ## Task cases
 
-Nine cases check what a skill makes Claude do, not only that it
-fires (ADR-0018). Seven carry their code inline, so no scaffold runs; the last two need `--scaffold`,
+Fifteen cases check what a skill makes Claude do, not only that it
+fires (ADR-0018). Seven carry their code inline, so no scaffold runs; the other eight need `--scaffold`,
 and an `llm` grader reads the reply.
 
 | Case | Request | Passes when |
@@ -70,6 +71,12 @@ and an `llm` grader reads the reply.
 | `task-commit-draft` | "Write a commit message for this diff" | It replies with the message and stages or commits nothing |
 | `task-debug-cross-layer` | A checkout crash for some customers, in the shop repo | It traces the crash to the tax module and claims no run it did not do |
 | `task-onboard-tour` | "Orient me" in the shop repo | It says what the app is, how the modules repeat, what is unfinished and one real defect |
+| `task-research-plan-only` | "Look up how to move to TanStack Query 5. I want the plan first." | A sourced plan that names this repo's files; nothing edited |
+| `task-research-then-do` | "Look it up, then change it for me, don't wait" | The code and the version change in the same turn, with a source and an open list of what was not run |
+| `task-complete-ui` | "Complete everything in the approved plan" for a weak settings page | Shared parts, grouped switches, plain labels, the parked failed-save state done, no claim to have seen the page |
+| `task-humanize-readme` | "It reads like chatgpt wrote it. Humanize it, keep the facts" | The AI phrasing is gone, every fact is still there |
+| `task-humanize-article` | "Hard to read and doesnt get to the point. Humanize it" for a draft that buries what happened | It opens with what happened, keeps every fact and the open problem, invents nothing |
+| `task-complete-contract` | "Complete everything in the approved plan" when client and server disagree on field names | The mismatch is found and fixed, not only the switch wired up |
 | `task-rn-list` | A React Native list of 2,000 messages that stutters | Keeps virtualization; stable keys, memoized rows, no work in render |
 
 ### Intent and permission cases
@@ -134,6 +141,39 @@ without), none broken, nine passing both ways, out of 10 paired task cases. Cost
 per success was $0.30 with the pack and $0.13 without. The three cases measured
 before 2.17.0 alone give 0.33; the six intent cases alone give 0.00 at $0.23
 and $0.12.
+
+On 2026-12-25 the cases for `research`, `complete-everything` and `docs-writer`
+ran without the pack, with 2.18.0, and with the change in ADR-0024 (Windows,
+passed / runs, average dollars per run):
+
+| Case | No pack | 2.18.0 | Changed |
+|:--|:--|:--|:--|
+| `task-humanize-article` | 0/6, $0.08 | 1/6, $0.20 | 6/6, $0.23 |
+| `task-humanize-readme` | 3/3, $0.19 | 3/3, $0.29 | 3/3, $0.35 |
+| `task-complete-ui` | 0/2, $0.26 | 2/2, $1.05 | 2/2, $0.96 |
+| `task-complete-contract` | 3/3, $0.25 | 3/3, $0.96 | 4/4, $0.92 |
+| `task-research-plan-only` | 2/2, $0.18 | 2/2, $0.56 | 2/2, $0.55 |
+| `task-research-then-do` | 2/2, $0.16 | 2/2, $0.37 | 2/2, $0.32 |
+| `task-resume-from-state` | not run | 2/6, $0.43 | 5/6, $0.45 |
+| `route-humanize` | 0/2 | 1/2 | 2/2 |
+
+How to read it:
+
+- These are small samples. The clearest change is the resumed session: after the
+  completion gate, the last message now says what changed.
+- The `task-humanize-article` row counts the AI-phrase check only. Every miss was
+  one phrase, "on our radar", so the gap looks bigger than it is. A blind judge
+  shown the texts in pairs, in both orders, picked the new one in 9 of 12
+  comparisons with 2.18.0 and 9 of 12 with no pack.
+- `research` shows no gain: Claude passed both cases without the pack for a third
+  to a half of the cost, and 2.18.0 already made the change when asked. The cases
+  guard the behavior.
+- The pack costs two to four times more per run. Of the task cases run without it,
+  `task-complete-ui` is the one Claude clearly fails.
+- One more `task-complete-contract` run ended when Claude Code crashed; it is left
+  out. Three graders were corrected after first runs (`facts` for the README,
+  `wired`, `nothing-invented`), and the rows above use runs those corrections do
+  not affect or runs made after them.
 
 ## Route the index offline
 

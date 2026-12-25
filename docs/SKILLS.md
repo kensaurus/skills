@@ -178,7 +178,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `docs-comparison-pages` | Write honest "X vs Y", "alternatives to X", and "migrate from X" pages from verified facts, each unique and dated for review |
 | `docs-domain-modeling` | Build a project's domain model: a CONTEXT.md glossary and ubiquitous language |
 | `docs-launch-kit` | Versioned launch kit from the repo's real features: Show HN, Product Hunt, Reddit/X/LinkedIn posts, release notes, a calendar with UTM links |
-| `docs-writer` | Write developer docs: README content, API references, code comments, changelog entries |
+| `docs-writer` | Write docs, or humanize a README or article: API references, code comments, changelogs |
 
 ### Housekeeping — consolidate or clear one drifted register (5)
 
@@ -289,7 +289,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `complete-everything` | Closure mode for one approved plan: finish every open item and connected deferral, verify each acceptance criterion, require… |
 | `handoff` | Compact the current conversation into a handoff document for a fresh agent: state, next steps, suggested skills, gotchas, saved to the OS… — `/handoff` only |
 | `kenji` | Pick and start the right kenji playbook from a plain request — `/kenji` only |
-| `research` | Research current practice with Context7, Firecrawl, and official docs before a non-trivial change: gap analysis and a file-mapped plan, no… |
+| `research` | Research current practice in official docs and on the web before a non-trivial change: gap analysis and a file-mapped plan, then the change… |
 
 ### Cursor IDE skills (12)
 

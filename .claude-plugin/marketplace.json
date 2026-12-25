@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Written steps your coding agent follows from a plain request. They say what to check, and what to show before saying done.",
-    "version": "2.18.0"
+    "version": "2.19.0"
   },
   "plugins": [
     {

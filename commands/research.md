@@ -1,5 +1,5 @@
 ---
-description: "Research current best practices with Context7, Firecrawl, and built-in search before implementing anything non-trivial"
+description: "Research current best practices in official docs and on the web, then plan the change, or make it if you asked for that"
 argument-hint: "[topic or question]"
 disable-model-invocation: true
 ---
@@ -14,10 +14,11 @@ In brief:
 1. Read the current repo first — manifests, the files under change, and
    explicit research questions.
 2. Fetch official, version-matched docs (Context7 when available).
-3. Run Firecrawl broad search → deep scrape → discovery (or WebSearch /
-   WebFetch if Firecrawl is unavailable).
+3. Search the web when the docs do not answer: broad search, full read of the
+   best pages, then real implementations.
 4. Produce a gap analysis and a file-mapped implementation plan.
-5. Do not implement until the user asks or approves.
+5. Research only: stop at the plan. If the request also asks for the change,
+   make it in the same turn.
 
 The full playbook lives in the **`research`** skill.
 

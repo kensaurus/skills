@@ -252,7 +252,8 @@ function main() {
     "A missing tool (no shell, browser or network) blocks only the checks that need it: make the changes first, then mark just those checks blocked.",
     sample,
     count > 5 ? `- …and ${count - 5} more` : "",
-    'If an item waits on a person, mark it "blocked by: <who or what>" or move it under Human gates. If another agent owns this checklist, leave the file unchanged, because the marker would silence that agent\'s gate too. Either way, say so in one line and stop.',
+    'If an item waits on a person, mark it "blocked by: <who or what>" or move it under Human gates. If another agent owns this checklist, leave the file unchanged, because the marker would silence that agent\'s gate too; say so in one line and stop.',
+    "If the checklist is yours, the person may read only your last message, so end with the whole report again, not just the blockers: what you changed and where, what was not checked, and what you need from them.",
     "Do not claim completion while actionable items remain. Before the final claim, run the completion-judge gate.",
   ]
     .filter(Boolean)

@@ -1,5 +1,5 @@
 ---
-description: "Research current best practices with official docs and web search before implementing anything non-trivial"
+description: "Research current best practices in official docs and on the web, then plan the change, or make it if you asked for that"
 argument-hint: "[topic or question]"
 ---
 
@@ -7,7 +7,7 @@ argument-hint: "[topic or question]"
 
 Topic / question: $ARGUMENTS
 
-Do not implement until the user asks or approves. This prompt is the tool-agnostic copy of the `research` skill for hosts that cannot load skills.
+Asked for research only, stop at the plan. If the request also asks for the change, make it in the same turn. This prompt is the tool-agnostic copy of the `research` skill for hosts that cannot load skills.
 
 ---
 
@@ -33,7 +33,7 @@ Recognizing a library or product name is not knowing its current state — searc
 
 ### 3 — Web research when docs are not enough
 
-If Firecrawl is connected, use it: broad search, then scrape the two or three best official pages, then a discovery search for a real implementation. If it is not connected, use the host's web search and page fetch the same three ways.
+Use the host's web search and page fetch: a broad search, a full read of the two or three best official pages, then a search for a real implementation. Firecrawl, when it is connected and has credits, does the same job.
 
 Angles: best practices, a production implementation, and common mistakes. Prefer `site:` on the official docs host.
 
@@ -49,9 +49,12 @@ Trust, in order: official docs for the pinned version, the maintainer changelog,
 
 Reject a pattern that uses a deprecated API, has a known vulnerability, skips errors, or needs a large rewrite for an unclear gain.
 
-### 6 — Plan, then stop
+### 6 — Plan, then finish as asked
 
-For a non-trivial change, list the files, the before/after, the risks, and how to verify. Do not edit the repo in this step.
+For a non-trivial change, list the files, the before/after, the risks, and how to verify.
+
+- Asked for research only: stop here and change no files.
+- Asked for the change too: keep the plan to a few lines and make the change now. Commit, push, release and spending need their own words.
 
 ---
 
@@ -88,4 +91,4 @@ For a non-trivial change, list the files, the before/after, the risks, and how t
 - [ ] Docs match the pinned version
 - [ ] At least one official source backs the recommendation
 - [ ] The plan names concrete files
-- [ ] No code was changed
+- [ ] Research only: no file was changed. Research and do: the change is made, and checks that did not run are named

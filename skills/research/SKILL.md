@@ -1,9 +1,9 @@
 ---
 name: research
 description: >
-  Research current practice with Context7, Firecrawl, and official docs before
-  a non-trivial change: gap analysis and a file-mapped plan, no
-  implementation. Use when "look up current docs" or before anything
+  Research current practice in official docs and on the web before a
+  non-trivial change: gap analysis and a file-mapped plan, then the change if
+  you asked for it. Use when "look up current docs" or before anything
   unfamiliar.
 license: MIT
 effort: high
@@ -17,8 +17,15 @@ order `[LOW freedom — run exactly]`. Which sources to trust and which
 pattern to recommend `[HIGH freedom]`.
 
 Understand the current repo first. Then fetch version-matched official
-docs. Then map findings back to specific files. **Do not implement until
-the user asks or approves.**
+docs. Then map findings back to specific files. Then finish the way the
+request asked:
+
+- Research only ("look up", "what is the best way", "show me a plan"): deliver
+  the plan and stop. Change no files.
+- Research and do ("research and fix", "proceed", "do it for me"): the request
+  is the approval. Write the plan in a few lines, then make the change in the
+  same turn (Step 9). Do not stop to ask whether to go ahead.
+
 Recognizing a library, tool, or product name is not knowing its current state. Search the name as written and fetch the installed version's docs even when you think you already know the answer — that is the whole point of this skill.
 
 Neighbors: `docs-adr`, `workflow-onboard`, `complete-everything`.
@@ -49,7 +56,8 @@ Before delivering the plan, fail the run if any of these are true:
 - Official docs for the *installed* version were skipped when available
 - A recommendation has no source, or only one weak blog post
 - The plan is not mapped to concrete repo paths
-- Implementation started without an explicit user ask
+- A file was changed when only research was asked, or the reply stopped at a
+  plan when the change was asked too
 
 ---
 
@@ -125,7 +133,7 @@ context7:query-docs
 
 Run Context7 for each major library involved. Prefer version-specific IDs when available.
 
-**If Context7 is unavailable**, skip to Step 3 and use Firecrawl to search official documentation sites directly.
+If Context7 is not connected, skip to Step 3 and search the official documentation site directly.
 
 ---
 
@@ -165,14 +173,7 @@ Compare what the project currently does against what research found. Produce a s
 
 ---
 
-## Step 5: Fallback — WebSearch + WebFetch
-
-When Firecrawl is not available, run the same three phases with WebSearch and
-WebFetch ([references/web-search.md](references/web-search.md#step-5-fallback--websearch--webfetch)).
-
----
-
-## Step 5b: Grounding contract  [LOW freedom — run exactly]
+## Step 5: Grounding contract  [LOW freedom — run exactly]
 
 Every fact that reaches the plan carries its source. This is what keeps the
 plan from drifting into confident filler.
@@ -231,13 +232,13 @@ When two authoritative sources recommend different approaches:
 
 Plan multi-file architectural migrations directly in the plan: ordered files, intermediate states, side effects. Thinking is native — the Sequential Thinking MCP is not shipped (ADR-0009) and adds nothing here.
 
-Do **not** add Playwright MCP for research or browser checks — use headed `playwright-cli` per `protocol-browser-anti-stall`. Firecrawl stays authenticated; do not switch to the keyless tool subset just to save tokens.
+Do **not** add Playwright MCP for research or browser checks — use headed `playwright-cli` per `protocol-browser-anti-stall`.
 
 ---
 
 ## Step 8: Apply to Codebase
 
-Map every research finding to specific, actionable code changes. Do not implement in this skill.
+Map every research finding to specific, actionable code changes.
 
 ```
 ## Implementation Plan
@@ -268,9 +269,22 @@ Map every research finding to specific, actionable code changes. Do not implemen
 
 ---
 
+## Step 9: Make the change, when the request asked for it
+
+- Stay inside what the message allows. "Fix it" covers editing and running
+  checks; commit, push, release and spending need their own words.
+- A few files: make the edits now and run the repo's own checks.
+- Several parts, a deploy, or "complete everything": load `complete-everything`
+  and give it this plan as the closure set.
+- Close with what changed, the source each choice rests on, and every check
+  that did not run, by name.
+
+---
+
 ## Output Template
 
-After completing research, produce this summary:
+After research only, produce this summary. After research and do, keep it to
+the approach, the changes made, gotchas and sources:
 
 ```markdown
 ## Research: [Topic]
@@ -302,18 +316,3 @@ After completing research, produce this summary:
 - [URL] — [what it provided]
 - [URL] — [what it provided]
 ```
-
----
-
-## Pre-Implementation Checklist
-
-- [ ] Codebase context understood (tech stack, current patterns, specific files read)
-- [ ] Context7 docs fetched (or skipped if unavailable)
-- [ ] Firecrawl broad search completed (2-3 queries)
-- [ ] Firecrawl deep scrape completed (2-3 best URLs)
-- [ ] Discovery search completed (reference implementations found)
-- [ ] Gap analysis produced (current vs recommended)
-- [ ] Sources cross-referenced (3+ sources agree)
-- [ ] Validation gates passed (fresh, secure, typed, tested, compatible)
-- [ ] Implementation plan maps findings to specific files
-- [ ] Edge cases identified
