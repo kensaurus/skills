@@ -142,9 +142,20 @@ After pushing fixes:
 
 ### 8. Execute Merge
 
-Only after both gates pass **and the user explicitly asked to merge**:
+Only after both gates pass **and the user explicitly asked to merge**, read
+which merge methods the repo allows:
 ```bash
-gh pr merge --merge
+gh repo view --json squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed
+```
+
+- One method allowed: use its flag (`--squash`, `--merge` or `--rebase`).
+- Several allowed: follow the repo's contributing guide, else the way its last
+  merged PRs landed on the base branch.
+- GitHub refuses the method (a branch rule can be narrower than the repo
+  setting): use the one the error names. Do not change the setting or add `--admin`.
+
+```bash
+gh pr merge <number> --squash   # when only squash is allowed
 ```
 
 Otherwise report that the PR is merge-ready and stop.
@@ -194,6 +205,6 @@ gh pr checks <number>
 # View comments
 gh pr view <number> --comments
 
-# Merge (only when both gates pass)
-gh pr merge <number> --merge
+# Merge (only when both gates pass and the user asked; method from step 8)
+gh pr merge <number> --squash   # or --merge / --rebase, whichever the repo allows
 ```
