@@ -4,7 +4,7 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
-## [Unreleased]
+## [2.19.0] — 2026-12-26
 
 ### Changed
 
@@ -22,12 +22,15 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
   agent to mark blocked items, "say so in one line and stop", so the final
   message named the blockers and left out what had changed. It now asks for the
   full report again.
+- **`workflow-pr` merges with a method the repo allows** instead of assuming
+  squash (#84).
 - **`docs-writer` answers to "humanize"**: it lists the facts first, moves the
   point to the top, rewrites against the AI tells and checks that no fact was
   lost or added.
 
 ### Added
 
+- A code of conduct (#84).
 - Outcome evals `task-research-plan-only`, `task-research-then-do`,
   `task-complete-ui`, `task-complete-contract`, `task-humanize-readme` and
   `task-humanize-article`, and `route-humanize`.
