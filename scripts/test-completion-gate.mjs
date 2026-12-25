@@ -79,6 +79,7 @@ try {
   expect(/\b1 actionable checklist item remains\b|\b\d+ actionable checklist items remain\b/.test(pending.followup_message ?? ""), "gate message has the wrong number agreement");
   expect(pending.followup_message?.includes("blocked by: <who or what>"), "gate did not say how to stand down legitimately");
   expect(pending.followup_message?.includes("another agent owns this checklist, leave the file unchanged"), "gate told a non-owner to mark items in a shared checklist");
+  expect(pending.followup_message?.includes("end with the whole report again"), "gate let the last message drop what was changed");
 
   state("## Human gates\n- [ ] production access — question: grant access?\n");
   expect(run().followup_message === undefined, "gate looped on a human-gate-only state");

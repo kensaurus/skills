@@ -201,27 +201,41 @@ Work in small, independently verifiable milestones. For each item:
    close it in this run. Never hide it in the final report as a follow-up.
 7. Tick the item only after recording its evidence.
 
-If the approach is uncertain, use the `research` skill, record the decision and
-source, then implement. Delegate to a subagent only a sizeable, independent track — a read-only inventory, a test run whose output you do not need in your context, or parallel verification — never a handful of tool calls. Brief it once with everything it needs, launch independent subagents in one message, and keep the closure set and integration in the main agent.
+If the approach is uncertain, look it up in the official docs (`research`),
+record the decision and source, then implement. Delegate to a subagent only a sizeable, independent track — a read-only inventory, a test run whose output you do not need in your context, or parallel verification — never a handful of tool calls. Brief it once with everything it needs, launch independent subagents in one message, and keep the closure set and integration in the main agent.
 
-### Required routing by change signal
+### Checks by what changed
 
-- **Searchable migration or rename remains:** use `burndown-full` for the
-  mechanical sweep, then return here for behavioral verification.
-- **Behavior changed or coverage is missing:** use `test-unit`; tests must be
-  capable of failing for the regression.
-- **API clients, routes, RPCs, webhooks, request/response types changed:** use
-  `audit-fe-api`; fix every mismatch in the affected contract.
-- **4xx/5xx, validation, serialization, CORS, or FE/BE drift appears:** use
-  `debug-fe-be-integration` and verify both sides.
-- **UI flow changed:** use `test-playwright` with
-  `protocol-browser-anti-stall`; drive the real touched flow and fix failures.
-- **Fetching, polling, realtime, lists, images, or heavy rendering changed:**
-  measure the affected path and use `audit-performance` when evidence shows a
-  performance gap. Optimize the root cause; do not add speculative complexity.
-- **Schema, RPC, edge function, RLS, bucket, secret, or cron changed:** obey
-  `full-stack-ship-discipline`; keep local migration/config artifacts aligned
-  with the verified target environment and honor protected-surface approvals.
+Do these here, for each kind of change in the closure set, and add the result
+to the item's evidence. The named skill holds more detail; load it only when
+the check turns up a problem you cannot place.
+
+- Logic: a test that fails without the change and passes with it (`test-unit`).
+- API, route, RPC or webhook: compare path, method, field names, and error shape
+  on both sides, and check what the caller does with a failed response
+  (`audit-fe-api`, `debug-fe-be-integration`).
+- Screen, structure: use the repo's shared parts and tokens. Group related
+  items under plain titles, with one main action. No single stack of
+  everything on the left, no page that is only a longer list on desktop.
+- Screen, states: loading, empty, error and success each show something. A
+  failed save puts the old value back, or keeps what was typed, and says so.
+- Screen, look: open it at 375 and 1440 px, take screenshots and look at them
+  (`test-playwright`, `protocol-browser-anti-stall`). Replace the default
+  looks: gradient hero, three equal cards, emoji as icons, pills on every
+  control, text in a colour too close to its background.
+- Text people read (labels, messages, articles, README): plain words, no code
+  names, one idea per sentence, the point first. Cut inflated words (seamless,
+  robust, unlock, elevate), "not just X but Y", reflex threes and closing
+  flourishes; put a fact there or nothing. Keep every fact (`docs-writer`).
+- Speed (fetching, lists, images, heavy rendering): measure before and after on
+  the same path (`audit-performance`).
+- Schema, RPC, edge function, RLS, bucket, secret or cron: get the approvals
+  the project requires, deploy to the confirmed target, keep the migration file
+  in the repo, then call it as the client role (`full-stack-ship-discipline`).
+- Rename or migration: a search for the old form returns nothing
+  (`burndown-full` for a wide one).
+
+A check you cannot run here is owed, not passed: name it in the report.
 
 ## Phase 3 — Full post-enhancement verification
 
@@ -241,8 +255,8 @@ in this order:
    backend objects and client roles when required.
 8. Run the build when configured.
 9. For user-facing changes, drive the real flow in a headed browser or the
-   repository's platform-appropriate E2E harness. Confirm UI, console, network,
-   persistence, and error states.
+   repository's own E2E harness. Confirm console, network, saved data, a failed
+   save, and the screenshots from Phase 2. Fix what looks wrong before the judge.
 10. Re-run any gate invalidated by a later fix.
 11. Invoke the `completion-judge` subagent with the approved outcome, state-file
     path, relevant diff range, baseline, and fresh command/runtime evidence.
@@ -276,6 +290,7 @@ Use this structure:
 - performance: measured / n/a — <result>
 - build: `<command>` → <result>
 - user flow: `<flow>` → <result>
+- screens and text: `<screenshots looked at>` → <what was fixed>
 - completion judge: `PASS` — claimable level: <level>
 
 ### Baseline unrelated failures
@@ -288,6 +303,10 @@ Use this structure:
 Forbidden success language: "left as follow-up", "out of scope for now", "can
 be done later", "should work", "probably fine", or any claim unsupported by
 fresh evidence.
+
+The person may read only your last message. If the stop hook or a late check
+sends you back after the report, end with the whole report again: what changed
+and where, what was not checked, what you need from them.
 
 Leave `.cursor/complete-everything-state.md` fully ticked as the audit trail
 unless the user asks to remove it.

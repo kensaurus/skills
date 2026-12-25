@@ -24,8 +24,8 @@ In brief:
 4. Implement every item without pausing between milestones. Research uncertain
    approaches, append connected discoveries, and repair validation failures
    immediately.
-5. Compose the applicable skills: `burndown-full`, `test-unit`, `audit-fe-api`,
-   `debug-fe-be-integration`, `audit-performance`, and `test-playwright`.
+5. Run the skill's checks for each kind of change: logic, API, screen, text,
+   speed, schema, rename. Load a specialist skill only when a check needs it.
 6. Run fresh diagnostics, typecheck, lint, tests, API/backend checks, build, and
    real user-flow smoke as applicable. A failure loops back to implementation.
 7. Invoke `completion-judge` with the plan, state file, full diff, baseline, and

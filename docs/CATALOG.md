@@ -726,7 +726,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `research`
 **Triggers:** "/research", "look up current docs", "what does the industry recommend", "research this before we implement", "current best practices"
-**What it does:** Repo-first, version-matched research before a non-trivial change. Reads the current implementation, fetches official docs (Context7 when available), runs Firecrawl broad search → deep scrape → discovery, then writes a gap analysis and a file-mapped plan. Does not implement until asked.
+**What it does:** Repo-first, version-matched research before a non-trivial change. Reads the current implementation, fetches official docs (Context7 when connected), searches the web when the docs do not answer, then writes a gap analysis and a file-mapped plan. Asked for research only, it stops there; asked for the change too, it makes the change in the same turn.
 **Related:** `workflow-onboard`, `plan-*`, `docs-adr`, `complete-everything`
 
 #### `complete-everything`
@@ -915,7 +915,7 @@ Commands fall into two groups: **standalone** (full playbook in the file) and **
 | Command | Points to | Notes |
 |---------|-----------|-------|
 | `/burndown-full` | `burndown-full` | Finish a partial refactor/migration to 100% repo coverage (MATCH/DONE + verification gate) |
-| `/research` | `research` | Three-phase Firecrawl deep research → gap analysis → implementation plan |
+| `/research` | `research` | Official docs and web search → gap analysis → file-mapped plan, and the change if you asked for it |
 | `/complete-everything` | `complete-everything` | Close connected deferrals and prove the whole approved outcome with fresh tests |
 | `/green-repo` | `workflow-green-repo` | Drive the whole repo to green (typecheck/lint/test/build) — authorized debt cleanup |
 | `/ship-and-observe` | `workflow-ship-and-observe` | Deploy, verify the live revision, observe the stability window, roll back if needed |

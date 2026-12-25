@@ -1,143 +1,66 @@
 # Web search: call shapes and queries
 
 Read this when Context7 and the installed version's docs do not answer the
-question. It holds the three-phase web search of `research` Step 3 and the
-fallback when Firecrawl is not available.
+question. It holds the three-phase web search of `research` Step 3.
 
 ## Contents
 
-- [Step 3: Firecrawl — Three-Phase Deep Research](#step-3-firecrawl--three-phase-deep-research)
-- [Step 5: Fallback — WebSearch + WebFetch](#step-5-fallback--websearch--webfetch)
+- [Tools](#tools)
+- [Phase 1: Broad search](#phase-1-broad-search)
+- [Phase 2: Deep read](#phase-2-deep-read)
+- [Phase 3: Discovery](#phase-3-discovery)
+- [When a page does not load](#when-a-page-does-not-load)
 
-## Step 3: Firecrawl — Three-Phase Deep Research
+## Tools
 
-Use the `firecrawl` MCP server. The research happens in three phases: broad search, deep scrape, then discovery.
+Use the host's own web search and page fetch (`WebSearch` and `WebFetch` in
+Claude Code). If a Firecrawl server is connected and has credits, its
+`firecrawl_search`, `firecrawl_scrape` and `firecrawl_map` do the same jobs and
+handle pages that need JavaScript. After one "insufficient credits" or
+sign-in error, use the built-in tools for the rest of the run.
 
-### Phase 1: Broad Search (find what's out there)
+Send independent searches and fetches in one message, so they run together.
 
-Search without scraping first — get URLs and snippets to evaluate:
+## Phase 1: Broad search
 
-```json
-firecrawl:firecrawl_search
-{
-  "query": "[library] [topic] best practices [current year]",
-  "limit": 5,
-  "sources": [{ "type": "web" }]
-}
-```
+Two or three queries from different angles:
 
-Run 2-3 search queries with different angles:
-
-| Angle | Query Pattern |
+| Angle | Query pattern |
 |-------|---------------|
-| Best practices | `[tech] [topic] best practices [current year]` |
-| Implementation guide | `[tech] [topic] production implementation guide` |
-| Common mistakes | `[tech] [topic] common mistakes pitfalls avoid` |
-| Migration/upgrade | `[tech] [topic] migration guide from [old version]` |
+| Best practice | `[tech] [topic] best practices [current year]` |
+| Upgrade | `[tech] [topic] migration guide from [old version]` |
+| Mistakes | `[tech] [topic] common mistakes` |
 | Security | `[tech] [topic] security OWASP [current year]` |
-| Performance | `[tech] [topic] performance optimization production` |
+| Performance | `[tech] [topic] performance production` |
 
-Use search operators for precision:
+Search operators narrow a query: `site:react.dev` for one site, `""` for an
+exact phrase, `-` to leave a word out.
 
-- `site:` to target specific docs sites (e.g., `site:react.dev`, `site:nextjs.org`)
-- `""` for exact phrases
-- `-` to exclude irrelevant results
+## Phase 2: Deep read
 
-### Phase 2: Deep Scrape (read the best sources thoroughly)
+Pick the two or three most authoritative results (official docs, changelogs,
+maintainers' posts) and fetch each page. Ask the fetch for the exact text you
+need, such as the config option and its default, and ask for it verbatim: a
+summary can drop the condition that matters. A long page comes in parts; read
+on from the offset the tool gives.
 
-From Phase 1 results, pick the 2-3 most authoritative URLs (official docs, maintainer blogs, engineering blogs). Scrape each for full content:
+A search result's snippet is not a source. Cite only a page you fetched.
 
-```json
-firecrawl:firecrawl_scrape
-{
-  "url": "<authoritative-url>",
-  "formats": ["markdown"],
-  "onlyMainContent": true
-}
-```
+## Phase 3: Discovery
 
-For extracting specific data points (config options, API parameters, migration steps):
+Look for code that solved the same problem:
 
-```json
-firecrawl:firecrawl_scrape
-{
-  "url": "<docs-url>",
-  "formats": ["json"],
-  "jsonOptions": {
-    "prompt": "Extract the recommended configuration options and their default values",
-    "schema": {
-      "type": "object",
-      "properties": {
-        "options": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "name": { "type": "string" },
-              "recommended": { "type": "string" },
-              "description": { "type": "string" }
-            }
-          }
-        }
-      }
-    }
-  }
-}
-```
+| Query | Finds |
+|-------|-------|
+| `site:github.com [tech] [topic] example` | Repos that do it |
+| `[tech] [topic] "how we" production` | Experience reports |
+| `[tech] [topic] issue [error text]` | Known bugs and their workarounds |
 
-If a documentation site is large and you're not sure which page has the answer, use `firecrawl_map` first to discover the right page:
+Read the file that does the work, not only the README.
 
-```json
-firecrawl:firecrawl_map
-{
-  "url": "https://docs.example.com",
-  "search": "[your topic]",
-  "limit": 20
-}
-```
+## When a page does not load
 
-Then scrape the specific page(s) found.
-
-### Phase 3: Discovery (find reference implementations)
-
-Search for real-world codebases that solved the same problem:
-
-```json
-firecrawl:firecrawl_search
-{
-  "query": "[tech] [topic] example implementation github",
-  "limit": 5,
-  "sources": [{ "type": "web" }]
-}
-```
-
-Also try:
-
-| Discovery Query | Purpose |
-|-----------------|---------|
-| `[tech] [topic] open source example` | Find real implementations |
-| `[tech] [topic] starter template boilerplate` | Find scaffolded patterns |
-| `[tech] [topic] "how we" OR "how I" production` | Find experience reports |
-| `site:github.com [tech] [topic] in:readme` | Find repos directly |
-
-Scrape the README or relevant docs of promising repos to extract their architectural decisions.
-
-## Step 5: Fallback — WebSearch + WebFetch
-
-When Firecrawl MCP is unavailable, use built-in tools with the same three-phase approach:
-
-### Phase 1: Broad Search
-```
-WebSearch(search_term: "[tech] [topic] best practices [current year]")
-```
-
-### Phase 2: Deep Read
-```
-WebFetch(url: "<authoritative-url-from-search>")
-```
-
-### Phase 3: Discovery
-```
-WebSearch(search_term: "[tech] [topic] github example implementation")
-```
-
+- 429 or a timeout: wait and try once more, then use another official page.
+- The page needs JavaScript: try the docs site's Markdown version (`.md` at
+  the end of the URL, or `llms.txt`), then the source file in the docs repo.
+- Behind a sign-in: say so and name what you could not read.
