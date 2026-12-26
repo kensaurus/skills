@@ -27,7 +27,7 @@ Neighbors: `test-load`.
 
 1. Observe: quote the call/mutation and whether timeout, retry+jitter, or idempotency key exists
 2. Interpret: hang, retry storm, double-write, or silent catch?
-3. Classify: Implemented / Partial / Missing (per matrix row)
+3. Follow it to the end: after a timeout, a long outage and a partial result, what is stuck, lost, saved as complete, or done twice?
 4. Severity: payment/webhook without idempotency, or no timeout on a live path = Critical
 
 ## Worked example
@@ -59,23 +59,29 @@ library), note reduced applicability.
 
 ---
 
-## Phase 1 — Research current patterns  [HIGH freedom]
+## Phase 1 — Trace the riskiest paths first  [HIGH freedom]
 
-Follow `/research`: current-year resilience patterns for the detected stack (retry/backoff
-libraries, circuit-breaker options, idempotency-key conventions, the platform's rate-limit
-primitives). Anchor to installed versions.
+Pick the two or three paths where failure costs users most (money, their
+recordings or entries, sign-in). Read each one end to end, from the trigger to
+the stored result and back to the screen. For each, walk through one slow call,
+one outage longer than the retry limit, and one half-finished result. Note who
+makes the next attempt and what the user sees. These traces are the core of the
+report; the matrix only catches what they missed.
+
+Look up a library default (such as a built-in retry count) in its official docs
+only when a finding depends on it.
 
 ---
 
 ## Phase 2 — Resilience matrix (per external call / mutation / endpoint)  [HIGH freedom; greps LOW]
 
-For each surface, mark **Implemented / Partial / Missing** with `file:line`:
+Check the remaining surfaces against each row. Finding the keyword is not enough: confirm that the mechanism also recovers and that every caller uses it.
 
 | Concern | What to check | Why it matters |
 |---|---|---|
 | **Timeout** | Every outbound call has an explicit timeout | No timeout = hung requests exhaust the pool |
 | **Retry + backoff** | Transient failures retried with exponential backoff **+ jitter**, capped | Naive retries cause retry storms |
-| **Circuit breaker** | Repeated downstream failure trips a breaker / stops hammering | Prevents cascading failure |
+| **Circuit breaker** | Trips on repeated failure, and something still probes so it can close again | Prevents cascading failure |
 | **Idempotency** | Writes/webhooks/payments use an idempotency key or dedupe | Prevents double-charge / double-write on retry |
 | **Rate limiting** | Public/expensive endpoints are rate-limited per client | Prevents abuse and cost blowups |
 | **Cancellation** | Long/aborted requests are cancellable (`AbortSignal`/context) | Frees resources on navigation/timeout |
@@ -109,27 +115,13 @@ rg -n "password|token|secret|email|ssn|card|cvv" -g "*.{ts,tsx,js,py}" | rg -n "
 
 ## Phase 4 — Prioritized report (read-only)  [HIGH freedom]
 
-```markdown
-## Resilience Audit — [repo] — [date]
-**Surfaces:** [N outbound calls · M mutations · K webhooks/payments · queues/cron]
+1. Answer first, in two or three plain sentences: will this survive real
+   traffic, and what breaks first?
+2. Findings, worst first: what happens to the user, `file:line`, the fix, and
+   the skill that owns it. Group small ones.
+3. One line for everything that is sound or does not apply.
 
-### Critical (data loss / double-charge / outage risk)
-| Gap | Surface | file:line | Fix via |
-|---|---|---|---|
-| No idempotency key on payment webhook | /api/webhooks/stripe | ... | backend-patterns |
-
-### High / Medium
-| Concern | Implemented | Partial | Missing | Fix via |
-|---|---|---|---|---|
-| Timeouts | [n] | [n] | [n] | backend-error-handling |
-| Retry+backoff | ... | ... | ... | backend-patterns |
-| PII in logs | ... | ... | ... | backend-observability |
-
-### Recommended order
-1. [Critical idempotency/timeout gaps] → backend-patterns / backend-error-handling
-2. [Rate limiting + LLM cost] → plan-llm-cost-guardrails
-3. [Observability + PII redaction] → backend-observability
-```
+Leave out empty sections and count tables. Hosted systems are read-only: no sign-up, write, RPC or probe unless the user named that environment.
 
 **Forbidden:** claiming production-readiness from passing tests alone; treating an empty
 `catch` as handled; skipping the payment/webhook idempotency check.

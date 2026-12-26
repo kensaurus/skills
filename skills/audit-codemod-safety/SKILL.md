@@ -55,6 +55,11 @@ Establish what was done and how:
 Get the diff **and** the codemod script if it exists. Auditing the *rule*
 often finds the gap faster than reading 300 diffs.
 
+No "before" to compare with (one commit, no script)? Look for an earlier
+version in the published package, a tag or the docs. If there is none, the
+answer is "cannot be checked": say it first, name what would settle it, and
+stop. Oddities in today's code are notes, not findings.
+
 ---
 
 ## Phase 1 — Behavior-preservation  [HIGH freedom]
@@ -143,8 +148,10 @@ remove but left dangling; or new ones it referenced but never created.
 
 ## Output format
 
-1. Transform summary: tool | rule | files touched | AST or text | tests covering the paths?
-2. Behavior-change findings: file:line | trap type | severity (critical = silent runtime change) | why the diff looks fine but isn't
-3. Coverage / consistency findings: surviving old-pattern instances | inconsistent conversions | orphans
-4. Verification log: high-risk files traced | result; test-coverage verdict on transformed paths
-5. Fix plan: silent behavior changes first, then migration completeness, then consistency; handoffs to `test-visual-regression`, `plan-test-coverage`, `audit-gate-logic`, a fix session. Present and stop.
+1. Answer first, in one sentence: preserved, broken, or cannot be checked, and
+   why. Then the transform: tool, rule, files touched, AST or text.
+2. Behavior changes, worst first: `file:line`, the trap, why the diff looks
+   fine but isn't.
+3. Leftovers: old-pattern survivors, inconsistent conversions, orphans.
+4. What you traced by hand, and which transformed paths no test covers.
+5. Fix plan, no empty sections: silent behavior changes first, then migration completeness, then consistency; handoffs to `test-visual-regression`, `plan-test-coverage`, `audit-gate-logic`, a fix session. Present and stop.

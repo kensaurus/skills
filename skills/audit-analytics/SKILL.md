@@ -115,10 +115,11 @@ double-counts users.
 
 ## Output format
 
-1. Funnel coverage: step | required event | present? | notes
-2. Taxonomy findings: inconsistent/dead/duplicate/phantom | severity | fix
-3. PII/consent: event | problem | handoff to `plan-privacy-compliance`
-4. Fix plan: taxonomy → missing events → consent gate, severity-ordered
+1. Answer first: which business question can the data not answer today?
+2. Findings, worst first (consent, then missing funnel steps, then names):
+   what goes wrong, `file:line`, the fix
+3. Funnel table, only for steps with a gap: step | required event | notes
+4. One line: what is sound. Leave out empty sections
 
 ## Related
 

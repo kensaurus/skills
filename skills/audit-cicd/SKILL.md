@@ -71,7 +71,9 @@ For each `.github/workflows/*.yml`, check for the recurring cost drivers:
 - [ ] **Expensive runners on ordinary pushes** — `macos-*` / `*-large` firing
       on every push instead of `workflow_dispatch` or version tags only.
 - [ ] **No path filters** — docs/config-only changes run the full heavy suite
-      (add `paths:` / `paths-ignore:`).
+      (add `paths:` / `paths-ignore:`, but never on a workflow that holds a
+      required check: a skipped one stays pending and blocks the merge; decide
+      inside the job with a changed-files step).
 - [ ] **Doomed jobs** — a costly job (visual/e2e/Lighthouse) runs in parallel
       with a cheap gate and keeps burning minutes after the gate fails
       (gate it with `needs: [...]`).

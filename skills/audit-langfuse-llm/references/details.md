@@ -150,7 +150,7 @@ test with an off-topic input).
 Wait 5-10 seconds after each trigger, then:
 
 ```bash
-npx @langfuse/cli@1.4.0 api traces list --limit 10
+npx @langfuse/cli@1.4.0 api observations list --is-root-observation --limit 10
 ```
 
 For each new trace, verify:

@@ -91,75 +91,26 @@ DATABASE ENVIRONMENT:
 
 ---
 
-## Step 1: Research Schema Best Practices
+## Step 1: Follow the riskiest rules first
 
-### 1a. Context7 — ORM Documentation
+Pick the two or three rules that would hurt most if broken: who may see a row,
+totals that must add up, records that must exist once. For each, list every
+way data is written and read: policies, triggers, functions that run as owner,
+views, sync rules, realtime, server code. Then check that all of them apply the
+same rule, also after a later migration replaced one of them. A rule kept in
+the policy but missing in another copy is the finding. These traces lead the
+report.
 
-If using Prisma:
-
-```json
-context7:resolve-library-id
-{
- "libraryName": "prisma",
- "query": "schema best practices indexes relations"
-}
-```
-
-```json
-context7:query-docs
-{
- "libraryId": "<RESOLVED_ID>",
- "query": "schema best practices naming conventions indexes onDelete"
-}
-```
-
-If using Drizzle, resolve `drizzle-orm` instead.
-
-### 1b. Firecrawl — Current Database Patterns
-
-```json
-firecrawl:firecrawl_search
-{
- "query": "PostgreSQL schema design best practices [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
-
-Additional searches based on detected stack:
-
-| Stack | Search Query |
-|-------|-------------|
-| Supabase | `Supabase RLS policies best practices performance [current year]` |
-| Prisma | `Prisma schema design relations indexes best practices [current year]` |
-| Drizzle | `Drizzle ORM schema patterns migrations [current year]` |
-| General | `PostgreSQL indexing strategy production optimization` |
-
-Scrape the most authoritative result:
-
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<BEST_RESULT_URL>",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
-
-### 1c. Supabase Docs Search
-
-If Supabase:
-
-```json
-supabase:search_docs
-{
- "graphql_query": "{ searchDocs(query: \"RLS policy performance best practices\", limit: 3) { nodes { title href content } } }"
-}
-```
+Check ORM or Postgres facts in the official docs (Context7,
+`supabase:search_docs`) when a finding depends on them.
 
 ---
 
 ## Step 2: Gather Full Schema
+
+No database access? Rebuild the current state from the migrations in order (the
+last definition of each policy, trigger and function wins), say so once, and
+skip Steps 2 and 4.
 
 ### 2a. List All Tables (Supabase MCP)
 
@@ -264,7 +215,7 @@ WHERE table_schema = 'public' AND column_name ~ '[A-Z]';
 |------|----------|
 | Primary keys | `uuid` with `gen_random_uuid()` or `cuid` |
 | Timestamps | `timestamptz` (NOT `timestamp`) |
-| Money | `numeric(12,2)` or `bigint` (cents) — not `float`/`real` (binary rounding loses cents) |
+| Money | exact type: `numeric` or integer minor units, one choice across the schema — not `float`/`real` (binary rounding loses cents) |
 | Email | `text` with CHECK constraint or `citext` |
 | Status/enum | Postgres `enum` type or `text` with CHECK |
 | JSON | `jsonb` (NOT `json`) |
@@ -312,7 +263,7 @@ SELECT event_object_table, trigger_name FROM information_schema.triggers
 WHERE trigger_schema = 'public' AND action_statement LIKE '%updated_at%';
 ```
 
-Also check the experience data rules: idempotent create, soft delete, `created_by` / `updated_by` / `actor_type`, a defined meaning for each `NULL`, money as integer minor units, `timestamptz`. Checks and queries: [references/experience-data-rules.md](references/experience-data-rules.md).
+Also check the experience data rules: idempotent create, soft delete, `created_by` / `updated_by` / `actor_type`, a defined meaning for each `NULL`, one exact money type plus a currency code, `timestamptz`. Checks and queries: [references/experience-data-rules.md](references/experience-data-rules.md).
 
 ### 3.4 Constraints and Validation
 
@@ -387,6 +338,8 @@ GROUP BY t.table_name HAVING COUNT(i.indexname) <= 1;
 | Service role | Bypasses RLS (never expose to client) |
 | Performance | `(select auth.uid())` subquery pattern |
 | Indexes | On columns used in policies |
+
+A subquery inside a policy runs under the caller's own RLS on that table; check that before calling a policy too open or too closed.
 
 **Audit queries:**
 

@@ -23,7 +23,7 @@ PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=<session> <command> [args]
 ```
 
-Verified against `@playwright/cli@0.1.17`.
+Command names checked against `@playwright/cli@0.1.25`.
 
 ---
 

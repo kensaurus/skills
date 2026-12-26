@@ -145,9 +145,8 @@ SPAs (React, Next.js, Vue) fire `load` before hydration completes — never trus
 
 Never repeat the exact same failing action without new evidence.
 
-**Fresh refs after every state change.** Refs from a stale `snapshot` are invalid after any
-navigate/click/fill/hover/key press. Re-`snapshot` before the next interaction. `click` also accepts
-a unique CSS selector, which survives state changes better than a ref.
+**Fresh refs.** Re-`snapshot` after a navigation, or when a ref is reported not found. `click` also
+accepts a unique CSS selector, which survives state changes better than a ref.
 
 ## 6. Evidence before retry  [LOW freedom — run exactly]
 

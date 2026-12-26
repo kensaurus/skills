@@ -81,8 +81,8 @@ or the user is charged twice.
 
 **Prices** — From the store (localized), never hardcoded.
 
-**Edges** — Interrupted purchase resumes; sandbox vs prod receipt mix-up;
-clock-gamed trials.
+**Edges** — Interrupted purchase resumes; a pending payment shows as pending,
+never as failed; sandbox vs prod receipt mix-up; clock-gamed trials.
 
 ---
 
@@ -115,11 +115,12 @@ Confirm backend entitlement flips.
 
 ## Output format
 
-1. Setup: layer, products, entitlement SoT
-2. Findings: issue | severity | `file:line` | fix shape
-3. Lifecycle grid: state × handled?
-4. Sandbox log: scenario | expected | actual
-5. Fix plan: server verify + restore first
+1. Answer first: can someone get Pro without paying, or pay without getting it?
+2. Findings, worst first: what happens to the buyer, `file:line`, the fix
+3. Lifecycle states that are not handled
+4. Sandbox results; without a device or sandbox, one line with the scenarios
+   the owner must test by hand
+5. One line: what is sound. Leave out empty sections
 
 ## Related
 

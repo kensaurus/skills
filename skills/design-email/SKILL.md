@@ -179,13 +179,18 @@ Code: [references/react-email-and-send.md](references/react-email-and-send.md) Â
 
 ### Add a Supabase Edge Function trigger (if using Supabase)
 
-`supabase/functions/send-welcome-email/index.ts`: Deno `serve`, read `record` from the database webhook body, `npm:resend` with `Deno.env.get('RESEND_API_KEY')`, send rendered HTML, return `OK`.
+`supabase/functions/send-welcome-email/index.ts`: Deno `serve`, read `record` from the database webhook body, `npm:resend` with `Deno.env.get('RESEND_API_KEY')`, check a shared secret header first, send rendered HTML, return `OK`.
 Code: [references/react-email-and-send.md](references/react-email-and-send.md) Â§Supabase Edge Function trigger.
 
 Deploy:
 ```bash
+supabase secrets set EMAIL_WEBHOOK_SECRET=<long random value>
 supabase functions deploy send-welcome-email --no-verify-jwt
 ```
+
+`--no-verify-jwt` makes the URL public, so the secret check is what stops
+strangers sending mail from your domain. Add the same value as the
+`x-webhook-secret` header on the database webhook.
 
 ---
 

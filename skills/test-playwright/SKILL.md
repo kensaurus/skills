@@ -85,8 +85,7 @@ Scope is this session's diff plus its blast radius; full-app coverage belongs to
 
 ```bash
 git status --short
-git diff --stat HEAD
-git diff HEAD --name-only
+git diff --stat "$(git merge-base origin/main HEAD)"   # committed and uncommitted
 ```
 
 2. **Map files → user-facing surfaces.**
@@ -109,8 +108,11 @@ SESSION SCOPE:
 - Blast radius (shared code → consumers): [list]
 - Backend paths touched (APIs/tables/RPCs): [list]
 - Dev URL: http://localhost:[port] Auth: [method / test account]
-- User journeys to drive: [ordered list of 2–6 real flows]
+- User journeys to drive: [the real flows this diff can change, up to 6]
 ```
+
+If no changed file reaches the running app (hooks, CI, tests, docs), say so,
+name the check that covers it, and stop.
 
 ---
 
@@ -123,7 +125,7 @@ before opening the browser.
 PW="npx --yes @playwright/cli@0.1.25"
 ```
 
-1. Check `terminals/` for a running dev server. If none, start it
+1. Check whether the dev URL answers. If not, start the dev server
    (`block_until_ms` sized to startup) or tell the user and stop.
 2. Name the session after the task (`-s=qa-<feature>`). Never reuse another
    agent's name.

@@ -55,7 +55,7 @@ These apply to every string in every locale:
 1. Observe: quote the source string or locale key (`file:line`) and the base-locale counterpart
 2. Interpret: does a native speaker get a next step, or a literal/dev-voiced phrase?
 3. Classify: hardcoded / missing key / too-literal / wrong-tone / format-mismatch / untranslated-key
-4. Severity: checkout, auth, and error strings first; `[TODO]` if you are not a native speaker
+4. Severity: checkout, auth, and error strings first; list what needs a native check in the report
 
 ## Worked example
 
@@ -251,7 +251,7 @@ Save screenshots under `.playwright-mcp/`.
 ## Self-critique before applying  [LOW freedom — do not skip]
 
 1. Evidenced: `file:line` + key, not "Japanese feels off"
-2. Native-or-TODO: if you are not a native speaker, mark `[TODO]`; do not ship confident wrong idiom
+2. Native check: write your best plain wording and list the key as "needs native review" in the report; never put a note in a string users see
 3. Completeness first: missing keys listed before quality nits
 4. Right owner: breakpoint overflow that is not locale-length → `audit-responsive`; WCAG → `audit-accessibility`
 5. **Do not delete copy** to "fix" i18n — extract or rewrite
@@ -291,11 +291,10 @@ Edit the translation files directly. Prioritise:
 
 ### Fix 3: Add missing locale keys
 
-For any key missing in a non-English locale, add a natural translation.
-If you don't have a native speaker for a locale, use a clearly-marked placeholder:
-```json
-"some_key": "[TODO: needs native Japanese review] {{count}} items selected"
-```
+For any key missing in a non-English locale, add a natural translation with the
+same placeholders and every plural branch the locale needs. Then render each
+plural key with 0, 1 and 2 through the app's own formatter: an empty result is
+a bug. List keys that need a native check in the report, not in the string.
 
 ### Fix 4: Fix number/date/currency formatting
 
@@ -337,5 +336,5 @@ new Intl.NumberFormat(locale, { style: 'currency', currency: 'JPY' }).format(123
 [date/number/currency issues found and fixed]
 
 ### Still needs native review
-[keys marked [TODO] that need a human native speaker]
+[keys that need a native speaker's check]
 ```

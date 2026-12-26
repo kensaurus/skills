@@ -20,12 +20,15 @@ You drive the **live non-prod app** like a slightly careless user. The job is
 bugs live in the **guest vs logged-in diff**. Report only — do not fix in this
 pass. Pair with `protocol-browser-anti-stall`. Hand real bugs to
 `workflow-feedback-to-closure`. Lock a fix later with `test-playwright`.
-Your turn ends with the Phase 3 report after all three identities have run — not after the guest pass, and not with charters still open inside their time-box.
+Your turn ends with the Phase 3 report after every identity the app has was run — not after the guest pass, and not with charters still open inside their time-box.
 
 This is **not** `test-qa` (story/CRUD), **not** `test-red-team` (hostile
 matrix), **not** `test-playwright` (this-diff PDCA + fix-as-you-go).
 
 Neighbors: `test-playwright`, `audit-auth-flows`, `audit-ux-journeys`, `audit-accessibility`.
+
+No login in this app, or no test account? Run the guest charters only, mark the
+other two identities N/A, and leave out the diff table.
 
 ## How to reason (before a finding)
 

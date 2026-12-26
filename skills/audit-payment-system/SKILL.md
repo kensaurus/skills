@@ -40,8 +40,9 @@ Not every app needs an in-house double-entry ledger. Stripe Checkout offloads
 ledger, settlement, and most PCI — flagging "no double-entry ledger" there is
 noise. **Idempotency, webhook verification, state sync, and tokens-only** apply
 to *everyone* who moves money. Gate depth by scope (Phase 0). **Critical = a
-customer is charged twice, money is lost/unaccounted, or card data is
-exposed.** There is no "low severity" for a double-charge.
+customer can be charged twice today, money is lost/unaccounted, or card data is
+exposed.** A gap in a feature that is switched off goes under "Before you turn
+it on", after the live findings.
 
 ## How to reason — Observe → Interpret → Classify → Severity
 
@@ -98,16 +99,25 @@ Record a **payment profile** and pick the tier — apply only in-scope rows:
 | **P1 — Platform / marketplace** | Connect-style split payments, payouts to sellers, multi-party balances | + payout/clawback **saga**, an **internal ledger** for balances owed, multi-party reconciliation, dispute→clawback flow |
 | **P2 — Gateway / PSP / wallet / fintech** | own ledger, direct acquirer/bank/card-network, issues balances | + full **double-entry append-only ledger**, **3-way reconciliation** (ledger↔settlement↔bank), settlement-file ingestion, sharding/serialized balance updates, in-house **fraud engine**, AML/sanctions, PCI DSS Level 1 |
 
+Apps that sell credits and spend them in their own database are P0 **plus** a
+ledger check: treat every stored paid amount as money.
+
 If there is **no** money movement (no PSP, no charge/ledger paths), stop and report reduced
 applicability. If card data appears in the last `rg` above, that is **Critical, report immediately**.
 
 ---
 
-## Phase 1 — Research (version-anchored, provider-aware)  [HIGH freedom]
+## Phase 1 — Follow the money first  [HIGH freedom]
 
-Follow `/research`. Anchor to the **installed** SDK version and the provider's
-*current* API (e.g. Stripe **PaymentIntents**, not the legacy Charges API).
-Confirm the current-year shape of the controls before judging the code.
+Before the matrix, trace each paid amount through its whole life: bought, held,
+spent, refunded, expired, and deleted with its owner. List every column or
+record that holds a paid amount, then open each path that ends one of those
+states and confirm it reads all of them. An amount one path forgets is lost
+money. These traces lead the report; the matrix catches the rest.
+
+Check provider facts against the **installed** SDK version and current API
+(e.g. Stripe **PaymentIntents**, not the legacy Charges API) when a finding
+depends on them.
 
 **When the provider is Stripe and the Stripe MCP is connected, use it as the authoritative source.** This pack does not bundle it (`mcp/` ships Firecrawl, Context7 and Supabase); connect Stripe's own MCP or plugin, or else follow `/research` against docs.stripe.com for the same checks:
 
@@ -144,7 +154,7 @@ Full matrix (control | bites in prod if missing | fix via): [references/matrix.m
 
 Rules:
 - Evidence or it didn't happen: every verdict cites `file:line` or "searched, none found".
-- N/A is first-class: record *why* (scope tier), don't drop the row.
+- N/A rows: one line in total, with the tier as the reason.
 - No double-counting: link per-call resilience to `audit-resilience`, PCI to `audit-security`.
 - No PoCs: do not write replay, spoof, or card-testing procedures.
 
@@ -152,8 +162,7 @@ Rules:
 
 ## Phase 3 — Prioritized report (read-only)  [HIGH freedom]
 
-One markdown report: header (provider(s), scope tier + evidence, in-scope groups, N/A rows + why); a **Critical** table (finding | control | file:line | why it bites | fix via) for money loss, double-charge, and card-data exposure; a **High / Medium** matrix summary per group (Implemented | Partial | Missing | N/A | fix via); and a **lift-to-production roadmap** ordered by blast radius — idempotency → verify + dedup webhooks → atomic state+ledger+outbox and pull-based recovery → [P1/P2] double-entry ledger + daily reconciliation → tokens-only + key rotation + access audit → breaker/bulkhead + fraud fail-policy.
-Report skeleton with example rows: [references/report-template.md](references/report-template.md).
+Answer first: can money be lost or taken twice today, and where? Then findings, worst first: what happens to the customer, `file:line`, control id, fix, owning skill. Then "Before you turn it on" for switched-off features. End with one line for the groups that passed or do not apply. No empty sections. Hosted systems are read-only: no sign-up, write, RPC or probe unless the user named that environment.
 
 **Forbidden:** declaring "production-grade" from passing tests alone; flagging P2-only controls
 (in-house ledger, 3-way bank match, sharding) against a P0 merchant integrator; re-auditing per-call
@@ -190,4 +199,3 @@ remediation is human-reviewed, runs at high effort, and keeps the `approved-plan
 
 - [Payment correctness matrix A1–G4](references/matrix.md)
 - [Per-control detection commands and signals](references/checklist.md)
-- [Prioritized report template](references/report-template.md)

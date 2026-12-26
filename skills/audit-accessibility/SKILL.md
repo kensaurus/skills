@@ -348,7 +348,7 @@ issue short ID and `tagKey` `browser`.
 ### 5a. Missing ARIA Attributes
 
 ```
-Grep(pattern: "<(div|span)[^>]*onClick", glob: "*.{tsx,jsx}")
+Grep(pattern: "<(div|span|tr|td|th|li|section|article)\b[^>]*onClick", glob: "*.{tsx,jsx}", multiline: true)
 ```
 
 Ripgrep has no lookahead by default, so read each hit for `role` and `tabIndex`.

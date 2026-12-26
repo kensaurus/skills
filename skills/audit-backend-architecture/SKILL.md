@@ -100,19 +100,24 @@ applicability — hand any API-client concerns to `audit-fe-api`.
 
 ---
 
-## Phase 1 — Research current patterns  [HIGH freedom]
+## Phase 1 — Read the system as built first  [HIGH freedom]
 
-Follow `/research`: confirm current-year conventions and the *installed* libraries for the detected
-stack (gateway/proxy, breaker/bulkhead libs, outbox/CDC tooling, saga/workflow engines, mesh mode).
-Anchor recommendations to versions actually in the manifest — never propose a library the repo can't
-run.
+Trace sign-in, the most important write and the most important read from the
+client to the database and back. For each, answer: what stops the same record
+being stored twice; what the session is bound to (user, project, tenant); do
+client and server agree on fields, limits and error codes; how functions and
+migrations get deployed; what the user sees when a step fails. These traces
+lead the report. The matrix below only catches patterns they missed.
+
+Check library facts against the versions in the manifest when a finding
+depends on them; never propose a library the repo can't run.
 
 ---
 
 ## Phase 2 — Architecture maturity matrix  [HIGH freedom]
 
-For **each in-scope pattern**, mark `Implemented / Partial / Missing / N/A` with `file:line`, a
-one-line "why it matters", and the fix-delegate. **Detailed detection commands, "good vs. red-flag"
+For each in-scope pattern, note `Implemented / Partial / Missing` with `file:line`, why it matters
+here, and the fix-delegate. **Detailed detection commands, "good vs. red-flag"
 signals, and fix targets for every pattern are in [references/patterns.md](references/patterns.md)** —
 load it and work through the applicable rows.
 
@@ -133,7 +138,7 @@ load it and work through the applicable rows.
 | 13 | **Cell-based architecture** | T3 (scale) | Blast-radius isolation, shared-nothing cells, cell-scoped routing/identity | `backend-patterns` |
 | 14 | **Zero-trust / mTLS / service identity** | T2+ | Service-to-service auth, no implicit trust inside the network | `audit-security` |
 | 15 | **Distributed tracing + SLOs** | T1+ | OpenTelemetry trace/correlation IDs across hops; RED/USE metrics; SLOs/error budgets | `backend-observability` |
-| 16 | **Contract testing** | T2+ | Consumer-driven contracts (Pact/OpenAPI) between clients↔BFF and service↔service | `test-unit`, `audit-fe-api` |
+| 16 | **Contract alignment** | T1+ | Client and server agree on fields, limits and error codes; consumer-driven contract tests (Pact/OpenAPI) from T2 | `test-unit`, `audit-fe-api` |
 
 ### Communication & data-flow choices (decide per interaction, not per system)
 
@@ -148,7 +153,7 @@ the stage. Detection + trade-offs in references/patterns.md.
 
 Rules:
 - Evidence or it didn't happen: every verdict cites `file:line` or "searched, none found".
-- N/A is a first-class verdict: record *why* (topology tier), don't silently drop a row.
+- N/A patterns: one line in total, with the tier as the reason.
 - **Don't double-count** `audit-resilience`'s per-call concerns; link to it instead.
 
 ---
@@ -195,47 +200,15 @@ For every candidate pattern, classify it into one of three buckets from the dete
 
 ## Phase 4 — Prioritized report + decision (read-only)  [HIGH freedom]
 
-```markdown
-## Backend Architecture Audit — [repo] — [date]
-**Topology:** [tier + evidence: N services · broker? · k8s? · transport]
-**Stage on the ladder:** [0–4]  ·  **In scope:** [patterns]  ·  **N/A (out of tier):** [list + why]
+1. Answer first: what will really go wrong with this backend, in two or three
+   plain sentences, plus the tier and its evidence.
+2. Findings, worst first: what happens to users or data, `file:line`, the
+   smallest fix, owning skill. A pattern is worth naming only as the fix for a
+   symptom you showed.
+3. Adopt when: at most three patterns, each with its trigger.
+4. One line: what is sound, and what does not apply to this tier.
 
-### Adopt now (present pain → pattern, with evidence)
-| Pattern | Symptom (file:line) | Payoff | Fix via |
-|---|---|---|---|
-| Cache-aside | product page: 100ms DB read per request, no cache (api/products.ts:40) | ~10ms cached reads, DB load ↓ | backend-patterns |
-
-### Adopt when (named trigger, not yet)
-| Pattern | Trigger to watch for |
-|---|---|
-| Database-per-service | orders + billing need independent deploy cadence / separate teams |
-
-### Defer — would be over-engineering now
-| Pattern | Why premature |
-|---|---|
-| CQRS / event sourcing | reads and writes don't diverge; a repository is simpler |
-| Service mesh / cell-based | single modular deploy; no 10+-service fleet |
-
-### Critical (data loss / cascading outage / silent inconsistency)
-| Gap | Pattern | file:line | Why it bites in prod | Fix via |
-|---|---|---|---|---|
-| Payment writes DB then publishes to Kafka separately | Outbox (#6) | orders/service.ts:88 | Dual-write: crash between = paid order, no fulfillment event | backend-patterns |
-| No breaker/bulkhead around payment provider | #3/#4 | ... | One slow provider exhausts the pool → whole API 503s | audit-resilience/backend-patterns |
-
-### High / Medium (maturity matrix)
-| Pattern | Implemented | Partial | Missing | N/A | Fix via |
-|---|---|---|---|---|---|
-| API gateway | ... | ... | ... | | backend-patterns |
-| BFF / composition | ... | ... | ... | | design-api |
-| Hexagonal | ... | ... | ... | | workflow-refactor |
-
-### Lift-to-production roadmap (ordered)
-1. Close dual-write with Outbox (+ idempotent consumers) → backend-patterns
-2. Breaker + bulkhead on every external dependency → audit-resilience → backend-patterns
-3. Centralize gateway concerns (auth/rate-limit/CORS/logging) → backend-patterns / audit-security
-4. Distributed tracing + SLOs before scaling → backend-observability
-5. [T3] Adopt ambient mesh for mTLS/L7 instead of hand-rolled retries → backend-patterns
-```
+Leave out empty sections. Hosted systems are read-only: no sign-up, write, RPC or probe unless the user named that environment.
 
 **Forbidden:** declaring "production-grade" from passing tests alone; flagging T3-only patterns
 (mesh, cell-based, CQRS) against a T1 monolith; re-auditing per-call timeouts/retries that
