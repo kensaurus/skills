@@ -186,7 +186,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | Skill | What it does |
 |:------|:-------------|
 | `housekeep-backlog` | Inventory parked work — unfinished plans, deferred phases, TODO/FIXME, skipped tests, open findings — into a living BACKLOG.md that diffs… |
-| `housekeep-dead-code` | Remove dead code by category — one commit each, typecheck and tests between, bisect on red — then add a Knip ratchet |
+| `housekeep-dead-code` | Remove dead code one category at a time, typecheck and tests between, bisect on red |
 | `housekeep-design` | Consolidate a drifted design system into one token and component source of truth |
 | `housekeep-files` | Copy-not-move organizer for document trees: hash inventory, dry run, labeled copies, a catalog, every source verified |
 | `housekeep-gates` | Consolidate accreted CI gates, ratchets, and hooks into one required aggregator check |

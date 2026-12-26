@@ -11,7 +11,7 @@ regrows within weeks.
 - 3. tsconfig
 - 4. ESLint (flat config)
 - 5. lint-staged, and why Knip is not in pre-commit
-- 6. GitHub Actions job
+- 6. GitHub Actions step
 - 7. Aggregator wiring (`housekeep-gates` contract)
 - 8. Types-drift guard (Supabase repos)
 - 9. Ratchet the other counts
@@ -136,10 +136,12 @@ pre-push, calling the same script CI calls:
 npm run knip
 ```
 
-## 6. GitHub Actions job
+## 6. GitHub Actions step
+
+Add the two `npm run knip` lines as steps in the job that already runs lint. Only a
+repo with no such job needs this one:
 
 ```yaml
-# add to the existing ci.yml rather than a new workflow if one exists
   dead-code:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -168,8 +170,8 @@ restores `~/.npm`. Add an explicit `actions/cache` step if you want it.
 
 ## 7. Aggregator wiring (`housekeep-gates` contract)
 
-Add one job to the existing aggregator's `needs:` — do not create a second
-required check.
+As a step in a job the aggregator already needs, there is nothing to wire. With a
+new job, add it to the aggregator's `needs:`; do not create a second required check.
 
 ```yaml
   gate:

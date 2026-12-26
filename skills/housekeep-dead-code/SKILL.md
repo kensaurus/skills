@@ -1,23 +1,23 @@
 ---
 name: housekeep-dead-code
 description: >
-  Remove dead code by category — one commit each, typecheck and tests between,
-  bisect on red — then add a Knip ratchet. Use when "delete the dead code" or
+  Remove dead code one category at a time, typecheck and tests between, bisect
+  on red. Adds a Knip ratchet only if asked. Use when "delete the dead code" or
   "wire up Knip". Audit first → plan-dead-code. README/deps →
   workflow-housekeep.
 license: MIT
 ---
 
-# housekeep-dead-code — Delete by category, then ratchet
+# housekeep-dead-code — Delete by category, one at a time
 
 **Degree of freedom: MIXED.** Category order, the `--fix-type` sequence,
-one-commit-per-category, and verification between commits `[LOW freedom —
+one category at a time, and verification between categories `[LOW freedom —
 run exactly]`; whether a specific flagged item is truly dead
 `[HIGH freedom]`.
 
 Apply-now. `plan-dead-code` produced the reviewed keep/kill list and the
-baseline; this makes the repo match it and installs the gate that keeps it
-matched. **Net dead code strictly ≤ before, and no behavior change.**
+baseline; this makes the repo match it and, when asked, installs the gate that
+keeps it matched. **Net dead code strictly ≤ before, and no behavior change.**
 
 This is the execution arm of `plan-dead-code`, the same way
 `housekeep-gates` executes `audit-gate-logic` and `housekeep-design`
@@ -25,25 +25,26 @@ executes `plan-uiux-unification`.
 
 Deletion is the *approved execution* of a plan. The `plan-*` preservation
 contract ("no removal without an approved proposal") is satisfied by that
-approval — not bypassed by this skill.
+approval — not bypassed by this skill. A direct request to delete dead code
+approves the items proven dead; anything uncertain is listed, not deleted.
 
 Neighbors: `housekeep-gates`, `housekeep-backlog`, `workflow-refactor`, `burndown-full`, `db-migrator`, `plan-data-integrity`, `workflow-green-repo`.
 
-## How to reason (every commit)
+## How to reason (every category)
 
-1. Scope: one category, one commit, from the approved list only
+1. Scope: one category at a time, from the approved list only
 2. Verify: typecheck + affected tests + build after each category
 3. Attribute: red after a batch means *this* batch; bisect the batch
 4. Cascade: deletion exposes new deadness; re-run, don't assume
 
-Never carry two categories in one commit. The whole value of the sequence
+Never mix two categories in one batch. The whole value of the sequence
 is that a failure names its own cause.
 
 ## Worked example
 
 > **Scope:** 9 approved unused files (7 shadcn components) deleted with
 > `knip --fix-type files --allow-remove-files`. Typecheck, 214 tests,
-> build pass → commit.
+> build pass → save the batch.
 > **Cascade:** re-run Knip: unused exports 22 → 6; unused deps 4 → 6 (two
 > served only deleted files).
 > **Next:** `--fix-type exports,types`, then `dependencies` → `npm ci` + build.
@@ -56,8 +57,8 @@ is that a failure names its own cause.
 
 ## Phase 0 — Preconditions  [LOW freedom — all four, or stop]
 
-1. **An approved `plan-dead-code.md` exists** with a keep/kill list. No
-   plan → run `plan-dead-code` first. Never delete from a raw tool dump.
+1. **A keep/kill list exists**: an approved `plan-dead-code.md`, or, for a direct
+   delete request, a short list you make yourself with the evidence for each item. Never delete from a raw tool dump.
 2. **Working tree is clean** and the repo is green *before* you start. A
    pre-existing red build makes every later failure unattributable — that
    is `workflow-green-repo`'s job first.
@@ -75,7 +76,7 @@ relies on."
 
 ---
 
-## Phase 1 — Delete by category  [LOW freedom — this order, one commit each]
+## Phase 1 — Delete by category  [LOW freedom — this order, one at a time]
 
 `--fix` never runs bare. Always `--fix-type`, one class at a time. Fix
 types are `files`, `exports`, `types`, `dependencies`, `catalog`.
@@ -85,9 +86,10 @@ types are `files`, `exports`, `types`, `dependencies`, `catalog`.
 > `--fix-type`, Knip enables *every* fix type plus file removal. Never
 > pass it by itself.
 
-After **every** category: typecheck → affected tests → build → commit.
-Start on a new branch when the current one is the default; never commit there
-and never push unless asked.
+After **every** category: typecheck → affected tests → build. Commit only if the
+user asked for commits, on a new branch when the current one is the default;
+otherwise leave the changes uncommitted and save `git diff --binary` to a temp
+file per category, so a red batch can be undone. Never push unless asked.
 
 ### C1 · Unused files — the pre-approved list only
 
@@ -131,11 +133,12 @@ hangs waiting for input. Pipe it, and never combine it with a linter's own
 `--fix`, or the reported positions stop matching:
 
 ```
-npx --no eslint --rule 'no-unused-vars: error' --quiet -f json | npx remove-unused-vars@0.0.17
+npx --no eslint --rule 'no-unused-vars: off' --rule '@typescript-eslint/no-unused-vars: error' --quiet -f json | npx remove-unused-vars@0.0.17
 npx knip@6.53.0                   # rinse and repeat
 ```
 
-It is version 0.0.x and self-describes as "highly experimental". Your
+That is the TypeScript form: the core rule reports parameter names inside types.
+In a JavaScript repo use `--rule 'no-unused-vars: error'` alone. The remover is version 0.0.x and self-describes as "highly experimental". Your
 linter's own unused-symbol autofix is the conservative substitute; either
 way, review the diff rather than trusting it.
 
@@ -149,8 +152,8 @@ exports.
 npx knip@6.53.0 --fix-type dependencies
 ```
 
-Then a **clean** install (`npm ci` / `pnpm install --frozen-lockfile`) and
-a full build. Dependencies referenced only from config strings, CLI
+Then `npm install` / `pnpm install` to update the lockfile, a **clean** install
+(`npm ci` / `pnpm install --frozen-lockfile`), and a full build. Dependencies referenced only from config strings, CLI
 invocations, or peer requirements are the classic false positive here — a
 broken build after C4 usually means one dep to restore plus one `entry`
 pattern to add, not a rollback of the category.
@@ -180,8 +183,8 @@ npx jscpd@5.4.3 src --min-tokens 50 --reporters json
 
 Near-identical components get parameterized into one; repeated try/catch
 becomes a wrapper. **That is behavior-preserving restructuring, not
-deletion — so it belongs to `workflow-refactor`.** Measure it here, ratchet
-the percentage here, and hand the fixes over. If you do land them in this
+deletion — so it belongs to `workflow-refactor`.** Measure it here
+and hand the fixes over. If you do land them in this
 pass, they are separate commits that never mix with C1–C4.
 
 ### C7 · Orphan assets
@@ -189,6 +192,12 @@ pass, they are separate commits that never mix with C1–C4.
 Delete only names with zero references in source, CSS, and HTML. Anything
 reachable through a template string or hashed name stays until an owner
 confirms — a name-based scan cannot see `` `/img/${slug}.png` ``.
+
+### C7b · Dead code inside live files
+
+Providers whose hooks nobody calls (then their packages), methods without callers,
+translation keys, CSS classes. Search each name, and any prefix used in a template
+string, before deleting. Then repeat C4.
 
 ### C8 · Suppression debt — shrink, don't sweep
 
@@ -226,10 +235,11 @@ drops are reversible; column and table drops destroy data.
 
 ---
 
-## Phase 2 — Install the ratchet  [LOW freedom — the point of the whole pass]
+## Phase 2 — Install the ratchet  [only when asked]
 
-Cleanup without a gate regrows within weeks. This is the deliverable that
-makes the pass durable. Full config — scripts, tsconfig, ESLint flat config,
+Only when the user asked for a check or ratchet. Otherwise skip Phases 2 and 3, add
+no package, script, hook or CI change, and offer the ratchet in one line. When
+asked, add it as a step in an existing job. Full config — scripts, tsconfig, ESLint flat config,
 lint-staged, the job, aggregator wiring, and the Supabase types-drift guard —
 is in [`references/ratchet-ci.md`](references/ratchet-ci.md).
 
@@ -258,7 +268,7 @@ itself failed — treat `2` as a broken gate, never as a pass, or a crashed
 run reads as green.
 
 **2c. Wire it into the single aggregator**, don't add a fourth parallel
-required check. The job joins the existing `needs:` list per
+required check. The step runs in a job the aggregator already needs, per
 `housekeep-gates`. Ratchet policy also follows that skill: one baseline per
 metric, and lowering the number is a separate reviewed PR from a code
 change.
@@ -282,11 +292,10 @@ A gate nobody tested is a gate nobody has.
   git clone . /tmp/dc-probe && cd /tmp/dc-probe && npm ci \
     && npm run typecheck && npm test && npm run build && npm run knip
   ```
-- Deliberate-violation probe: on a scratch branch, add
-  `export const zz = 1` to any file and push. The `dead-code` job **and** the
-  aggregator must go red. If the aggregator stays green, it is counting a
-  skipped job as success — that is `housekeep-gates` Phase 1. Delete the
-  branch after.
+- Deliberate-violation probe: add `export const zz = 1` to any file and run the
+  same npm script locally. It must exit 1. Remove the line after. Never push for
+  this. Read the workflow to confirm that a failed step fails the aggregator, and
+  report the CI side as not run.
 
 ---
 
@@ -307,7 +316,7 @@ A gate nobody tested is a gate nobody has.
   deleted — `npx shadcn@4.24.1 add` restores it in seconds. Ignoring it keeps
   dead code *and* adds an exemption to maintain.
 - **Commenting out.** Git is the archive.
-- **Big-bang commit.** One category per commit or a bisect is impossible.
+- **Big-bang batch.** One category at a time or a bisect is impossible.
 - **Skipping the gate to finish.** Red after a batch means bisect the
   batch. Never `--no-verify`, never delete the failing test.
 - **Deleting the test instead of the dead code**, or weakening an assertion
@@ -321,7 +330,7 @@ A gate nobody tested is a gate nobody has.
 
 1. Approved list only: nothing deleted that the plan did not list, or
    the extra was justified in writing
-2. One category per commit: history is bisectable
+2. One category per batch, each with its own saved diff or commit
 3. Verified between: typecheck, tests, build ran *after each* category
    with fresh output; the final gate ran after the final edit
 4. Cascade completed: C2/C3 looped until stable, not run once
@@ -331,39 +340,36 @@ A gate nobody tested is a gate nobody has.
    `ignore*` entry, `--exclude`, narrowed `--include`, `--workspace` scope,
    `--no-exit-code`, `rules: warn` downgrade, or disabled compiler/lint
    flag was used to move a number
-7. Ratchet live: script + CI job + aggregator wiring exist, the
-   baseline is the post-cleanup number, and both probes ran (fresh clone
-   green, deliberate violation red)
+7. Nothing unasked: no commit, package, script, hook or CI change the user did
+   not request. If they asked for the ratchet, its number is the post-cleanup
+   count and both probes ran
 8. Schema gated: no `DROP` without a confirmed target and a reviewed
    reversible migration
-9. Restores recorded: every false positive is written back into
-   `knip.json`/tags so the next run does not re-report it
-10. Net enforcement ≥ before: dead code down, gate coverage up
+9. Restores recorded: every false positive is written back into an existing
+   `knip.json`/tags, or named in the report when the repo has no Knip config
+10. Remaining dead code named: never say it is all gone when a kind was not searched
 
 ## Definition of Done
 
 - [ ] Approved plan loaded; tree clean; repo green at baseline
-- [ ] C1–C4 applied via `--fix-type`, one commit each, verified between
+- [ ] C1–C4 applied via `--fix-type`, one at a time, verified between
 - [ ] C2/C3 cascade repeated until counts stabilized
-- [ ] Residue, assets, suppressions handled or explicitly deferred
-- [ ] Duplication measured and ratcheted; fixes handed to `workflow-refactor`
+- [ ] Residue, assets, dead code inside live files, suppressions handled or explicitly deferred
+- [ ] Duplication measured; fixes handed to `workflow-refactor`
       (or landed as separate refactor commits, never mixed with deletions)
 - [ ] Schema arm gated, or completed with a reversible reviewed migration
 - [ ] False positives written back as config/tags, not `ignore`
-- [ ] `knip` script + CI job with `--max-issues` at the new count
-- [ ] Job wired into the one aggregator gate; other counts ratcheted
-- [ ] Fresh-clone probe green; deliberate-violation probe red
+- [ ] Only if asked: `knip` script + CI step at the new count, in a job the aggregator needs; both probes run
 - [ ] Full verification ladder re-run after the last edit
 - [ ] Before/after numbers reported against the plan's baseline
 
 ## Output format
 
-1. Per-category log: category | plan rows applied | items removed | new chain items surfaced | gate result | commit SHA
+1. Per-category log: category | plan rows applied | items removed | new chain items surfaced | gate result | commit or saved diff
 2. Baseline vs now: every metric from the plan's 4a table, before → after
 3. False positives: item | why it was live | config/tag written back
-4. Ratchet: scripts, CI job, aggregator wiring, pinned numbers
-5. Probe evidence: fresh clone | deliberate violation | bundle leak
-6. Deferred: what was left and why (owner, risk, or missing coverage)
+4. Ratchet, only if asked: script, CI step, pinned numbers, probe evidence
+5. Deferred: what was left and why (owner, risk, or missing coverage)
 6. Handoffs: duplication → `workflow-refactor`; migrations →
    `db-migrator`; leftover parked items → `housekeep-backlog`; gate
    consolidation → `housekeep-gates`
