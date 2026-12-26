@@ -4,6 +4,19 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
+## [2.20.0] — 2026-12-26
+
+### Added
+
+- **`/audit-agent-safety`: is anything steering your agents that should not
+  be?** It scans installed skills, rules, plugins, hooks, settings and MCP
+  servers, or one skill before you install it, and judges each match in its
+  context: hostile, risky, broken or fine. It also lists what runs by itself.
+  The scan only reads: it never runs what it checks, never goes online, and
+  shows secrets by name only. No match is not proof of safety, and the report
+  says so. You start it yourself, so it adds nothing to the skill listing
+  (ADR-0025).
+
 ## [2.19.0] — 2026-12-26
 
 ### Changed

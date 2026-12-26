@@ -56,6 +56,7 @@ You don't have to type the skill name. Just describe the task in plain language.
 | "audit our IAP", "check subscriptions", "restore purchases broken", "are purchases validated" | `audit-monetization-iap` |
 | "works locally but not in prod", "audit our environments", "config drift", "check env var config" | `audit-env-parity` |
 | "hosting bill is high", "cut infra costs", "audit cloud spend", "reduce Supabase/Vercel costs" | `audit-infra-cost` |
+| "are my skills safe", "find malware in my skills", "check this skill before I install it", "review my agent rules" | `/audit-agent-safety` (you start it) |
 | "audit my skills", "conflicting skills", "wrong skill triggered", "which skills overlap" | `audit-skill-conflicts` |
 | "performance audit", "optimize performance", "slow page", "Web Vitals", "fetchpriority", "bfcache" | `audit-performance` |
 | "instant navigation", "prerender next page", "speculation rules", "early hints", "back button reloads", "second page is slow" | `enhance-web-instant-nav` |

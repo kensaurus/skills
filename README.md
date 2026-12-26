@@ -4,7 +4,7 @@
 
 **Say the job. Your AI agent follows the written steps for it.**
 
-kenji skills is a free pack of 164 skills for AI coding agents such as Claude Code and Cursor. A skill is a written procedure: what to check first, what to test, and what to prove before saying "done". Your agent reads the skill that fits your job and follows it. Text alone can't force an agent to obey. The one part that does enforce something is a stop check for long plans: while checklist items are open, it sends the agent back to work.
+kenji skills is a free pack of 165 skills for AI coding agents such as Claude Code and Cursor. A skill is a written procedure: what to check first, what to test, and what to prove before saying "done". Your agent reads the skill that fits your job and follows it. Text alone can't force an agent to obey. The one part that does enforce something is a stop check for long plans: while checklist items are open, it sends the agent back to work.
 
 Try it on one agent first, and look before it writes anything:
 
@@ -25,9 +25,9 @@ Then restart your agent, and type `/kenji` and the job. `/kenji` picks the skill
 
 <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/before-after.gif" width="100%" alt="Before and after. Your tests fail. Without a skill, you type the steps, every time, and on a long plan you check it all yourself. With kenji skills, you type /kenji CI is red, the steps are already written, and on a long plan a stop check sends the agent back while items are open.">
 
-Why not paste those steps into your own rules file? A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 164 of them. The pack is named after its author, Kenji.
+Why not paste those steps into your own rules file? A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 165 of them. The pack is named after its author, Kenji.
 
-164 agent skills · 63 slash commands · 6 subagents. Written on React, Next.js and Supabase projects; most of it works on any stack.
+165 agent skills · 63 slash commands · 6 subagents. Written on React, Next.js and Supabase projects; most of it works on any stack.
 
 [![npm version](https://img.shields.io/npm/v/@kensaurus/skills?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/@kensaurus/skills) [![License: MIT](https://img.shields.io/github/license/kensaurus/skills?style=flat-square&color=444)](LICENSE)
 
@@ -66,8 +66,8 @@ You need [Node.js](https://nodejs.org) 18 or newer. Which one are you?
 | `backend` | 36 | 67 | APIs, databases, auth, resilience, LLM features |
 | `mobile` | 17 | 49 | React Native, Capacitor, emulators, store readiness |
 | `growth` | 24 | 56 | Go to market, onboarding, SEO, pricing, launch copy |
-| `maintain` | 28 | 60 | CI gates, dead code, docs sync, agent setup, pack authoring |
-| `all` | 164 | 164 | Everything |
+| `maintain` | 29 | 61 | CI gates, dead code, docs sync, agent setup, pack authoring |
+| `all` | 165 | 165 | Everything |
 
 [Every flag, every path, update and uninstall →](docs/INSTALL.md) · [A first session, step by step →](docs/GETTING-STARTED.md)
 
@@ -137,7 +137,7 @@ Current models already handle most of these short tasks alone, and three runs is
 
 | Family | Count | In one sentence |
 |:-------|------:|:----------------|
-| [Audit — inspect; some then fix](docs/SKILLS.md#audit--inspect-some-then-fix-33) | **33** | Check the codebase: security, UX, analytics, IAP, the skill pack |
+| [Audit — inspect; some then fix](docs/SKILLS.md#audit--inspect-some-then-fix-34) | **34** | Check the codebase: security, UX, analytics, IAP, the skill pack |
 | [Plan — audit first, change only after you approve](docs/SKILLS.md#plan--audit-first-change-only-after-you-approve-23) | **23** | Write a fix plan you approve before any code changes |
 | [Enhance — improve what already exists](docs/SKILLS.md#enhance--improve-what-already-exists-23) | **23** | Polish UI, forms, motion, SEO, PWA, email deliverability |
 | [Design — build something new](docs/SKILLS.md#design--build-something-new-11) | **11** | Create new UI, APIs, emails, themes from scratch |
@@ -157,9 +157,9 @@ Current models already handle most of these short tasks alone, and three runs is
 | [Third-party (upstream-maintained)](docs/SKILLS.md#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
 | [Core & cross-cutting](docs/SKILLS.md#core--cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
 | [Cursor IDE skills](docs/SKILLS.md#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **176** | [Every skill, one line each](docs/SKILLS.md) |
+| **Total** | **177** | [Every skill, one line each](docs/SKILLS.md) |
 
-_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **176 skills.** The full list is [docs/SKILLS.md](docs/SKILLS.md); trigger phrases are in [docs/CATALOG.md](docs/CATALOG.md)._
+_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **177 skills.** The full list is [docs/SKILLS.md](docs/SKILLS.md); trigger phrases are in [docs/CATALOG.md](docs/CATALOG.md)._
 
 <!-- SKILL-INDEX:END -->
 
@@ -184,7 +184,7 @@ You talk normally. The agent matches your words against each skill's `descriptio
 <details>
 <summary><b>How many skills, and where do the counts come from?</b></summary>
 
-**164** agent skills in `skills/` plus **12** Cursor-specific skills in `skills-cursor/` (**176** total). Cursor, Codex, Gemini, and the skills CLI get the first set. Claude Code gets both sets. Every count in this README comes from the filesystem: `npm run check:skills` fails CI when a number here drifts, and `npm run fix:skills` rewrites it. The family table is generated by `npm run gen:skill-index`.
+**165** agent skills in `skills/` plus **12** Cursor-specific skills in `skills-cursor/` (**177** total). Cursor, Codex, Gemini, and the skills CLI get the first set. Claude Code gets both sets. Every count in this README comes from the filesystem: `npm run check:skills` fails CI when a number here drifts, and `npm run fix:skills` rewrites it. The family table is generated by `npm run gen:skill-index`.
 
 </details>
 

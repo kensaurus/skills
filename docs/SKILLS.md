@@ -1,6 +1,6 @@
 # Every skill, in plain English
 
-_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. Do not edit by hand. **176 skills.**_
+_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. Do not edit by hand. **177 skills.**_
 
 You do not memorize names. Describe the job in chat and the matching skill runs. Exact trigger phrases are in [CATALOG.md](CATALOG.md); the prefix and stage table is in [CATALOG.md — Skill Taxonomy](CATALOG.md#skill-taxonomy).
 
@@ -10,7 +10,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 
 | Family | Count | In one sentence |
 |:-------|------:|:----------------|
-| [Audit — inspect; some then fix](#audit--inspect-some-then-fix-33) | **33** | Check the codebase: security, UX, analytics, IAP, the skill pack |
+| [Audit — inspect; some then fix](#audit--inspect-some-then-fix-34) | **34** | Check the codebase: security, UX, analytics, IAP, the skill pack |
 | [Plan — audit first, change only after you approve](#plan--audit-first-change-only-after-you-approve-23) | **23** | Write a fix plan you approve before any code changes |
 | [Enhance — improve what already exists](#enhance--improve-what-already-exists-23) | **23** | Polish UI, forms, motion, SEO, PWA, email deliverability |
 | [Design — build something new](#design--build-something-new-11) | **11** | Create new UI, APIs, emails, themes from scratch |
@@ -30,13 +30,14 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | [Third-party (upstream-maintained)](#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
 | [Core & cross-cutting](#core--cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
 | [Cursor IDE skills](#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **176** |  |
+| **Total** | **177** |  |
 
-### Audit — inspect; some then fix (33)
+### Audit — inspect; some then fix (34)
 
 | Skill | What it does |
 |:------|:-------------|
 | `audit-accessibility` | WCAG 2.2 AA audit via playwright-cli: axe-core, keyboard, contrast, target size, focus, ARIA |
+| `audit-agent-safety` | Look for malicious, risky or broken skills, rules, hooks, plugins, MCP servers and settings that steer your coding agents — `/audit-agent-safety` only |
 | `audit-agent-speed` | Measure and fix a slow coding-agent setup: status line, hooks, instruction bloat, effort, worktree pile-up, antivirus and indexer scans |
 | `audit-analytics` | Audit product-analytics events (PostHog, Amplitude, Mixpanel, GA4): taxonomy, funnels, consent-gated firing, dead or duplicate events |
 | `audit-auth-flows` | Audit app-layer auth: route×gate matrix, session lifecycle, OAuth, provider traps (getSession vs getUser, middleware-only gates,… |

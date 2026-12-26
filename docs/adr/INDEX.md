@@ -37,6 +37,7 @@ purpose.
 | [0022](0022-score-the-pack-by-outcome.md) | Score the pack by outcome, and measure routing text before changing it | Accepted | `eval:score` net improvement + cost per success, guards fail runs; `eval:routing` BM25 picks the `/kenji` index text, floor in `npm test`; descriptions still need live evals; on-demand references for optional phases |
 | [0023](0023-cursor-skills-live-in-agents-skills.md) | Cursor's copy of the pack lives in ~/.agents/skills only | Accepted | Grok Build and Cursor 3.35 read ~/.agents/skills; pack moved out of ~/.cursor/skills (backed up); `--no-agents-mirror` keeps the old layout; skills use `<skill-dir>`, never a home path |
 | [0024](0024-improve-the-two-skills-that-run.md) | Improve the skills that run, where they run | Accepted | `research` makes the change when the same message asks for it; `complete-everything` carries its checks inline and names specialists only as detail; `docs-writer` owns "humanize"; outcome cases for all three |
+| [0025](0025-check-what-steers-the-agent.md) | Check what steers the agent, and never call it safe | Accepted | `/audit-agent-safety`: a script that only reads finds places to look, the agent judges them in context; user-only; reports its limits and never says "safe" |
 
 ## Conventions
 
