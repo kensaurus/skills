@@ -131,16 +131,11 @@ context7:resolve-library-id
 
 Then fetch docs with the resolved ID. Also fetch CSS framework docs.
 
-### 1b. Firecrawl — Design System Standards
+### 1b. Design System Standards
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<COMPONENT_LIBRARY> design system audit token compliance best practices [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<COMPONENT_LIBRARY> design system audit token compliance best practices [current year]`
 
 Additional queries:
 
@@ -150,25 +145,11 @@ Additional queries:
 | Component patterns | `<FRAMEWORK> component modularity composition patterns` |
 | Dark mode | `<CSS_FRAMEWORK> dark mode implementation best practices` |
 
-### 1c. Firecrawl — Award-Winning Reference Sites
+### 1c. Award-Winning Reference Sites
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<PRODUCT_TYPE> website design award Awwwards Muzli [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `<PRODUCT_TYPE> website design award Awwwards Muzli [current year]`
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<PRODUCT_TYPE> SaaS UI design inspiration unique not generic [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `<PRODUCT_TYPE> SaaS UI design inspiration unique not generic [current year]`
 
 Scrape 2–3 standout sites for grid breaks, signature motion, type voice, and accent logic.
 

@@ -87,14 +87,9 @@ If templates already exist, walk through each one and check:
 
 ## Phase 2: Research best practices  [HIGH freedom]
 
-```json
-firecrawl:firecrawl_search
-{
-  "query": "transactional email design best practices [current year] React Email",
-  "limit": 3,
-  "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `transactional email design best practices [current year] React Email`
 
 Fetch React Email docs if using it:
 ```json

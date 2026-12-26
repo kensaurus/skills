@@ -109,15 +109,11 @@ context7:resolve-library-id
 
 Then `context7:query-docs` for mocking, setup, teardown.
 
-Firecrawl — one current-year search, scrape the most authoritative result:
+One current-year search; read the most authoritative result:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<FRAMEWORK> unit testing best practices [current year]",
- "limit": 5, "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<FRAMEWORK> unit testing best practices [current year]`
 
 Optional second query: `<framework> mocking API calls` or `React Testing
 Library component testing patterns [current year]`.

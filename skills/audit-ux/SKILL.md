@@ -87,49 +87,23 @@ auth pattern, locale/i18n, and known latency or error-prone points.
 
 ### 1a. NN/g — Usability Heuristics and Methods
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "site:nngroup.com heuristic evaluation checklist [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `site:nngroup.com heuristic evaluation checklist [current year]`
 
 ### 1b. Intuit Content Design — Microcopy Principles
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "site:contentdesign.intuit.com UX writing principles",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `site:contentdesign.intuit.com UX writing principles`
 
 Scrape the most relevant result for detailed writing guidelines.
 
 ### 1c. Laws of UX — Interaction Psychology
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "https://lawsofux.com",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: https://lawsofux.com
 
 ### 1d. Domain-Specific UX Research
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<PRODUCT_TYPE> UX best practices usability patterns [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `<PRODUCT_TYPE> UX best practices usability patterns [current year]`
 
 Scrape the best result for domain-specific UX patterns.
 

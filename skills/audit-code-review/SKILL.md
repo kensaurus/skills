@@ -47,6 +47,9 @@ CONTRIBUTING.md (code standards)
 
 ### 2. Understand the Full Change
 
+Run the repo's own lint and typecheck on the change, or say in one line why not,
+and report only new failures.
+
 If reviewing a PR or commit:
 ```bash
 git log --oneline -10 # recent context
@@ -74,16 +77,11 @@ This reveals: does the code being changed have known production issues? Does thi
 
 ### 5. Research Current Best Practices (for non-trivial patterns)
 
-If the code uses a pattern you want to verify:
+Only when a finding depends on it:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> <pattern> best practice <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<framework> <pattern> best practice <current year>`
 
 ---
 
@@ -262,9 +260,6 @@ Leave out any section that would be empty.
 
 ### Questions
 [Clarifying questions about intent or design decisions]
-
-### Research Notes
-[If patterns were verified via Firecrawl/Context7, note what was confirmed]
 ```
 
 ---

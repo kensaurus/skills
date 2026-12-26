@@ -210,25 +210,13 @@ Read enough of the chain to say where the bad state originates: the crash-site f
 
 For non-trivial bugs, research the correct fix pattern:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> <error-type> best practice fix <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<framework> <error-type> best practice fix <current year>`
 
 Then scrape the most authoritative result:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<best-result-url>",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: <best-result-url>
 
 ### 4e. Formulate the Root Cause
 

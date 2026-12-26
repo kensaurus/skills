@@ -67,36 +67,18 @@ Before auditing, discover the tech stack and attack surface:
 
 Fetch current OWASP and security best practices for the detected stack:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> security best practices OWASP <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<framework> security best practices OWASP <current year>`
 
 Scrape the OWASP Top 10 for the relevant platform:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "https://owasp.org/Top10/",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: https://owasp.org/Top10/
 
 Also check for known CVEs in dependencies:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<package-name> CVE vulnerability <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Run the package manager's own audit (`npm audit`, `pip-audit`), then for anything it
+flags, search: `<package-name> CVE vulnerability <current year>`
 
 ---
 

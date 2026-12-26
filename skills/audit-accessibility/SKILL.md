@@ -83,42 +83,19 @@ Record: `APP_URL`, `PAGES`, `CSS_FRAMEWORK`, `COMPONENT_LIB`, `EXISTING_A11Y_TOO
 
 ## Phase 1: Research Current WCAG Guidelines
 
-### 1a. Firecrawl Research
+### 1a. Web research
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "WCAG 2.2 success criteria checklist web accessibility [current year]",
- "limit": 5
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "axe-core automated accessibility testing best practices common false positives",
- "limit": 5
-}
-```
+Search: `WCAG 2.2 success criteria checklist web accessibility [current year]`
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<CSS_FRAMEWORK> <COMPONENT_LIB> accessibility best practices common issues",
- "limit": 5
-}
-```
+Search: `axe-core automated accessibility testing best practices common false positives`
+
+Search: `<CSS_FRAMEWORK> <COMPONENT_LIB> accessibility best practices common issues`
 
 Scrape 2–3 authoritative results:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<BEST_RESULT_URL>",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: <BEST_RESULT_URL>
 
 ### 1b. Framework-Specific a11y Docs (Context7)
 

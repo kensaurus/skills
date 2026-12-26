@@ -94,6 +94,8 @@ Hunt the gaps this exposes:
 
 **Supabase (check first on this stack):**
 
+- Anonymous sign-in on? Then a session is not a member: check that gates,
+  functions and policies test `is_anonymous`.
 - **[LOW freedom — run exactly]** `grep -rn "getSession(" <server-code-paths>`.
   Treat every server-side hit as a finding until proven client-side-only.
   Official JS docs: cookie/storage values *may not be authentic*;
@@ -180,6 +182,10 @@ lives in. `plan-rls-audit` owns the data-layer half.
 ---
 
 ## Phase 5 — Live probes  [LOW freedom — run each, in order, non-prod]
+
+No test auth server or no two accounts: run only the logged-out and
+forged-cookie probes, name the others in one line as not run, and make no
+finding of them.
 
 Force the failures rather than only reading code. Log each as
 `P5-x | expected | actual | evidence`:

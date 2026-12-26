@@ -109,18 +109,13 @@ STACK DISCOVERY:
 
 ## Step 1: Research Debugging Patterns
 
-### 1a. Firecrawl — Integration Debugging
+### 1a. Integration Debugging
 
 Search the framework and validation library as written — recognizing the name is not knowing its current API or error shape.
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<FE_FRAMEWORK> <BE_FRAMEWORK> API integration debugging best practices [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<FE_FRAMEWORK> <BE_FRAMEWORK> API integration debugging best practices [current year]`
 
 Additional targeted searches:
 

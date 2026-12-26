@@ -101,31 +101,19 @@ PROJECT CONTEXT:
 
 ## Step 1: Research Before Writing  [HIGH freedom]
 
-### 1a. Competitive Research (Firecrawl)
+### 1a. Competitive Research
 
 When the user describes a feature, research how others have solved it:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<FEATURE_TYPE> UX patterns best practices [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<FEATURE_TYPE> UX patterns best practices [current year]`
 
 Feature-type search queries (CRUD, dashboard, onboarding, e-commerce, social, CMS, search, settings): [references/research-and-questions.md](references/research-and-questions.md) §Feature-type search queries.
 
 Scrape the most relevant result for detailed patterns. Competitor rows in section 7 come from fetched pages, not memory — recognizing a product name is not knowing its current feature set; search the name as written:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<BEST_RESULT_URL>",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: <BEST_RESULT_URL>
 
 ### 1b. Technical Feasibility (Context7)
 

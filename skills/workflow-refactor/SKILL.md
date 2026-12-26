@@ -73,25 +73,13 @@ List every file that will be affected by the change.
 
 If the refactoring introduces a new pattern, verify it's current best practice:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> <pattern> best practice <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<framework> <pattern> best practice <current year>`
 
 Scrape the most authoritative result:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<best-result-url>",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: <best-result-url>
 
 This prevents refactoring FROM one outdated pattern TO another outdated pattern.
 

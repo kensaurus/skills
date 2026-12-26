@@ -169,14 +169,9 @@ Below-fold widgets → `dynamic()` with a Suspense skeleton; navigation prefetch
 ## Phase 3: Research current alternatives  [HIGH freedom]
 
 For the largest offenders, check current alternatives:
-```json
-firecrawl:firecrawl_search
-{
-  "query": "replace <package-name> smaller alternative bundle size [current year]",
-  "limit": 3,
-  "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `replace <package-name> smaller alternative bundle size [current year]`
 
 Common swaps (research to confirm current state):
 - `moment` → `date-fns` or `dayjs` (much smaller, tree-shakeable)
@@ -242,7 +237,7 @@ const LazyPage = React.lazy(() => import('./pages/LazyPage'));
 ### Fix 3: Replace or remove over-sized dependencies
 
 Follow the research from Phase 3. For any replacement:
-1. Read the new library's docs via Context7 or Firecrawl before touching code.
+1. Read the new library's docs before touching code.
 2. Make the swap in one file, run `npm run build`, compare sizes before merging everywhere.
 
 ### Fix 4: Bundle splitting configuration

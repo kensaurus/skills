@@ -59,18 +59,16 @@ only if a tool asks for `organizationSlug`.
 
 Fetch current performance targets:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "web vitals thresholds good score <current year>",
- "limit": 3,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `web vitals thresholds good score <current year>`
 
 ### Field Data (source of truth)  [LOW freedom — run exactly]
 
-Lab (Lighthouse) is for diagnosis; **field** decides pass/fail.
+Lab (Lighthouse) is for diagnosis; **field** decides pass/fail. Lighthouse
+mobile timings are simulated: before you name a cause, confirm it in a trace
+with real CPU and network throttling, and open the markup and CSS of the LCP
+element.
 
 1. CrUX / PageSpeed Insights field tab for the origin and top 5 URLs by
    traffic — record p75 LCP / INP / CLS (mobile first).
@@ -110,6 +108,8 @@ Judged at the 75th percentile of page loads, mobile and desktop separately (web.
 
 ### Other Key Metrics
 
+- Time until usable: when the main controls respond (app mounted), and which
+  chunks hold that back. "Feels slow" is often this gap, not LCP
 - TTFB: <800ms field p75 (Google threshold); aim <200ms at the edge
 - FCP: <1.8s
 - Long tasks: none >50ms on the critical interaction path (INP driver)
@@ -161,7 +161,7 @@ Deep syntax: `references/loading-priority-2026.md`. Instant-nav implementation �
 - [ ] Non-critical images: `loading="lazy" decoding="async"`; `<picture>` AVIF → WebP → JPEG fallback
 
 **Fonts**
-- [ ] `font-display: swap` (or `optional` for non-brand text); fallback metrics set (`size-adjust`, `ascent-override`) so swap causes no CLS — `next/font` does this automatically, verify it's actually used
+- [ ] `font-display: swap` (or `optional` for non-brand text); fallback metrics set (`size-adjust`, `ascent-override`) so swap causes no CLS — `next/font` does this automatically, verify it's actually used. A documented `block` with a preloaded font stays, unless a trace shows text waiting for it
 - [ ] Preload only the above-fold weight(s); subset to used unicode ranges; self-host
 
 **Early Hints (103)**
@@ -272,25 +272,11 @@ EXPLAIN ANALYZE SELECT * FROM orders WHERE user_id = '123';
 
 For specific performance bottlenecks, research current solutions:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> <specific bottleneck> performance optimization <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `<framework> <specific bottleneck> performance optimization <current year>`
 
 Then deep-read the best result:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<best-result-url>",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: <best-result-url>
 
 Check official framework docs via Context7:
 

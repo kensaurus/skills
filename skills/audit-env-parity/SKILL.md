@@ -34,7 +34,8 @@ Do **not** fire for "prove this laptop can run the suite" →
 1. Observe: quote the `process.env` / `import.meta.env` read and whether the name exists in each env
 2. Interpret: which runtime path breaks if that name is missing or public-prefixed?
 3. Classify: referenced-but-unset / naming drift / secret reuse / hardcoded / dead
-4. Severity: prod-missing or public-prefix secret = P0 / Critical
+4. Severity: prod-missing or public-prefix secret = P0 / Critical. A name you
+   could not look up is "unknown", goes under "Check by hand", and is never P0
 
 ## Worked example
 
@@ -75,6 +76,10 @@ make staging a different app than prod.
 
 **Hardcoded-should-be-config** — URLs, regions, magic values in code. Prod
 pointing at a dev resource (or reverse).
+
+**Behaviour drift** — Which branches and triggers can deploy to prod, dev-only
+routes served in prod, and allowed origins and sign-in URLs against the ports the
+app really uses.
 
 **Secret reuse** — Same secret across dev/staging/prod (a dev leak is prod).
 Prod secrets reachable from a dev context.

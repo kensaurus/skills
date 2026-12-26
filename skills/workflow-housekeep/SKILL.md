@@ -365,14 +365,9 @@ npm install # install updated versions
 
 For each major version bump available:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<package-name> v<new-major> migration guide changelog breaking changes",
- "limit": 3,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<package-name> v<new-major> migration guide changelog breaking changes`
 
 Recognizing the package is not knowing this major's changes — read the fetched changelog as written rather than answering from memory. Only apply major updates if:
 - The migration is straightforward (no breaking API changes affecting this project)
@@ -400,14 +395,7 @@ npm test # if tests exist
 
 Research the recommended `.gitignore` for the detected ecosystem:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> gitignore best practices <current year>",
- "limit": 3,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `<framework> gitignore best practices <current year>`
 
 Cross-check with https://github.com/github/gitignore templates.
 

@@ -138,14 +138,9 @@ $PW -s=post-launch screenshot --filename ".playwright-mcp/post-launch-<page>.png
 ### 1d. Research best practices for flagged areas
 
 For each signal category that surfaced issues:
-```json
-firecrawl:firecrawl_search
-{
-  "query": "<framework> <issue-type> fix best practices <current year>",
-  "limit": 3,
-  "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<framework> <issue-type> fix best practices <current year>`
 
 ---
 
