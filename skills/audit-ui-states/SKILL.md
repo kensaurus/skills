@@ -109,7 +109,16 @@ $PW -s=ui-states navigate "$APP"
 # Overflow: long string / large list. Zero-results: nonsense search.
 ```
 
-Save evidence under `.playwright-mcp/`.
+Test offline on the production build, not the dev server, which has no service
+worker or split files. Go offline right after a first visit, then open the home
+page and a page not visited yet: both often crash because their files were never
+saved. Look for raw text keys and for notices that claim a failure that did not
+happen.
+
+Before a finding becomes the headline, force it a second time and read the code
+that should clear it. Say how long you waited.
+
+Save evidence under `.playwright-mcp/`. Leave no config or helper file in the repo.
 
 ---
 
@@ -123,6 +132,7 @@ Save evidence under `.playwright-mcp/`.
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
 1. Forced, not inferred: "exists in code" that throws is *broken*
+   The headline finding was forced twice and its code path read
 2. Empty ≠ zero-results: do not collapse those two states
 3. Right owner: dead button → `plan-stub-checker`; linearized desktop → `audit-responsive`
 4. Evidence: screenshot under `.playwright-mcp/`

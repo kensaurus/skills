@@ -38,6 +38,10 @@ playwright captures `[LOW freedom — run exactly]`. Read
 3. Severity justified: P0 = core primitive off-token or unusable contrast
 4. Right owner: linearized desktop → `audit-responsive`; WCAG keyboard → `audit-accessibility`
 5. Hand-crafted: no recommendation that increases template sameness
+6. A blank or stuck page was opened a second way (direct address, then a link from
+   another page) and its first console error traced to a file before you call it broken
+7. Contrast measured in light and dark on the sign-in page too, not only inside the app
+8. No config, screenshot or helper file left in the repo
 
 ## Anti-template
 
