@@ -9,7 +9,7 @@ Copy this into `experience-contracts/<domain>.<action>.yaml`. Fill every field, 
 
 ## Template
 
-```yaml
+```yaml template
 contract_version: 1
 action: <domain>.<action>          # e.g. expense.create
 title: <the action, in the user's words>

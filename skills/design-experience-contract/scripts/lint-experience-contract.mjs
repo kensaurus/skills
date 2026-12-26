@@ -10,6 +10,11 @@
  *     source of truth (`source_of_truth`). Write `displays: "n/a: <reason>"`
  *     when the action shows nothing.
  *
+ *   - nothing is left unfilled: no `<placeholder>` value, no open choice such as
+ *     `retry | reauth`, all four absence states, at least one obligation.
+ *     A Markdown fence opened with ```yaml template is a blank template: only its
+ *     shape is checked, and the output says so.
+ *
  *   No dependencies: it reads the YAML subset the template uses (block maps,
  *   block lists, `- { key: value }` flow rows). A Markdown file is linted per
  *   ```yaml block that holds `contract_version:`.
@@ -60,8 +65,48 @@ function flowPairs(inner) {
   return out;
 }
 
+const ABSENCE = ["not_loaded", "empty", "failed", "forbidden"];
+const CHOICES = ["relation", "recovery", "level", "preferred_path", "visibility"];
+
+/** What a copied template still leaves open. `lines` have no comments; `top` maps section to { line, rest }. */
+function lintFilled(lines, top) {
+  const problems = [];
+  const sectionLines = (key) => {
+    const at = top.get(key);
+    if (!at) return [];
+    const n = lines.slice(at.line + 1).findIndex((l) => l.trim() && indentOf(l) === 0 && !l.startsWith("-"));
+    return lines.slice(at.line + 1, n === -1 ? lines.length : at.line + 1 + n);
+  };
+  // Only a value that is nothing but `<...>` counts: a finished message may hold `<reason>`.
+  const HOLE = String.raw`["']?(?:<[^<>]+>[.\s]*)+["']?`;
+  const isOpen = [
+    new RegExp(String.raw`^\s*(?:-\s+)?(?:[\w-]+\s*:\s*)?${HOLE}\s*$`),
+    new RegExp(String.raw`^\s*<[^<>]+>\s*:`),
+    new RegExp(String.raw`[{,]\s*[\w-]+\s*:\s*${HOLE}\s*[,}]`),
+    new RegExp(String.raw`:\s*\[\s*${HOLE}\s*\]\s*$`),
+  ];
+  const open = lines.map((l, i) => [l, i]).filter(([l]) => isOpen.some((re) => re.test(l)));
+  if (open.length) problems.push(`${open.length} value(s) still hold a template placeholder, first on line ${open[0][1] + 1}: ${open[0][0].trim()}`);
+  lines.forEach((l, i) => {
+    const m = l.match(/(?:^|[\s{,])([a-z_]+)\s*:\s*["']?([\w-]+(?:\s*\|\s*[\w-]+)+)["']?\s*(?:$|[,}])/);
+    if (m && CHOICES.includes(m[1])) problems.push(`line ${i + 1}: choose one value for \`${m[1]}\` (${m[2]})`);
+  });
+  const absence = top.get("absence");
+  if (absence && !absence.rest) {
+    const have = sectionLines("absence").join("\n");
+    for (const k of ABSENCE) if (!new RegExp(`^\\s+${k}:\\s*\\S`, "m").test(have)) problems.push(`\`absence.${k}\` is missing; say how it looks or why it cannot happen`);
+  }
+  const ob = top.get("obligations");
+  if (!ob) problems.push("missing section `obligations`: what each layer must do");
+  else if (!ob.rest || ob.rest === "{}") {
+    const filled = sectionLines("obligations").some((l) => /^\s*-\s*\S/.test(l) || /^\s+[\w-]+:\s*(?!\[\s*\]\s*$)\S/.test(l));
+    if (!filled) problems.push("`obligations` is empty; list what the frontend, API, backend or database must do");
+  }
+  return problems;
+}
+
 /** Lint one contract's YAML text. Returns a list of problems. */
-function lintYaml(text) {
+function lintYaml(text, { template = false } = {}) {
   const lines = text.replace(/\r\n?/g, "\n").split("\n").map(stripComment);
   const problems = [];
   const top = new Map();
@@ -78,6 +123,8 @@ function lintYaml(text) {
     const hasBlock = lines.slice(at.line + 1, end).some((l) => l.trim());
     if (!at.rest && !hasBlock) problems.push(`section \`${key}\` is empty; fill it or say why it does not apply`);
   }
+
+  if (!template) problems.push(...lintFilled(lines, top));
 
   const reality = top.get("reality");
   if (!reality) return problems;
@@ -129,11 +176,12 @@ function lintYaml(text) {
 function contractsIn(path, text) {
   if (!/\.(md|markdown)$/i.test(path)) return [{ name: path, yaml: text }];
   const out = [];
-  const re = /^```ya?ml[^\n]*\n([\s\S]*?)^```/gm;
+  const re = /^```ya?ml([^\n]*)\n([\s\S]*?)^```/gm;
   let m, n = 0;
   while ((m = re.exec(text.replace(/\r\n?/g, "\n")))) {
     n++;
-    if (/^contract_version:/m.test(m[1])) out.push({ name: `${path} (yaml block ${n})`, yaml: m[1] });
+    const template = m[1].trim() === "template";
+    if (/^contract_version:/m.test(m[2])) out.push({ name: `${path} (yaml block ${n}${template ? ", blank template: shape only" : ""})`, yaml: m[2], template });
   }
   return out;
 }
@@ -152,15 +200,16 @@ function selfTest() {
     "reality:", "  read_your_writes: true", "  displays:",
     '    - shows: "month total, home and list"', '      source_of_truth: "sumMonth(), one function"',
     '    - { shows: "syncing mark", source_of_truth: "row sync state, cleared on server ack" }',
-    "failures:", "  - case: offline", "    recovery: none_needed", "absence:", "  empty: x",
+    "failures:", "  - case: offline", "    recovery: none_needed", "absence:", "  not_loaded: skeleton", "  empty: x", "  failed: retry line", "  forbidden: \"n/a: own data\"",
     "language:", "  units: yen", "others:", "  actor_visible: true",
     "seams:", '- what: "syncing mark"', '  why: "family sees it is not there yet"',
     "repair:", "  preferred_path: self_in_place",
+    "obligations:", "  fe: [\"show the syncing mark\"]", "  db: []",
   ].join("\n");
   const cases = [
     ["a complete contract passes", lintYaml(good).length === 0],
     ["CRLF line endings pass", lintYaml(good.replace(/\n/g, "\r\n")).length === 0],
-    ["a missing section fails", lintYaml(good.replace(/^absence:\n  empty: x\n/m, "")).some((p) => p.includes("`absence`"))],
+    ["a missing section fails", lintYaml(good.replace(/^absence:\n(?:  .*\n)+/m, "")).some((p) => p.includes("`absence`"))],
     ["an empty section fails", lintYaml(good.replace("language:\n  units: yen", "language:")).some((p) => p.includes("`language` is empty"))],
     ["a row without a source of truth fails", lintYaml(good.replace('      source_of_truth: "sumMonth(), one function"\n', "")).some((p) => p.includes("displays[0]"))],
     ["a flow row without shows fails", lintYaml(good.replace('{ shows: "syncing mark", ', "{ ")).some((p) => p.includes("displays[1]"))],
@@ -168,6 +217,18 @@ function selfTest() {
     ["displays: [] fails", lintYaml(good.replace(/  displays:\n(    .*\n|      .*\n)+/, "  displays: []\n")).length > 0],
     ['displays: "n/a: ..." passes', lintYaml(good.replace(/  displays:\n(    .*\n|      .*\n)+/, '  displays: "n/a: this action shows no value"\n')).length === 0],
     ["a hash inside quotes is not a comment", lintYaml(good.replace('"sumMonth(), one function"', '"view #3, one function"')).length === 0],
+    ["a missing absence state fails", lintYaml(good.replace("  failed: retry line\n", "")).some((p) => p.includes("absence.failed"))],
+    ["empty obligations fail", lintYaml(good.replace('  fe: ["show the syncing mark"]', "  fe: []")).some((p) => p.includes("`obligations` is empty"))],
+    ["missing obligations fail", lintYaml(good.replace(/\nobligations:[\s\S]*$/, "")).some((p) => p.includes("`obligations`"))],
+    ["an open choice fails", lintYaml(good.replace("self_in_place", "self_in_place | guided")).some((p) => p.includes("choose one value for `preferred_path`"))],
+    ["a placeholder value fails", lintYaml(good.replace("units: yen", 'units: "<currency, units>"')).some((p) => p.includes("placeholder"))],
+    ["a comparison sign in a sentence passes", lintYaml(good.replace("units: yen", 'units: "yen, shown as <1 when below one"')).length === 0],
+    ["a placeholder inside a finished message passes", lintYaml(good.replace("units: yen", 'units: "Could not sync: <reason in plain words>"')).length === 0],
+    ["a dotted placeholder fails", lintYaml(good.replace("expense.create", "<domain>.<action>")).some((p) => p.includes("placeholder"))],
+    ["a placeholder in a list fails", lintYaml(good.replace("[draft]", "[<context to keep: draft, scroll>]")).some((p) => p.includes("placeholder"))],
+    ["a placeholder in a flow row fails", lintYaml(good.replace('shows: "syncing mark"', 'shows: "<the value>"')).some((p) => p.includes("placeholder"))],
+    ["only a fence marked template is a template", contractsIn("x.md", "```yaml template\n" + good + "\n```\n```yaml\n" + good + "\n```\n").map((c) => c.template).join() === "true,false"],
+    ["template mode checks only the shape", lintYaml(good.replace("units: yen", 'units: "<currency, units>"'), { template: true }).length === 0],
     ["a Markdown file yields only contract blocks", contractsIn("x.md", "```yaml\nfoo: 1\n```\n\n```yaml\n" + good + "\n```\n").length === 1],
   ];
   const failed = cases.filter(([, ok]) => !ok);
@@ -189,7 +250,7 @@ if (args.includes("--self-test")) {
     if (contracts.length === 0) { console.error(`✗ ${f}: no contract found`); bad++; continue; }
     for (const c of contracts) {
       total++;
-      const problems = lintYaml(c.yaml);
+      const problems = lintYaml(c.yaml, { template: c.template });
       if (problems.length) { bad++; console.error(`✗ ${c.name}`); for (const p of problems) console.error(`  - ${p}`); }
       else console.log(`✓ ${c.name}`);
     }

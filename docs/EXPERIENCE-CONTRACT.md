@@ -26,7 +26,7 @@ The template follows Mushi Mushi's [`docs/experience/experience-contract.md`](ht
 
 Save it as `experience-contracts/<domain>.<action>.yaml`. Every obligation at the end must trace to a line above it.
 
-```yaml
+```yaml template
 contract_version: 1
 action: <domain>.<action>          # e.g. expense.create
 title: <the action, in the user's words>

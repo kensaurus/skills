@@ -95,6 +95,10 @@ Write one for any decision an agent could plausibly reverse while
   deliberately").
 - Reversals of past attempts — the "we already tried that" archive.
 
+Before writing "Accepted", search the code for places that break the decision. List them
+under Consequences with `file:line` and name them in the reply. Do not fix them unless
+asked.
+
 **Not** ADRs: routine implementation choices, anything the linter / gate
 already enforces mechanically, TODOs, meeting notes. Over-recording kills
 the system as surely as under-recording.
@@ -132,6 +136,9 @@ memory, not archaeology for its own sake.
 
 ## Definition of Done
 
+Asked to record one decision: write the ADR and its index line, and stop. Offer the agent
+rule, PR template and backfill in one sentence. The full list is for setting up ADRs:
+
 - [ ] `docs/adr/` + INDEX.md exist; numbering and statuses in place
 - [ ] Agent rules load the index each session and forbid silent contradiction of Accepted ADRs
 - [ ] Format enforced: one page, rejected-alternatives section present, supersede-not-edit
@@ -155,4 +162,5 @@ memory, not archaeology for its own sake.
 3. Lifecycle wiring: same-PR rule, handoff hook, housekeep sweep item
 
 Present the backfill list for confirmation **before** writing the ADRs —
-the decisions are theirs; the recording is yours.
+the decisions are theirs; the recording is yours. A decision the user has just stated
+needs no confirmation: write it now.
