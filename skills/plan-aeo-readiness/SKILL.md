@@ -92,7 +92,9 @@ prerequisite — note and hand that layer to `enhance-web-seo`.
 
 ## Procedure  [HIGH freedom — plan only]
 
-1. **Crawl-access first** (A) — a blocked search or answer bot = finding #1.
+1. **Crawl-access first** (A) — a blocked search or answer bot = finding #1. Read the
+   repo's own decisions on bots first and keep to them. If access is already open, say so in one
+   line and lead with the pages engines would quote: out-of-date facts, passed deadlines, mismatched names.
 2. **Audit content shape & authority** (B, C) per key page.
 3. **Note entity/measurability** (D, E).
 4. **Score** by impact × effort.
