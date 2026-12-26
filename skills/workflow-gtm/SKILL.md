@@ -94,9 +94,16 @@ Steps 3–6 run only for phases the founder approved. Mobile store products add
 
 ## Step 1: Plan (read plan-gtm)  [LOW freedom — hand off, then stop]
 
+First walk the product once as a stranger, in each language it offers, and read
+its privacy and terms pages against the code. List what must be fixed before
+strangers arrive, with file and line, in the plan.
+
 > Load the `plan-gtm` skill now and follow it.
 
-Ends the turn with `plan-gtm.md`. Wait for phase approval.
+Ends the turn with `plan-gtm.md`. Wait for phase approval. If a recorded
+decision blocks the launch, offer two choices: keep it, or reverse it. For
+"reverse it", still write the first two weeks of tasks in order, with the skill
+for each, so a yes starts work.
 
 ## Step 2: Measure (read audit-analytics)  [HIGH freedom]
 
