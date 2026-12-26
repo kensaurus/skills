@@ -160,63 +160,67 @@ export function PullToRefresh({ onRefresh, children }: PullToRefreshProps) {
 ```
 
 ## Bottom Sheet
+
+Reuse the repo's dialog or sheet when it has one. This one uses the native `<dialog>`:
+`showModal()` puts it above every fixed bar, keeps focus inside, closes on Escape and
+returns focus on close.
+
 ```tsx
 'use client'
-import { motion, useDragControls, PanInfo } from 'framer-motion'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { motion, useDragControls, type PanInfo } from 'framer-motion'
 
-export function BottomSheet({ isOpen, onClose, children }: BottomSheetProps) {
+type BottomSheetProps = { isOpen: boolean; onClose: () => void; title: string; children: ReactNode }
+
+export function BottomSheet({ isOpen, onClose, title, children }: BottomSheetProps) {
+ const ref = useRef<HTMLDialogElement>(null)
  const controls = useDragControls()
 
- const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
- if (info.velocity.y > 500 || info.offset.y > 200) {
- onClose()
- }
- }
+ useEffect(() => {
+ const dialog = ref.current
+ if (!dialog) return
+ if (isOpen && !dialog.open) dialog.showModal()
+ if (!isOpen && dialog.open) dialog.close()
+ }, [isOpen])
 
- if (!isOpen) return null
+ const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+ if (info.velocity.y > 500 || info.offset.y > 200) onClose()
+ }
 
  return (
- <>
- <motion.div
- initial={{ opacity: 0 }}
- animate={{ opacity: 1 }}
- exit={{ opacity: 0 }}
- className="fixed inset-0 bg-black/50 z-40"
- onClick={onClose}
- />
+ <dialog
+ ref={ref}
+ aria-label={title}
+ onClose={onClose}
+ onClick={(e) => { if (e.target === ref.current) onClose() }}
+ className="m-0 mt-auto w-full max-w-none bg-transparent p-0 backdrop:bg-black/50 sm:mx-auto sm:max-w-md"
+ >
+ {isOpen && (
  <motion.div
  initial={{ y: '100%' }}
  animate={{ y: 0 }}
- exit={{ y: '100%' }}
  drag="y"
+ dragListener={false} // only the handle drags, so the content can scroll
  dragControls={controls}
- dragConstraints={{ top: 0 }}
- dragElastic={0.2}
+ dragConstraints={{ top: 0, bottom: 0 }}
+ dragElastic={{ top: 0, bottom: 0.6 }}
  onDragEnd={handleDragEnd}
- role="dialog"
- aria-modal="true"
- className="fixed bottom-0 left-0 right-0 bg-background rounded-t-xl z-50 max-h-[90dvh] overflow-hidden"
+ className="max-h-[90dvh] overflow-hidden rounded-t-xl bg-background"
  >
  {/* Drag handle, plus a close button: dragging must not be the only way out (WCAG 2.5.7) */}
  <div className="relative flex justify-center py-3">
  <div
- className="w-12 h-1.5 bg-muted-foreground/30 rounded-full cursor-grab active:cursor-grabbing"
+ className="h-1.5 w-12 cursor-grab touch-none rounded-full bg-muted-foreground/30 active:cursor-grabbing"
  onPointerDown={(e) => controls.start(e)}
  />
- <button
- type="button"
- onClick={onClose}
- aria-label="Close"
- className="absolute right-2 top-1 min-h-[44px] min-w-[44px]"
- >
+ <button type="button" onClick={onClose} aria-label="Close" className="absolute right-2 top-1 min-h-[44px] min-w-[44px]">
  ✕
  </button>
  </div>
- <div className="px-4 pb-safe overflow-y-auto max-h-[calc(90dvh-56px)]">
- {children}
- </div>
+ <div className="max-h-[calc(90dvh-56px)] overflow-y-auto px-4 pb-safe">{children}</div>
  </motion.div>
- </>
+ )}
+ </dialog>
  )
 }
 ```
