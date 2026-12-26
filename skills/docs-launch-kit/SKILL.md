@@ -45,7 +45,7 @@ Do **not** fire for "write the changelog" alone → `docs-writer`.
 ## Self-critique before reporting
 
 - Angle first: every post opens with the problem, not the product or a count
-- Checked facts: each number and feature in the copy was verified this session
+- Checked facts: each number, feature, install or update step, and promise about user data was verified this session. Copy steps from the repo's docs with their warnings, or link to them; never write a step from memory
 - Native format: HN copy has no marketing adjectives; PH copy fits its fields; Reddit follows the subreddit rules quoted in the file
 - No solicitation: no "upvote us" links, vote rings, or DMs asking for votes
 - Disclosure: the maker is identified as the maker on every channel
@@ -71,7 +71,7 @@ never with counts, "excited to announce", or the tech stack.
 
 | Channel | Shape | Rules that matter |
 |---|---|---|
-| **Show HN** | `Show HN: <what it does, plainly>` + first comment: why built, how it works, trade-offs, what it does not do, one ask | Official rules: a runnable thing, no signup wall or waitlist, human-written (AI-written posts are removed), never solicit votes; sober tone, no adjectives; answer every comment for 2 h; only ~11% of Show HN posts clear 10 points — the thread is the asset even when the front page misses |
+| **Show HN** | `Show HN: <what it does, plainly>` (≤80 characters with the prefix) + first comment: why built, how it works, trade-offs, what it does not do, one ask | Official rules: a runnable thing, no signup wall or waitlist, human-written (AI-written posts are removed), never solicit votes; sober tone, no adjectives; answer every comment for 2 h; only ~11% of Show HN posts clear 10 points — the thread is the asset even when the front page misses |
 | **Product Hunt** | tagline ≤60 chars; description; 3–5 gallery images or a 30-s demo; maker first comment; hunter or self-hunt | Featured rate ~10%; 1–2% visit→signup for B2B; credibility and feedback, not acquisition; launch after real users exist; relaunch per major version |
 | **Reddit** | subreddit-specific post: story → what it does → link in comments if rules require | Quote the subreddit rules in the kit; value-first; one subreddit per day |
 | **X / Bluesky / LinkedIn** | hook line → 15-s demo or screenshot → link; LinkedIn in first person, longer | External links are throttled on X — the demo clip travels, the link rides in a reply; one thread, not five; reply to every quote |
@@ -92,7 +92,7 @@ kit date at the bottom.
 link; one row per channel in the kit's **Results** table: visits, signups,
 activated, notes — filled after 7 days. Channel numbers to judge against
 (Show HN front page 5–30k visits / 50–400 signups; Product Hunt 1–2% B2B
-signup) live in `plan-gtm/references/benchmarks-2026.md`.
+signup) live in the `plan-gtm` skill's `references/benchmarks-2026.md`. That file is not in the user's repo: do not cite its path in the kit.
 
 ### 6. Output
 
@@ -113,7 +113,7 @@ signup) live in `plan-gtm/references/benchmarks-2026.md`.
 ## Guardrails
 
 - **No vote solicitation.** No upvote asks, rings, or DMs — HN and PH both penalize it.
-- **No fabricated proof.** Testimonials, numbers, and logos come from the claims table.
+- **No fabricated proof.** Testimonials, numbers, logos, and the maker's own story come from the claims table. If the repo does not say why it was built, write `[MAKER: why you built this]` in every first-person post and list these gaps in the report.
 - **Disclose.** The maker posts as the maker.
 - **No cross-post spam.** One native post per channel; respect each community's rules.
 - **Voice check.** If a paragraph could be any product's launch, or reads as mannered prose (throat-clearing opener, stacked hedges, "excited to announce", triplets for rhythm), rewrite or send to `plan-antislop`.
