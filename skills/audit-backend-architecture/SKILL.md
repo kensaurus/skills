@@ -99,7 +99,11 @@ If there are **no** backend services (static site / pure frontend), say so in on
 matrix, but still look at what stands in for a backend: every outside service the client calls and who
 picks the address; which keys or user data go there; hosting, headers and edge functions that are set up
 by hand and not in the repo; leftover server config, SQL or docs that describe a backend that is gone and
-could be run by mistake. Report those as findings. API-client detail → `audit-fe-api`.
+could be run by mistake. Report those as findings. Compare the privacy text with what is really sent and stored, and check that
+some test or monitor would notice an outage. API-client detail → `audit-fe-api`.
+
+Before you report a race or a dangerous file, look for what already prevents it: a disabled button, a
+guard, a warning in the file's own header. If you did not test it, say so.
 
 ---
 

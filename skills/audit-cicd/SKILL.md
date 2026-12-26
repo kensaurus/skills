@@ -80,6 +80,11 @@ For each `.github/workflows/*.yml`, check for the recurring cost drivers:
 - [ ] **Doomed jobs** — a costly job (visual/e2e/Lighthouse) runs in parallel
       with a cheap gate and keeps burning minutes after the gate fails
       (gate it with `needs: [...]`).
+- [ ] **Deploys from any branch** — list every job in every workflow that deploys,
+      publishes or uploads to a store. For each: its triggers (`workflow_dispatch` runs
+      on any branch), its branch or environment guard, its permissions, and which steps
+      see its secrets. A secret set for the whole workflow reaches every job. One row
+      per job, so none is skipped.
 - [ ] **Unsafe defaults** — no `permissions:` block or write-all; third-party
       actions not pinned to a commit; `pull_request_target` that checks out PR
       code; secrets reachable from fork PRs; a job without `timeout-minutes`.
