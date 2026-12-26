@@ -241,7 +241,7 @@ Full-app hostile matrix → `test-red-team`. Guest wander → `test-exploratory`
 - **Question the UX:** primary action obvious in 3s? Feedback immediate?
   Would a real user get stuck? Deep polish → `enhance-web-ux` / `enhance-web-ui`.
 - **Question the design:** match existing tokens/patterns, or drift?
-- **Research when unsure:** Firecrawl `firecrawl_search` for current
+- **Research when unsure:** search the web for current
   pattern/feature best practices; map back to concrete changes.
 
 Capture **enhancement ideas** — concrete: what, why, effort. Distinguish
