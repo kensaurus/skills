@@ -56,9 +56,11 @@ Get the diff **and** the codemod script if it exists. Auditing the *rule*
 often finds the gap faster than reading 300 diffs.
 
 No "before" to compare with (one commit, no script)? Look for an earlier
-version in the published package, a tag or the docs. If there is none, the
-answer is "cannot be checked": say it first, name what would settle it, and
-stop. Oddities in today's code are notes, not findings.
+version in the published package, a tag or the docs, and make sure it is from
+before the edit: a copy of the same release proves nothing. If there is none, say
+first that the state before is unknown and what would settle it. Then compare each
+changed text or call with what it describes (its body, callers, tests) and report
+the mismatches.
 
 ---
 
