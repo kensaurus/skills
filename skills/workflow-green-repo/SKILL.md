@@ -61,8 +61,12 @@ Neighbors: `workflow-environment-ready`.
    typecheck, lint/format, unit/integration tests, e2e (if any), build.
 3. Note the required scope for each gate (whole repo vs. per-package in a
    monorepo) and any environment prerequisites (services, env vars, fixtures).
+   Note what the app needs to start, even when the build passes without it.
 4. Capture the **baseline**: run each gate once and record the failing output.
    This is the worklist source, and it separates real regressions from flakes.
+   If the baseline followed a clean install and every gate passed, change
+   nothing: that run is the proof. Skip the state file and the second run, and
+   go to Phase 4.
 
 ## Phase 1 — Enumerate the full failure worklist  [LOW freedom — run exactly]
 
@@ -154,6 +158,8 @@ Scope: <repo/packages>
 - <case> — <reason, tracking recommendation>
 ### Environment blockers (real human/infra gates only)
 - none | <blocker + one precise ask>
+### Not proven by the gates
+- none | <env var or service the app needs to start; a gate that checks very little; a gate CI does not run>
 ```
 
 Leave `.cursor/green-repo-state.md` in place as the audit trail unless asked to
