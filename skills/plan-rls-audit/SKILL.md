@@ -82,6 +82,10 @@ security advisor). For **every** table and view:
   especially). Any table with RLS **off** is fully readable/writable through the
   anon key. This is finding #1, severity Critical, every time it appears.
 - Views: confirm they don't silently bypass RLS (`security_invoker` vs definer).
+- **Functions:** list every `SECURITY DEFINER` function that `anon` or
+  `authenticated` may execute. It skips RLS, so its body must apply the same row
+  rules as the table policies, not only a membership check. Report each gap like a
+  table gap. Do the same for roles with `BYPASSRLS`.
 - Don't forget junction/lookup tables — they leak relationships even when the
   "main" tables are protected.
 
@@ -133,7 +137,9 @@ severity, and a remediation *direction* (not the SQL — that's execution).
 1. **Inventory.**  [LOW freedom — run exactly] List every table/view in exposed schemas with its
    `relrowsecurity` state and policy set. State how you accessed it (MCP /
    migrations / advisor) and any tables you couldn't see.
-2. **Classify.** Run each through checklist A–E. Tag severity:
+2. **Classify.** First read the repo's ADRs and policy comments for who is meant
+   to see each table; a documented share is not a leak. Then run each through
+   checklist A–E. Tag severity:
    **Critical** (RLS off, `USING(true)`, service_role client-side, inverted
    policy), **High** (ownership not enforced, missing operation coverage),
    **Med** (perf-trap auth calls, view bypass), **Low** (hardening nits).

@@ -116,7 +116,8 @@ Phases: (1) P0 hot-path wins → (2) structural → (3) polish.
 
 ## Required output (in order)
 
-1. Preservation-contract acknowledgment
+1. The two or three measured issues that matter most, and the phase to approve
+   first (one line: "Plan only, no code changed")
 2. Measured baselines per layer
 3. Per-layer issue inventory
 4. Burndown table (measured current + target + risk)

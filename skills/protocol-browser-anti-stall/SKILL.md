@@ -133,6 +133,10 @@ SPAs (React, Next.js, Vue) fire `load` before hydration completes — never trus
 
 - Wait for a **specific UI landmark** that proves the app rendered (`run-code` + `waitFor`, or `find`).
 - If a spinner is showing, wait for it to reach `state: 'hidden'` rather than sleeping.
+- **Backend unreachable** (blank app, login that cannot finish): serve the repo's
+  own demo, schema or seed data from a small local stand-in kept outside the repo,
+  and point the dev server at it. Never point it at production. Only if that fails,
+  report the rest as not checked.
 
 ## 5. Anti-loop: max 4 attempts per goal  [LOW freedom — run exactly]
 

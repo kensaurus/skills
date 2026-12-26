@@ -130,12 +130,15 @@ CREATE INDEX idx_posts_user_created ON posts(user_id, created_at DESC);  -- comp
 CREATE INDEX idx_posts_published ON posts(created_at) WHERE published = true;  -- partial
 ```
 
+On a table in use, write `CREATE INDEX CONCURRENTLY` in its own migration, outside a
+transaction, then drop the index it replaces: a plain `CREATE INDEX` blocks writes.
+
 All six index forms and the Prisma model: [references/schema-and-indexes.md](references/schema-and-indexes.md) §Index types, §Prisma index syntax.
 
 ## Query Optimization Patterns  [HIGH freedom]
 
 - Select only needed fields: `select: { id, name, email }` instead of the whole row.
-- Pagination: offset (`skip`/`take`) is fine for small pages; cursor (`cursor: { id }`, `skip: 1`) for large or infinite lists; return `nextCursor` from the last row.
+- Pagination: offset (`skip`/`take`) is fine for small pages; cursor (`cursor: { id }`, `skip: 1`) for large or infinite lists; return `nextCursor` from the last row. In SQL, page with `(sort_col, id) < (last_sort, last_id)` and an index that ends in `id`; `a < x OR (a = x AND id < y)` cannot seek.
 - Batch: `createMany({ skipDuplicates })` instead of a create loop; `$transaction([...])` for related writes.
 - Count: `db.post.count({ where })`; pair it with the page query inside one `$transaction`.
 

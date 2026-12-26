@@ -122,6 +122,10 @@ Verdicts: `Pass / Fail / N-A` with `file:line` or route evidence. IA6 requires t
 
 ## Phase 2 — Story-by-story task walkthroughs (headed browser)  [LOW freedom — run exactly]
 
+If the backend is unreachable, first serve the repo's schema and seed data from a
+local stand-in (`protocol-browser-anti-stall` §4) and walk against that. Mark a story
+BLOCKED by the environment only after this fails.
+
 Walk **every** story from Phase 0, entry → completion signal, desktop **and**
 mobile viewport (390px — most real friction is mobile). Per story record:
 

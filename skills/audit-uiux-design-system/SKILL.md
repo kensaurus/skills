@@ -404,9 +404,3 @@ Grep: "(bg-white|bg-black|text-white|text-black)" glob "*.tsx" output_mode "coun
 4. One line: what is consistent already.
 
 Leave out empty sections and count tables.
-
----
-
-## Further reading
-
-- [Microinteraction Coverage and more](references/details.md)
