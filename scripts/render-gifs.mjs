@@ -88,15 +88,13 @@ try {
       await page.screenshot({ path: out });
       copyFileSync(out, join(root, "site", name === "anatomy" ? "skill-anatomy.png" : "how-it-works.png"));
     }
-    const mp4 = join(root, "site", "how-it-works.mp4"), gif = join(root, "docs", "screenshots", "how-it-works.gif");
+    const gif = join(root, "docs", "screenshots", "how-it-works.gif");
     const input = ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", "%04d.png"];
-    execFileSync(ffmpeg, [...input, "-vf", "tpad=stop_mode=clone:stop_duration=2,crop=1200:674", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], { cwd: dir });
     execFileSync(ffmpeg, [...input, "-vf", "tpad=stop_mode=clone:stop_duration=2,scale=900:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", "-loop", "0", gif], { cwd: dir });
-    for (const f of [mp4, gif]) {
-      const bytes = statSync(f).size;
-      if (bytes > MAX_BYTES) throw new Error(`${f} is ${bytes} bytes; the limit is ${MAX_BYTES}`);
-      console.log("✓", f.slice(root.length + 1), `${Math.round(bytes / 1024)} KB`);
-    }
+    copyFileSync(gif, join(root, "site", "how-it-works.gif"));
+    const bytes = statSync(gif).size;
+    if (bytes > MAX_BYTES) throw new Error(`${gif} is ${bytes} bytes; the limit is ${MAX_BYTES}`);
+    console.log("✓", gif.slice(root.length + 1), `${Math.round(bytes / 1024)} KB`);
   }
 
   const scenes = ["fix", "gate", "profiles"].filter(want);

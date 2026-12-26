@@ -20,7 +20,7 @@ node scripts/render-brand-assets.mjs hero og  # a subset
 | `og` | `assets/og.png` (copied to `site/`) | 1200×630 |
 | `social` (light) | `social-preview.png`, for GitHub → Settings → Social preview | 1280×640 |
 | `before-after&step=0..6` | the frames of `before-after.gif` (see [GIFs](#gifs)) | 1200×630 |
-| `how&t=<seconds>` | the frames of `how-it-works.gif` and `site/how-it-works.mp4` | 1200×675 |
+| `how&t=<seconds>` | the frames of `how-it-works.gif` (copied to `site/`) | 1200×675 |
 | `how-still`, `anatomy` | `how-it-works.png`, `skill-anatomy.png` (copied to `site/`) | 1200×1010, 1200×820 |
 | `logo` `logo-light` `logo-dark` | `assets/logo*.png`, `assets/logo.svg` | 1024×1024 |
 | `favicon` | `assets/favicon.png` (copied to `site/`) | 64×64 |
@@ -47,7 +47,7 @@ The captures replay real command output. The run date for each is in the script,
 
 ## GIFs
 
-`npm run brand:gifs` builds the GIFs the README shows: `how-it-works.gif` (with the MP4 and the two still pictures), `before-after.gif`, `capture-fix.gif` and `capture-gate.gif`. Both render scripts reuse a stored browser profile, never a throwaway one: set `KENJI_BROWSER_PROFILE` to its folder (and `KENJI_BROWSER_CHANNEL` if it is not Chrome). It needs `playwright`, and ffmpeg on PATH or in `FFMPEG_PATH`. Each GIF except `how-it-works.gif` opens on its last frame, for readers who have animation turned off (that film has `how-it-works.png` next to it), and sits on a light card with a border, because GitHub's `<picture>` theme switching is not reliable. The script fails above 1 MB.
+`npm run brand:gifs` builds the GIFs the README shows: `how-it-works.gif` (with the two still pictures), `before-after.gif`, `capture-fix.gif` and `capture-gate.gif`. Both render scripts reuse a stored browser profile, never a throwaway one: set `KENJI_BROWSER_PROFILE` to its folder (and `KENJI_BROWSER_CHANNEL` if it is not Chrome). It needs `playwright`, and ffmpeg on PATH or in `FFMPEG_PATH`. Each GIF except `how-it-works.gif` opens on its last frame, for readers who have animation turned off (that film has `how-it-works.png` next to it), and sits on a light card with a border, because GitHub's `<picture>` theme switching is not reliable. The script fails above 1 MB.
 
 **The other GIF and PNG copies** exist for sites that do not take SVG (Zenn, note, X). They need a browser and ffmpeg, so they are a maintainer step:
 
