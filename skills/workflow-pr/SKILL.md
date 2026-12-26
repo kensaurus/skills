@@ -53,6 +53,10 @@ Neighbors: `workflow-build-feature`, `workflow-fix-and-ship`, `workflow-mobile-n
 
 ### 1. Run Validations
 
+Run the same commands as the pull request workflow in `.github/workflows/`, plus
+those in the contributing guide. The blocks below are examples only. Name any CI
+step you did not run.
+
 **JavaScript/TypeScript:**
 ```bash
 pnpm typecheck && pnpm build && pnpm test
@@ -83,6 +87,11 @@ Before committing, verify:
 2. Use template structure for PR description
 3. Create PR with clear title and description
 
+If you cannot open it (no remote, no login, host blocked), do not create a
+remote. Report first that no PR exists, then give the title, the full
+description, the exact push and `gh pr create` commands, and what the user must
+provide.
+
 ---
 
 ## Phase 2: Monitor PR  [LOW freedom — run exactly]
@@ -102,6 +111,10 @@ Check every 60-90 seconds until checks complete:
 | `"unstable"` | ⚠️ Pending/failing | Wait, poll again |
 | `"blocked"` | ❌ Protection rules | Check requirements |
 | `"behind"` | ⚠️ Needs update | Update branch |
+| `"dirty"` | ❌ Conflicts | Use `workflow-merge-conflicts` |
+| `"unknown"` | ⚠️ GitHub is still working it out | Poll again |
+
+Trust `clean` only when `gh pr checks` lists the checks you expect, all finished.
 
 ### 5. Address Bot Feedback
 

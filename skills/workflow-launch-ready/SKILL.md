@@ -34,7 +34,7 @@ Copy this checklist and tick items as you go:
 
 ## How to reason
 
-1. Scope: new app / major release, not a dirty-tree PR
+1. Scope: new app / major release, not a dirty-tree PR. First read the README status and `docs/adr/`: if the project decided not to launch (showreel, paused, private), say so in the first sentence, say what a public launch would change, and judge readiness only for the use it chose
 2. Sweep: which steps apply; which are honest skips
 3. Verdict: LAUNCH-READY / WITH CONDITIONS / NOT READY
 4. Handoff: day-1 loop scheduled; blockers named
@@ -122,6 +122,10 @@ locales, correct date/number/currency formatting.
 This step runs test-red-team, audit-security, audit-performance, and test-unit
 internally. A NO-GO verdict from this step blocks launch.
 
+Then check the privacy, terms, price and feature claims against the code and the
+changelog. Say whether the main flow has ever worked against the real service.
+If proving it costs money, list it as unproven; do not run it.
+
 ---
 
 ## Step 6: Deploy & smoke (read deploy-verify)  [LOW freedom — hand off]
@@ -144,10 +148,17 @@ prioritize the first fix pass.
 
 ## Launch checklist output  [LOW freedom — run exactly]
 
+Put this checklist first in the report. Copy only the gate's open findings into
+it. Write "scheduled" only when a task or reminder exists.
+
 ```markdown
 ## Launch Readiness — [App] — [Date]
 
 ### Verdict: LAUNCH-READY / LAUNCH WITH CONDITIONS / NOT READY
+[One sentence: yes or no, and why]
+
+### Conditions (required for WITH CONDITIONS)
+[list]
 
 | Step | Status | Open items |
 |------|--------|------------|
