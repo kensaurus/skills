@@ -12,7 +12,7 @@ license: Apache-2.0
 **Degree of freedom: MIXED.** Movement name and composition `[HIGH freedom]`;
 brand-asset inventory `[LOW freedom — run exactly]`.
 
-Create design philosophies that are expressed visually. Output .md files (philosophy) and .pdf/.png files (visual art).
+Start from one clear visual idea and express it as a .pdf or .png.
 
 ## How to reason
 
@@ -39,14 +39,14 @@ Create design philosophies that are expressed visually. Output .md files (philos
 
 ### Step 1: Design Philosophy Creation  [HIGH freedom]
 
-Create a VISUAL PHILOSOPHY that will be expressed through:
+For yourself, not as a file, decide the idea that will be expressed through:
 - Form, space, color, composition
 - Images, graphics, shapes, patterns
 - Minimal text as visual accent
 
 **Philosophy Structure:**
 1. **Name the movement** (1-2 words): "Brutalist Joy" / "Chromatic Silence"
-2. **Articulate the philosophy** (4-6 paragraphs):
+2. **Settle these in a few lines:**
  - Space and form
  - Color and material
  - Scale and rhythm
@@ -71,7 +71,7 @@ With the philosophy established, express it visually.
 - Ensure nothing overlaps or falls off the canvas
 
 **Text Rules:**
-- Text is always minimal and visual-first
+- Text is minimal and visual-first. A poster, flyer or ad for a product still carries its name, what it does in one line, and where to get it: list these facts first and check each on the finished picture
 - Context guides scale (punk poster vs. minimalist identity)
 - Fonts should be design-forward
 - Use different fonts for variety
@@ -118,8 +118,8 @@ When requested:
 
 ## Output
 
-1. **Design Philosophy** (.md) - 4-6 paragraphs describing the aesthetic movement
-2. **Visual Artifact** (.pdf or .png) - Museum-quality visual design
+1. **Visual Artifact** (.pdf or .png) - Museum-quality visual design
+2. **The idea** - one or two lines in the reply. Write a philosophy file only when the user asks for one
 
 ## Check existing first  [LOW freedom — run exactly]
 

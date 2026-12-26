@@ -127,19 +127,19 @@ Full D3 bar chart component: [references/d3-and-accessibility.md](references/d3-
 
 ## Accessibility  [LOW freedom — run exactly]
 
-- Wrap the chart in `<div role="img" aria-label="...">` that states what the chart shows and its range.
-- Mark the SVG chart `aria-hidden="true"`; provide the data as an `sr-only` `<table>` with a `<caption>`.
+- Wrap the chart alone in `<div role="img" aria-label="...">` that states what the chart shows and its range.
+- Mark the SVG chart `aria-hidden="true"`; provide the data as an `sr-only` `<table>` with a `<caption>`, beside that div and never inside it: screen readers skip everything inside `role="img"`.
 - Color is never the only encoding: pair it with labels, markers, or a legend.
 
 ```tsx
 <div role="img" aria-label="Revenue chart showing monthly data from January to December">
   <ResponsiveContainer><LineChart data={data} aria-hidden="true">{/* ... */}</LineChart></ResponsiveContainer>
-  <table className="sr-only">
-    <caption>Monthly Revenue Data</caption>
-    <thead><tr><th>Month</th><th>Revenue</th></tr></thead>
-    <tbody>{data.map((d) => <tr key={d.month}><td>{d.month}</td><td>${d.revenue}</td></tr>)}</tbody>
-  </table>
 </div>
+<table className="sr-only">
+  <caption>Monthly Revenue Data</caption>
+  <thead><tr><th>Month</th><th>Revenue</th></tr></thead>
+  <tbody>{data.map((d) => <tr key={d.month}><td>{d.month}</td><td>${d.revenue}</td></tr>)}</tbody>
+</table>
 ```
 
 Full accessibility block: [references/d3-and-accessibility.md](references/d3-and-accessibility.md) §Accessibility.
@@ -151,8 +151,8 @@ After creating visualizations:
 1. **Responsive** → Charts resize properly on all screens
 2. **Accessible** → Screen reader alternatives provided
 3. **Performance** → Large datasets use virtualization/sampling
-4. **Loading states** → Skeleton shown while data loads
-5. **Empty states** → Meaningful message when no data
+4. **Loading and empty states** → First check whether the parent already shows them; if so, add none. If not, wire the prop from the caller
+5. **Report** → Only states you saw on screen
 6. **Color contrast** → Meets WCAG guidelines
 7. **Tooltips** → Provide detailed data on hover
 8. Tests → empty, loading and one-row data render without errors under the repo's test command

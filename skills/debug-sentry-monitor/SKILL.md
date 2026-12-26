@@ -293,7 +293,13 @@ Issue the resolve calls in one message. Performance issues stay unresolved (Step
 
 After triaging existing issues (or if no issues exist), audit the Sentry setup itself to identify monitoring gaps and architectural shortcomings.
 
-### 8a. SDK Configuration Audit
+### 8a. Code that decides from Sentry
+
+Open every script or workflow that reads Sentry to decide something (release gates,
+rollbacks). For each query, does the filter count only the release being judged? An
+unfiltered count is a finding: old versions can pass the check for a new one.
+
+### 8a-2. SDK Configuration Audit
 
 Read the Sentry config file(s) detected in Step 0c. Check each setting:
 
@@ -302,7 +308,7 @@ Read the Sentry config file(s) detected in Step 0c. Check each setting:
 | `dsn` | Is it set from env var, not hardcoded? | Use `process.env.SENTRY_DSN` or equivalent |
 | `environment` | Is it dynamic? | Must read from env var, not hardcoded |
 | `release` | Is it set? | Required for deploy correlation and regression detection |
-| `tracesSampleRate` | Is it > 0? Is it < 1.0 in production? | 0.1-0.3 for production, 1.0 for dev |
+| `tracesSampleRate` | Is it > 0? Is it < 1.0 in production? | The rate in the repo's docs or cost rules. If there is none, 0.05 in production, raised only with a reason; 1.0 for dev |
 | `replaysSessionSampleRate` | Is it configured? | 0.1 for production |
 | `replaysOnErrorSampleRate` | Is it configured? | 1.0 (capture all error replays) |
 | `integrations` | Are framework-appropriate integrations present? | See framework-specific recommendations below |

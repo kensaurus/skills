@@ -62,15 +62,10 @@ Grep: "router.get|router.post" to find existing route patterns
 Grep: "useQuery|useMutation" to find existing frontend integrations
 ```
 
-### 4. Verification Statement (REQUIRED)
-Before designing, state:
-```
-"Pre-design check:
-- Existing API docs reviewed: [YES/NO]
-- Database schema verified: [tables/enums checked]
-- Similar endpoints found: [list or none]
-- Naming conventions confirmed: [YES/NO]"
-```
+### 4. Check before designing
+
+Docs, tables and enums, similar endpoints and naming, all read. Open the answer with
+the endpoint table; put what you checked and could not check in two lines at the end.
 
 ---
 
@@ -132,7 +127,7 @@ Request, single, and list bodies in full: [references/examples.md](references/ex
 
 Defaults that keep the user's flow intact:
 
-- Every error adds `recovery`: `retry` (with `retry_after_s`), `reauth`, `edit_input`, `contact` or `none_needed`, plus a `trace_id`.
+- Every error adds `recovery`: `retry` (with `retryAfterS`), `reauth`, `edit_input`, `contact` or `none_needed`, plus a `traceId`.
 - Reads keep four states apart: not loaded (in flight), empty (`200`, `data: []`, `total: 0`), failed (error body), forbidden (`403`). Never return failure as `200` with empty data.
 - Creates accept an `Idempotency-Key` header or a client-generated UUID, backed by a unique constraint, so a retry makes one record.
 - Read-your-writes: a read right after a write returns that write, never a stale replica or cache.
@@ -196,7 +191,7 @@ Default: URL path (`GET /v1/users`, `GET /v2/users`). Header versioning
 
 Default: `Authorization: Bearer <token>`. API key via `X-API-Key` header is the
 alternative for server-to-server callers; never in the query string, which lands in logs and `Referer` (https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html): [references/examples.md](references/examples.md) §Authentication.
-The server derives the caller from the verified token; a user id in the body or path is input to authorize, never identity.
+The server derives the caller from the verified token; a user id in the body or path is input to authorize, never identity. For each caller type, say how it reaches the database: which role or function the API uses, which row rules apply, where keys are stored (hashed), and how one is revoked.
 
 ---
 
