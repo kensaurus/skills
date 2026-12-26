@@ -84,6 +84,10 @@ Establish baselines before any fix proposal:
 | API | Sentry transactions, server logs |
 | DB | Supabase advisors, `EXPLAIN ANALYZE`, slow query logs |
 
+No database or login: serve the production build with a small local stand-in (fake
+session, sample rows) and measure those pages too. Say that the data was fake.
+Remove your build output and stand-in at the end; the repo stays as it was.
+
 Scope detail: `references/audit-scope.md`
 
 ---
@@ -123,7 +127,7 @@ Phases: (1) P0 hot-path wins → (2) structural → (3) polish.
 4. Burndown table (measured current + target + risk)
 5. Optimization + enhancement plan, phased
 6. Guardrails/tooling
-7. Research notes + citations
+7. Sources, only those that changed a decision
 8. Open questions / `[NEEDS PROFILING]` list
 
 End the turn with a standalone recap in chat: the two or three highest-impact measured issues and the first phase to approve. The plan is the deliverable — write it before the recap.

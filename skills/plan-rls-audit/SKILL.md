@@ -84,8 +84,10 @@ security advisor). For **every** table and view:
 - Views: confirm they don't silently bypass RLS (`security_invoker` vs definer).
 - **Functions:** list every `SECURITY DEFINER` function that `anon` or
   `authenticated` may execute. It skips RLS, so its body must apply the same row
-  rules as the table policies, not only a membership check. Report each gap like a
-  table gap. Do the same for roles with `BYPASSRLS`.
+  rules as the table policies, not only a membership check. A body weaker than the
+  policy is Critical for reads, High for writes. Check `search_path` is set. Do the same for roles with `BYPASSRLS`.
+- **Sync and replica rules** (PowerSync, Realtime): they skip RLS too. Compare each
+  filter with the policy, condition by condition.
 - Don't forget junction/lookup tables — they leak relationships even when the
   "main" tables are protected.
 
@@ -143,8 +145,8 @@ severity, and a remediation *direction* (not the SQL — that's execution).
    **Critical** (RLS off, `USING(true)`, service_role client-side, inverted
    policy), **High** (ownership not enforced, missing operation coverage),
    **Med** (perf-trap auth calls, view bypass), **Low** (hardening nits).
-3. **Build the access matrix.** A who-can-do-what table the user can eyeball —
-   the deliverable's most useful artifact.
+3. **Build the access matrix.** Check every table, print only those with a gap, and
+   sum up the rest as "n tables checked, no gap". Findings come before the matrix.
 4. **Phase the burndown.** Critical first (data is exposed *right now*), then
    High, then Med/Low. Each phase maps to an execution skill.
 5. **Emit `plan-rls-audit.md`, then end the turn** with a standalone recap in chat: the two or three highest-impact findings and the first phase to approve. The file is the deliverable — write it before the recap. **Do not write or run any SQL.**

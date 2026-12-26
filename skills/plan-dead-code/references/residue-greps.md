@@ -9,7 +9,7 @@ applies the fix column. Adjust `src` to the detected source directory.
 - Dumping grounds
 - Orphan assets
 - Env drift
-- The seven surfaces (3a–3g)
+- The surfaces (3a–3g)
 
 **Counting convention.** Use `rg -o … | wc -l` for a repo total of *matches*.
 `rg -c` prints per-file counts of matching *lines*, so two `console.log` calls
@@ -90,7 +90,7 @@ echo "declared, not referenced:"; comm -13 /tmp/env-used /tmp/env-declared
 Any `VITE_` / `NEXT_PUBLIC_` key whose value is not meant for the browser is a
 secrets finding, not an env-hygiene one → `plan-secrets-audit`.
 
-## The seven surfaces (3a–3g)
+## The surfaces (3a–3g)
 
 The Phase 3 procedure as `plan-dead-code` runs it. Count each; fix nothing.
 

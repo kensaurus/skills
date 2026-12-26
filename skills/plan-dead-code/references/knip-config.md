@@ -17,7 +17,7 @@ exists to replace an `ignore` someone would otherwise reach for.
 Install locally, never globally:
 
 ```bash
-npm i -D knip        # pnpm add -D knip · yarn add -D knip · bun add -d knip
+npx knip@6.53.0 --config <file outside the repo>   # install it only in the approved ratchet phase
 ```
 
 Knip already respects `.gitignore`. Do not re-list `node_modules`, `dist`,

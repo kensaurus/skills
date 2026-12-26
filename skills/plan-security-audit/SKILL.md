@@ -112,10 +112,14 @@ Report: `file:line` + type only — **never the value**.
 ## Phase 4–6 — Auth, deps, OWASP  [HIGH freedom]
 
 - Every protected route/endpoint → server-side enforcement?
+- For each write: which record does the page show, which id does the client send,
+  which id does the server use? Test account A on record B
+- CI: secrets and write tokens given to pull-request builds
 - `npm audit`, lockfile versions vs CVE databases — every CVE ID cited comes from scan output or an advisory lookup, never from memory
 - XSS, SQLi, SSRF, headers/CSP, rate limits
 
-Map each finding to OWASP category.
+Describe each finding as who does what, and what they get or break. Add the OWASP
+category in brackets.
 
 ---
 
@@ -129,7 +133,7 @@ Re-scan proposed after fixes (second pass).
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
-1. evidenced-not-assumed: every finding cites file:line or scan output; unconfirmed → `[NEEDS VERIFICATION]`
+1. evidenced-not-assumed: every finding cites file:line or scan output; an unchecked item is not a finding and gets no severity
 2. plan-only: no patches, no live/destructive exploit testing
 3. severity/phase justified: RLS-off + anon key and client `service_role` are Critical
 4. right-owner: table-by-table RLS → `plan-rls-audit`; key rotation → `plan-secrets-audit`; app-layer auth flows → `audit-auth-flows`; LLM attacks → `audit-llm-security`
@@ -139,14 +143,13 @@ Re-scan proposed after fixes (second pass).
 
 ## Required output (in order)
 
-1. Preservation-contract acknowledgment
-2. Stack fingerprint + scope
-3. Per-area finding inventory
-4. Burndown table (OWASP + evidence + severity)
-5. Hardening + enhancement plan, phased
-6. Guardrails/tooling (SCA CI, secrets manager, RLS tests)
-7. Research notes + citations
-8. Open questions / `[NEEDS VERIFICATION]` + secrets-to-rotate (locations only)
+1. Top findings: the harm, the evidence, the fix. Worst first, confirmed only
+2. Phased plan (one line: "Plan only, no code changed"), with what must keep working
+3. Secrets to rotate, locations only
+4. Checked and fine, one line each
+5. Not checked: each item once, with the command that would settle it
+
+Leave out empty sections.
 
 End the turn with a standalone recap in chat: the two or three highest-impact confirmed findings (locations only for secrets) and the first phase to approve. The plan is the deliverable — write it before the recap.
 
@@ -155,7 +158,7 @@ End the turn with a standalone recap in chat: the two or three highest-impact co
 ## Rules
 
 - Plan only — no patches, no live/destructive testing.
-- Every finding cites real evidence. Unconfirmed → `[NEEDS VERIFICATION]`.
+- Every finding cites real evidence. Unconfirmed → "Not checked".
 - Never paste secret values.
 - Never fabricate CVEs or exploits.
 - Separate confirmed vulnerability vs hardening recommendation.

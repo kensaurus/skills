@@ -2,7 +2,7 @@
 
 ## Never do in this pass
 
-- **Fabricate** vulnerabilities, CVEs, or exploit claims. Unconfirmed → `[NEEDS VERIFICATION]`.
+- **Fabricate** vulnerabilities, CVEs, or exploit claims. List what you could not confirm under "Not checked".
 - Destructive testing: no live exploits, table drops, prod data mutation.
 - **Paste secret values** in output — location (`file:line`) + type only. Flag for rotation (git history is forever).
 - **Remove features/code** unilaterally to "fix" security.

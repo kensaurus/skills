@@ -78,7 +78,9 @@ Delegate an inventory pass to a subagent only when it is sizeable, independent o
 
 Reconstruct what the app **promises** from routes, handlers, flows — not invented stories.
 
-Each story: acceptance criteria + criticality + cited implementing code.
+Write full stories (acceptance criteria, criticality, cited code) only for critical
+flows people can reach today, at most 10. Give the others one table row each, and mark
+code that is not deployed.
 
 ---
 
@@ -136,17 +138,13 @@ Per gap: given/when/then spec + "what must keep working". **Plan only.**
 
 ## Required output (in order)
 
-1. Preservation-contract acknowledgment
-2. Derived user stories + AC + criticality (cited)
-3. Existing-test inventory + baseline or `[NEEDS RUN]`
-4. Traceability matrix
-5. Multi-lens coverage audit
-6. Fake-green / weak-test findings
-7. Burndown table
-8. Coverage + enhancement plan, phased
-9. Guardrails/tooling
-10. Research notes + citations
-11. Open questions / `[NEEDS PRODUCT INPUT]` / `[NEEDS RUN]`
+1. The first 5 to 8 tests to add, in order: file, given/when/then, why
+2. Tests that pass without checking anything
+3. One table: story, risk, test today, gap. Baseline numbers or `[NEEDS RUN]` in one line
+4. Later: the rest of the plan, phased
+5. `[NEEDS PRODUCT INPUT]`
+
+Do not repeat a story in two sections. Leave out empty ones.
 
 End the turn with a standalone recap in chat: the two or three highest-impact gaps (untested critical stories and fake-green first) and the first phase to approve. The plan is the deliverable — write it before the recap.
 

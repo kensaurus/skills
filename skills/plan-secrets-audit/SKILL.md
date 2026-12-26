@@ -86,6 +86,9 @@ Search outside `.env*` and server-only contexts for:
 ### C · Git history (rotate vs relocate)  [HIGH freedom]
 - Ever in committed history → **rotate** (relocation is theater).
 - Scrubbing (filter-repo/BFG) is secondary — rotation first.
+- History not available: say so once under Scope with the one command to run later,
+  and rank only what you found. A check you could not run is never a finding or
+  Phase 1.
 
 ### D · Deployment env config (Vercel / AWS)  [HIGH freedom]
 - Secrets in platform env store, not baked into build.
@@ -94,6 +97,15 @@ Search outside `.env*` and server-only contexts for:
 
 ### E · `.gitignore` & hygiene  [HIGH freedom]
 - `.env*` ignored; no secrets in README, comments, test fixtures.
+- Private-key files the scripts read are ignored too.
+
+### F · Storage and handling  [HIGH freedom]
+A secret can be badly kept without being leaked. Follow each one at run time:
+- User keys and session tokens in `localStorage`, logs, error reports, screenshots.
+- CI: secrets written to disk or passed as arguments, on which runner, and which
+  pull-request jobs receive them.
+- Scanner allowlists that match too much (unanchored strings).
+- The repo's own written rules on secrets: does the code follow them?
 
 ---
 
@@ -101,7 +113,7 @@ Search outside `.env*` and server-only contexts for:
 
 1. **Scan** working tree (A), classify scope (B).
 2. **Check history** for every credential (C).
-3. **Review deploy + hygiene** (D, E).
+3. **Review deploy, hygiene and handling** (D, E, F).
 4. **Score.** Never-client in client bundle or history = Critical.
 5. **Phase.** **Emit `plan-secrets-audit.md`, then end the turn** with a standalone recap in chat: the two or three highest-impact findings (type + location + last 4, never the value) and the first phase to approve. The file is the deliverable — write it before the recap.
 
@@ -138,19 +150,16 @@ _Audit-only. No key is rotated, moved, or scrubbed until each phase is approved.
 - Assumptions / not inspected: …
 
 ## Verdict
-| Severity | Count | Worst case |
-|----------|-------|-----------|
-| Critical | n | never-client secret exposed / in history |
-| High     | n | committed .env values, public-prefix leak |
-| Medium   | n | shared-env keys, hygiene |
+Worst case today in one line, and the first thing to do.
 
 ## Findings
 | # | Key type | Location | Scope bucket | In history? | Action | Sev |
 |---|----------|----------|--------------|-------------|--------|-----|
 | S1 | Supabase service_role | lib/admin.ts:4 | never-client | YES | ROTATE now | Crit |
 | S2 | Stripe secret sk_ | api/pay.ts:2 | never-client | YES | ROTATE now | Crit |
-| S3 | Supabase anon | client.ts:6 | safe-client | n/a | OK if RLS holds → plan-rls-audit | — |
-| S4 | DB URL | .env.example | never-client | YES | ROTATE + remove from example | High |
+| S3 | DB URL | .env.example | never-client | YES | ROTATE + remove from example | High |
+
+Checked and fine: … (one line: safe-client keys, and that they rely on RLS)
 
 ## Phased burndown
 - **Phase 1 — Rotate exposed never-client secrets** → dashboard rotation + Vercel/AWS env update (grace window)

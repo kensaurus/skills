@@ -65,6 +65,10 @@ Do **not** fire for: functional bugs (`debug-*`), security/RLS
 surface from scratch (`design-frontend`). Slop is about *recognizability*, not
 correctness — code can be 100% working and still be 100% slop.
 
+Claims are the exception. In docs and marketing text, check every name, path, number,
+limit and feature against the code. List each false one: where, what it says, what is
+true.
+
 ---
 
 ## The four slop surfaces  [HIGH freedom]
@@ -80,6 +84,9 @@ READMEs, microcopy, error messages, and comments for:
 - Cadence tells: "It's not just X, it's Y." / "In today's fast-paced world…"
   / "Let's dive in." / "The result? …" / "But here's the thing:" / rhetorical
   question → one-line answer.
+- Newer tells: stacked three-word sentences, "X, not Y" punch lines, metaphors for
+  plain UI changes, one voice in every file and language, paragraphs that list every
+  control. No cliché found does not mean a person wrote it.
 - Filler vocabulary: *delve, tapestry, realm, landscape, leverage,
   seamless, robust, elevate, unlock, empower, navigate, foster, testament,
   bustling, vibrant, game-changer, at the end of the day.*
@@ -225,15 +232,12 @@ _Audit-only. Nothing changes until each phase is approved._
 - Surfaces audited: [ ] Prose  [ ] Visual  [ ] Code  [ ] Structure
 - Out of scope / assumptions: …
 
-## Slop score (at a glance)
-| Surface    | Findings | High-recognizability | Top quick win |
-|------------|----------|----------------------|---------------|
-| Prose      | n        | n                    | …             |
-| Visual     | n        | n                    | …             |
-| Code       | n        | n                    | …             |
-| Structure  | n        | n                    | …             |
+## Worst first
+At most 10 items: `file:line`, the text, why, direction. False claims lead.
 
-## Findings
+## The rest
+Only surfaces the user asked about and that have findings.
+
 ### Prose & copy
 | # | Location | Tell | Why it reads as AI | Recog | Effort | Direction |
 |---|----------|------|--------------------|-------|--------|-----------|

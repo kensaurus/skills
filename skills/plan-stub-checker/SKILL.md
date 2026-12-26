@@ -106,6 +106,9 @@ Execute all passes in `references/detection-methodology.md`:
 4. Data-flow (display components → live source?)
 5. Dynamic-invocation filter: uncertain → `Review required`
 6. Config/env trace (integrations actually initialized?)
+7. Forms and buttons: compare fields shown, fields sent, and columns or allowed values
+   in the schema. What happens with no data, as a guest, before earlier steps are done?
+   Does a success message appear when nothing was saved?
 
 Taxonomy: `references/detection-taxonomy.md`
 
@@ -178,15 +181,12 @@ Each phase independently reviewable + revertible.
 
 ## Required output (in order)
 
-1. Preservation-contract acknowledgment
-2. Detection taxonomy results (counts per type)
-3. Per-surface stub/dead/fake inventory (checklist — nothing skipped)
-4. Burndown table (classification + intended-target + risk)
-5. Backend/Supabase/Sentry/pipeline linkage map
-6. Wiring + enhancement plan, phased
-7. Guardrails / tooling recommendations
-8. Research notes + citations
-9. Open questions / `[NEEDS REAL TARGET]` list
+1. The fake features, worst first: what the user sees, what really happens, the fix
+2. Wiring plan, phased, with what must keep working (one line: "Plan only")
+3. `[NEEDS REAL TARGET]` and Review required items
+4. Checked and working, one line
+
+Leave out counts tables, per-surface matrices and empty sections.
 
 Deliver as markdown or canvas for large repos, then end the turn with a standalone recap in chat: the two or three highest-impact stubs and the first phase to approve. The document is the deliverable — write it before the recap. **Do not implement wiring** unless user approves in a follow-up.
 

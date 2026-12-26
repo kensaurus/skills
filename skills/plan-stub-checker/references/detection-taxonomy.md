@@ -8,7 +8,7 @@ Flag and classify each finding by **type**:
 | **stub** | Handler returns hardcoded/mock, `throw new Error("not implemented")`, `return null` placeholder, empty `try/catch`, early `return` skipping real logic |
 | **fake** | Static/mock/seed data in prod UI, hardcoded arrays, lorem, `mockData`, fixture imports in prod bundle, skeleton that never resolves |
 | **unwired-data** | UI expects data but no fetch/query; form submits nowhere; mutation without backend; optimistic update with no server call |
-| **dead-link** | Link/redirect to undefined route, 404 target, orphaned page with no inbound nav |
+| **dead-link** | Link/redirect to undefined route, 404 target, orphaned page with no inbound nav, or a link that opens an existing but wrong page (label and target differ, record id dropped). Compare each menu, palette and card link with its label |
 | **orphan** | Exported but never imported/mounted |
 | **severed** | Supabase/Sentry/analytics referenced but client uninitialized, env missing, or disabled flag |
 

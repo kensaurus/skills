@@ -184,16 +184,15 @@ Note where this app diverges from research.
 
 ## Required output (in order)
 
-1. Preservation-contract acknowledgment
-2. Context & IA summary (per area)
-3. Design-system spec (current + enhancements)
-4. Surface inventory checklist
-5. Per-surface violation log
-6. Burndown table (with risk column)
-7. Unification + enhancement plan + phased roadmap (+ content/voice guide)
-8. Guardrails / tooling recommendations
-9. Research notes + citations
-10. Open questions / `[NEEDS REAL CONTENT]` list
+1. What makes the UI look like several products, worst first: what a user sees, how
+   often, the main files, the component or token to use instead
+2. Unification plan, phased, with what must keep working (one line: "Plan only")
+3. Design system: what is canonical today and the gaps
+4. Layout and hierarchy problems, per area that has one
+5. Remaining violations in one table with a risk column
+6. `[NEEDS REAL CONTENT]`; surfaces not checked, one line
+
+Leave out checklists of surfaces that are fine and empty sections.
 
 Deliver as a single markdown doc (or canvas for large repos), then end the turn with a standalone recap in chat: the two or three highest-impact violations and the first phase to approve. The document is the deliverable — write it before the recap. **Do not open PRs or edit UI code**
 unless the user explicitly approves execution in a follow-up.

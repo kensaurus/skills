@@ -114,14 +114,14 @@ Per drift: before/after correction + "what's still accurate here". **Plan only â
 
 ## Required output (in order)
 
-1. Preservation-contract acknowledgment
-2. Drift taxonomy results (counts per type)
-3. Per-doc drift inventory (checklist)
-4. Burndown table (code-truth + risk)
-5. Sync + enhancement plan, phased
-6. Guardrails/tooling
-7. Research notes + citations
-8. Open questions / `[NEEDS VERIFICATION]` list
+1. The drifts that mislead most, worst first: what the doc says, what the code does
+   (`file:line`), the fix. Setup and security docs lead
+2. Sync plan, phased (one line: "Plan only, nothing changed")
+3. Smaller drifts in one table
+4. Guardrail: the one check that would have caught most of these
+5. Checked and still true, one line. Not checked, one line
+
+Leave out counts, per-doc checklists and empty sections.
 
 End the turn with a standalone recap in chat: the two or three highest-impact drifts and the first sync slice to approve. The report is the deliverable â€” write it before the recap.
 

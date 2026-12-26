@@ -1,22 +1,5 @@
 # Output Templates
 
-## Drift counts
-
-| Type | Count |
-|------|-------|
-| stale | … |
-| missing | … |
-| phantom | … |
-| contradictory | … |
-| onboarding-breaking | … |
-| inline-rot | … |
-| api-contract | … |
-
-## Per-doc inventory
-
-| Doc | Section | Drift type | Audited |
-|-----|---------|------------|---------|
-
 ## Burndown
 
 | Doc location | Claim | Drift type | Code truth (path:line) | Severity | Effort | Proposed fix | Risk |
