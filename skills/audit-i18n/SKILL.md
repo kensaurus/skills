@@ -112,7 +112,7 @@ Scan for:
 
 Use shell to scan (the codebase search tools may be slow on large repos):
 ```bash
-grep -rn 'placeholder="' src/ --include="*.tsx" --include="*.jsx" | head -30
+grep -rnE '(placeholder|title|alt|aria-label)="' src/ --include="*.tsx" --include="*.jsx"
 grep -rn '"en":' src/ --include="*.ts" --include="*.tsx" | head -20
 ```
 
@@ -157,7 +157,16 @@ findMissing(en, ja);
 This is the most important phase. For each locale, review every string
 against the natural-language principles at the top of this skill.
 
+Then read each main screen's file for text built in code: default names, status labels,
+toasts, prompts, server messages. List what you did not read.
+
 ### What to look for in each category
+
+**Names** — list each main feature's name in the menu, welcome, tour, page title and
+buttons; choose one.
+
+**Truth** — check in the code that every shortcut, button and feature the text names
+exists.
 
 **Error messages** — must guide, not blame, and tell the user what to do:
 ```json
@@ -310,6 +319,13 @@ t('items_count', { count: 5 }) // handles plural forms automatically
 new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(date);
 new Intl.NumberFormat(locale, { style: 'currency', currency: 'JPY' }).format(1234);
 ```
+
+---
+
+## Check the edits
+
+Run the repo's type check and tests, repeat Phase 2, and open each changed screen in
+every language. If you cannot, say so in the first lines of the report.
 
 ---
 
