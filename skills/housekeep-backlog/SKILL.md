@@ -61,7 +61,7 @@ The scans are independent and their raw output is long: run them in one read-onl
 - Code markers: `TODO|FIXME|HACK|XXX|WIP|@todo|@deprecated` with
   surrounding context; `git blame` when the age matters
 - Plan/burndown docs: `docs/`, `plans/`, `plan-*.md`,
-  `.cursor/*-state.md`: unchecked `- [ ]`, "Phase N", "out of scope",
+  `.cursor/*-state.md`: unchecked `- [ ]`, "Phase N", "out of scope", "Not scheduled", "Still open", "Deferred", "Parked", every ADR whose status is Proposed,
   MATCH/DONE leftovers
 - Closure deferrals: `complete-everything` / `burndown-full` /
   `completion-judge` recorded as deferred, blocked, or out-of-scope
@@ -87,7 +87,7 @@ that row.
 - Priority: impact × effort as a signal, not a fake score. Security,
   data-loss, and auth items are **high** regardless of effort
 - Owner/context enough that a future session can act. No context →
-  `needs-triage`, not a guess
+  `needs-triage`, not a guess. If an existing row has no status or priority you may propose one, marked `(proposed)` in the row, and the report says which rows you filled in
 
 ## Phase 4 — Write the register  [LOW freedom on format]
 
@@ -128,7 +128,7 @@ Flag debt → `workflow-feature-flag`. Decisions-needed → `docs-adr`.
 
 ## Output format
 
-1. Summary: totals by class and status; delta vs last run
+1. Answer first: the open items in the folders the user named, high priority first, one line each with ID and path (at most 15, then the count of the rest). Then the summary: totals by class and status; delta vs last run
 2. BACKLOG.md: index + Recently closed
 3. Newly discovered: the left-behind catch
 4. Verify-done / stale: await confirmation
