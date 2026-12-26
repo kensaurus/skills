@@ -53,6 +53,8 @@ Delegate when a track is independent, sizeable, and can run beside the others, o
 
 Brief each delegate once and precisely — goal, files, constraints, the done-check, and what to report back — then commit to the delegation: do not redo its work in parallel. Launch independent agents in one message so they run at the same time; integrate results one at a time.
 
+If the agents start later, put each brief in the report, ready to paste. Name one owner for every shared file (README, lockfile, CI, test config); the other tracks report the lines they need instead of editing it.
+
 Claude Code: each delegate is a subagent (built-in `Explore` for read-only work; a general agent or one from `agents/` for edits). A subagent that writes files gets `isolation: worktree` in its agent frontmatter, or its own `git worktree add`, so two delegates never own the same path. Cursor: the worktree and cloud options below.
 
 ## Git Worktrees (Local Parallel Agents)  [LOW freedom — run exactly]
@@ -169,7 +171,8 @@ One agent reviews for security, another for performance:
 Each reviewer reports only findings in its lane, with file:line evidence — not style or general cleanups.
 
 ## Worktree Tips  [LOW freedom — run exactly]
+- A new worktree contains committed files only. If later tracks need setup you just made, say in the report that it must be committed first, and ask before you commit
 - Each worktree needs its own `node_modules` if deps differ
-- Share `.env` by symlinking or copying to each worktree
+- Link `.env` only into a worktree whose task needs it. Before `git worktree remove`, delete that link or copy and any linked `node_modules` (on Windows: `cmd /c rmdir <link>`), so removal cannot follow a link into the main checkout
 - Worktrees share git history — easy to cherry-pick between them
 - Clean up finished worktrees: `git worktree remove <path>`
