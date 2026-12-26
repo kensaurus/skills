@@ -72,7 +72,10 @@ tool, or pasting `(<probe>)()` into the console.
   crowded.sort((p, q) => p.gapPx - q.gapPx);
 
   // VON RESTORFF — filled, saturated controls competing in the first fold
-  const rgb = c => (c.match(/[\d.]+/g) || []).map(Number);
+  // Painted on a canvas, so oklch(), lab() and color-mix() read the same as rgb()
+  const cx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+  const rgb = c => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#0000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
   const filled = el => { const [r, g, b, a = 1] = rgb(CS(el).backgroundColor);
     return a > 0.5 && (Math.max(r, g, b) - Math.min(r, g, b)) > 60; };
   const pointerRoots = [...document.querySelectorAll('body *')].filter(el => vis(el) &&

@@ -23,8 +23,8 @@ the exclusion list, `Sec-Purpose` handling, and re-measure `[LOW freedom — run
 1. Observe: quote 2nd-page LCP p75, bfcache test result, and the top 5 next-click paths
 2. Rank: probability × page cost. Prefetch broadly; prerender only ≥ ~50% likely next pages
 3. Guard: list every URL with GET side effects or per-user state; exclude or downgrade to prefetch
-4. Ship: rules + server guard + analytics guard in the same PR
-5. Re-measure: if 2nd-page LCP didn't drop, the rule isn't firing (DevTools → Application → Speculative loads)
+4. Ship: first list the next page's render-blocking CSS, fonts and scripts and remove them, which helps every browser; then rules + server guard + analytics guard in the same PR
+5. Re-measure: if 2nd-page LCP didn't drop, check that the rule fires (DevTools → Application → Speculative loads), then what the page still waits for
 
 ## Worked example
 
@@ -50,7 +50,8 @@ the exclusion list, `Sec-Purpose` handling, and re-measure `[LOW freedom — run
 - Top next-click paths from analytics (or infer from IA)
 
 ```bash
-# Field: CrUX / PSI p75 for origin + top URLs
+# Field: read p75 for the origin and top URLs in PageSpeed Insights; no data or no network: write "not measured"
+# Lab, only if the repo has lighthouserc.json:
 npx @lhci/cli@0.16.1 autorun --config=lighthouserc.json
 curl -sv https://example.com/ 2>&1 | grep -E "< HTTP/.* 103"
 ```
@@ -79,7 +80,7 @@ Baseline (adjust `where` to the site's IA):
 ```
 
 - Eagerness: `conservative` (pointer/touch down) → `moderate` (desktop: hover 200 ms or pointerdown; mobile: viewport heuristics) → `eager` (Chrome 143+: desktop hover 10 ms, mobile viewport heuristics) → `immediate` (as soon as the rules load). Left unset, list (`urls`) rules default to `immediate` and document (`where`) rules to `conservative`, so set `moderate` explicitly. `immediate` on document rules is allowed but speculates on every matching link; use it with care.
-- Query strings: `"expects_no_vary_search": "params=(\"utm_source\" \"utm_medium\")"` or exclude `?` URLs
+- Query strings: send the response header `No-Vary-Search: params=("utm_source" "utm_medium")` and repeat the value in `expects_no_vary_search`. The hint does nothing without the header; if you cannot set headers, exclude `?` URLs
 - Next.js App Router: keep `<Link>` prefetch for RSC payloads; add the block in `app/layout.tsx` via a raw `<script>`. On Next.js 16.3+ evaluate **Instant Navigations** first (opt-in: `cacheComponents: true` + `partialPrefetching: true` in `next.config`); if it covers the case, skip prerender rules and keep only prefetch.
 - Chromium-first progressive enhancement. Check caniuse at implementation time — never block on Firefox/Safari.
 

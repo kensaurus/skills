@@ -31,7 +31,14 @@ Ignore tracking params so `/posts/1?utm_source=x` matches `/posts/1`:
 "expects_no_vary_search": "params=(\"utm_source\" \"utm_medium\" \"utm_campaign\")"
 ```
 
-Or exclude `?` URLs entirely.
+The page must also send the response header; the rule above is only a hint and
+does nothing without it:
+
+```http
+No-Vary-Search: params=("utm_source" "utm_medium" "utm_campaign")
+```
+
+If you cannot set headers, exclude `?` URLs entirely.
 
 ## Headers
 

@@ -91,7 +91,7 @@ Eight checks the DOM cannot answer. Record one line each.
 2. Promise vs delivery: count the steps the flow announces and the steps it takes. Note any step that appears after the announced last one
 3. Carry-over: at each step, list what the user needs from an earlier screen: a code, a price, an instruction, a selection
 4. Travel: trace the pointer or thumb through the primary task. Note long jumps between consecutive actions (last field bottom-left, submit top-right)
-5. Keyboard: Tab through. Every target reachable, in visual order, with Enter and Esc doing what they do elsewhere
+5. Keyboard: Tab through. Every target reachable, in visual order, with Enter and Esc doing what they do elsewhere. The focused control is visibly marked. Where Enter submits a text box, Enter during Japanese, Chinese or Korean conversion must not submit: look for an `isComposing` check in the key handler
 6. Evaluate or look up: for each choice set over 4, does the user weigh options or find a known one?
 7. Dead controls: press every button and link on the primary path. Note any that does nothing, and any choice that never reaches the submitted data
 8. Type and paste: in each long numeric field, type a value and paste one with spaces (`4242 4242 4242 4242`). Is it kept whole and grouped?
@@ -155,6 +155,8 @@ credibility.
 4. Run the repo's lint, typecheck, and tests for the touched components. Where none exist, script the flow walk and report that
 
 ## Output format
+
+Open with the result in at most 5 lines of plain words: what was wrong, what works now, what is still open. The sections follow; leave out empty ones.
 
 1. Scope: route, primary task, users, pointer types, widths and states measured
 2. Measurements: law | metric | threshold | before (phone / desktop) | after (phone / desktop)
