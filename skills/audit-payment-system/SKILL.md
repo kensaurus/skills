@@ -72,23 +72,23 @@ control as "Missing" on a pure merchant-integrator (`N/A` with a reason).
 
 ```bash
 # Provider / SDK
-rg -n --hidden -g '!node_modules' -i "stripe|paypal|braintree|adyen|square|payjp|paypay|razorpay|checkout\.com|worldpay|mollie|@stripe/|payment_intent|paymentintent" -l
+rg -n --hidden -g '!node_modules' -i "stripe|paypal|braintree|adyen|square|payjp|paypay|razorpay|checkout\.com|worldpay|mollie|@stripe/|payment_intent|paymentintent" -l .
 # Money-movement verbs
-rg -n -i "\b(charge|capture|authoriz|refund|void|payout|settle|chargeback|dispute|reversal)\b" -l
+rg -n -i "\b(charge|capture|authoriz|refund|void|payout|settle|chargeback|dispute|reversal)\b" -l .
 # Webhook endpoints + signature
-rg -n -i "webhook|/webhooks?|constructEvent|verifyHeader|Stripe-Signature|x-signature|hmac" -l
+rg -n -i "webhook|/webhooks?|constructEvent|verifyHeader|Stripe-Signature|x-signature|hmac" -l .
 # Idempotency
-rg -n -i "idempotenc|idempotency[-_]?key|Idempotency-Key" -l
+rg -n -i "idempotenc|idempotency[-_]?key|Idempotency-Key" -l .
 # Ledger / accounting
-rg -n -i "ledger|double[-_ ]entry|debit|credit|journal|balance|posting|book(keeping)?" -l
+rg -n -i "ledger|double[-_ ]entry|debit|credit|journal|balance|posting|book(keeping)?" -l .
 # Reconciliation / settlement
-rg -n -i "reconcil|settlement|settle|payout report|balance_transaction|three[-_ ]way" -l
+rg -n -i "reconcil|settlement|settle|payout report|balance_transaction|three[-_ ]way" -l .
 # Money type (float smell = red flag)
-rg -n -i "amount|price|money|currency|minor[-_ ]unit|cents" -g '*.{ts,tsx,js,py,go,java,rb,cs,sql}' -l
+rg -n -i "amount|price|money|currency|minor[-_ ]unit|cents" -g '*.{ts,tsx,js,py,go,java,rb,cs,sql}' -l .
 # Fraud / risk / SCA
-rg -n -i "fraud|risk|velocity|3ds|3-?d ?secure|sca|radar|device.?fingerprint" -l
+rg -n -i "fraud|risk|velocity|3ds|3-?d ?secure|sca|radar|device.?fingerprint" -l .
 # Card-data smell (should find NOTHING raw)
-rg -n -i "card[-_ ]?number|\bpan\b|cvv|cvc|card\.number|primary_account" -l
+rg -n -i "card[-_ ]?number|\bpan\b|cvv|cvc|card\.number|primary_account" -l .
 ```
 
 Record a **payment profile** and pick the tier — apply only in-scope rows:

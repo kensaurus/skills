@@ -47,18 +47,18 @@ Implement live, collaborative features using WebSockets, Supabase Realtime, and 
 1. **Check for existing real-time setup:**
 ```bash
 cat package.json | grep -i "socket\|realtime\|pusher\|ably"
-rg "supabase.*channel|useSubscription|WebSocket" --type ts   # ts covers .tsx; rg has no tsx type
+rg "supabase.*channel|useSubscription|WebSocket" --type ts .   # ts covers .tsx; rg has no tsx type
 ```
 
 2. **Check for existing patterns:**
 ```bash
-rg "postgres_changes|\.subscribe\(" --type ts   # rg regex: a plain | alternates
+rg "postgres_changes|\.subscribe\(" --type ts .   # rg regex: a plain | alternates
 ls -la src/hooks/use*Realtime* src/lib/realtime* 2>/dev/null
 ```
 
 3. **Check Supabase config:**
 ```bash
-rg "createClient|supabaseUrl" --type ts -l
+rg "createClient|supabaseUrl" --type ts -l .
 grep -oh "SUPABASE_[A-Z_]*" .env* 2>/dev/null | sort -u   # names only — never print values
 ```
 

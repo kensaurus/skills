@@ -49,7 +49,7 @@ fails. This skill fixes all of that on real forms in the repo.
 
 ```bash
 cat package.json | grep -iE "react-hook-form|formik|@tanstack/react-form|final-form|zod|yup|valibot|superstruct"
-rg -n "<form|onSubmit|useForm|handleSubmit" -g "*.{tsx,jsx,vue,svelte}" -l
+rg -n "<form|onSubmit|useForm|handleSubmit" -g "*.{tsx,jsx,vue,svelte}" -l .
 ```
 
 Record: form library (or native), validation/schema library, UI/component library, and the
@@ -81,8 +81,8 @@ For each form, verify/fix:
   `aria-invalid="true"`; a form-level error **summary** with links to fields on submit failure.
 
 ```bash
-rg -n "placeholder=" -g "*.{tsx,jsx}"        # placeholders masquerading as labels?
-rg -n "aria-describedby|aria-invalid|htmlFor|aria-label" -g "*.{tsx,jsx}" -c
+rg -n "placeholder=" -g "*.{tsx,jsx}" .        # placeholders masquerading as labels?
+rg -n "aria-describedby|aria-invalid|htmlFor|aria-label" -g "*.{tsx,jsx}" -c .
 ```
 
 ---

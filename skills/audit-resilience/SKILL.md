@@ -44,13 +44,13 @@ Neighbors: `test-load`.
 
 ```bash
 # Outbound calls + clients
-rg -n "fetch\(|axios|got\(|httpx|requests\.|HttpClient|ky\(" -g "*.{ts,tsx,js,py,go}" -l
+rg -n "fetch\(|axios|got\(|httpx|requests\.|HttpClient|ky\(" -g "*.{ts,tsx,js,py,go}" -l .
 # Mutations / writes / external effects
-rg -n "prisma\.|\.insert\(|\.update\(|\.delete\(|supabase\.|INSERT|UPDATE|DELETE" -g "*.{ts,py,sql}" -l
+rg -n "prisma\.|\.insert\(|\.update\(|\.delete\(|supabase\.|INSERT|UPDATE|DELETE" -g "*.{ts,py,sql}" -l .
 # Webhooks / payments / queues
-rg -n "webhook|stripe|paypal|queue|kafka|sqs|bull|cron|schedule" -g "*.{ts,tsx,js,py}" -l
+rg -n "webhook|stripe|paypal|queue|kafka|sqs|bull|cron|schedule" -g "*.{ts,tsx,js,py}" -l .
 # Logging (for PII / audit-log review)
-rg -n "console\.(log|error)|logger\.|logging\.|print\(" -g "*.{ts,tsx,js,py}" -c
+rg -n "console\.(log|error)|logger\.|logging\.|print\(" -g "*.{ts,tsx,js,py}" -c .
 ```
 
 Record: HTTP clients, external services, mutation/webhook/payment paths, queue/cron jobs,
@@ -89,11 +89,11 @@ Check the remaining surfaces against each row. Finding the keyword is not enough
 | **Error propagation** | Failures surface as structured errors, not swallowed | Silent catch hides outages |
 
 ```bash
-rg -n "timeout|AbortController|AbortSignal|signal:" -g "*.{ts,tsx,js}" -c   # timeouts/cancellation
-rg -n "retry|backoff|p-retry|exponential|jitter" -g "*.{ts,tsx,js,py}" -c    # retry policy
-rg -n "idempotenc|dedupe|Idempotency-Key" -g "*.{ts,tsx,js,py}" -c           # idempotency
-rg -n "rate.?limit|rateLimit|throttle|Ratelimit" -g "*.{ts,tsx,js,py}" -c    # rate limiting
-rg -n "catch\s*\([^)]*\)\s*\{\s*\}" -g "*.{ts,tsx,js}"                        # empty catch (swallowed errors)
+rg -n "timeout|AbortController|AbortSignal|signal:" -g "*.{ts,tsx,js}" -c .   # timeouts/cancellation
+rg -n "retry|backoff|p-retry|exponential|jitter" -g "*.{ts,tsx,js,py}" -c .    # retry policy
+rg -n "idempotenc|dedupe|Idempotency-Key" -g "*.{ts,tsx,js,py}" -c .           # idempotency
+rg -n "rate.?limit|rateLimit|throttle|Ratelimit" -g "*.{ts,tsx,js,py}" -c .    # rate limiting
+rg -n "catch\s*\([^)]*\)\s*\{\s*\}" -g "*.{ts,tsx,js}" .                        # empty catch (swallowed errors)
 ```
 
 ---
@@ -108,7 +108,7 @@ rg -n "catch\s*\([^)]*\)\s*\{\s*\}" -g "*.{ts,tsx,js}"                        # 
 | **Health/timeouts surfaced** | Failures are observable (Sentry/logs), not only user-visible |
 
 ```bash
-rg -n "password|token|secret|email|ssn|card|cvv" -g "*.{ts,tsx,js,py}" | rg -n "log|console|print"
+rg -n "password|token|secret|email|ssn|card|cvv" -g "*.{ts,tsx,js,py}" . | rg -n "log|console|print"
 ```
 
 ---

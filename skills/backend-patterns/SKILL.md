@@ -51,8 +51,8 @@ cat package.json | grep -i "prisma\|drizzle\|supabase\|trpc"
 
 2. **Check existing patterns:**
 ```bash
-rg "createTRPCRouter|publicProcedure" --type ts -l
-rg "'use server'" --type ts -l
+rg "createTRPCRouter|publicProcedure" --type ts -l .
+rg "'use server'" --type ts -l .
 ls -la supabase/migrations/*.sql 2>/dev/null | tail -5
 ```
 

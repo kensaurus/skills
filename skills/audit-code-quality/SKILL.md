@@ -200,9 +200,9 @@ lib/
 | Boolean props | `is/has/should` | `loading` vs `isLoading` |
 
 ```bash
-rg "export (function|const|class) [a-z]" --type ts # lowercase component exports
-rg "use[A-Z]" --type ts # hook patterns
-rg "export default" --type ts -l | head -20 # mixed default/named exports
+rg "export (function|const|class) [a-z]" --type ts . # lowercase component exports
+rg "use[A-Z]" --type ts . # hook patterns
+rg "export default" --type ts -l . | head -20 # mixed default/named exports
 ```
 
 ### File organisation (feature-sliced)
@@ -226,9 +226,9 @@ Red flags:
 - Zod schemas inline in components
 
 ```bash
-rg "z\.object" --glob "*/components/*" # inline schemas
-rg "'use server'" --glob "*/components/*" # actions in wrong place
-rg "from '\.\." --type ts | head -20 # relative imports instead of @/
+rg "z\.object" --glob "*/components/*" . # inline schemas
+rg "'use server'" --glob "*/components/*" . # actions in wrong place
+rg "from '\.\." --type ts . | head -20 # relative imports instead of @/
 ```
 
 ### Pattern consistency

@@ -68,12 +68,12 @@ Reuse the `audit-uiux-design-system` detection, then focus on motion:
 # Libraries already present
 cat package.json | grep -iE "motion|framer|gsap|auto-animate|tw-animate|animate.css|react-spring"
 # Existing CSS motion + Tailwind config
-rg -n "@keyframes|animation:|transition:" -g "*.css"
-rg -n "animate-|transition-|duration-|ease-" -g "*.{tsx,jsx,vue,svelte}" -c
+rg -n "@keyframes|animation:|transition:" -g "*.css" .
+rg -n "animate-|transition-|duration-|ease-" -g "*.{tsx,jsx,vue,svelte}" -c .
 # Existing JS motion
-rg -n "motion\.|useSpring|AnimatePresence|useScroll|gsap|autoAnimate" -g "*.{tsx,jsx}" -c
+rg -n "motion\.|useSpring|AnimatePresence|useScroll|gsap|autoAnimate" -g "*.{tsx,jsx}" -c .
 # Reduced-motion support (critical)
-rg -n "prefers-reduced-motion|motion-safe|motion-reduce|useReducedMotion" -g "*.{tsx,jsx,css}"
+rg -n "prefers-reduced-motion|motion-safe|motion-reduce|useReducedMotion" -g "*.{tsx,jsx,css}" .
 ```
 
 ### 0c. Record discovery
@@ -160,8 +160,8 @@ handler or state to "simplify."
 - **Interruptibility:** enter/exit must not trap state if toggled rapidly.
 
 ```bash
-rg -n "(transition|animate)-\[[^]]*(width|height|top|left|margin)" -g "*.{tsx,jsx,css}"   # flag layout-triggering
-rg -n "prefers-reduced-motion|useReducedMotion|motion-reduce" -g "*.{tsx,css}"  # confirm coverage
+rg -n "(transition|animate)-\[[^]]*(width|height|top|left|margin)" -g "*.{tsx,jsx,css}" .   # flag layout-triggering
+rg -n "prefers-reduced-motion|useReducedMotion|motion-reduce" -g "*.{tsx,css}" .  # confirm coverage
 ```
 
 ---

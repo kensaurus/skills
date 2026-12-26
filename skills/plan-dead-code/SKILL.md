@@ -80,7 +80,7 @@ don't guess:
   be separate workspaces or they report 100% unused.
 - Generated code: `types/supabase.ts`, `*.gen.ts`, GraphQL codegen,
   Prisma client, route trees
-- Dynamic reference: `rg "import\.meta\.glob|require\.context|await import\(|lazy\(" `
+- Dynamic reference: `rg "import\.meta\.glob|require\.context|await import\(|lazy\(" . `
 - Existing config: `knip.json`, `knip.jsonc`, `package.json#knip`,
   `.jscpd.json`, `tsconfig` `noUnusedLocals`/`noUnusedParameters`
 - Test/coverage state: is behavior locked by tests yet? Record it.

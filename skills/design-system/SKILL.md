@@ -44,7 +44,7 @@ Build scalable, maintainable design systems with consistent tokens, variants, an
 ls -la src/components/ui/
 cat package.json | grep -i "shadcn\|radix\|headless"
 cat components.json 2>/dev/null # shadcn config
-rg "\.(btn|button|input|form|card)\b" -g "*.css" -g "!node_modules"
+rg "\.(btn|button|input|form|card)\b" -g "*.css" -g "!node_modules" .
 ```
 
    When variants already live in CSS classes, keep those as the only definition: move values
@@ -53,13 +53,13 @@ rg "\.(btn|button|input|form|card)\b" -g "*.css" -g "!node_modules"
 2. **Check for existing tokens:**
 ```bash
 cat tailwind.config.* | head -100
-rg -l "@theme|:root|--color-" -g "*.css" -g "!node_modules"   # then read those files
+rg -l "@theme|:root|--color-" -g "*.css" -g "!node_modules" .   # then read those files
 ```
 
 3. **Check for existing patterns:**
 ```bash
-rg "cva\(|variants:" --type ts --type ts | head -10
-rg "cn\(|clsx\(|twMerge" --type ts | head -5
+rg "cva\(|variants:" --type ts --type ts . | head -10
+rg "cn\(|clsx\(|twMerge" --type ts . | head -5
 ```
 
 **Why:** Don't recreate existing primitives. Extend and enhance what exists.

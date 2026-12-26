@@ -21,7 +21,7 @@ from-scratch re-search and the zero-hit gate `[LOW freedom — run exactly]`.
 
 ## Worked example
 
-> **Observe:** plan listed 8 files; fresh `rg Button2` finds 14 (plus a story and a re-export).
+> **Observe:** plan listed 8 files; fresh `rg Button2 .` finds 14 (plus a story and a re-export).
 > **Interpret:** the plan was a hypothesis; barrels were missed.
 > **Classify:** 6 extra call sites still-old; CHANGELOG mention is false-positive.
 > **Done:** re-search → 0 real hits; typecheck/lint/tests green.
@@ -85,7 +85,7 @@ Run an exhaustive, repo-wide search for MATCH. **Search the whole repo, not the 
 ```bash
 rg -n --hidden \
   -g '!node_modules' -g '!.git' -g '!dist' -g '!build' -g '!.next' -g '!coverage' -g '!*.lock' \
-  -e '<MATCH_PATTERN>'
+  -e '<MATCH_PATTERN>' .
 ```
 
 Deliberately hunt the categories plans habitually miss:

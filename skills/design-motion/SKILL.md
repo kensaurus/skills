@@ -41,18 +41,18 @@ Create purposeful, performant animations that enhance UX without overwhelming us
 1. **Check for existing animation utilities:**
 ```bash
 grep -iE '"(framer-motion|motion|gsap|@react-spring/[a-z]+)"|animat' package.json
-rg "motion\.|animate\(|useSpring" --type ts -l | head -10
+rg "motion\.|animate\(|useSpring" --type ts -l . | head -10
 ```
 
 2. **Check for existing CSS animations:**
 ```bash
-rg "@keyframes|animation:" --type css
+rg "@keyframes|animation:" --type css .
 cat tailwind.config.* | grep -A20 "animation\|keyframes"
 ```
 
 3. **Check for animation preferences:**
 ```bash
-rg -l "prefers-reduced-motion|useReducedMotion|MotionConfig|motion-reduce:" -g "*.{ts,tsx,js,jsx,css}"
+rg -l "prefers-reduced-motion|useReducedMotion|MotionConfig|motion-reduce:" -g "*.{ts,tsx,js,jsx,css}" .
 ```
 
 **Why:** Maintain consistent animation language. Respect user motion preferences.

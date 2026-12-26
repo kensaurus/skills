@@ -40,6 +40,7 @@ skill can do; this skill is for **changing** the model, not consuming it.
 ## Self-critique before reporting
 
 - Domain language: definitions are not table or column names
+- Each term was checked in the schema, the code and the ADRs; every conflict is written down
 - Avoid filled: rejected synonyms are listed
 - Inline, not batched: each resolved term is in CONTEXT.md this turn
 - Right owner: INDEX.md / rejected alternatives → `docs-adr`; interview-the-user → `workflow-grilling`
@@ -54,9 +55,12 @@ skill can do; this skill is for **changing** the model, not consuming it.
 └── src/
 ```
 
-Create files lazily — only when there is something to write. `CONTEXT.md` is a
-glossary and nothing else: no implementation details, no spec content, no
-scratch notes.
+First look for a vocabulary the repo already has:
+`rg -il "glossary|vocabulary|ubiquitous" -g '*.md' -g '*.ts' .`. Extend or link
+that one, and create `CONTEXT.md` only when there is none. It is a glossary and
+nothing else: apart from the optional `_In code_` line, no implementation
+details, no spec content, no scratch notes. A help page, a copy rule or a new
+module is a separate request.
 
 ### CONTEXT.md entry format
 
@@ -64,6 +68,7 @@ scratch notes.
 **<Canonical term>**:
 <One- or two-line definition in domain language, not implementation language.>
 _Avoid_: <rejected synonyms, comma-separated>
+_In code_: <table or type; where the code uses the word differently>
 ```
 
 ## During the session  [HIGH freedom]
@@ -76,8 +81,10 @@ _Avoid_: <rejected synonyms, comma-separated>
   the User?"
 - **Stress-test with concrete scenarios.** Invent edge-case scenarios that force
   precision about the boundaries between concepts.
-- **Cross-reference with code.** When the user states how something works, check
-  whether the code agrees, and surface contradictions.
+- **Cross-reference every term.** Before you write a term, check it against the
+  schema, the code and the accepted ADRs, even when the user said nothing about
+  it. If they disagree, say so in the entry and ask which is right. Never pick
+  one silently.
 - **Update `CONTEXT.md` inline.** Capture each resolved term the moment it is
   resolved — don't batch.
 

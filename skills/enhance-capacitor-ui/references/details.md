@@ -22,7 +22,7 @@ Generic across stacks.
 **Symptom:** "Mobile sheet renders on iPad landscape", "desktop side
 panel renders on touch laptop", "iOS-style overlay shows on Android".
 
-**Detection:** `rg -n 'useIsMobile|isMobile' --type ts | wc -l` returns
+**Detection:** `rg -n 'useIsMobile|isMobile' --type ts . | wc -l` returns
 > 5. Read each call site and ask: "is this asking about screen size,
 about platform, about pointer capability, or about the *combination*?"
 
@@ -82,7 +82,7 @@ the form factor decides which tier paints.
 (`if (platform === "ios") rounded-2xl else rounded-md`). Five
 components do this; the sixth forgets and the bug ships to one shell.
 
-**Detection:** `rg -n 'getPlatform\(\)|isNativePlatform' --type ts`
+**Detection:** `rg -n 'getPlatform\(\)|isNativePlatform' --type ts .`
 returns > 3 hits in component code (not in the context hook itself).
 
 **Fix shape:** Detect platform once, write `<html data-platform>`,
@@ -145,7 +145,7 @@ matches the slot's typical width, not the viewport's.
 **Symptom:** Hover states on touch shells (the hover paint sticks
 because there's no `pointerleave` after a tap on iOS WebView).
 
-**Detection:** `rg -n '@media \(hover|hover\):not\(:active' --type css`
+**Detection:** `rg -n '@media \(hover|hover\):not\(:active' --type css .`
 in component-scope CSS, or bare `hover:` in primitives without a
 pointer-axis gate.
 
@@ -244,7 +244,7 @@ to iOS / Android WebViews where the user has no hover capability and
 the button is invisible. Silent because users don't report features
 they don't know exist.
 
-**Detection:** `rg -n 'group-hover:opacity-100|opacity-0 hover:opacity-100' --type ts`
+**Detection:** `rg -n 'group-hover:opacity-100|opacity-0 hover:opacity-100' --type ts .`
 inside primitives or feature components.
 
 **Fix shape:** Same as M5 — gate hover-reveal behind `can-hover:` and
@@ -265,7 +265,7 @@ coarse-pointer devices:
 files need editing. Or: a feature dialog forgets to add `md:pl-[72px]`
 and overlaps the side rail.
 
-**Detection:** `rg -n 'md:pl-\[72px\]|md:ml-\[72px\]|pl-\[var\(--side-rail' --type ts`.
+**Detection:** `rg -n 'md:pl-\[72px\]|md:ml-\[72px\]|pl-\[var\(--side-rail' --type ts .`.
 If > 3 hits, the chrome dimension has leaked.
 
 **Fix shape:** Promote the dimension to a CSS variable in your `@theme`
@@ -294,7 +294,7 @@ Resize the rail in one place; every layout follows.
 of actual viewport. Codebase has `/m/*` and `/d/*` route prefixes (or
 similar) baked into the URL.
 
-**Detection:** `rg -n 'pathname.*startsWith.*"/d"|pathname.*startsWith.*"/m"' --type ts`.
+**Detection:** `rg -n 'pathname.*startsWith.*"/d"|pathname.*startsWith.*"/m"' --type ts .`.
 
 **Fix shape:** Form factor is a *runtime* property of the current
 window, not a property of the URL. Delete the URL-based branches; use

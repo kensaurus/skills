@@ -63,8 +63,8 @@ Use `Grep` and `SemanticSearch` to find:
 
 Before changing any function, class, or component:
 ```bash
-rg "functionName" --type ts # find all callers
-rg "import.*from.*module" --type ts # find all importers
+rg "functionName" --type ts . # find all callers
+rg "import.*from.*module" --type ts . # find all importers
 ```
 
 List every file that will be affected by the change.

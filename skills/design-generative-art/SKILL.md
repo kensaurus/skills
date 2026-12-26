@@ -48,12 +48,12 @@ ls -la src/components/art/ src/components/generative/ 2>/dev/null
 
 2. **Check for existing canvas/WebGL usage:**
 ```bash
-rg "Canvas|useFrame|getContext.*2d|WebGL" --type ts -l
+rg "Canvas|useFrame|getContext.*2d|WebGL" --type ts -l .
 ```
 
 3. **Check for existing noise/random utilities:**
 ```bash
-rg -i "simplex|perlin|noise|seedrandom|mulberry32" -g "*.{ts,tsx,js,jsx,html}"
+rg -i "simplex|perlin|noise|seedrandom|mulberry32" -g "*.{ts,tsx,js,jsx,html}" .
 ```
 
 **Why:** Don't conflict with existing rendering pipelines or duplicate utility code.

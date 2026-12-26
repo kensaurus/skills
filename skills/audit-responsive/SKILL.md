@@ -66,9 +66,9 @@ then propose the lightest fit and ask before adding a dependency.
 rg -l '"next"|"react"|"vue"|"svelte"|"@angular"' package.json
 rg -l 'tailwindcss|styled-components|@emotion|@mui/material|@chakra-ui|@radix-ui' package.json
 # Tokens / containers / breakpoints
-rg -n "screens|breakpoints|max-w-|container|@theme|--spacing" -g '*.{css,ts,js,mjs}' -g '!node_modules' | head -40
+rg -n "screens|breakpoints|max-w-|container|@theme|--spacing" -g '*.{css,ts,js,mjs}' -g '!node_modules' . | head -40
 # Icon set already in use
-rg -n "from 'lucide-react'|from '@heroicons'|from 'react-icons'|phosphor" -g '*.{tsx,jsx,vue,svelte}' | head -20
+rg -n "from 'lucide-react'|from '@heroicons'|from 'react-icons'|phosphor" -g '*.{tsx,jsx,vue,svelte}' . | head -20
 ```
 
 ---

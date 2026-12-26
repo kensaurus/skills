@@ -75,9 +75,9 @@ its rules to every step.**
 # Route inventory (framework-appropriate)
 fd -H 'page\.(tsx|jsx|vue|svelte)' app/ src/app/ 2>/dev/null; fd -H . src/routes pages 2>/dev/null -t f
 # Navigation + entry points
-rg -n -i "<nav|navbar|sidebar|menu|Link.*href|routerLink|to=\"/" -g '*.{tsx,jsx,vue,svelte}' -l
+rg -n -i "<nav|navbar|sidebar|menu|Link.*href|routerLink|to=\"/" -g '*.{tsx,jsx,vue,svelte}' -l .
 # What the product promises (CTAs, marketing verbs)
-rg -n -i "get started|sign up|buy|checkout|create|upload|invite|export|book|order|subscribe" -g '*.{tsx,jsx,vue,svelte,md}'
+rg -n -i "get started|sign up|buy|checkout|create|upload|invite|export|book|order|subscribe" -g '*.{tsx,jsx,vue,svelte,md}' .
 # Existing story sources — reuse, don't re-invent
 fd -H -i 'prd|user-stor|journey|persona' docs/ .cursor/ 2>/dev/null
 ```
@@ -150,7 +150,7 @@ not re-audited here.
 
 ```bash
 # What analytics exist?
-rg -n -i "gtag|googletagmanager|G-[A-Z0-9]{6,}|posthog|clarity\.ms|hotjar|amplitude|mixpanel|plausible|umami|fathom" -g '*.{ts,tsx,js,jsx,html,vue,svelte}' -l
+rg -n -i "gtag|googletagmanager|G-[A-Z0-9]{6,}|posthog|clarity\.ms|hotjar|amplitude|mixpanel|plausible|umami|fathom" -g '*.{ts,tsx,js,jsx,html,vue,svelte}' -l .
 ```
 
 - **Data available** (GA4/PostHog/Clarity/Amplitude/Mixpanel, or Sentry for error

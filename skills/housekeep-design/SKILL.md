@@ -94,15 +94,15 @@ checklist at `.cursor/housekeep-design-state.md`. Hunt each conflict class:
 
 ```bash
 # Raw values that should be tokens
-rg -n "#[0-9a-fA-F]{3,8}|rgb\(|hsl\([^v]" -g "*.{tsx,jsx,css,vue}"
-rg -n "(text|p|m|gap|rounded|w|h)-\[" -g "*.{tsx,jsx}"      # arbitrary values
+rg -n "#[0-9a-fA-F]{3,8}|rgb\(|hsl\([^v]" -g "*.{tsx,jsx,css,vue}" .
+rg -n "(text|p|m|gap|rounded|w|h)-\[" -g "*.{tsx,jsx}" .      # arbitrary values
 # Duplicate / near-duplicate tokens (same value, different name)
-rg -n "^\s*--" -g "*.css"                                    # then group by value
+rg -n "^\s*--" -g "*.css" .                                    # then group by value
 # Competing component implementations
-rg -n "function (Button|Card|Modal|Dialog|Input|Badge|Tabs)\b" -g "*.{tsx,jsx}" -l
-rg -n "<button |<input |<select |<a " -g "*.{tsx,jsx}"       # raw elements outside ui/
+rg -n "function (Button|Card|Modal|Dialog|Input|Badge|Tabs)\b" -g "*.{tsx,jsx}" -l .
+rg -n "<button |<input |<select |<a " -g "*.{tsx,jsx}" .       # raw elements outside ui/
 # Mixed icon libraries
-rg -n "from '(lucide-react|@heroicons|react-icons|@phosphor)" -g "*.{tsx,jsx}" -c
+rg -n "from '(lucide-react|@heroicons|react-icons|@phosphor)" -g "*.{tsx,jsx}" -c .
 ```
 
 Conflict classes to record:

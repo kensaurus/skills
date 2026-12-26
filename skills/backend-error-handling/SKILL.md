@@ -48,19 +48,19 @@ Layered error handling for full-stack apps: one action-result shape, boundaries,
 
 1. **Check for existing error types:**
 ```bash
-rg "type.*Error|interface.*Error" --type ts
-rg "ActionResult|ApiError" --type ts
+rg "type.*Error|interface.*Error" --type ts .
+rg "ActionResult|ApiError" --type ts .
 ```
 
 2. **Check for existing error boundaries:**
 ```bash
 ls -la app/error.tsx app/global-error.tsx
-rg "ErrorBoundary" --type ts   # ripgrep has no tsx type; ts covers .tsx
+rg "ErrorBoundary" --type ts .   # ripgrep has no tsx type; ts covers .tsx
 ```
 
 3. **Check for existing error utilities:**
 ```bash
-rg "formatError|handleError|reportError" --type ts
+rg "formatError|handleError|reportError" --type ts .
 ls -la src/lib/errors* src/lib/error* 2>/dev/null # @/lib/errors
 ```
 

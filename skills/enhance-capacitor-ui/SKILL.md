@@ -204,21 +204,21 @@ hybrid app. Each hit is a candidate for axis-separation.
 ```bash
 # How does the codebase currently answer "is mobile?" — count the call sites
 rg -n 'useIsMobile|isMobile|isDesktop|breakpoint\.lg|matchMedia.*768|window\.innerWidth' \
- --glob '!**/node_modules/**' --glob '!**/dist/**' | wc -l
+ --glob '!**/node_modules/**' --glob '!**/dist/**' . | wc -l
 
 # How does it answer "is iOS?"
 rg -n 'Capacitor\.getPlatform|isNativePlatform|navigator\.platform|isIOS|isAndroid' \
- --glob '!**/node_modules/**'
+ --glob '!**/node_modules/**' .
 
 # How does it answer "can the user hover?"
 rg -n 'matchMedia.*hover|useCanHover|"hover:|@media \(hover' \
- --glob '!**/node_modules/**'
+ --glob '!**/node_modules/**' .
 
 # Bare viewport prefixes outside the chrome allow-list (proxy for
 # axis-conflation in primitives)
 rg -n '\b(md|lg|xl|2xl):' \
  --glob 'design-system/**' \
- --glob 'components/**/!(@(app-shell|bottom-nav|side-nav|side-rail))*' \
+ --glob 'components/**/!(@(app-shell|bottom-nav|side-nav|side-rail))*' . \
  | wc -l
 ```
 

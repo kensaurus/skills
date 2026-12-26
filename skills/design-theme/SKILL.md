@@ -207,7 +207,7 @@ After generating, show it for review before applying.
 1. **Check for existing theme/design system:**
 ```bash
 cat tailwind.config.* 2>/dev/null | grep -A30 "colors\|fontFamily"
-rg -l "@theme|:root|--color-|--font-" -g "*.css" -g "!node_modules"
+rg -l "@theme|:root|--color-|--font-" -g "*.css" -g "!node_modules" .
 rg --files -g "*{theme,design}*.md" -g "!node_modules"
 ```
 
@@ -215,7 +215,7 @@ Read the files it prints. Nothing printed: say "no design system found".
 
 2. **Check for existing CSS variables:**
 ```bash
-rg "var\(--" --type css --type ts | head -20
+rg "var\(--" --type css --type ts . | head -20
 ```
 
 3. **Check for existing brand colors:**

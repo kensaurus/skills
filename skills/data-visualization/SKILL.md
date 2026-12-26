@@ -47,19 +47,19 @@ not this skill. Empty/loading chart frames are `audit-ui-states`.
 1. **Check for existing chart libraries:**
 ```bash
 cat package.json | grep -i "recharts\|chart\|d3\|visx\|nivo\|tremor"
-rg "LineChart|BarChart|PieChart" --type ts -l | head -10   # ts covers .tsx; rg has no tsx type
+rg "LineChart|BarChart|PieChart" --type ts -l . | head -10   # ts covers .tsx; rg has no tsx type
 ```
 
 2. **Check for existing chart components:**
 ```bash
 ls -la src/components/charts/ src/components/dashboard/ 2>/dev/null
-rg "ResponsiveContainer|Chart" --type ts | head -10
+rg "ResponsiveContainer|Chart" --type ts . | head -10
 ```
 
 3. **Check for design tokens:**
 ```bash
 cat tailwind.config.* | grep -A10 "chart\|colors"
-rg -e "--chart-|--primary:|@theme" -g "*.css"   # Tailwind v4 keeps tokens in CSS, often with no config file
+rg -e "--chart-|--primary:|@theme" -g "*.css" .   # Tailwind v4 keeps tokens in CSS, often with no config file
 ```
 
 **Why:** Use existing chart library and styling conventions.

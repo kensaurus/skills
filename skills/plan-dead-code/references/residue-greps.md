@@ -135,8 +135,8 @@ finding, not a deletion finding** — route to `workflow-refactor`.
 **3c. Debug residue.** Mechanical and countable:
 
 ```
-rg -n "console\.(log|debug|warn)|debugger" --glob '!*test*' --glob '!*spec*'
-rg -n "\.(only|skip|todo)\(|xit\(|xdescribe\(|fdescribe\("
+rg -n "console\.(log|debug|warn)|debugger" --glob '!*test*' --glob '!*spec*' .
+rg -n "\.(only|skip|todo)\(|xit\(|xdescribe\(|fdescribe\(" .
 ```
 
 Plus commented-out code blocks and `utils`/`helpers` dumping grounds.
@@ -148,8 +148,8 @@ the rest of the file. Flag those **high**.
 *matching lines*, which is not a number you can ratchet:
 
 ```
-rg -o "@ts-ignore|@ts-expect-error|eslint-disable|biome-ignore" | wc -l
-rg -o ":\s*any\b|as any\b" | wc -l
+rg -o "@ts-ignore|@ts-expect-error|eslint-disable|biome-ignore" . | wc -l
+rg -o ":\s*any\b|as any\b" . | wc -l
 ```
 
 Also catch stale suppressions: a `@ts-expect-error` on a line that no
@@ -166,7 +166,7 @@ report false orphans, so a folder referenced only by template string is
 production break; declared-but-unreferenced is dead config:
 
 ```
-rg -o "import\.meta\.env\.[A-Z0-9_]+|process\.env\.[A-Z0-9_]+" -r '$0' --no-filename | sort -u
+rg -o "import\.meta\.env\.[A-Z0-9_]+|process\.env\.[A-Z0-9_]+" -r '$0' --no-filename . | sort -u
 ```
 
 Diff that set against `.env.example`. Report names only — **never print
@@ -186,7 +186,7 @@ supabase inspect db seq-scans
 ```
 
 Then cross-reference client usage to find orphans the database cannot know
-about: `rg -o "\.from\('[^']+'\)|\.rpc\('[^']+'\)|functions\.invoke\('[^']+'\)"`
+about: `rg -o "\.from\('[^']+'\)|\.rpc\('[^']+'\)|functions\.invoke\('[^']+'\)" .`
 against the table/function/Edge-Function inventory. Also: Edge Functions
 deployed but never invoked, migration sprawl, and whether generated types
 still match the schema (`supabase gen types` diff).

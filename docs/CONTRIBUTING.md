@@ -83,7 +83,7 @@ Look for what already exists before adding anything:
 
 1. **Check for existing patterns:**
 ```bash
-rg "relevant-pattern" --type ts
+rg "relevant-pattern" --type ts .
 ls -la relevant/directories/ 2>/dev/null
 ```
 

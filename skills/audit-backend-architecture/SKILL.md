@@ -74,17 +74,17 @@ Never report a pattern as "Missing" if its topology tier is `N/A`.
 
 ```bash
 # Deploy target / runtime
-rg -n --hidden -g '!node_modules' -l "vercel\.json|netlify\.toml|next\.config|supabase/config" # serverless/PaaS
+rg -n --hidden -g '!node_modules' -l "vercel\.json|netlify\.toml|next\.config|supabase/config" . # serverless/PaaS
 fd -H -t f 'Dockerfile|docker-compose\.ya?ml|Containerfile'                                     # containers
-fd -H -t d 'k8s|kustomize|charts|helm' ; rg -n "apiVersion:\s*(apps|networking)" -g '*.{yaml,yml}' -l # kubernetes
+fd -H -t d 'k8s|kustomize|charts|helm' ; rg -n "apiVersion:\s*(apps|networking)" -g '*.{yaml,yml}' -l . # kubernetes
 # Service count / boundaries
 fd -H -t f 'package.json|go.mod|pyproject.toml|pom.xml|Cargo.toml' | rg -v node_modules         # count deployable units
 # Messaging / eventing
-rg -n "kafka|rabbitmq|amqp|nats|sqs|sns|pubsub|kinesis|redpanda|temporal|inngest|trigger\.dev" -l
+rg -n "kafka|rabbitmq|amqp|nats|sqs|sns|pubsub|kinesis|redpanda|temporal|inngest|trigger\.dev" -l .
 # Inter-service transport
-rg -n "grpc|@grpc|protobuf|\.proto|graphql|apollo|federation|trpc" -l
+rg -n "grpc|@grpc|protobuf|\.proto|graphql|apollo|federation|trpc" -l .
 # Mesh / gateway infra
-rg -n "istio|linkerd|consul|envoy|kong|apisix|traefik|nginx-ingress|api-?gateway|ztunnel|waypoint" -l
+rg -n "istio|linkerd|consul|envoy|kong|apisix|traefik|nginx-ingress|api-?gateway|ztunnel|waypoint" -l .
 ```
 
 Record a **topology profile** and pick the tier:
