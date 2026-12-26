@@ -8,7 +8,7 @@
   - 5b DO: improve the prompt
   - 5c CHECK: trigger and verify via Playwright
   - 5d CHECK: score comparison
-  - 5e ACT: promote or rollback
+  - 5e ACT: propose promotion or rollback
   - 5f Iteration log
 
 ```
@@ -183,13 +183,15 @@ From the N=3+ triggers in Step 5c, compare the new traces against baseline:
 | Est. cost/call | $... | $... | +/-% | Better / Worse / Same |
 | Grounding accuracy | ... | ... | +/-% | Better / Worse / Same |
 
-### 5e. ACT: Promote or Rollback
+### 5e. ACT: Propose promotion or rollback
 
 Based on the score comparison:
 
 **Score improved (any eval metric improved, no metric degraded):**
-- If Langfuse-managed: promote the new version to `production` label
-- If hardcoded: keep the source code change, commit it
+- If Langfuse-managed: show the scores and the sample size, then ask. Moving the
+  `production` label changes what real users get at once, so do it only on the
+  user's yes. Until then the new version stays on `experiment`
+- If hardcoded: keep the source code change; commit it only if the user asked
 - Log the improvement in the report
 
 **Score unchanged (no significant difference):**
@@ -228,5 +230,5 @@ Strategy: [different approach based on Iteration 1 results]
 --- Iteration 3 (final) ---
 ...
 
-FINAL OUTCOME: [Promoted vN+K to production / No improvement — needs manual engineering]
+FINAL OUTCOME: [vN+K scored better, waiting for a yes / Promoted vN+K on the user's yes / No improvement — needs manual engineering]
 ```
