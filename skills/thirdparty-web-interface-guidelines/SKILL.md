@@ -10,6 +10,11 @@ description: >
 
 > **Third-party skill** (upstream-maintained). See [ATTRIBUTION.md](ATTRIBUTION.md).  
 > Upstream: [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) · [vercel.com/design/guidelines](https://vercel.com/design/guidelines) · Local name: `thirdparty-web-interface-guidelines`
+>
+> Local notes, not upstream: if the user names a page, find its files and start. Open the
+> page if it can run, and report crashes and lost input first, even if no rule covers them;
+> if you did not open it, say so. Start with the three findings that hurt users most, then
+> list the rest by file. Report only: edit when asked.
 
 Review target files for compliance. Read files, check against rules below. Output concise but comprehensive—sacrifice grammar for brevity. High signal-to-noise.
 

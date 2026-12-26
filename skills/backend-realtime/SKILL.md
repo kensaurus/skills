@@ -52,7 +52,7 @@ rg "supabase.*channel|useSubscription|WebSocket" --type ts   # ts covers .tsx; r
 
 2. **Check for existing patterns:**
 ```bash
-rg "postgres_changes|\.subscribe\(" --type ts   # rg regex: plain | alternates, \| is a literal pipe
+rg "postgres_changes|\.subscribe\(" --type ts   # rg regex: a plain | alternates
 ls -la src/hooks/use*Realtime* src/lib/realtime* 2>/dev/null
 ```
 

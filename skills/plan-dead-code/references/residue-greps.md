@@ -17,27 +17,54 @@ on one line count once — fine for triage, wrong for a ratchet. Pick one and
 keep it: the baseline and the post-cleanup number must be produced by the same
 command or the ratchet compares nothing.
 
-| Class | Count command | Fix (housekeep only) |
-|---|---|---|
-| Debug logging | `rg -o "console\.(log\|debug\|info)\(" src --glob '!**/*.{test,spec}.*' \| wc -l` | Delete, or route through the project's existing logger. **Never add a logger to satisfy this pass.** `console.error/warn` in catch blocks stay. |
-| `debugger` | `rg -n "^\s*debugger;?\s*$" src` | Delete |
-| Focused tests | `rg -n "\b(it\|test\|describe)\.only\(" src tests e2e 2>/dev/null` | Remove the **modifier**. `.only` silently disables the rest of its file, so the suite may go red — that is a bug it was hiding |
-| Skipped tests | `rg -n "\b(it\|test\|describe)\.(skip\|todo)\(\|\bx(it\|describe)\(" src tests e2e 2>/dev/null` | Do not delete the test → un-skip and fix, or register rows in `housekeep-backlog` |
-| Commented-out code | `rg -n "^\s*//\s*(const\|let\|var\|import\|export\|return\|if \(\|for \(\|await \|function\|\}\|<[A-Za-z])" src` | Delete the block. Git is the archive; "keep for reference" is not a reason |
-| Placeholders | `rg -n -i "your logic here\|implement me\|lorem ipsum\|placeholder text\|TODO: implement" src` | Wire or delete. If the control is user-visible → `plan-stub-checker` |
-| TODO / FIXME / HACK | `rg -o "TODO\|FIXME\|HACK\|XXX" src \| wc -l` | Count only → `housekeep-backlog` |
-| Orphan versions | `rg --files src \| rg -i "(v2\|v3\|new\|old\|copy\|backup\|final\|tmp)\.(tsx?\|css)$"` | Confirm which one the router/imports actually use; delete the rest. The survivor keeps its original name |
-| Dumping grounds | see script below | >15 exports: split by domain, or inline single-caller helpers |
-| `@ts-ignore` / `@ts-expect-error` | `rg -o "@ts-ignore\|@ts-expect-error" src \| wc -l` | Fix the type, or convert to `@ts-expect-error <reason>` — it self-expires, and TS reports it once the error is gone |
-| `eslint-disable` | `rg -o "eslint-disable\|biome-ignore" src \| wc -l` | Per-line with a reason, or fix. File-level disables are removed and the file fixed |
-| `any` | `rg -o ":\s*any\b\|as any\b\|<any>" src \| wc -l` | Ratchet metric. Fix only where it hides a real bug this pass. **Never widen a type to remove a suppression** |
-| Empty catch | `rg -n -U "catch\s*(\([^)]*\))?\s*\{\s*\}" src` | Log + rethrow, or one line saying why swallowing is correct |
-| Orphan assets | see script below | Delete. Confirm no reference from CSS, `index.html`, or storage seeds first |
-| Env drift | see script below | Add missing keys to `.env.example`; remove declared-but-unreferenced. **Names only — never print values** |
-| Duplication | `npx jscpd@5.4.3 src --min-tokens 50 --min-lines 5 --reporters console` | Behavior-preserving → `workflow-refactor`, never bundled with a deletion commit |
-| Bundle leak | `npm run build && rg -l "service_role\|SUPABASE_SERVICE_ROLE" dist` | **Any hit stops the pass** → `plan-secrets-audit` immediately |
+```bash
+# debug logging
+rg -o "console\.(log|debug|info)\(" src --glob '!**/*.{test,spec}.*' | wc -l
+rg -n "^\s*debugger;?\s*$" src
+# focused, then skipped tests
+rg -n "\b(it|test|describe)\.only\(" src tests e2e 2>/dev/null
+rg -n "\b(it|test|describe)\.(skip|todo)\(|\bx(it|describe)\(" src tests e2e 2>/dev/null
+# commented-out code
+rg -n "^\s*//\s*(const|let|var|import|export|return|if \(|for \(|await |function|\}|<[A-Za-z])" src
+# placeholders
+rg -n -i "your logic here|implement me|lorem ipsum|placeholder text|TODO: implement" src
+# TODO / FIXME / HACK
+rg -o "TODO|FIXME|HACK|XXX" src | wc -l
+# orphan versions
+rg --files src | rg -i "(v2|v3|new|old|copy|backup|final|tmp)\.(tsx?|css)$"
+# suppressions: TypeScript, linter, any
+rg -o "@ts-ignore|@ts-expect-error" src | wc -l
+rg -o "eslint-disable|biome-ignore" src | wc -l
+rg -o ":\s*any\b|as any\b|<any>" src | wc -l
+# empty catch
+rg -n -U "catch\s*(\([^)]*\))?\s*\{\s*\}" src
+# duplication
+npx jscpd@5.4.3 src --min-tokens 50 --min-lines 5 --reporters console
+# bundle leak: a server key in shipped output
+npm run build && rg -l "service_role|SUPABASE_SERVICE_ROLE" dist
+```
 
-The bundle-leak row is not dead-code hygiene — it is the one check here that
+| Class | Fix (housekeep only) |
+|---|---|
+| Debug logging | Delete, or route through the project's existing logger. **Never add a logger to satisfy this pass.** `console.error/warn` in catch blocks stay. |
+| `debugger` | Delete |
+| Focused tests | Remove the **modifier**. `.only` silently disables the rest of its file, so the suite may go red — that is a bug it was hiding |
+| Skipped tests | Do not delete the test → un-skip and fix, or register rows in `housekeep-backlog` |
+| Commented-out code | Delete the block. Git is the archive; "keep for reference" is not a reason |
+| Placeholders | Wire or delete. If the control is user-visible → `plan-stub-checker` |
+| TODO / FIXME / HACK | Count only → `housekeep-backlog` |
+| Orphan versions | Confirm which one the router/imports actually use; delete the rest. The survivor keeps its original name |
+| Dumping grounds (script below) | >15 exports: split by domain, or inline single-caller helpers |
+| `@ts-ignore` / `@ts-expect-error` | Fix the type, or convert to `@ts-expect-error <reason>` — it self-expires, and TS reports it once the error is gone |
+| `eslint-disable` | Per-line with a reason, or fix. File-level disables are removed and the file fixed |
+| `any` | Ratchet metric. Fix only where it hides a real bug this pass. **Never widen a type to remove a suppression** |
+| Empty catch | Log + rethrow, or one line saying why swallowing is correct |
+| Orphan assets (script below) | Delete. Confirm no reference from CSS, `index.html`, or storage seeds first |
+| Env drift (script below) | Add missing keys to `.env.example`; remove declared-but-unreferenced. **Names only — never print values** |
+| Duplication | Behavior-preserving → `workflow-refactor`, never bundled with a deletion commit |
+| Bundle leak | **Any hit stops the pass** → `plan-secrets-audit` immediately |
+
+The bundle-leak check is not dead-code hygiene — it is the one check here that
 can find a live credential in shipped output. Run it even if the rest of
 Phase 3 is skipped.
 

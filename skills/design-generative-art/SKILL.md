@@ -53,7 +53,7 @@ rg "Canvas|useFrame|getContext.*2d|WebGL" --type ts -l
 
 3. **Check for existing noise/random utilities:**
 ```bash
-rg "simplex\|perlin\|noise\|seedrandom" --type ts
+rg -i "simplex|perlin|noise|seedrandom|mulberry32" -g "*.{ts,tsx,js,jsx,html}"
 ```
 
 **Why:** Don't conflict with existing rendering pipelines or duplicate utility code.
@@ -165,5 +165,5 @@ After creating algorithmic art:
 3. **Resolution** → Looks good at target export size
 4. **Palette** → Colors work together harmoniously
 5. **Parameters** → Controls produce meaningful visual changes
-6. **Export** → PNG/SVG export works correctly
+6. **Share** → The seed is in the URL, so a reload shows the same picture. Export, sliders and extra palettes only if the user asked
 7. **Accessibility** → Animated art respects `prefers-reduced-motion`
