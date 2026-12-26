@@ -2,9 +2,8 @@
 name: workflow-grilling
 description: >
   Interview the user about a plan, decision, or idea one question at a time
-  until you agree. Use when "grill me", "stress-test this plan", "interview me
-  about this", "poke holes in this", "challenge my thinking", or before a
-  non-trivial design.
+  until you agree. Use when "grill me", "stress-test this plan", or "poke
+  holes in this".
 license: MIT
 effort: high
 ---

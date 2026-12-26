@@ -2,7 +2,7 @@
 name: enhance-web-redesign
 description: >
   Upgrade an existing site/app to premium quality. Use when "redesign
-  this app" or "upgrade UI to premium". One-page polish → enhance-web-ui.
+  this app", "upgrade UI to premium" or "design award". One-page polish → enhance-web-ui.
   Plan-only slop audit → plan-antislop. New UI from scratch →
   design-frontend.
 license: MIT
@@ -33,6 +33,11 @@ license: MIT
 - Same stack: no framework or styling-library migration
 - Tells killed: Phase 0 fingerprints actually gone, not restyled in place
 - States exist: hover/focus/loading/empty/error present
+
+A design award, or "judge it like a juror": read only
+[references/design-awards.md](references/design-awards.md) (what juries weigh,
+dates, fees, entry checks), review as you normally would, and skip the rest of
+this skill until the owner wants the redesign.
 
 ## How This Works
 

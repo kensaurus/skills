@@ -2,9 +2,8 @@
 name: design-generative-art
 description: >
   Create algorithmic visuals with p5.js, Canvas, or SVG using seeded
-  randomness and interactive controls. Use when "generative art", "procedural
-  visuals", "flow fields", "particle system", or "art from code". Charts →
-  data-visualization.
+  randomness and interactive controls. Use when "generative art", "particle
+  system", or "art from code". Charts → data-visualization.
 license: Apache-2.0
 ---
 

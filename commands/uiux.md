@@ -28,6 +28,9 @@ This command is a thin entry point. Pick the right skill for the goal:
 
 **Enhance (apply)**
 
+- **`enhance-self-explaining-ui`** — whole app: menu in the order of the job, plain names, a purpose line per page, an answer from every button.
+- **`enhance-immersive-ui`** — picture-led, game-like screens that stay readable and fast.
+- **`enhance-web-conversion`** — pricing, credit and checkout pages that look trustworthy.
 - **`enhance-readability`** — understood (CPL, Gestalt grouping, deadspace, visuals that cut verbosity). Prefer `/readability` when that is the symptom.
 - **`enhance-web-instant-nav`** — Speculation Rules, bfcache, View Transitions, 103 Early Hints. Prefer `/instant-nav` when the first page is fast and the next is slow.
 - **`enhance-web-ui`** — composition, hierarchy, spacing, type on an existing product page.

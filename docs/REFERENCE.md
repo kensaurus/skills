@@ -44,7 +44,7 @@ The skills are text, so they run nothing by themselves. Your agent runs what the
 
 <!-- ACTIONS:START (npm run fix:launchers writes this list) -->
 - push commits with `git push` (3)
-- open and update pull requests with the GitHub CLI (`gh`) (5)
+- open and update pull requests with the GitHub CLI (`gh`) (6)
 - publish packages with `npm publish` (2)
 - install, update or audit dependencies (npm, pip, cargo, go, bundler) (20)
 - download and run npm tools with `npx`, each at a fixed version (`@capgo/capgo-sec`, `@langfuse/cli`, `@lhci/cli`, `@modelcontextprotocol/inspector`, `@next/codemod`, `@playwright/cli`, `bundle-phobia-cli`, `jscpd`, `knip`, `lighthouse`, `npm-check-updates`, `remove-unused-vars`, `serve`, `shadcn`, `source-map-explorer`) (32)
@@ -150,7 +150,7 @@ source ~/skills/shell-aliases/cursor-helpers.sh
 
 ```
 skills/
-├── skills/             # 165 Agent Skills (SKILL.md each)
+├── skills/             # 167 Agent Skills (SKILL.md each)
 ├── skills-cursor/      # Cursor's built-in skills, ported for Claude Code
 ├── commands/           # 63 slash commands
 ├── commands-portable/  # commands ported to Codex and Gemini

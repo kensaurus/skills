@@ -219,6 +219,9 @@ the check turns up a problem you cannot place.
   everything on the left, no page that is only a longer list on desktop.
 - Screen, states: loading, empty, error and success each show something. A
   failed save puts the old value back, or keeps what was typed, and says so.
+- Screen, meaning: someone who has never seen it can say from the page alone
+  what it is for and what to do next. Every press answers in place, and "no
+  answer came" is not called a failure (`enhance-self-explaining-ui`).
 - Screen, look: open it at 375 and 1440 px, take screenshots and look at them
   (`test-playwright`, `protocol-browser-anti-stall`). Replace the default
   looks: gradient hero, three equal cards, emoji as icons, pills on every

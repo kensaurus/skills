@@ -83,6 +83,13 @@ state, not a crash on null fields.
 truncates. Long lists virtualize. Note overlap with `audit-responsive`;
 don't duplicate breakpoint work.
 
+Waiting for an answer: after a press: a change at that spot within 0.1 s,
+what is running past 1 s, progress and a way out past 10 s
+([NN/g](https://www.nngroup.com/articles/response-times-3-important-limits/)).
+Then done, refused with the reason, or no answer. "No answer" is its own state:
+it says what is not known and where to look, never "failed". Force it with a
+request that never returns, then press the button twice.
+
 **Optimistic rollback** — Failed mutation rolls the UI back; does not leave a lie.
 
 Tag each missing or broken state with its experience code:

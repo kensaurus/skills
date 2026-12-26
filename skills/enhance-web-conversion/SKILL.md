@@ -103,6 +103,35 @@ role → recognizable logos → screenshots of the real product → security/pri
 pages. Place the strongest one directly under the hero CTA and again beside the
 pricing CTA. Fabricated or anonymous "Jane D., CEO" quotes are removed, not kept.
 
+### 3a. Pages that take money  [LOW freedom: check each]
+
+Fixing a "looks like a scam" plan, credit or checkout page is about clarity,
+not badges. In a 2025 Baymard survey 19% had left a checkout because they did
+not trust the site with their card
+([Baymard](https://baymard.com/blog/perceived-security-of-payment-form)).
+
+- First find what buyers really meet. Follow every buy button on the web, in the
+  iPhone build and in the Android build. If a payment vendor's ready-made page
+  opens first and your own page is only the fallback, that is the cause: show
+  your own page and let the vendor or the store do the charge.
+- A button that leads to "can't be bought here" is hidden, not explained.
+- Terms, support page, checkout and store text give the same refund rule.
+- The billed amount, in the buyer's currency, is the largest figure and is there
+  before any charge. Credits and tokens say what they buy in real use.
+- The total with tax and fees comes before the card fields. No late conditions.
+- Open the real checkout, in the store build too: product name, seller name,
+  icon, language, refund terms and a contact match the app. An unknown company
+  name or a code request without a reason reads as fraud.
+- The smallest plan that fits is chosen first, never the dearest. One name for
+  the thing on sale, everywhere.
+- Every promise on the page names the check in code that delivers it. Remove
+  what is free already.
+- The card fields sit in one framed block. A payment page has no confetti,
+  crowns, glow, offers or menu, and no layout faults.
+- The button says the next step ("Pay ¥480"). An error keeps what was typed.
+- Test success, cancel, a slow confirmation, a refused card and "already
+  bought". Each ends in words that say whether money moved.
+
 ### 4. In-app upgrade prompts  [HIGH freedom]
 
 Ask at **value moments**: a limit reached, a premium feature touched, a result

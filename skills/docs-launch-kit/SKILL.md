@@ -3,8 +3,7 @@ name: docs-launch-kit
 description: >
   Versioned launch kit from the repo's real features: Show HN, Product Hunt,
   Reddit/X/LinkedIn posts, release notes, a calendar with UTM links. Use when
-  "launch post", "Show HN", "Product Hunt listing", "announce this release",
-  or "launch copy".
+  "launch post", "launch copy", or "announce this release".
 license: MIT
 ---
 

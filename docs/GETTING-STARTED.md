@@ -6,7 +6,7 @@ For people who have never used an agent skill. You don't need to be a programmer
 
 An AI coding agent is a program that can read and change the files of an app when you ask it to. Claude Code and Cursor are two of them. Ask one to "fix the login page", and it decides by itself how careful to be: it may test the fix, or it may not.
 
-A **skill** is a recipe for that agent. Somebody has written down what to check first, what to do in which order, what to test, and when to stop and ask you. **kenji skills** is a pack of 165 recipes, and `/kenji` finds the right one for you.
+A **skill** is a recipe for that agent. Somebody has written down what to check first, what to do in which order, what to test, and when to stop and ask you. **kenji skills** is a pack of 167 recipes, and `/kenji` finds the right one for you.
 
 <img src="screenshots/how-it-works.gif" width="100%" alt="A short film in four steps. 1, you type /kenji the login page is broken. 2, kenji finds the written steps for that job among many, here Fix a bug. 3, your AI agent does them in order: make the bug happen, find the cause, fix it, test it again. 4, you see an example report and decide whether it goes live. A skill is a recipe for your AI agent.">
 
@@ -54,7 +54,7 @@ npx @kensaurus/skills@latest --auto
 
 That finds the agents on your machine and installs the playbooks for each one, then checks every copied file and that the stop check is registered. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills@latest --verify --auto`.
 
-**Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 165 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
+**Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 167 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
 
 **Skills only** (no `/commands` — Vercel skills CLI, current project by default):
 

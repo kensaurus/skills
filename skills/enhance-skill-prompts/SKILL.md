@@ -3,8 +3,7 @@ name: enhance-skill-prompts
 description: >
   Upgrade how an existing SKILL.md instructs, not what it does: freedom, a
   classification contract, a worked example, an evidence rubric, effort. Use
-  when "enhance this skill's prompts", "upgrade skill authoring", or "apply
-  the prompt playbook".
+  when "enhance this skill's prompts".
 license: MIT
 effort: high
 ---

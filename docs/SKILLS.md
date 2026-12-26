@@ -1,6 +1,6 @@
 # Every skill, in plain English
 
-_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. Do not edit by hand. **177 skills.**_
+_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. Do not edit by hand. **179 skills.**_
 
 You do not memorize names. Describe the job in chat and the matching skill runs. Exact trigger phrases are in [CATALOG.md](CATALOG.md); the prefix and stage table is in [CATALOG.md — Skill Taxonomy](CATALOG.md#skill-taxonomy).
 
@@ -12,7 +12,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 |:-------|------:|:----------------|
 | [Audit — inspect; some then fix](#audit--inspect-some-then-fix-34) | **34** | Check the codebase: security, UX, analytics, IAP, the skill pack |
 | [Plan — audit first, change only after you approve](#plan--audit-first-change-only-after-you-approve-23) | **23** | Write a fix plan you approve before any code changes |
-| [Enhance — improve what already exists](#enhance--improve-what-already-exists-23) | **23** | Polish UI, forms, motion, SEO, PWA, email deliverability |
+| [Enhance — improve what already exists](#enhance--improve-what-already-exists-25) | **25** | Polish UI, forms, motion, SEO, PWA, email deliverability |
 | [Design — build something new](#design--build-something-new-11) | **11** | Create new UI, APIs, emails, themes from scratch |
 | [Backend — server & data patterns](#backend--server--data-patterns-5) | **5** | Auth, caching, queues, realtime, observability |
 | [Mobile — React Native / Capacitor](#mobile--react-native--capacitor-5) | **5** | RN screens, emulators, Capacitor, App Store prep |
@@ -30,7 +30,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | [Third-party (upstream-maintained)](#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
 | [Core & cross-cutting](#core--cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
 | [Cursor IDE skills](#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **177** |  |
+| **Total** | **179** |  |
 
 ### Audit — inspect; some then fix (34)
 
@@ -99,7 +99,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `plan-test-coverage` | Plan-only, user-story-driven test coverage audit |
 | `plan-uiux-unification` | Plan-only UI/UX and design-system audit that emits a unification burndown; no code until a phase is approved |
 
-### Enhance — improve what already exists (23)
+### Enhance — improve what already exists (25)
 
 | Skill | What it does |
 |:------|:-------------|
@@ -108,6 +108,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `enhance-capacitor-ui` | Separate desktop and mobile UI in hybrid apps shipped as PWA + iOS + Android (Capacitor, Tauri, Expo Web, Ionic) |
 | `enhance-email-deliverability` | Audit and fix email deliverability: SPF, DKIM, DMARC, reputation, bounces and complaints, list hygiene, unsubscribe compliance |
 | `enhance-growth-loops` | Add growth loops to a live product: a "powered by" badge, shareable artifacts, invites and referral credit, each with K-factor events |
+| `enhance-immersive-ui` | Turn a plain app into picture-led, game-like screens that stay readable and fast |
 | `enhance-lifecycle-email` | Lifecycle email from product events: activation nudges, trial expiry, limit-reached upgrades, win-back, with exits and consent |
 | `enhance-mobile-native-feel` | Make an existing Expo/RN or Capacitor app feel native: system tabs, sheets, edge-to-edge, back, haptics, springs, lists |
 | `enhance-motion` | Audit an existing web app's motion, then apply one coherent, reduced-motion-safe pass |
@@ -115,6 +116,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `enhance-pwa` | Add or upgrade PWA features: manifest, service worker, offline mode, install prompt, push, background sync |
 | `enhance-readability` | Audit and fix how easily content reads: line length, reading level, grouping, deadspace, tables or icons that cut words |
 | `enhance-readme` | Enhance an existing README: theme-aware hero, feature tour, screenshots or GIF, accurate badges, synced content |
+| `enhance-self-explaining-ui` | Make a whole app explain itself: menu in the order of the person's job, plain page names, a purpose line per page, an answer from every… |
 | `enhance-skill-prompts` | Upgrade how an existing SKILL.md instructs, not what it does: freedom, a classification contract, a worked example, an evidence rubric,… |
 | `enhance-ux-laws` | Measured fix pass on one screen or flow against seven Laws of UX: Fitts, Hick, Miller, Jakob, Zeigarnik, Goal-Gradient, Von Restorff |
 | `enhance-web-conversion` | Conversion pass for landing, pricing, and upgrade paths: positioned hero, one CTA, real proof, anchored tiers, upgrade prompts at value… |

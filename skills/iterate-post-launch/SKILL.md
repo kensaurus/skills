@@ -2,9 +2,8 @@
 name: iterate-post-launch
 description: >
   Close the feedback loop on a live app: read production signals, rank the top
-  issues, fix, verify live, repeat. Use when "post-launch polish", "fix the
-  top production issues", "iterate on feedback", or "what should I fix next
-  after launch?".
+  issues, fix, verify live, repeat. Use when "fix the top production issues"
+  or "what should I fix next after launch?".
 license: MIT
 ---
 
