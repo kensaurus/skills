@@ -237,7 +237,7 @@ is missing, resolve the issue in the Sentry UI instead.
 ### Improvements implemented
 | # | Source | Finding | Fix (file) | Verified |
 |---|--------|---------|-----------|---------|
-| 1 | Sentry | [error] | [file:line] | ✅ |
+| 1 | Sentry | [error] | [file:line] | [check and result, or "not run"] |
 
 ### Deferred (needs more investigation or is out of scope)
 | # | Finding | Why deferred | Recommendation |

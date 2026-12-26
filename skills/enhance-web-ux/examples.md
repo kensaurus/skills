@@ -215,9 +215,10 @@ able to scan it in 30 seconds:
 - `<path>` — [one-line purpose]
 
 ### Verified
-- 1440 / 1024 / 800 viewport screenshots — no wrap, no overflow, no collision
-- Lint clean
-- Console clean
+- <check you ran>: <what you saw>. Write "not run" and why for the rest
+
+### Removed or changed on purpose
+- <every message, control or default that went away>
 
 ### Pain → Heuristic → Fix
 | Pain | Heuristic | Fix | Primitive |
@@ -225,5 +226,4 @@ able to scan it in 30 seconds:
 | … | … | … | … |
 ```
 
-Add the latest enhancement here (Example 3, 4, …) every time this skill ships changes,
-so future runs can mine concrete past patterns.
+Keep the write-up in the reply. Do not add a project's work to this skill's own files.

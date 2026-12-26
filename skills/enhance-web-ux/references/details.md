@@ -128,7 +128,8 @@ Rules during implementation:
 12. **Delete duplicate datums; replace with complementary data.** When
     the same number/word/status appears twice in one fold, keep the
     most actionable placement and replace the others with a sibling
-    datum (streak, "vs last week", reviews-due, etc.). Each delete is
+    datum (streak, "vs last week", reviews-due, etc.), only if the app
+    already stores that data; otherwise just delete the duplicate. Each delete is
     a hierarchy upgrade for what stays.
 13. **Override third-party inline styles explicitly.** Headless data-grid
     libraries (TanStack Table, AG-Grid, MUI DataGrid, Chakra DataTable,
@@ -179,7 +180,7 @@ Lint the modified files (ReadLints in Cursor; the repo's lint script in Claude C
 ## Step 8 — VERIFY (the same three viewports, before/after)
 
 ```
-Re-screenshot at 1440 × 900, 1024 × 700, 800 × 700.
+Re-screenshot at 1440 × 900, 1024 × 700, 800 × 700, 390 × 844.
 Click into the same representative items as step 2b.
 Check: no wrap, no overflow, no collision, no jarring state change, console clean.
 ```
@@ -274,7 +275,7 @@ For complete before/after enhancement examples, read `examples.md`.
       more than once per fold
 - [ ] **Category-squint gate passed**: tier-A/B → distinct colour blobs;
       tier-C/D → near-uniform achromatic
-- [ ] All labels stay on one line at 800 / 1024 / 1440
+- [ ] All labels stay on one line at 800 / 1024 / 1440, and wrap cleanly at 390
 - [ ] Empty / zero-state rows are visually de-emphasised
 - [ ] No always-on instruction row that repeats affordance text
 - [ ] Async results (AI, link, error) are visible inline as chips, not behind a click

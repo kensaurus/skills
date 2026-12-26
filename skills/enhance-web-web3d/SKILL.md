@@ -83,6 +83,9 @@ the right move is `enhance-web-ui` or `enhance-web-landing`, not WebGL.
  A product configurator, a data-driven globe, a hero that shows the actual
  product in 3D — these earn their cost. A generic floating-blob background
  usually does not.
+ A model of a real product, room or place needs a real source: a supplied file,
+ measured plan or photos. Without one, use a brand or abstract object. Never
+ invent dimensions, data points or parts, and name the source in the report.
 - [ ] **What is the performance budget?** A marketing landing page can spend
  more than a dashboard a user opens 40× a day. Name the budget (KB, LCP, INP,
  target FPS) *before* designing.
@@ -129,7 +132,7 @@ motion vs framer-motion), and never hallucinate an import.
 Search for prior art and guard comments:
 
 ```bash
-rg -l "three|@react-three|gsap|ScrollTrigger|Lenis|framer-motion|\"motion\"" --type ts --type ts package.json
+rg -l "three|@react-three|gsap|ScrollTrigger|Lenis|framer-motion|\"motion\"" package.json src/
 rg -n "useGSAP|registerPlugin|<Canvas|useFrame|frameloop" src/
 rg -n "prefers-reduced-motion|matchMedia|DO NOT|deprecated" src/
 ```
@@ -228,6 +231,7 @@ const reduce = typeof window !== "undefined"
 - [ ] **Keep semantic HTML for anything interactive.** Buttons, links, and
  text content live in real DOM (overlay), not as click targets inside the
  canvas — screen readers and keyboard users need them, and it protects INP.
+ If dragging turns the object, also give real buttons or arrow keys.
 - [ ] **Don't trap scroll or focus.** Pinned scroll sections must release; the
  canvas must not steal keyboard focus or block tabbing.
 - [ ] **Protect LCP.** The hero's largest contentful element should not wait on

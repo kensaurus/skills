@@ -248,9 +248,9 @@ CLEANUP CHECKLIST:
 ### Rollout timeline
 | Date | Stage | Duration | Health status |
 |------|-------|----------|---------------|
-| ... | 0% → Internal | 2 days | ✅ Green |
-| ... | Internal → 5% | 2 days | ✅ Green |
-| ... | 5% → 100% | 3 days | ✅ Green |
+| ... | 0% → Internal | [actual] | [gate result] |
+| ... | Internal → 5% | [actual] | [gate result] |
+| ... | 5% → 100% | [actual] | [gate result] |
 
 ### Health gate checks
 - Sentry new issues at each stage: [count]

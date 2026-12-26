@@ -418,15 +418,11 @@ Then leave the app on the home tab so the next session starts clean.
 ### Walk results
 | Surface | Render | Logcat | Notes |
 |---|---|---|---|
-| Today / Home | ✅ | clean | net worth ¥578k, chart W12-W19 |
-| Activity | ✅ | clean | 50 rows, IN/OUT/NET correct |
-| Accounts | ✅ after fix | (was empty) | required cloud-direct fallback (Phase 4) |
-| Plan | ✅ | clean | budgets card "1 active" |
-| Insights | ✅ | clean | 8-week money-in/out chart |
+| <surface> | <ok / broken / fixed / not visited> | <clean, or the error> | <what was on screen: values, row counts> |
 
 ### CRUD round-trip
-- Created: <id> via FAB → DB row present → list visible → ✅
-- Updated: field X — UI ✅, DB ✅, cold re-open ✅
+- Created: <id> via FAB → DB row: <seen / not> → in the list: <seen / not>
+- Updated: <field> — UI: <result>, DB: <result>, cold re-open: <result>
 - Deleted: undo banner shown, DB row gone, count(*) = 0
 
 ### Patches shipped this session

@@ -271,7 +271,7 @@ Capture **enhancement ideas** — concrete: what, why, effort. Distinguish
 ### Fixed this turn (Act)
 | # | Surface | Symptom | Root cause | Fix (files) | Re-tested |
 |---|---------|---------|-----------|-------------|-----------|
-| 1 | [...] | [...] | [FE/BE/DB/config] | [...] | ✅ |
+| 1 | [...] | [...] | [FE/BE/DB/config] | [...] | [what you saw, or "not run"] |
 
 ### Still broken / out of scope (needs decision)
 | # | Surface | Finding | Why not fixed | Recommendation |
