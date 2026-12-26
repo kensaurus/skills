@@ -158,9 +158,10 @@ completeness. Append any newly discovered occurrences and burn them down too.
 
 ---
 
-## Phase 5 — Install guardrails so drift can't recur  [LOW freedom — run exactly]
+## Phase 5 — Offer guardrails so drift can't recur  [LOW freedom — run exactly]
 
-Consolidation without guardrails regresses in a week. Add:
+New lint rules can fail everyone's build. Offer them in one line, and add them, or a
+plugin, only if the user or the approved plan asked:
 
 - **Lint-as-policy:** rules that block off-system styles — no raw hex/`rgb`/`hsl` in
   components, no arbitrary Tailwind values (`no-restricted-syntax` / a Tailwind lint
@@ -181,16 +182,16 @@ For a deeper guardrail install (hooks + CI gates), hand off to `enhance-agent-gu
   exceptions). Any hit → back to Phase 4.
 - **Visual equivalence:** playwright-cli before/after screenshots of key pages in light + dark;
   confirm no unintended visual change. Save to `.playwright-mcp/`.
-- **Build/typecheck/lint:** run the repo's commands; the new lint rules must pass.
+- **Build/typecheck/lint:** run the repo's commands; new lint rules must pass if you added them.
 
 ```markdown
 ## Design Housekeep — report
 **SSOT:** [token file] · 3-layer taxonomy established
 **Conflicts resolved:** tokens [N→M] · components [N→M] · icons [→1 lib] · arbitrary values [N→0]
 **Decision log:** [N] canonical choices recorded (.cursor/housekeep-design-state.md)
-**Migration:** [M] files updated · deprecated-form search → 0 hits
-**Guardrails:** lint-as-policy added (raw color/arbitrary/icon rules) · escape hatch documented
-**Verification:** build ✓ · lint ✓ · visual before/after equivalent (screenshots [paths])
+**Migration:** [M] files updated · deprecated-form search → [N] hits
+**Guardrails:** [added (which rules) / offered, not added] · escape hatch [documented / not]
+**Verification:** build [pass / fail / not run] · lint [pass / fail / not run] · before/after [same / different / not checked] (screenshots [paths])
 ```
 
 Leave `.cursor/housekeep-design-state.md` as an audit trail unless asked to delete it.

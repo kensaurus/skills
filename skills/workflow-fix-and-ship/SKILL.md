@@ -96,7 +96,7 @@ Required output: one-sentence root cause statement — "The bug is X because Y."
 Rules:
 - Surgical change only — do not refactor unrelated code
 - Write the regression test first and run it red on the unfixed code; after the fix, re-run the same command and see it pass
-- If the fix requires a schema change, apply via Supabase MCP and write the migration file
+- If the fix requires a schema change, write the migration file and test it on a local or branch database. Apply it to the live project only when the user asked to ship; otherwise report it as still to apply
 - A pre-existing bug you notice on the way is a follow-up in the PR description, not part of this fix
 - The regression test is the only test this change adds unless the repo already keeps others for this path; scratch repro scripts stay out of the repo
 
@@ -115,6 +115,9 @@ that the user is told once.
 ---
 
 ## Phase 5: PR (read workflow-pr)  [LOW freedom — hand off]
+
+Only when the user asked for a PR, a push or to ship. Otherwise leave the work
+uncommitted and put the PR text in the report.
 
 > Load the `workflow-pr` skill now and follow it.
 

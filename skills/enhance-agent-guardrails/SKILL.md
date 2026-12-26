@@ -127,7 +127,7 @@ A guardrail you didn't test is a guardrail that doesn't work.
   it. Never commit the planted value.
 - Run the lint-as-policy rules against the current tree and report (don't mass-`--fix`
   silently — surface what would change).
-- Confirm the CI workflow is valid (`act`/`yamllint` if available, or a draft PR).
+- Confirm the CI workflow is valid (`actionlint` or `act` if available; a draft PR only if the user agrees).
 
 ---
 
@@ -137,7 +137,7 @@ A guardrail you didn't test is a guardrail that doesn't work.
 ## Agent Guardrails — report
 **Already present:** [hooks/CI/rules found]
 **Installed:** agent policy [files] · pre-commit [checks] · CI gate [checks] · lint-as-policy [rules]
-**Verified:** planted secret blocked ✓ · lint rules run ✓ · CI workflow valid ✓
+**Verified:** planted secret [blocked / not blocked / not run] · lint rules [n findings / not run] · CI workflow [valid / invalid / not checked], each with its command
 **Needs human review before enforcing:** [CI changes that will block merges / branch protection]
 **Not covered here (route to):** deep secrets audit → plan-secrets-audit · OWASP depth → plan-security-audit
 ```

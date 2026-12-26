@@ -78,8 +78,8 @@ Create (or adopt) the single-gate structure:
 - A check that only advises today stays advisory. List making it block as a
   separate decision for the user.
 - Give write permissions only to the job that needs them, never to the whole workflow.
-- Make that job the **only** required status check, in this order: merge the new
-  `gate` job, see it report on a PR, let the user switch the ruleset, and only then
+- Make that job the **only** required status check, in this order: ask the user
+  to merge the new `gate` job, see it report on a PR, let the user switch the ruleset, and only then
   delete the old required jobs. Any other order can block every open PR. Enforcement moves from a settings list nobody audits
   to a `needs:` list that lives in code review.
 - If a merge queue is (or will be) in use: add `merge_group` to the

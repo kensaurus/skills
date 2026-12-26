@@ -91,7 +91,8 @@ Acceptance: <observable proof the fix works>
 ```
 
 Persist the batch to `.cursor/feedback-closure-state.md` and, when a tracker is
-in use, create/label the corresponding issues (`gh issue create`). The state
+in use, show the ticket list and create the issues (`gh issue create`) on the user's
+yes. Leave user data out of them on a public repo. The state
 file is the source of truth across context compaction: a batch this size will
 compact, and that is not a signal to wrap up — re-read the file and continue
 with the next open ticket.

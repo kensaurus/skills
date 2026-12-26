@@ -138,10 +138,10 @@ Report format:
 **Stack:** [Expo SDK n / RN n / Reanimated n | Capacitor n] · **Score:** [before]/10 → [after]/10
 **Chrome:** [NativeTabs | native stack | sheets] replaced [JS tab bar, header]
 **IA:** home [14 → 4] cards; [n] flows moved to sheets; primary action in thumb zone
-**Lists:** [screen] → [FlashList v2 | LegendList] · fling clean ✓
-**Motion:** one spring set · reduced motion ✓ · **Haptics:** [events] · setting ✓
-**Type/icon/color:** body [16sp] · [symbol set] · accents [6 → 2] · contrast ✓
-**Verification:** before/after screenshots [paths] · typecheck ✓ · tests ✓
+**Lists:** [screen] → [FlashList v2 | LegendList] · fling [clean / drops frames / not tested]
+**Motion:** [n] spring sets · reduced motion [works / not tested] · **Haptics:** [events] · setting [yes / no]
+**Type/icon/color:** body [16sp] · [symbol set] · accents [6 → 2] · contrast [lowest ratio]
+**Verification:** before/after screenshots [paths] · typecheck [pass / fail / not run] · tests [pass / fail / not run]
 **Open:** [what is still failing on the card and why]
 ```
 

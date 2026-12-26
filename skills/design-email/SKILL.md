@@ -141,7 +141,8 @@ This link expires in 1 hour. After that, you'll need to request a new one.
 
 ## Phase 4: Build the template (React Email)  [LOW freedom — run exactly]
 
-Install if not present:
+Needs two packages. Not installed: name them and ask. For a copy review, or a repo with plain
+HTML or MJML templates, install nothing.
 ```bash
 npm install react-email @react-email/components
 ```

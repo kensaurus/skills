@@ -82,8 +82,8 @@ could sit on another vendor's page, rewrite it.
 ### 4. Freshness contract  [LOW freedom — run exactly]
 
 Frontmatter `lastVerified: YYYY-MM-DD`, `reviewEvery: 90d`; visible line
-"Prices and limits checked on …". Add a repo reminder (issue, cron, or
-`docs/launch` calendar row) for the next review. A page past its review date
+"Prices and limits checked on …". Suggest a reminder for the next review; add an
+issue, cron or `docs/launch` calendar row only if asked. A page past its review date
 gets re-verified or unpublished — never left stale.
 
 ### 5. Hand off

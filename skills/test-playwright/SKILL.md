@@ -218,9 +218,9 @@ Don't trust the UI alone. Look up MCP schemas first.
 
 **Sentry** — new/related production errors on touched surfaces: `search_issues` with `query: "is:unresolved"`, `period: "7d"`, the project as `projectSlugOrId` and `limit: 25` (Sentry search syntax, run as written; the tools default to the user's organization).
 
-`analyze_issue_with_seer` on anything that maps to your change. Resolve
-(`update_issue`) only AFTER a verified fix; it needs the Triage skill on the
-Sentry MCP connection, so resolve in the Sentry UI if the tool is missing.
+`analyze_issue_with_seer` on anything that maps to your change. Name
+the issues your fix covers. Resolve one (`update_issue`) only when the fix is live
+and the user agreed; it needs the Triage skill on the Sentry MCP connection.
 
 **Supabase** — `list_tables`, `execute_sql`, `query_logs` (API:
 `source = 'edge_logs'`; Postgres: `source = 'postgres_logs'`), `get_advisors`.

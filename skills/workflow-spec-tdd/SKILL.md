@@ -85,7 +85,7 @@ Write a short spec before coding. Template:
 2. [file] — [change] — verify: [test/command]
 ...
 - New deps (if any): [pkg@version — why]
-- Migrations / schema / RLS / edge fns touched: [list — deploy in same turn per full-stack-ship-discipline]
+- Migrations / schema / RLS / edge fns touched: [list — deploy in the same turn only if the user asked to ship]
 - Risk: [low/med/high per step]
 ```
 When steps depend on each other, order them so each leaves the tree green and note the intermediate state and side effects a later step relies on.
@@ -116,7 +116,7 @@ Run this checklist. If any box fails, you are not done:
 - [ ] Tests fail without the change and pass with it (RED was real)
 - [ ] No placeholder / TODO / dead code / stubbed return left behind
 - [ ] No unrequested scope crept in (YAGNI held)
-- [ ] Backend deps deployed + verified on the remote, not just on disk
+- [ ] Backend deps deployed + verified on the remote if the user asked to ship; otherwise tested locally and named as still to apply
 - [ ] Error path actually exercises the new code (logs/network confirm, not a stale 404)
 - [ ] Narrowest verification command for the surface was run and is green
 ```

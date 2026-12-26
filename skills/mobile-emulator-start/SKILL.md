@@ -94,8 +94,10 @@ If Metro responds and an **`emulator-* device`** exists, you may only need **`ad
 
 Common: **`8081`** (Metro, and the `npx --no expo start` default), **`19000`–`19002`** (legacy Expo CLI only). Discover from `package.json` scripts or prior terminal output.
 
-- **Windows:** `netstat -ano | findstr :8081` → `taskkill /PID <pid> /F`
-- **macOS/Linux:** `lsof -i :8081` → `kill -9 <pid>` (or `fuser -k 8081/tcp`)
+Stop a process only if you started it. If it belongs to someone else, use another port or ask.
+
+- **Windows:** `netstat -ano | findstr LISTENING | findstr :8081` → `taskkill /PID <pid> /F`
+- **macOS/Linux:** `lsof -tiTCP:8081 -sTCP:LISTEN` → `kill <pid>`
 
 Kill **orphan `adb.exe`** only when transport is stuck (symptom: `adb devices` hangs / `offline` spam). Pattern that works but is heavy-handed on Windows: `taskkill /IM adb.exe /F /T` then `adb start-server`.
 

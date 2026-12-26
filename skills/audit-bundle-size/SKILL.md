@@ -73,12 +73,8 @@ Identify:
 
 ### Vite / Rollup
 
-If `rollup-plugin-visualizer` is not installed:
-```bash
-npm install --save-dev rollup-plugin-visualizer
-```
-
-Add temporarily to `vite.config.ts`:
+If `rollup-plugin-visualizer` is not installed, do not add it: use `source-map-explorer`
+below. If it is, add temporarily to `vite.config.ts`:
 ```typescript
 import { visualizer } from 'rollup-plugin-visualizer';
 // in plugins array:

@@ -92,7 +92,9 @@ Apply the researched improvements. Common enhancement patterns:
 
 **Step 3: Create the new version**
 
-If prompts are managed in Langfuse:
+If prompts are managed in Langfuse, show the new prompt text and ask before you create
+it: the version lands in the live project, and an app that reads the newest version
+(`latest`) would use it at once. Without a yes, leave the text in the report.
 
 ```bash
 npx @langfuse/cli@1.4.0 api prompts create --name "<PROMPT_NAME>" --prompt "<IMPROVED_PROMPT_TEXT>" --labels experiment
@@ -195,7 +197,7 @@ Based on the score comparison:
 - Log the improvement in the report
 
 **Score unchanged (no significant difference):**
-- Keep the new version as `staging` for further observation
+- Leave the new version on `experiment`; moving any label needs a yes
 - Document why the improvement didn't move the needle
 - Try a different improvement strategy in the next iteration
 

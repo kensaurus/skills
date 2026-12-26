@@ -124,6 +124,9 @@ or via CLI when the accept command is available.
 
 ## Stage 4 — TDD test generation  [LOW freedom — run exactly]
 
+This opens a draft PR in the real repo and spends LLM credits. Say so, ask once, and
+close the PR afterwards unless the user wants it.
+
 Pick a story id from the accepted inventory and generate a Playwright test:
 
 ```bash

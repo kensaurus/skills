@@ -192,7 +192,7 @@ rg -n "prefers-reduced-motion|useReducedMotion|motion-reduce" -g "*.{tsx,css}" .
 **Applied to:** buttons/cards (CSS), lists (Auto-Animate), modals/tabs/toasts (Motion), ...
 **A11y:** prefers-reduced-motion honored across [N] components (evidence)
 **Perf:** transform/opacity only; [component] verified 60fps; no CLS
-**Verification:** build ✓ · console clean ✓ · before/after screenshots [paths]
+**Verification:** build [pass / fail / not run] · console [clean / n errors] · before/after screenshots [paths]
 ```
 
 ---

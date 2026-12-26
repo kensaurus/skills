@@ -126,8 +126,8 @@ Also handle:
 ## Phase 5 — Verify and report  [LOW freedom — do not skip]
 
 - **playwright-cli:** walk each form — tab through it, submit empty (see the error summary +
-  focus moves to first error), submit invalid, submit valid, force a server error. Check
-  `console`. Confirm screen-reader names via the accessibility snapshot.
+  focus moves to first error), submit invalid, submit valid, force a server error. Do this on
+  local or staging with test data; on production stop before submit. Check `console`. Confirm screen-reader names via the accessibility snapshot.
   Screenshots to `.playwright-mcp/`.
 - **Build/typecheck/lint:** run the repo's commands.
 
@@ -139,7 +139,7 @@ Also handle:
 **Validation:** shared schema SSOT · client↔server parity · blur+submit timing
 **States:** submitting/success/error/multi-step/unsaved-guard wired
 **A11y:** error summary + aria-describedby/aria-invalid + focus management (evidence)
-**Verification:** build ✓ · console clean ✓ · flows walked (screenshots [paths])
+**Verification:** build [pass / fail / not run] · console [clean / n errors] · flows walked: [which] (screenshots [paths])
 ```
 
 ---

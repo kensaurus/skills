@@ -242,6 +242,9 @@ Stories come from the feature map, not a canned list.
 
 ## Phase 4: CRUD Testing  [LOW freedom — verify after refresh]
 
+**Non-prod only.** A local app can point at the live database, so check which one it
+uses first. On production, read only, unless the user agreed.
+
 For each CRUD-capable entity, run the lifecycle.
 
 Apps that save in the browser send no request. Then check the storage key, reload,

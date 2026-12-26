@@ -14,7 +14,8 @@ license: MIT
 and CI floor `[LOW freedom — measure, then ratchet]`. Never start with the
 whole repo.
 
-Install and run the gate coverage cannot close. **Coverage proves the test
+Run the gate coverage cannot close. For a single run, use a temporary install and leave
+`package.json` as it was; add the tool and the CI floor only if asked. **Coverage proves the test
 *ran* the code; mutation testing proves the test would *notice* if the
 code were wrong.** The tool makes hundreds of small deliberate bugs
 (mutants) — flip `>` to `>=`, delete a statement, replace a return — and

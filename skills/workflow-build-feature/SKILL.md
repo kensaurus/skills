@@ -35,7 +35,7 @@ catches a class of defects the next phase can't.
 
 - Phases intact: none of spec / RED / unit / smoke / PR were skipped
 - RED was real: the failing test existed before implementation
-- Full-stack: if data was touched, the migration was applied and verified
+- Full-stack: if data was touched, the migration was applied and verified (on the remote only if the user asked to ship)
 
 ---
 
@@ -81,7 +81,7 @@ Implement against the spec. Rules:
 - Re-run the exact RED command from Phase 1 until it passes, and keep its output for the PR
 - One logical change per commit
 - Match the file patterns already in the repo — no new abstractions unless the spec calls for them
-- Full-stack: if the feature reads/writes data, verify the DB migration is applied before the frontend ships (see full-stack-ship-discipline rule)
+- Full-stack: if the feature reads/writes data, test the migration on a local or branch database; apply it to the remote only if the user asked to ship, and then before the frontend
 - Scope stays where the spec put it. A pre-existing bug you find on the way is a follow-up in the PR description, not part of this change. Scratch scripts and one-off checks stay out of the repo. Edit files surgically — change the lines the feature needs, do not rewrite the file around them.
 
 ---
@@ -127,5 +127,5 @@ Include in the PR description:
 - [ ] Implementation makes test GREEN
 - [ ] Unit tests cover happy path + at least one error path
 - [ ] Smoke test drove the live app and found no blockers
-- [ ] DB migration applied and verified (if applicable)
+- [ ] DB migration (if any) applied and verified on the remote if the user asked to ship; otherwise tested locally and named as still to apply
 - [ ] PR open with description and evidence, if the user asked for a PR or a push. If not: the work left uncommitted, the PR text in the report, and one line saying so

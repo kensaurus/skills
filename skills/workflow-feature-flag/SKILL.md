@@ -165,6 +165,10 @@ exercise both branches (flag on and flag off) so the old path still passes.
 
 ## Phase 3: Stage the rollout  [LOW freedom — run exactly]
 
+If the request was only "add a flag", stop after Phase 2 with the flag off and say how to
+turn it on. Each stage below changes what real people get: show the health numbers and
+wait for the user's yes before you enable the next one.
+
 ### Step 1: Internal only (0% of real users)
 
 Set the flag enabled only for internal team accounts / test emails.
@@ -177,7 +181,7 @@ only if it asks for `organizationSlug`.
 
 ### Step 2: 5% rollout
 
-Enable for 5% of real users (random cohort). Monitor for 24–48 hours.
+On the user's yes, enable for 5% of real users (random cohort). Monitor for 24–48 hours.
 
 Define the health gates before enabling:
 - Error rate for the flagged feature path must stay < baseline + 0.5%
@@ -194,7 +198,7 @@ supabase:query_logs
 
 ### Step 3: 25% → 50% → 100%
 
-Each step: enable, wait 24 h, check Sentry + Supabase + business metrics.
+Each step: ask, enable, wait 24 h, check Sentry + Supabase + business metrics.
 Only proceed when the health gates are green.
 
 ---
@@ -217,8 +221,9 @@ Once the feature is stable at 100% for at least 1 week:
 
 1. Remove the flag check from the code — ship the new path as the default
 2. Delete the fallback code (old path)
-3. Delete the flag from the flag platform (LaunchDarkly / PostHog / etc.)
-4. Remove the env var from all environments
+3. Once the release without the flag check is live, ask, then delete the flag from the
+   flag platform (LaunchDarkly / PostHog / etc.). Code still running may read it
+4. The same for the env var in every environment
 5. Delete the flag from `src/lib/flags.ts` (for the env-var approach)
 
 **Why cleanup matters:** Stale flags become permanent conditions. Code that says

@@ -77,10 +77,11 @@ Copy this checklist and tick items as you go:
 
 Skip step 1 when the app has no web surface, and step 2 for Expo / React Native
 (their shell recipes live in `enhance-mobile-native-feel`). Name every skip in the
-report. Work on one branch and commit after each step (`workflow-git-commit`
-format), so step 7 starts from a committed branch.
+report. Commit after each step (`workflow-git-commit` format) and open the step-7
+PR only if the user asked for a PR or to ship. Otherwise leave the work
+uncommitted and end at step 6 with the PR text in the report.
 
-The turn ends at the step-7 PR or at a real gate: a decision only the user can
+The turn ends at the last step that applies or at a real gate: a decision only the user can
 make, a missing credential, a device that will not boot. A step summary is a
 progress note, not a stopping point.
 
@@ -181,7 +182,7 @@ the user asked.
 | 3 Native feel | done | before/after paths |
 | 4 Accessibility | n fixed · n listed | SC per finding |
 | 5 Layout | done | landscape + tablet shots |
-| 6 Device QA | Android ✓ · iOS ✓ / not run | probe table |
-| 7 PR | <url> | store build: yes / no |
+| 6 Device QA | Android <pass / fail / not run> · iOS <pass / fail / not run> | probe table |
+| 7 PR | <url, or not asked for> | store build: yes / no |
 **Open:** <what still fails and why>
 ```

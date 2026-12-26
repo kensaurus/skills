@@ -234,7 +234,7 @@ Before writing any fix, state:
 | `Array.isArray()` guard | Checking consumer instead of fixing producer | Fix the producer |
 | `?? []` or `?? {}` fallback | Masks data loading issues | Handle loading/error states explicitly |
 | Filtering in `beforeSend` | Muting a real bug | Only filter genuinely external noise |
-| Resolving without deploying | Error recurs next session | Only resolve after fix is committed |
+| Resolving without deploying | Users still hit the bug, and nobody sees it | Resolve only when the fix is live |
 
 ---
 
@@ -281,7 +281,8 @@ If any checkbox fails, leave the issue **unresolved** and add it to "Requires Ma
 
 ## Step 7: Resolve in Sentry
 
-For each verified fix, call `update_issue` with the `issueId` and `status: "resolved"`. When the fix ships in a known release, also pass `inRelease` with the version exactly as `find_releases` returns it, so events from newer releases reopen the issue as a regression.
+List the issues you would resolve and the fix for each. Resolve one only when its fix is
+live and the user said yes; until then it stays open. Then call `update_issue` with the `issueId` and `status: "resolved"`. When the fix ships in a known release, also pass `inRelease` with the version exactly as `find_releases` returns it, so events from newer releases reopen the issue as a regression.
 
 Issue the resolve calls in one message. Performance issues stay unresolved (Step 5).
 

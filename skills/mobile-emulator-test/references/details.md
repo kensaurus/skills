@@ -92,7 +92,9 @@ SignedOut → SignedIn transition (`session.refresh()` in Zustand,
 ### 2.5b. Cold-start: signed-out auth screen
 
 ```bash
-adb shell pm clear <app.id>     # nuclear: wipes session + cache
+# Wipes the sign-in and everything saved on the device. If the app holds data this
+# run did not create, say what will be lost and ask first.
+adb shell pm clear <app.id>
 adb shell am start -n <app.id>/.MainActivity   # or deep-link launcher
 sleep 12
 adb exec-out screencap -p > auth-cold.png
@@ -248,7 +250,8 @@ Use the in-app delete affordance (swipe / sheet button). Verify:
 - list view no longer contains the row
 - SQL: `select count(*) from <main_table> where id = '<id>'` returns 0
 
-If in-app delete is not yet wired, delete via Supabase MCP and verify the
+If in-app delete is not yet wired, delete only the row you created, by its id, via
+Supabase MCP (never on production without a yes), and verify the
 app handles the missing row gracefully ("Couldn't load that entry" empty
 state, not a crash).
 
@@ -389,15 +392,24 @@ auto-reopen if the same fingerprint reappears.
 
 ## Phase 8: Cleanup
 
-Run Supabase MCP `execute_sql` with the project's `project_id` and this `query`:
+Delete only the rows this run made, by the ids you recorded in 3a. Never delete by
+a text pattern: someone else's rows can match it. If the project is production, show
+the list and wait for the user's yes.
+
+Look first, with Supabase MCP `execute_sql` and the project's `project_id`:
 
 ```sql
-delete from <child_table> where <fk> in (select id from <main_table>
-                                          where notes ilike 'QA-TEST-%');
-delete from <main_table> where notes ilike 'QA-TEST-%' returning id;
+select id, notes, created_at from <main_table> where id in (<ids from 3a>);
 ```
-Confirm the returned id list matches what you created. Also delete any test
-payees / categories you created if the schema treats them as side rows.
+
+If every row is yours, delete child rows first, then the main rows:
+
+```sql
+delete from <child_table> where <fk> in (<ids from 3a>);
+delete from <main_table> where id in (<ids from 3a>) returning id;
+```
+Confirm the returned ids match your list. Do the same, by id, for test payees or
+categories you created. An id you did not record stays: name it in the report.
 
 Then leave the app on the home tab so the next session starts clean.
 

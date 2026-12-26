@@ -271,7 +271,7 @@ For each candidate file:
 | Build artifacts | Delete + verify in `.gitignore` |
 | `.bak` / `.old` / `.orig` files | Delete (git has history) |
 | IDE/OS artifacts | Delete + add to `.gitignore` |
-| Secret files committed | Delete + rotate secrets + add to `.gitignore` |
+| Secret files committed | Delete + add to `.gitignore`; report the key as leaked, first in the report. The user rotates it: a new key breaks every service that still uses the old one |
 | Deprecated code files | Verify unused → delete |
 
 ### 2c. Update .gitignore
@@ -348,8 +348,9 @@ nothing uses is a removal candidate, not a bump.
 |-------------|------|--------|
 | Patch (1.2.3 → 1.2.4) | Low | Auto-update |
 | Minor (1.2.3 → 1.3.0) | Low-Medium | Auto-update, verify build |
-| Major (1.2.3 → 2.0.0) | High | Research changelog first |
-| Security fix (any) | Critical | Update immediately |
+| Major (1.2.3 → 2.0.0) | High | Research, list it, apply only when the user names it |
+| Security fix, patch or minor | Critical | Update first |
+| Security fix that needs a major | Critical | Report at the top and ask |
 
 ### 3c. Update Strategy
 
@@ -377,7 +378,8 @@ Use whatever search or fetch tool you have. If none works, go on from the code a
 
 Search: `<package-name> v<new-major> migration guide changelog breaking changes`
 
-Recognizing the package is not knowing this major's changes — read the fetched changelog as written rather than answering from memory. Only apply major updates if:
+Recognizing the package is not knowing this major's changes — read the fetched changelog as written rather than answering from memory. List each major
+with its breaking changes, and apply it only when the user names it. Recommend it when:
 - The migration is straightforward (no breaking API changes affecting this project)
 - The current major version is EOL or has known security issues
 - The project has tests to verify nothing breaks

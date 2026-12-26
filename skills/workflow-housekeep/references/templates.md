@@ -69,8 +69,8 @@ Produce this at the end of a housekeep run, filling in real values.
 - Framework: [Next.js / React / Django / etc.]
 
 ### Phase 1: README Sync
-- [x] Root README updated: [list of sections changed]
-- [x] Folder READMEs updated: [list]
+- [ ] Root README updated: [list of sections changed]
+- [ ] Folder READMEs updated: [list]
 - Stale sections removed: [list]
 - New sections added: [list]
 
@@ -117,6 +117,6 @@ Produce this at the end of a housekeep run, filling in real values.
 | npm | `npm outdated` | `npm audit` | `npm update && npm audit fix` | `npm run build` |
 | pnpm | `pnpm outdated` | `pnpm audit` | `pnpm update && pnpm audit --fix` | `pnpm build` |
 | yarn | `yarn outdated` | `yarn audit` | `yarn upgrade` | `yarn build` |
-| pip | `pip list --outdated` | `pip-audit` | `pip install -U <pkg>` | `python -m pytest` |
+| pip | `pip list --outdated` | `pip-audit` | `pip install -U "<pkg><<next major>"` | `python -m pytest` |
 | cargo | `cargo outdated` | `cargo audit` | `cargo update` | `cargo build` |
 | go | `go list -m -u all` | `govulncheck ./...` | `go get -u ./...` | `go build ./...` |
