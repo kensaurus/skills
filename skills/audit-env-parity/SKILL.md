@@ -77,6 +77,12 @@ make staging a different app than prod.
 **Hardcoded-should-be-config** — URLs, regions, magic values in code. Prod
 pointing at a dev resource (or reverse).
 
+**Scripts that write to an environment** — Read every script in the manifest, `scripts/`
+and CI that pushes config, schema, seeds or secrets. For each: which project it writes to,
+who picks that project, what it would send from a developer's machine (localhost URLs, test
+keys), and whether it asks first. A script that can overwrite production with local values
+is a P0, even when a README warns against it.
+
 **Behaviour drift** — Which branches and triggers can deploy to prod, dev-only
 routes served in prod, and allowed origins and sign-in URLs against the ports the
 app really uses.
