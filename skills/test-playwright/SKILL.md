@@ -189,9 +189,10 @@ Fix the root cause before moving on.
    - 4xx/5xx → payload + backend log; controller/service/validation.
      FE↔BE mismatch → `debug-fe-be-integration` mindset.
    - `relation does not exist` / missing column → migration not deployed.
-     **Deploy via Supabase MCP** (`apply_migration` for DDL, `execute_sql`
-     for data) AND keep the versioned file on disk. (`full-stack-ship-discipline`
-     — requested schema ships; `DELETE`/`UPDATE`/`TRUNCATE` on real rows asks.)
+     When the user asked to ship this change, deploy it with `apply_migration` on
+     the confirmed project and keep the versioned file on disk
+     (`full-stack-ship-discipline`). Otherwise write the file, say it still has to
+     be applied, and test on a local database. Changing real rows always asks.
    - RLS → verify as the client's role in one `execute_sql` call with the `select`
      last (no begin/rollback): `set local role anon;`, or `set local role
      authenticated;` plus `set local request.jwt.claims =

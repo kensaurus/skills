@@ -191,7 +191,8 @@ Work through the approved list one by one, following
 2. Make the surgical change. No refactoring unrelated code.
 3. Run the repo's lint/typecheck after each edit (Cursor: `ReadLints`). Fix introduced errors.
 4. For Supabase schema fixes (missing index, RLS policy):
-   - Deploy via MCP: `apply_migration` for DDL, `execute_sql` for data fixes
+   - Deploy only what the approved list names, on the confirmed project:
+     `apply_migration` for DDL. Changing or deleting real rows needs its own yes
    - Write the matching versioned migration file under `supabase/migrations/`
    - Verify the object exists: query `information_schema` / `pg_indexes` / `pg_policies`
 

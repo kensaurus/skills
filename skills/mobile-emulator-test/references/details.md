@@ -282,7 +282,8 @@ This is the canonical native bug pattern and deserves its own phase.
    migrated to cloud, the query returns `[]` silently. Verify with Supabase
    MCP `list_tables`, passing `project_id`, `schemas: ["public"]` and
    `verbose: true` (the compact default omits columns); check the column list.
-   Fix: apply the missing migration via `apply_migration`.
+   Fix: the missing migration. Apply it (`apply_migration`) only when the user asked
+   to ship; otherwise report it as the blocker.
 
 3. **PostgREST OR-syntax against a non-existent column.** Same shape as
    above but the failure is loud (`column foo does not exist`). Surfaces in
@@ -456,7 +457,7 @@ Then leave the app on the home tab so the next session starts clean.
 | Persistent skeletons that never resolve | `useFocusEffect(refetch)` with an unstable refetch identity → infinite invalidate→refetch loop | Wrap `refetch` in `useCallback` with stable deps |
 | `TypeError: x.isZero is not a function` after cold boot | Persisted cache rehydrated a `Money`/`Date` as a plain object | Skip persistence for that key + bump persister `buster` |
 | `Property 'X' doesn't exist` ErrorBoundary | Renamed a hook return value, missed downstream callers | Grep the old name across the file before declaring the rename done |
-| `column "Y" does not exist` in logcat / Sentry | Mobile shipped a migration that hasn't reached cloud | `list_tables` to confirm, `apply_migration` to ship the missing column |
+| `column "Y" does not exist` in logcat / Sentry | Mobile shipped a migration that hasn't reached cloud | `list_tables` to confirm; ship the migration if the user asked to, else report it |
 | Tap does nothing | Wrong real-coord math from downscaled screenshot | `uiautomator dump` → read `bounds="[x1,y1][x2,y2]"` |
 | Guest works but signed-in shows empty UI | Sync replica path not reached; cloud-direct fallback missing | Phase 2.5d + Phase 4 |
 | Signed-in works but guest crashes / cloud-leaks | Adapter path imports `supabase` at module load instead of behind `if (cloud)` | Lazy-import cloud adapter; gate calls on `ctx.kind === 'cloud'` |

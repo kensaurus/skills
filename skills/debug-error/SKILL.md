@@ -60,7 +60,8 @@ If data is involved, verify expectations against reality using Supabase MCP or d
 
 ### 4. Verification statement — so the diagnosis rests on what you read and fetched
 
-Before diving into debug, state:
+Before diving into debug, note for yourself (in the report, only the checks you could
+not do, one line at the end):
 ```
 "Pre-debug check:
 - README/docs read: [list]
@@ -206,7 +207,9 @@ Write each candidate cause as hypothesis, predicts, test: what you would observe
 Read the request again. **"Why", "find out", "look into" and "原因だけ" ask
 for the cause:** stop after Phase 4 and change no file. Report the root cause
 with its evidence, the reproduce step, and the check that would confirm a fix,
-then offer the fix in one line.
+then offer the fix in one line. Before reporting, follow the failing item through
+every state and every worker that handles it, and list any other place where it can
+cause the same symptom, marked proven or read in code.
 
 **A request to fix it** ("fix", "直して"), or one that names no stopping
 point ("debug this error", a pasted stack trace), continues: read

@@ -58,6 +58,7 @@ Any job that **moves, transforms, or aggregates** data: ingestion/ETL/ELT, sched
 
 5. Observability: a pipeline you can't see is a pipeline that's already broken.
  - Emit per-run: rows in / out / rejected, duration, watermark, status. Persist it (a `pipeline_runs` table or logs), don't just `console.log`.
+ - Write the failed-run record outside the job's transaction (or catch the error, record it, return failed): a rollback erases it otherwise. Test that a forced failure leaves a visible failed row.
  - Alert on: zero rows when rows expected, reject-rate spike, run overran, run skipped.
 
 ## Staging architecture (default to 4 layers)  [HIGH freedom]
@@ -91,9 +92,14 @@ Each layer is rebuildable from the one before it. Never transform-in-place on ra
 - `pg_cron` runs one instance of a job at a time and queues a late run (https://github.com/citusdata/pg_cron), but a job that only calls `net.http_post` returns at once, so the Edge Function runs it starts can overlap → make the SQL/function idempotent and guard with an advisory lock (`pg_try_advisory_xact_lock` inside the job's transaction when connecting through a transaction-mode pooler; session locks do not survive one, https://www.pgbouncer.org/features.html).
 - Edge-function workers triggered by table inserts: dedupe on the row's natural key; the trigger can fire more than once.
 - Heavy aggregation belongs in SQL / materialized views (refresh on a schedule), not in a function looping row-by-row.
-- Deploy + verify the function, cron, and any new table/policy on the remote in the same turn — see `full-stack-ship-discipline`.
+- Deploy only when the user asked to ship; then verify the function, cron and policies on the remote (`full-stack-ship-discipline`). Otherwise say what still has to be applied.
 
 ## Definition of done  [LOW freedom — do not skip]
+
+Small job (one source, one target, same database): window replace, a lock, the
+run-twice test, catch-up for missed runs and one run log are enough. Skip the staging
+layers, and skip a reject step when table constraints already refuse bad rows.
+
 - [ ] Re-running the job produces the identical result (idempotency proven, not assumed): a run-twice test written before the job code, passing under the repo's test command.
 - [ ] A mid-run failure leaves no half-applied state (atomicity).
 - [ ] Bad input is rejected/quarantined with a contract, not silently coerced.
