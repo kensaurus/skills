@@ -31,6 +31,7 @@ Neighbors: `workflow-quality-gate`.
 2. Interpret: can untrusted input reach a query, HTML, or object-id?
 3. Classify: injection / IDOR / secret / header / dep-CVE / hand-off
 4. Severity: exploitable data access or hardcoded secret = Critical
+5. Disprove: before you report it, read the guard on that path to its last line and name the input that still gets through. If no input does, drop it. Say what you ran and what you only read
 
 ## Worked example
 
@@ -56,7 +57,12 @@ Before auditing, discover the tech stack and attack surface:
  - Where tokens are stored (cookies, localStorage, headers)
  - How permissions/roles are enforced
 
-3. Identify the data flow:
+3. List who can get a session and what that costs the owner:
+ - Guest or anonymous sign-in with no CAPTCHA resets every per-user limit
+ - What stays in the browser after logout (keys, tokens, drafts)
+ - What makes a user an admin, and whether the server checks it too
+
+4. Identify the data flow:
  - Where user input enters the system
  - How data is validated and sanitized
  - How data reaches the database

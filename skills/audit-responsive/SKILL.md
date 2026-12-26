@@ -110,6 +110,15 @@ done
 
 If the 1440 screenshot is a stretched phone, that is a **blocker** for the page.
 
+Four widths miss most breaks. Also measure, without a screenshot each:
+
+- Both sides of every breakpoint the repo defines (639 and 640, 1023 and 1024), plus 320, 1920 and phone landscape `844 390`. The width where a new column appears is usually the tightest.
+- At each width, elements whose `scrollWidth` is larger than their `clientWidth`, and the height left for the main content.
+- Every panel, drawer and menu open, not only the resting page. Does the main content survive?
+- Narrow, then wide again: do stored panel sizes recover?
+- Controls that only appear on hover: can a finger reach them?
+- The longest language the app ships.
+
 Shipped as a native app (Capacitor, Expo, RN)? Add `844 390` (phone landscape)
 to the loop; `1024 768` also covers tablets and unfolded foldables. For apps targeting Android 16,
 displays ≥ 600dp ignore orientation and resizability locks, so a portrait-locked phone
