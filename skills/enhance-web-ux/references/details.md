@@ -97,7 +97,7 @@ Rules during implementation:
 2. **One concern per edit**. If a single diff changes layout AND data AND tokens, split it.
 3. **Data contract before decoration**. If the enhancement depends on status,
    progress, ownership, counts, validation, permissions, or timestamps, wire it
-   to the existing backend/schema/API or add the smallest durable field/helper
+   to the existing backend/schema/API or propose the smallest durable field/helper
    needed. Do not create mock arrays or fake visual state to make the screen
    look richer.
 4. **Comment the WHY only**. Code that says "added `whitespace-nowrap`" is noise; a comment

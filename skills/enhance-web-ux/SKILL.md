@@ -68,9 +68,9 @@ Neighbors: `enhance-ux-laws`.
 > **Make feedback data-backed.** If users need clearer feedback to know what is
 > happening, first find the real data that should drive it (status enum,
 > timestamp, count, queue state, error code, audit trail, sync state, etc.). If
-> the data does not exist but is necessary for solid UX, propose or implement
-> the smallest schema/backend/API enhancement rather than layering decorative UI
-> over missing product state.
+> the data does not exist but is necessary for solid UX, propose the
+> smallest schema/backend/API change in the write-up rather than layering decorative
+> UI over missing product state. Change a schema, API or live service only if asked.
 
 > **Every change must cite a heuristic.** "Looks bad" is not a justification. "Violates NN/g
 > #6 Recognition not Recall — all folder icons identical, forces reading names" is.
