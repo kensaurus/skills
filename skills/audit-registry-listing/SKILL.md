@@ -26,11 +26,12 @@ Do **not** fire for "make the README prettier" → `enhance-readme`.
 
 ## How to reason
 
+0. Reach: can a stranger open it at all? Read what the repo says about itself (README, docs, license, the `private` field) and check with a signed-out request. If it is private or not published, that is the first finding, and the rest is what to fix before it goes public.
 1. Surface: which registry or page does a stranger hit first for this repo?
 2. Ten lines: can they say what it is, for whom, and how to install, before scrolling?
 3. Metadata: does the registry card (name, description, keywords, homepage, repo, license) say the same thing?
 4. Tarball: does the published artifact contain what the README promises and nothing it should not?
-5. Path: install to first success in under a minute, on a clean machine?
+5. Path: install to first success in under a minute, on a clean machine with none of the owner's keys? Say what a first run without keys shows.
 
 ## Worked example
 
