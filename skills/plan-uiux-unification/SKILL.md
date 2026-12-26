@@ -46,7 +46,7 @@ Neighbors: `audit-responsive`, `audit-uiux-design-system`, `audit-ux`, `enhance-
 
 Read `references/preservation-contract.md` in full before Phase 0.
 
-**Acknowledge in output #1** — restate what you will NOT do:
+**Follow these limits; do not restate them:**
 
 - No feature/route/screen/state/prop/handler removal
 - No fabricated data, content, copy, or API fields
@@ -105,7 +105,7 @@ Output short **design-system spec** (current state + proposed enhancements).
 
 ## Phase 2 — Surface inventory  [HIGH freedom]
 
-Exhaustive checklist table — every route, modal, drawer, toast, empty/loading/error state,
+For yourself, not part of the plan: a checklist of every route, modal, drawer, toast, empty/loading/error state,
 auth/onboarding, responsive + dark per surface. Mark audited only after Phase 3 review.
 
 Delegate an inventory pass to a subagent only when it is sizeable, independent of the others, and its raw output (glob lists, token-grep counts) has no place in the plan; brief it with the exact commands and the columns to return. It edits nothing, like this pass. Long sweeps are expected — context compaction exists, so finish the inventory rather than wrapping up early.

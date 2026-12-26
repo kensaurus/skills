@@ -106,7 +106,9 @@ Grep(pattern: "LANGFUSE_PUBLIC_KEY|LANGFUSE_SECRET_KEY|LANGFUSE_HOST|@langfuse",
 
 ### 0f. Find Critical User Flows
 
-Detect the app's route structure to identify critical paths for smoke testing:
+First read the deploy workflow and package scripts for post-deploy or smoke checks the
+repo already has, and run those that only read. Then use the route structure to add
+missing critical paths:
 
 ```
 Glob("**/app/**/page.{tsx,jsx,ts,js}")
@@ -118,7 +120,7 @@ Identify the critical paths (prioritized):
 1. Landing/home page
 2. Authentication (login/signup)
 3. Main feature (the primary value proposition)
-4. One CRUD operation (create or update something)
+4. One create or update (only with a test account or the user's yes)
 5. Any AI/LLM feature (if present)
 
 Record all detected values:
@@ -365,10 +367,15 @@ If the app has auth:
 ### 4d. Test Main Feature
 
 Navigate to the primary feature and perform one basic interaction:
-- If it's a form: fill and submit
+
+Reading is always fine. Submitting a form, creating data or starting an AI call on
+production needs a test account or the user's yes; without one, stop before that click
+and report the step as not checked.
+
+- If it's a form: fill it; submit only under the rule above
 - If it's a list: verify items render
 - If it's a dashboard: verify data loads (not empty state when data should exist)
-- If it's an AI feature: trigger one generation and verify response appears
+- If it's an AI feature: one generation, only under the rule above
 
 ### 4e. Take Evidence Screenshot
 
@@ -391,6 +398,7 @@ Aggregate all phase results into a final verdict.
 
 | Scenario | Verdict |
 |----------|---------|
+| Production was not reached | **NOT VERIFIED** — even when a local build passes |
 | All phases PASS | **SHIP** — Deploy is healthy |
 | All phases PASS except 1-2 MONITOR items | **MONITOR** — Watch for 1 hour, re-check |
 | Any phase FAIL with a quick fix available | **HOTFIX** — Apply fix and re-verify |
@@ -399,60 +407,20 @@ Aggregate all phase results into a final verdict.
 
 ### Report
 
+```markdown
+## <SHIP / MONITOR / HOTFIX / ROLLBACK / NOT VERIFIED>: <reason in one line>
+Next: <what to do now>
+<project>, <URL>, deployed <time>, checked <time>
+
+### Problems, worst first
+<what is broken, for whom, the evidence, the fix>
+
+### Checked and healthy
+<one line per service this repo uses, with the number seen>
+
+### Not checked
+<one line, and why>
 ```
-═══════════════════════════════════════════════════════
- POST-DEPLOY VERIFICATION REPORT
- Project: <PROJECT_NAME>
- Deploy Time: <TIMESTAMP>
- Production URL: <URL>
- Checked At: <CHECK_TIMESTAMP>
-═══════════════════════════════════════════════════════
 
-## HEALTH CHECK RESULTS
-
-| Check | Status | Details |
-|------------------------------|---------|--------------------------------------|
-| Sentry: new errors | ✅/❌ | [0 new / N new — list top issues] |
-| Sentry: regressions | ✅/❌ | [0 regressed / N regressed] |
-| Sentry: release tracked | ✅/❌ | [release ID and timestamp] |
-| Supabase: migrations | ✅/❌ | [all applied / N pending/failed] |
-| Supabase: API logs | ✅/❌ | [clean / N errors in last 30m] |
-| Supabase: Edge Function logs | ✅/❌ | [clean / N errors] |
-| Supabase: Auth logs | ✅/❌ | [clean / N errors] |
-| Supabase: advisors | ✅/❌ | [no new warnings / N new warnings] |
-| Langfuse: traces flowing | ✅/❌ | [N traces in last 15m / no traces] |
-| Langfuse: latency | ✅/❌ | [normal / Xms above baseline] |
-| Langfuse: prompt versions | ✅/❌ | [match expected / mismatch on N] |
-| Smoke: home page | ✅/❌ | [loads in Xs / error] |
-| Smoke: auth flow | ✅/❌ | [works / broken] |
-| Smoke: main feature | ✅/❌ | [works / broken] |
-| Smoke: console errors | ✅/❌ | [0 errors / N errors] |
-| Smoke: network 5xx | ✅/❌ | [0 / N failed requests] |
-
-## SEER ANALYSIS (if any P0 issues)
-
-Issue: <ISSUE_ID>
-Root Cause: <SEER_EXPLANATION>
-Suggested Fix: <CODE_FIX>
-Files Affected: <FILE_LIST>
-
-## VERDICT
-
-┌─────────────────────────────────────────────────┐
-│ │
-│ [SHIP / MONITOR / HOTFIX / ROLLBACK] │
-│ │
-│ Reason: <one-line explanation> │
-│ │
-│ Next action: <what to do now> │
-│ │
-└─────────────────────────────────────────────────┘
-
-## MONITOR ESCALATION (if verdict is MONITOR)
-
-Re-check in: [30 minutes / 1 hour]
-Escalate to ROLLBACK if: [specific condition, e.g., error count exceeds 50]
-Watch: [specific metrics to monitor]
-
-═══════════════════════════════════════════════════════
-```
+MONITOR also names when to look again, which number to watch, and the value that turns
+it into ROLLBACK. Restore any file a local build changed.

@@ -45,7 +45,7 @@ Neighbors: `debug-fe-be-integration`, `audit-fe-api`, `test-qa`, `debug-sentry-m
 
 Read `references/preservation-contract.md` before Phase 1.
 
-**Acknowledge in output #1** — restate what you will NOT do:
+**Follow these limits; do not restate them:**
 
 - No removal of features/routes/screens/handlers/props
 - No fabricated endpoints, tables, env keys, or DSNs

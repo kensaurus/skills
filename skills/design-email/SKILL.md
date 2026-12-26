@@ -56,6 +56,7 @@ src/emails/         → email template directory
 |--------------------|----------|
 | React Email (`@react-email/components`) | JSX components, preview server, multi-client export |
 | MJML | XML-like syntax, battle-tested cross-client output |
+| The repo's own mail renderer, or an ADR about email | Use it; add no email package |
 | None | Implement React Email (current best practice) |
 
 ---
@@ -177,7 +178,9 @@ Code: [references/react-email-and-send.md](references/react-email-and-send.md) �
 `supabase/functions/send-welcome-email/index.ts`: Deno `serve`, read `record` from the database webhook body, `npm:resend` with `Deno.env.get('RESEND_API_KEY')`, check a shared secret header first, send rendered HTML, return `OK`.
 Code: [references/react-email-and-send.md](references/react-email-and-send.md) §Supabase Edge Function trigger.
 
-Deploy:
+Deploy, only when the user asked for sending, and after a yes to the live secret and the
+public function. Asked for an email only: stop at the template and say nothing sends it
+yet.
 ```bash
 supabase secrets set EMAIL_WEBHOOK_SECRET=<long random value>
 supabase functions deploy send-welcome-email --no-verify-jwt

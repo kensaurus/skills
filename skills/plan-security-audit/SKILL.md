@@ -44,7 +44,7 @@ Neighbors: `audit-security`, `test-red-team`, `audit-db-schema`.
 
 ## ⛔ Preservation Contract
 
-Read `references/preservation-contract.md`. Acknowledge in output #1.
+Read `references/preservation-contract.md`. Follow it; do not restate it.
 
 **Safety guardrails:**
 

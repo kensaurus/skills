@@ -41,7 +41,7 @@ Neighbors: `audit-bundle-size`, `backend-db-performance`, `mobile-rn-performance
 
 ## ⛔ Preservation Contract  [LOW freedom — run exactly]
 
-Read `references/preservation-contract.md`. Acknowledge in output #1.
+Read `references/preservation-contract.md`. Follow it; do not restate it.
 
 **Hardest guardrail:** no fix proposed without a measured baseline (or explicit `[NEEDS PROFILING]`).
 

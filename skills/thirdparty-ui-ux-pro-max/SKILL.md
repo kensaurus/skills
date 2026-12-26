@@ -57,7 +57,11 @@ Extract key information from user request:
 
 `<skill-dir>` below is the folder this SKILL.md was loaded from: `~/.agents/skills/thirdparty-ui-ux-pro-max` for Cursor, Codex and Gemini, `~/.claude/skills/thirdparty-ui-ux-pro-max` (or the plugin's skills folder) in Claude Code.
 
-**Always start with `--design-system`** to get comprehensive recommendations with reasoning:
+If the product already exists, read its colour tokens, fonts and design decisions first.
+Keep what works, use the catalog only for gaps, and mark each value as existing or new,
+with the reason for a change. Leave catalog names and search passes out of the answer.
+
+**Then start with `--design-system`** to get comprehensive recommendations with reasoning:
 
 ```bash
 python3 <skill-dir>/scripts/search.py "<product_type> <industry> <keywords>" --design-system [-p "Project Name"]

@@ -42,7 +42,7 @@ Neighbors: `docs-writer`, `workflow-housekeep`, `plan-stub-checker`.
 
 ## ⛔ Preservation Contract  [LOW freedom — run exactly]
 
-Read `references/preservation-contract.md`. Acknowledge in output #1.
+Read `references/preservation-contract.md`. Follow it; do not restate it.
 
 Core guardrail: **docs describe real, current behavior — never aspirational or invented.**
 

@@ -42,7 +42,7 @@ Neighbors: `test-unit`, `test-qa`, `test-playwright`, `workflow-spec-tdd`, `plan
 
 ## ⛔ Preservation Contract
 
-Read `references/preservation-contract.md`. Acknowledge in output #1.
+Read `references/preservation-contract.md`. Follow it; do not restate it.
 
 ---
 
