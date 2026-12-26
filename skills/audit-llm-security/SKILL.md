@@ -69,6 +69,17 @@ Start with the one or two features where outside text meets a tool or private
 data, and follow that text from its source to every place the answer ends up. Then
 use the table to catch what the trace missed.
 
+**Every guard, on every way in.** List all the places that call a model, then each
+guard the app already has: fence or sanitizer, body and image check, consent, a
+stop for crisis or self-harm text, budget or rate limit, log scrubbing. Search for
+where each guard is called, and note every model call that skips it: that is the
+usual hole. Check both sides of a branch (guest and signed in, own key and shared
+key). Run the guard with a harmless sample when you can. A limit that Settings
+shows but no call checks is a finding.
+
+**Who is hurt?** A person steering their own chat, with no tool and nobody else's
+data, is Low. Keep High and Critical for harm to somebody else, money, or safety.
+
 For each applicable class, cite `file:line` and severity (Critical if a
 demonstrated leak or unscoped tool).
 
@@ -114,6 +125,7 @@ run" and go on.
 
 - [ ] Surfaces, providers, tools, and RAG stores inventoried
 - [ ] Each applicable LLM01–10 marked Implemented / Partial / Missing / N-A with `file:line`
+- [ ] Every model call checked against every guard the app has
 - [ ] Unscoped tools and unsanitized output sinks listed
 - [ ] Consumption bounds present or handed to `plan-llm-cost-guardrails`
 - [ ] No secret values or full system prompts in the report
