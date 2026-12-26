@@ -110,8 +110,8 @@ done
 
 If the 1440 screenshot is a stretched phone, that is a **blocker** for the page.
 
-Shipped as a native app (Capacitor, Expo, RN)? Add `844 390` (phone landscape) and
-an unfolded foldable to the loop. For apps targeting Android 16,
+Shipped as a native app (Capacitor, Expo, RN)? Add `844 390` (phone landscape)
+to the loop; `1024 768` also covers tablets and unfolded foldables. For apps targeting Android 16,
 displays ≥ 600dp ignore orientation and resizability locks, so a portrait-locked phone
 layout appears stretched there. Confirm on the tablet AVD with `mobile-emulator-test`.
 
