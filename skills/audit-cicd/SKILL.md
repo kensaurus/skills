@@ -51,7 +51,7 @@ gh api "repos/<owner>/<repo>/actions/workflows" --jq '.workflows[]|select(.state
 gh run list --repo <owner>/<repo> --created ">=YYYY-MM-DD" --limit 200 --json databaseId --jq 'length'
 
 # Storage (the other half of the bill)
-gh api "repos/<owner>/<repo>/actions/artifacts" --paginate --jq '[.artifacts[]|select(.expired==false)|.size_in_bytes]|add'
+gh api "repos/<owner>/<repo>/actions/artifacts" --paginate --jq '.artifacts[]|select(.expired==false)|.size_in_bytes' | awk '{s+=$1} END {print s+0}'
 gh api "repos/<owner>/<repo>/actions/cache/usage" --jq '.active_caches_size_in_bytes'
 ```
 
