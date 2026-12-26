@@ -112,11 +112,16 @@ the environment supports it) a comparison table, flow/step diagram, scan-anchor
 icons, or a chart. Test: does it *reduce* total load vs the text it replaces?
 If not, do not add it. Existing icons: paired with text and consistent, or noise?
 (NN/g: almost no icon is universal without a label.)
+Number a list only when the reader does the items in that order; separate facts
+get bullets or labels.
 
 ## Phase 4 — Tone (6), then fix in the system  [HIGH freedom]
 
 Register right for audience and goal (short + direct for tasks; warmer for
-onboarding). Preserve author voice. Fixes use the repo's design tokens and type
+onboarding). Preserve author voice. For legal, price or safety text, compare old
+and new sentence by sentence and list any change of meaning, or "none". If a
+sentence you touch disagrees with the code or the changelog, leave its meaning
+alone and name both places in the report. Fixes use the repo's design tokens and type
 scale — never one-off values; systemic gaps → `audit-uiux-design-system`.
 Generated visuals follow the design system. Keep diffs to comprehension.
 
@@ -134,11 +139,13 @@ Generated visuals follow the design system. Keep diffs to comprehension.
 
 ## Output format
 
-1. Text measurement table: surface | CPL | line-height | px | paragraph | contrast | align | reading level | vs threshold
-2. Channel findings: surface | channel (1–6) | Gestalt/CLT principle | load type | severity | fix
-3. Proposed/generated visuals: load-reduction rationale
-4. Fixes applied: token CSS + regrouping + visuals + copy/tone, before/after
-5. Handoffs: breakpoints / personality / WCAG / voice / tokens
+1. Two to four plain sentences: what is easier to read now, what did not change, which checks ran.
+2. One table with only the values that failed: where | what was measured | before | after | target.
+3. Changes made, before and after, and any visual with the text it replaces.
+4. Left for another skill, by name.
+
+Write the report for the reader of the page: no channel numbers, load types or
+theory names (CPL, Gestalt, CLT).
 
 ## Related
 

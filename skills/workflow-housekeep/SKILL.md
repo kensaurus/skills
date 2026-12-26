@@ -60,7 +60,9 @@ Works with **any project** — auto-detects tech stack, package manager, and str
 > Majors carry breaking changes; a blind upgrade turns maintenance into an outage.
 
 > **README must reflect reality, not aspiration.**
-> Only document what currently exists in the codebase.
+> Only document what currently exists in the codebase. Before you write what a
+> folder does, find the code that uses it. If nothing does, leave it out of the
+> README and report it as unused. Never explain a file from its name.
 
 > **Keep each phase apart.**
 > Documentation, cleanup, and dependency updates are independent concerns.
@@ -302,8 +304,9 @@ becomes an outage.
 `ts-prune` is in maintenance mode; its author points to Knip. Do not add it
 to a project.
 
-What this skill still owns here: noting that the handoff is needed, and
-scheduling it. Record the finding and move on.
+What this skill still owns here: the list of what you already saw. For each
+file, export or package with no importer, give the search that shows it and "not
+deleted". Never write only "not scanned". Then name the skill that removes them.
 
 ---
 
@@ -337,6 +340,10 @@ govulncheck ./...
 
 ### 3b. Classify Updates
 
+Update only if the build and type check can run here. If they cannot, list the
+bumps and change nothing. First search for an import of each package: one that
+nothing uses is a removal candidate, not a bump.
+
 | Update Type | Risk | Action |
 |-------------|------|--------|
 | Patch (1.2.3 → 1.2.4) | Low | Auto-update |
@@ -349,7 +356,6 @@ govulncheck ./...
 **Step 1: Fix vulnerabilities first**
 ```bash
 npm audit fix # safe fixes only
-npm audit fix --force # ONLY if safe fixes insufficient, review changes
 ```
 
 **Step 2: Update patch + minor**
