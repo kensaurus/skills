@@ -19,8 +19,8 @@ deliberate staging + commit wording, not release preparation, pushing, or
 PR creation. The change must already be logically scoped.
 
 Do only what was asked. "Write a commit message", "draft a message" or "what
-should this commit say" asks for text: skip Steps 2 and 6, reply with the
-message, and stage or commit nothing. "Commit this" or "commit these files"
+should this commit say" asks for text: skip staging and committing
+(checklist Steps 2 and 6), and reply with the message. "Commit this" or "commit these files"
 asks for the commit: run every step.
 
 Copy this checklist and tick items as you go:
@@ -96,8 +96,12 @@ docs(readme): update installation steps
 ### 1. Analyze Changes  [LOW freedom — run exactly]
 
 ```bash
-# Read-only: inspect the already-scoped change
+# Read-only: inspect the already-scoped change, staged or not
 git diff --staged
+git diff
+
+# The repo's own style wins over the format above
+git log --oneline -10
 
 # View changed files
 git status --short
@@ -206,6 +210,8 @@ git commit -m "style(auth): update login form spacing"
 
 ```bash
 git add -- <named-path> [...]
+# Must list the named files only; if someone staged more earlier, stop and ask
+git diff --staged --name-only
 git commit -m "$(cat <<'EOF'
 feat(scope): concise imperative subject
 
@@ -214,4 +220,5 @@ Explain why the change is needed when the subject is not enough.
 Refs: #123
 EOF
 )"
+git show --stat --oneline HEAD   # what went in
 ```
