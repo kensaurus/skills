@@ -282,10 +282,10 @@ Avoid these signatures unless the brief explicitly asks for them.
 * **NO 3-column equal feature cards.** The generic "three identical cards horizontally" feature row is banned. Use 2-column zig-zag, asymmetric grid, scroll-pinned, or horizontal-scroll alternative.
 
 ### 9.D Content & Data ("Jane Doe" Effect)
-* **NO generic names.** "John Doe", "Sarah Chan", "Jack Su" → use creative, realistic, locale-appropriate names.
+* **NO generic names.** "John Doe", "Sarah Chan", "Jack Su" → use the real people the brief names. Sample content gets varied, locale-appropriate names and a visible "sample" label.
 * **NO generic avatars.** No SVG "egg" or Lucide user icons → use believable photo placeholders or specific styling.
-* **NO fake-perfect numbers.** Avoid `99.99%`, `50%`, `1234567`. Use organic, messy data (`47.2%`, `+1 (312) 847-1928`).
-* **NO startup-slop brand names.** "Acme", "Nexus", "SmartFlow", "Cloudly" → invent contextual, premium names that sound real.
+* **NO fake-perfect numbers.** Avoid `99.99%`, `50%`, `1234567`. Use real figures from the repo or brief. Without one, drop the number or mark it `<!-- mock -->`; never invent a precise-looking one.
+* **NO startup-slop brand names.** "Acme", "Nexus", "SmartFlow", "Cloudly" → use the real name. Never invent a customer, partner or product that looks real.
 * **NO filler verbs.** "Elevate", "Seamless", "Unleash", "Next-Gen", "Revolutionize" → concrete verbs only.
 
 ### 9.E External Resources & Components

@@ -70,14 +70,14 @@ Check for these problems and fix them:
 
 ### Content
 
-- **Generic names like "John Doe" or "Jane Smith".** Use diverse, realistic-sounding names.
+- **Generic names like "John Doe" or "Jane Smith".** On a live page use the real people the repo or brief names. In sample content use varied names and label it as sample.
 - **Fake round numbers like `99.99%`, `50%`, `$100.00`.** Use real figures where the repo or brief has them; otherwise label sample values as mock (`<!-- mock -->`) rather than inventing precise-looking ones (same rule as `enhance-web-landing` 4.9).
-- **Placeholder company names like "Acme Corp", "Nexus", "SmartFlow".** Invent contextual, believable brand names.
+- **Placeholder company names like "Acme Corp", "Nexus", "SmartFlow".** Use real customer names only if the repo or brief has them. Otherwise remove the logo or quote block, or label it as sample content. Never invent a customer that looks real.
 - **AI copywriting clichés.** "Unleash", "Next-Gen", "Game-changer", "Tapestry", "In the world of…", "Welcome to [Product]" read as generated. Write plain, specific copy that names what the product does.
 - **Exclamation marks in success messages.** Remove them. Be confident, not loud.
 - **"Oops!" error messages.** Be direct: "Connection failed. Please try again."
 - **Passive voice.** Use active voice: "We couldn't save your changes" instead of "Mistakes were made."
-- **All blog post dates identical.** Randomize dates to appear real.
+- **All blog post dates identical.** Use each post's real publish date from the CMS, front matter or git history. If there is none, leave the date out and list it in the report. Never make up a date.
 - **Same avatar image for multiple users.** Use unique assets for every distinct person.
 - **Lorem Ipsum.** Never use placeholder latin text. Write real draft copy.
 - **Title Case On Every Header.** Use sentence case instead.
