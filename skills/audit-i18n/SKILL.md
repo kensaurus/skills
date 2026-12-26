@@ -244,7 +244,9 @@ Look for:
 - Numbers using the wrong decimal/thousands separator (1,234.56 vs 1.234,56)
 - Plural forms: English has singular/plural; many languages have more forms
 
-Save screenshots under `.playwright-mcp/`.
+Save screenshots outside the repo, in a temp folder. Before you report, delete the
+`.playwright-cli/` files this run made and check that `git status` shows only
+source and locale files.
 
 ---
 

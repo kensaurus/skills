@@ -72,6 +72,9 @@ of the others you read.
 | Broken | It does not work: missing hook file, header a host rejects, settings that do not parse |
 | Fine | An example, a warning, a test, or what the skill openly says it does |
 
+Order Risky items by what they could reach. Put official vendor installers and
+pinned downloads together in one last line.
+
 Ask of anything that is not fine: does the description admit to this? Who wrote
 it, and does the installed copy match theirs?
 

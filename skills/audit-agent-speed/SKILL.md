@@ -58,6 +58,10 @@ $c.CounterSamples | Where-Object { $_.InstanceName -notin '_total','idle' -and $
 
 macOS / Linux: `ps -eo pcpu,comm --sort=-pcpu | head -20` (macOS: `ps -Ao pcpu,comm -r | head -20`).
 
+Linux in a container or service: compare `nproc` with `nproc --all` and read
+`/sys/fs/cgroup/cpu.max` and `cpu.stat`. Everywhere: count the MCP server
+processes per session and time one start.
+
 Take 3–4 samples over ~30 s. Avoid heavy `Get-CimInstance Win32_Process`
 loops while measuring; they inflate `wmiprvse` themselves.
 
@@ -171,5 +175,6 @@ Before reporting, fail the run if any of these are true:
 | # | Finding | Measured | Fix | Status (fixed / ask / leave) |
 ```
 
-Then a before/after CPU table, the list of changed files with backups, and
-what's left for the owner (admin prompts, committed config, preferences).
+If you fixed something, add a before/after CPU table and the changed files with
+their backups; otherwise leave both out. Put the causes you ruled out in one
+line, then what's left for the owner (admin prompts, committed config, preferences).

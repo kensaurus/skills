@@ -62,6 +62,9 @@ Do **not** fire for "prove this laptop can run the suite" →
 **Referenced-but-unset** — Code reads it; an env that runs that path lacks it.
 P0 if prod-missing. Diff `.env.example` against real usage.
 
+**Used by only some callers** — One client reads the override, another ignores
+it, so one app talks to two backends. List every reader of each URL and key.
+
 **Set-but-unreferenced** — Dead vars. Low severity; they hide real config.
 
 **Naming drift** — `API_URL` vs `NEXT_PUBLIC_API_URL` vs `VITE_API_URL`.

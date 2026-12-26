@@ -85,6 +85,9 @@ Do **not** fire for "make the README prettier" → `enhance-readme`.
 What it is: … · For whom: … · How to install: … · Missing: …
 
 ## Findings
+First the three changes that would bring the most new visitors.
+Then at most 10 rows, major first; the small ones share one last line.
+
 | # | Surface | Gap | Evidence | Sev | Owner skill |
 
 ## Tarball

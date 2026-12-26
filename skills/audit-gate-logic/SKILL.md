@@ -84,6 +84,10 @@ scan skips `.github/`, so a PR that disables the scan is not scanned).
 Filters that never run on the default branch, or only on PRs and not on
 direct pushes.
 
+**Self-edited gate** — On `pull_request` the PR's own workflow file runs. Can a
+PR turn the required job into `exit 0`, or skip it? Look for CODEOWNERS review
+on `.github/`, or a required workflow taken from another ref.
+
 **Condition conflicts** — Two workflows whose `if:` / triggers **both fire**
 on the same event (duplicate work, race on a shared resource, contradictory
 status posts) or **both skip** (each assumes the other ran). Missing
@@ -199,7 +203,8 @@ create that branch or push it unless the user asked.
 
 ## Output format
 
-1. Gate inventory: gate | checks what | on-failure (block/warn/silent) | enforced where
+0. The answer: can a merge go green without the checks? Then the worst three bypasses, each with `file:line` and how to close it. Leave out any section below with nothing in it.
+1. Gate inventory: gate | checks what | on-failure (block/warn/silent) | enforced where. Only gates with a finding; name the rest in one line
 2. Bypass findings: gate | failure mode | severity (critical = ships-broken-green) | evidence
 3. Ratchet findings: ratchet | weakness | can it lock in / be gamed? | fix
 4. Conflict map: workflow A × workflow B | both-fire / both-skip / race

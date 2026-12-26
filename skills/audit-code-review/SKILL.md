@@ -104,6 +104,7 @@ Before line-by-line review:
 - [ ] The change does what the PR / task says — a missing requirement, half-implemented path, or silently narrowed scope is a blocking finding
 - [ ] Edge cases handled (null, empty, overflow, concurrent access)
 - [ ] No obvious bugs (off-by-one, wrong operator, missing await)
+- [ ] Every save, pay or confirm runs once: list all its triggers (button, Enter, timer, effect) and check that the first one disables the others
 - [ ] Error handling is full and appropriate
 - [ ] Async code handles race conditions and cleanup (AbortController, etc.)
 
@@ -167,9 +168,6 @@ Alternative: [How to improve]
 
 ### Nitpick (optional, non-blocking)
 **[File:Line]** — [Description]
-
-### Praise (good patterns to reinforce)
-**[File:Line]** — [What's done well and why]
 ```
 
 ---
@@ -182,9 +180,9 @@ Alternative: [How to improve]
 - Breaking existing functionality
 - Missing critical error handling
 - Performance regressions (measurable)
-- Type safety violations (`any`, unchecked casts)
 
 ### Non-Blocking (suggestions)
+- `any` or an unchecked cast, unless you can show the wrong value that gets through
 - Better naming or organization
 - Missing tests for edge cases
 - Documentation gaps
@@ -248,6 +246,8 @@ SELECT * FROM users -- select only needed columns
 
 ## Review Response Template
 
+Leave out any section that would be empty.
+
 ```markdown
 ## Code Review: [PR Title / File]
 
@@ -259,9 +259,6 @@ SELECT * FROM users -- select only needed columns
 
 ### Suggestions (recommended)
 [List recommended improvements]
-
-### Praise
-[Highlight good practices — reinforces positive patterns]
 
 ### Questions
 [Clarifying questions about intent or design decisions]

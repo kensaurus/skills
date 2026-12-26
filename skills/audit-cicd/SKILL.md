@@ -55,6 +55,9 @@ gh api "repos/<owner>/<repo>/actions/artifacts" --paginate --jq '[.artifacts[]|s
 gh api "repos/<owner>/<repo>/actions/cache/usage" --jq '.active_caches_size_in_bytes'
 ```
 
+`gh` not signed in: say so in one line, skip the money figures, and audit the
+YAML files.
+
 Rank repos by `runs × runner-multiplier`. A `macos-*` job counts ~10x a
 `ubuntu` job; `*-large`/bigger runners cost more than standard.
 
@@ -77,6 +80,9 @@ For each `.github/workflows/*.yml`, check for the recurring cost drivers:
 - [ ] **Doomed jobs** — a costly job (visual/e2e/Lighthouse) runs in parallel
       with a cheap gate and keeps burning minutes after the gate fails
       (gate it with `needs: [...]`).
+- [ ] **Unsafe defaults** — no `permissions:` block or write-all; third-party
+      actions not pinned to a commit; `pull_request_target` that checks out PR
+      code; secrets reachable from fork PRs; a job without `timeout-minutes`.
 - [ ] **Long/default artifact retention** — `upload-artifact` without
       `retention-days` keeps outputs 90 days; heavy reports uploaded on
       success (`if: always()`) instead of `if: failure()`.

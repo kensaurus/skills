@@ -14,6 +14,10 @@ effort: high
 playwright/axe/Tab sequences `[LOW freedom — run exactly]`. Read
 `protocol-browser-anti-stall` before any browser step.
 
+**No browser or no running app:** say so once, skip Phases 2 to 4 and their report
+sections, and check labels, names, headings, focus code, `lang` and token
+contrast from source. Never print an empty axe, keyboard or Sentry table.
+
 Neighbors: `thirdparty-web-interface-guidelines`, `workflow-mobile-native-uiux`.
 
 ## How to reason

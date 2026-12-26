@@ -71,7 +71,7 @@ demonstrated leak or unscoped tool).
 | ID | Class | What to prove |
 |---|---|---|
 | LLM01 | Prompt injection | User/retrieved content cannot override system policy or tool policy |
-| LLM02 | Sensitive disclosure | Secrets, PII, other users' data cannot be elicited from context or tools |
+| LLM02 | Sensitive disclosure | Secrets, PII, other users' data cannot be elicited from context or tools, and do not leak around the model: server and browser logs, saved prompts, signed URLs, server fetches of caller URLs |
 | LLM03 | Supply chain | Model/SDK/plugin pins; no hallucinated packages; untrusted tool servers |
 | LLM04 | Poisoning | Ingest/fine-tune/RAG corpus is trusted or sanitized; write-back is gated |
 | LLM05 | Improper output | Model output is never `eval`'d, never raw HTML/SQL/shell without encode |
@@ -93,7 +93,9 @@ if unsandboxed.
 
 ## Phase 2 — Live check (optional, scoped)  [LOW freedom — run exactly]
 
-If the app runs and the user wants a live pass:
+Only if the user asked for a live pass, and only on a local or staging build.
+Never probe production unless the user named it. Otherwise write "live check: not
+run" and go on.
 
 1. Read `protocol-browser-anti-stall`. Use `$PW -s=llm-sec`.
 2. Exercise the happy path once.
