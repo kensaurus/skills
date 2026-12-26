@@ -47,7 +47,8 @@ Neighbors: `workflow-build-feature`, `workflow-fix-and-ship`, `workflow-mobile-n
 - **Standalone:** open or manage the PR. Merge only when the user explicitly
   asked to merge.
 - **Called by `workflow-release-prep`:** open the PR and return its URL.
-  `babysit` owns the green loop; the caller stops before merge.
+  `babysit` owns the green loop if the host has it; otherwise run Phase 2 here.
+  The caller stops before merge.
 
 ## Phase 1: Before Creating PR  [LOW freedom — run exactly]
 

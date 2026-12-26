@@ -94,7 +94,7 @@ When steps depend on each other, order them so each leaves the tree green and no
 For each plan step:
 1. RED: write the failing test first. Run it. **Watch it fail** (proves the test tests something).
 2. GREEN: write the *minimal* code to pass. No extra. Run it. Watch it pass.
-3. REFACTOR: clean up with tests green. Commit the step.
+3. REFACTOR: clean up with tests green. Commit the step only when the user or the repo's rules allow it.
 
 Rules:
 - The first implementation task is always "write the failing test."
@@ -105,14 +105,14 @@ Rules:
 - **No tautological tests.** Expected values come from an independent source of truth (a known-good literal, a worked example, the spec) — never recomputed the same way the code computes them, or the test passes by construction.
 - **The refactor-breaks-test tell.** If a test breaks when you refactor but behavior hasn't changed, it was implementation-coupled — fix the test's seam, don't patch the assertion.
 - Surface-specific runners: web → vitest/jest/playwright; RN → jest + RNTL, `mobile-emulator-test` for device; Capacitor → vitest + `mobile-capacitor-platform` E2E.
-- A pre-existing bug you hit while implementing goes into the spec's "Out of scope" list as a follow-up, not into this loop. Scratch scripts used to explore stay out of the repo; edit files surgically rather than rewriting them.
+- A pre-existing bug you hit while implementing is not fixed in this loop: list it in the spec's "Out of scope" as a follow-up, and name it in the final report with file and line. Scratch scripts used to explore stay out of the repo; edit files surgically rather than rewriting them.
 
 ### Phase 5 — Self-review (gate before "done")  [LOW freedom — do not skip]
 Run this checklist. If any box fails, you are not done:
 
 ```
 - [ ] Every "Done when" criterion is met and verified (not assumed)
-- [ ] Every spec edge case is handled or explicitly deferred in the spec
+- [ ] Every spec edge case is handled, or deferred in the spec and named in the final report with its effect in plain words. A fact that makes the result wrong in normal use cannot be deferred
 - [ ] Tests fail without the change and pass with it (RED was real)
 - [ ] No placeholder / TODO / dead code / stubbed return left behind
 - [ ] No unrequested scope crept in (YAGNI held)
