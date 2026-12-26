@@ -96,6 +96,14 @@ concurrency groups so two runs race and the loser's failure is discarded.
 **Fork / permissions bypass** — `pull_request_target` running privileged with
 untrusted code, or gates that do not run on external-contributor PRs.
 
+**Never started** — List every test file and every check script in the manifest,
+then every one a workflow or a required hook runs. What is left over looks like
+protection and is none: a second test runner, a check that only the local
+preflight calls. Do the same for each way to ship (merge, store build, OTA).
+
+**Unheard warning** — A step that only warns, or whose `echo "::warning::"` runs
+inside a block redirected to a file, tells nobody. Check where its output goes.
+
 **Event mismatch** — Gate triggers on `push` but merges use squash/PR (or
 vice versa), so the enforced commit was never the gated one.
 
@@ -203,7 +211,7 @@ create that branch or push it unless the user asked.
 
 ## Output format
 
-0. The answer: can a merge go green without the checks? Then the worst three bypasses, each with `file:line` and how to close it. Leave out any section below with nothing in it.
+0. The answer: can a merge go green without the checks? Then the worst three bypasses, each with `file:line` and how to close it. Leave out any section below with nothing in it, and any map or table that only repeats a finding. A reader should finish in two minutes.
 1. Gate inventory: gate | checks what | on-failure (block/warn/silent) | enforced where. Only gates with a finding; name the rest in one line
 2. Bypass findings: gate | failure mode | severity (critical = ships-broken-green) | evidence
 3. Ratchet findings: ratchet | weakness | can it lock in / be gamed? | fix
