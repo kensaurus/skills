@@ -16,10 +16,12 @@ confirmation `[HIGH freedom]`; aggregator `needs:` + skip-fail, loser
 **deletion**, branch-protection, and Phase 4 probes `[LOW freedom — run
 exactly]`. **Net enforcement strictly ≥ before.**
 
-Apply-now. `audit-gate-logic` mapped the sprawl and named a winner per
+If the user asked for a proposal, or nobody can confirm the map, change no file:
+give the map, the job list, the ruleset and the rollout order, then stop.
+Otherwise apply now. `audit-gate-logic` mapped the sprawl and named a winner per
 duplicate cluster; this makes the repo match the map. **Target state: one
 required check in branch protection, backed by an aggregator job that
-`needs:` every real gate — so "what blocks merge" has exactly one answer,
+`needs:` every blocking gate — so "what blocks merge" has exactly one answer,
 in one file.**
 
 Every retirement is proven safe before deletion. Never weaken enforcement
@@ -52,7 +54,9 @@ Neighbors: `workflow-quality-gate`, `enhance-agent-guardrails`, `workflow-green-
 
 Consume the archaeology map from `audit-gate-logic` (duplicate clusters,
 winners, losers, ratchet findings). If none exists, run its Phase 0 + 2.5
-first — never consolidate gates you have not mapped. Deleting an "obvious
+first — never consolidate gates you have not mapped. Read the repo's CI docs and
+ADRs too. If they explain why the setup is as it is, tell the user before you
+propose changing it. Deleting an "obvious
 duplicate" that was the only server-side-enforced one *weakens* the repo.
 
 Confirm which winners stand **before touching anything**. Branch-protection
@@ -64,13 +68,19 @@ changes always get explicit confirmation.
 
 Create (or adopt) the single-gate structure:
 
-- One job — conventionally `gate` / `all-green` — that `needs:` every real
-  check (lint, typecheck, tests, build, and the audit jobs worth blocking
-  on) and fails if any dependency failed **or was skipped** (`if: always()`
+- One job — conventionally `gate` / `all-green` — that `needs:` every
+  check that blocks a merge today and fails if any dependency failed **or was skipped** (`if: always()`
   + explicit result check). Skipped-counts-as-success is the classic
   aggregator bug.
-- Make that job the **only** required status check; remove scattered
-  required entries. Enforcement moves from a settings list nobody audits
+- Count jobs per PR before and after; the number must not rise. Fold short jobs
+  into steps, above all when runners are queued. In a folded job, a later check
+  needs `if: !cancelled()`, or the first red step hides the rest.
+- A check that only advises today stays advisory. List making it block as a
+  separate decision for the user.
+- Give write permissions only to the job that needs them, never to the whole workflow.
+- Make that job the **only** required status check, in this order: merge the new
+  `gate` job, see it report on a PR, let the user switch the ruleset, and only then
+  delete the old required jobs. Any other order can block every open PR. Enforcement moves from a settings list nobody audits
   to a `needs:` list that lives in code review.
 - If a merge queue is (or will be) in use: add `merge_group` to the
   workflow triggers and keep check names identical across `pull_request`
@@ -94,7 +104,8 @@ For each duplicate cluster, in this order:
 4. **Extract shared logic** into a reusable workflow or composite action
    when the same steps exist in 2+ places.
 
-Also restore **hook/CI parity**: local pre-commit / pre-push hooks run the
+Report gaps in **hook/CI parity**, but change hooks only if the user asked for
+it. When you do, local pre-commit / pre-push hooks run the
 same commands (ideally the same scripts) as CI's gate jobs — one
 definition, two callers — so "passes locally" predicts "passes CI" and
 nobody learns `--no-verify`.
@@ -120,6 +131,8 @@ nobody learns `--no-verify`.
 
 ## Phase 4 — Prove it  [LOW freedom — run both probes]
 
+- Test the gate script locally first. Push a probe branch only if the user agrees
+  (it costs CI minutes and others see it), and delete it afterwards.
 - **Deliberate-violation probe** on a scratch branch: one violation per
   consolidated gate class (lint error, failing test, coverage drop,
   baseline edit bundled with a regression). Confirm the aggregator goes
@@ -139,9 +152,10 @@ nobody learns `--no-verify`.
 - [ ] Aggregator job exists, fails on any failed **or skipped** dependency, and is the only required check
 - [ ] `merge_group` parity in place if a merge queue is used
 - [ ] Every cluster: unique value ported, winner wired, losers deleted (not disabled)
-- [ ] Shared steps extracted to one reusable definition; hooks and CI call the same commands
+- [ ] Shared steps extracted to one reusable definition; hook/CI gaps reported, hooks changed only if asked
 - [ ] One baseline per metric; ratchets auto-tighten; resets require a separate reviewed PR; exemption lists cannot silently grow
-- [ ] Deliberate-violation + skip-path probes red as expected; repo green under the new gate
+- [ ] Jobs per PR not higher than before; checks that only advised still only advise
+- [ ] Deliberate-violation + skip-path probes red as expected, or reported as not run; repo green under the new gate
 - [ ] Net enforcement strictly ≥ before
 
 ## Self-critique before claiming done  [LOW freedom — do not skip]
@@ -157,7 +171,8 @@ nobody learns `--no-verify`.
 1. Before/after map: old gates → new structure (aggregator + needs list)
 2. Per-cluster log: winner | value ported from losers | losers deleted
 3. Ratchet policy: metric | enforcement point | floor behavior | reset rule
-4. Probe evidence: violation | gate response | pass/fail
+4. Probe evidence: violation | gate response | pass/fail, or "not run" and why
+5. Repo decisions this changes, each with the doc that explained the old setup
 
 Applied phase-by-phase. Pause for approval between phases when blast
 radius is large. Branch-protection changes always get explicit confirmation.
