@@ -108,6 +108,10 @@ Rules:
 
 Drive the live app through the exact repro scenario. Confirm the fix resolves it. Check that nearby flows still work (regression scope = files touched ± 1 level).
 
+If the fix makes code run again or for longer, check what now runs each time
+(error reports, banners, writes, paid calls), and have the regression test assert
+that the user is told once.
+
 ---
 
 ## Phase 5: PR (read workflow-pr)  [LOW freedom — hand off]
@@ -132,8 +136,9 @@ Resolve the Sentry issue after confirming the fix is live in production.
 ## Done criteria  [LOW freedom — do not skip]
 
 - [ ] Reproduced locally with exact steps
-- [ ] Root cause identified (not just "it was broken")
+- [ ] Root cause identified (not just "it was broken"); a test that mocks the part under suspicion proves nothing about it
 - [ ] Regression test added
 - [ ] Smoke test confirms fix and no new breakage
-- [ ] PR open with root cause + evidence
+- [ ] `git status --short` and `git diff --stat` read last: every changed file belongs to the fix; a file a tool wrote (dev server, formatter, lockfile) is reverted or named in the report
+- [ ] PR open with root cause + evidence. If it cannot be opened, the final message starts with "not shipped" and why, and gives the PR title and body ready to paste
 - [ ] Sentry issue resolved (after deploy confirmation)
