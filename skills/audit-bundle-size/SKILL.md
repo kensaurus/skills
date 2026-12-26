@@ -185,7 +185,11 @@ Common swaps (research to confirm current state):
 ## Self-critique before applying  [LOW freedom — do not skip]
 
 1. Measured: First Load JS / gzip from a production build or the bundle analyzer, not "looks big"
-2. Behavior preserved: dynamic import has a loading state; do not delete a feature to save KB
+2. Behavior preserved: dynamic import has a loading state; do not delete a feature to save KB. For each piece you load later, answer:
+   - What happens before it arrives? Error reporting loaded late loses the first errors: queue them or leave it eager.
+   - What happened when nothing matched? Language files split per locale must keep the same fallback language.
+   - What state did it hold? A panel that now unmounts on close loses its text or chat.
+   - Can you open the screen it is on? If not, propose the change in the report instead of making it.
 3. Right owner: runtime slowness without payload evidence → `audit-performance`
 4. Analyzer honest: if the analyser was skipped, say what you used
 5. Remeasure after each fix class: no save claimed from inspection alone
@@ -193,6 +197,9 @@ Common swaps (research to confirm current state):
 ---
 
 ## Phase 4: Fix — ordered by size saved  [HIGH freedom]
+
+Take the few changes that give most of the saving, and stop. List the rest in the report
+with their sizes. Ten small edits for a few KB cost more in review than they save.
 
 ### Fix 1: Named imports (tree shaking)
 
@@ -299,6 +306,7 @@ $PW -s=bundle-check console                       # no new errors
 1. Answer first: what a first visit downloads, before and after, and what made
    the difference.
 2. What you changed, biggest saving first, with sizes measured the same way.
+   For each: what a user could notice, or "nothing", and which screens you opened.
 3. What is left, biggest first, and why you left it.
 
 Leave out empty sections.
