@@ -174,6 +174,10 @@ of them.
 
 Findings:
 - A former member keeps access through any of these: Critical.
+- First read what the app promises: the privacy text, the ADRs and the comment on
+  the migration. If keeping access is stated, it is not a leak. Report it as a
+  decision for the owner, quote the text, and name what still surprises, such as
+  a former member who can delete or hide shared items.
 - No tenant deletion path: Medium; High when the privacy policy promises deletion.
 - Deletion that misses files, search or cache: Medium.
 - An export that queries without the tenant scope: Critical (T2 on the most sensitive path).
