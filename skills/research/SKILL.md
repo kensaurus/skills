@@ -26,15 +26,20 @@ request asked:
   is the approval. Write the plan in a few lines, then make the change in the
   same turn (Step 9). Do not stop to ask whether to go ahead.
 
-When the request is about how an app looks, reads or feels, load the one skill
-that fits before you design, and research only what it leaves open. Several fit:
-take the one that names the complaint.
+When the request is about how an app looks, reads, feels or responds, check in
+the repo that the page exists, then load the one skill that fits before you
+design. Research only what that skill leaves open: the docs rules below cover
+that part, not the whole job. If several fit, take the one that names the
+complaint.
 
 - "What is this page?", confusing, not logical → `enhance-self-explaining-ui`
 - Immersive, like a game, still looks like a web page → `enhance-immersive-ui`
-- A design award, "judge it like a designer", still 8/10 → `enhance-web-redesign`
-- Pricing, credits or checkout looks wrong or like a scam → `enhance-web-conversion`
-- Stuck, no feedback, "is it working?" → `audit-ui-states`
+- A design award, "judge it like a juror", still 8/10 → `enhance-web-redesign`
+- Pricing, upgrade, paywall, credits or checkout looks wrong or like a scam →
+  `enhance-web-conversion`
+- Stuck, no feedback, no answer, "is it working?", "what if it fails" →
+  `audit-ui-states`
+- Another complaint about the look: pick by the skills' descriptions.
 
 Recognizing a library, tool, or product name is not knowing its current state. Search the name as written and fetch the installed version's docs even when you think you already know the answer — that is the whole point of this skill.
 

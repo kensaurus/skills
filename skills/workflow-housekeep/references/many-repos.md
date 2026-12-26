@@ -39,7 +39,11 @@ Each line is a fault that happened or was caught just in time.
 - One pull request per repo. Many deploys at once fill the runners, and a job
   that hits its time limit looks like a failure. Read why it stopped before
   you change code.
-- After the merge follow the deploy to its end and open the live page.
+- After the merge follow the deploy to its end and open the live page, or
+  request it and read the answer. A page that only forwards, or was last
+  changed before the merge, proves nothing: look for the commit it serves.
+- A red run on the default branch after the merge is part of the release.
+  List every workflow the merge started, not only the deploy.
 
 ## Report
 

@@ -224,8 +224,9 @@ usability. Don't ship raw functionality without applying the design system.
 
 > People judge an experience by its peak (best/worst moment) and its end.
 
-**Implication:** make sure the success-state of any flow (form submitted, payment done,
-file uploaded) feels good — confetti, micro-celebration, summary, clear next step. Don't
+**Implication:** make sure the success-state of any flow (form submitted, file
+uploaded) feels good — confetti, micro-celebration, summary, clear next step. After a
+payment keep it calm: say that money moved, how much, and what the buyer now has. Don't
 just dump them back to the list view with no acknowledgement.
 
 ---

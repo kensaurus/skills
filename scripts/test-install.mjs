@@ -25,12 +25,27 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+// Everything runs from a copy of the package taken here. The checks install and
+// then compare against the source, so a file someone edits in the working tree
+// during the run used to look like a broken install.
+const workTree = join(dirname(fileURLToPath(import.meta.url)), "..");
+const repoRoot = mkdtempSync(join(tmpdir(), "kenji-src-"));
+for (const f of ["package.json", "kenji.cmd", ...JSON.parse(readFileSync(join(workTree, "package.json"), "utf8")).files]) {
+  cpSync(join(workTree, f), join(repoRoot, f), { recursive: true });
+}
 const installer = join(repoRoot, "bin", "install.mjs");
 const sandbox = mkdtempSync(join(tmpdir(), "kenji-test-"));
+// Windows: a virus scan or indexer can hold a new file for a moment.
+const removeTree = (dir) => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 
 const fail = [];
 const expect = (cond, msg) => { if (!cond) fail.push(msg); };
+/** The installer itself refused: its own exit code 1 and its own words. A
+ *  process that was killed or crashed is not the failure a check asks for. */
+const expectRefused = (r, text, msg) => expect(
+  r.status === 1 && String(r.stderr).includes(text),
+  `${msg} (exit ${r.status}, signal ${r.signal}, expected exit 1 and "${text}"): ${r.stderr}`,
+);
 const countDir = (p) => (existsSync(p) ? readdirSync(p).length : 0);
 
 try {
@@ -221,7 +236,7 @@ try {
   const original = readFileSync(tampered);
   writeFileSync(tampered, "tampered\n");
   const tamperedVerify = spawnAs(sandbox3, ["--verify", "--codex"]);
-  expect(tamperedVerify.status !== 0, "--verify --codex passed with a tampered ~/.agents/skills file");
+  expect(tamperedVerify.status === 1, "--verify --codex passed with a tampered ~/.agents/skills file");
   expect(String(tamperedVerify.stderr).includes("research"), "--verify did not name the tampered skill");
   writeFileSync(tampered, original);
 
@@ -477,7 +492,7 @@ try {
     regReset();
     if (text === null) rmSync(regCursorPath); else writeFileSync(regCursorPath, text);
     const r = regVerify();
-    expect(r.status !== 0, `--verify passed with a Cursor hooks.json that is ${label}`);
+    expect(r.status === 1, `--verify passed with a Cursor hooks.json that is ${label}`);
     expect(String(r.stderr).includes("Cursor completion gate is not registered"), `--verify did not name the Cursor gate (${label})`);
     // The Claude-config copy does not stand in for the native Cursor entry.
     expect(regVerify(["--claude", "--profile", "core"]).status === 0, `--verify --claude failed on a Cursor-only problem (${label})`);
@@ -497,7 +512,7 @@ try {
     regReset();
     if (text === null) rmSync(regClaudePath); else writeFileSync(regClaudePath, text);
     const r = regVerify();
-    expect(r.status !== 0, `--verify passed with a Claude settings.json that is ${label}`);
+    expect(r.status === 1, `--verify passed with a Claude settings.json that is ${label}`);
     expect(String(r.stderr).includes(`Claude Code ${what} is not registered`), `--verify did not name the Claude ${what} (${label}): ${r.stderr}`);
   }
 
@@ -538,13 +553,13 @@ try {
   regReset();
   writeFileSync(regClaudePath, "{ not json");
   const badInstall = regRun(regFlags);
-  expect(badInstall.status !== 0, "install passed although settings.json is not valid JSON and the gate was not registered");
+  expect(badInstall.status === 1, "install passed although settings.json is not valid JSON and the gate was not registered");
   expect(String(badInstall.stderr).includes("settings.json is not valid JSON"), "failed install did not name settings.json");
   expect(readFileSync(regClaudePath, "utf8") === "{ not json", "install rewrote a settings.json it could not parse");
   regReset();
   writeFileSync(regCursorPath, "{ not json");
   const badCursor = regRun(regFlags);
-  expect(badCursor.status !== 0 && String(badCursor.stderr).includes("Cursor completion gate is not registered"),
+  expect(badCursor.status === 1 && String(badCursor.stderr).includes("Cursor completion gate is not registered"),
     `install passed although hooks.json is not valid JSON: ${badCursor.stderr}`);
   expect(readFileSync(regCursorPath, "utf8") === "{ not json", "install rewrote a hooks.json it could not parse");
 
@@ -557,7 +572,7 @@ try {
     env: { ...process.env, HOME: ledgerHome, USERPROFILE: ledgerHome, KENJI_CLAUDE_MANAGED_DIR: regManaged },
     stdio: "pipe",
   });
-  expect(ledgerRun(["--claude", "--profile", "core"]).status !== 0, "fixture: install with invalid settings.json did not fail");
+  expectRefused(ledgerRun(["--claude", "--profile", "core"]), "settings.json is not valid JSON", "fixture: install with invalid settings.json did not fail as expected");
   expect(existsSync(join(ledgerHome, ".kenji", "install-ledger.json")), "a failed install wrote files but no install ledger");
   const fixedSettings = JSON.stringify({ theme: "dark" }, null, 2) + "\n";
   writeFileSync(join(ledgerHome, ".claude", "settings.json"), fixedSettings);
@@ -577,6 +592,97 @@ try {
   expect(readFileSync(join(ledgerHome, ".claude", "settings.json"), "utf8") === fixedSettings,
     "uninstall did not put back the settings.json the user had fixed");
 
+  // An install killed at any point (closed terminal, power cut) must leave a
+  // ledger that says which files are the pack's: --verify names the unfinished
+  // run, --uninstall puts the home back as it was, and running the install
+  // again completes it. A preload kills the installer at one exact write.
+  const killShim = join(sandbox, "kill-shim.cjs");
+  writeFileSync(killShim, [
+    'const fs = require("node:fs");',
+    'const path = require("node:path");',
+    'const { syncBuiltinESMExports } = require("node:module");',
+    'const [when, target] = process.env.KENJI_TEST_KILL.split("|"); // before | half | after',
+    'const die = () => { fs.writeSync(2, "kill-shim fired\\n"); process.kill(process.pid, "SIGKILL"); for (;;); };',
+    'for (const [name, destArg] of [["cpSync", 1], ["renameSync", 1], ["writeFileSync", 0]]) {',
+    "  const real = fs[name];",
+    "  fs[name] = function (...args) {",
+    '    if (!String(args[destArg]).replace(/\\\\/g, "/").endsWith(target)) return real.apply(this, args);',
+    '    if (when === "half") {',
+    "      fs.mkdirSync(args[1], { recursive: true });",
+    '      const text = fs.readFileSync(path.join(args[0], "SKILL.md"));',
+    '      fs.writeSync(fs.openSync(path.join(args[1], "SKILL.md"), "w"), text.subarray(0, text.length >> 1));',
+    "    }",
+    '    if (when === "after") real.apply(this, args);',
+    "    die();",
+    "  };",
+    "}",
+    "syncBuiltinESMExports();",
+  ].join("\n"));
+  const killFlags = ["--claude", "--codex", "--profile", "core"];
+  const coreSkills = JSON.parse(readFileSync(join(repoRoot, "profiles.json"), "utf8")).profiles.core.skills
+    .filter((n) => existsSync(join(repoRoot, "skills", n))).sort();
+  const midSkill = coreSkills[coreSkills.length >> 1];
+  const ownSkill = coreSkills.at(-1); // the user has a skill of their own under this pack name
+  const treeOf = (dir, rel = "", out = {}) => {
+    for (const e of readdirSync(join(dir, rel), { withFileTypes: true })) {
+      const r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) { out[`${r}/`] = ""; treeOf(dir, r, out); } else out[r] = readFileSync(join(dir, r), "utf8");
+    }
+    return out;
+  };
+  const treeDiff = (was, now) => [
+    ...Object.keys(was).filter((k) => !(k in now)).map((k) => `lost ${k}`),
+    ...Object.keys(now).filter((k) => !(k in was)).map((k) => `left ${k}`),
+    ...Object.keys(was).filter((k) => k in now && was[k] !== now[k]).map((k) => `changed ${k}`),
+  ];
+  for (const [i, kill] of [
+    `half|.claude/skills/${midSkill}`,
+    `before|.claude/skills/${ownSkill}`,
+    "before|.claude/settings.json",
+    "after|.claude/settings.json",
+    "before|.codex/AGENTS.md",
+    "after|.codex/AGENTS.md",
+    `after|.agents/skills/${midSkill}`,
+  ].entries()) {
+    const home = join(sandbox, `killed-${i}`);
+    const put = (rel, text) => { mkdirSync(dirname(join(home, rel)), { recursive: true }); writeFileSync(join(home, rel), text); };
+    put(".claude/skills/mine/SKILL.md", "my own skill\n");
+    // Once its copy has run, the pack's text replaces it, as in a finished install.
+    if (i < 2) put(`.claude/skills/${ownSkill}/SKILL.md`, "the user's skill of the same name\n");
+    put(".claude/settings.json", '{"theme":"dark"}\n');
+    put(".codex/AGENTS.md", "# My own rules\n");
+    const run = (args, env = {}, node = []) => spawnSync(process.execPath, [...node, installer, ...args], {
+      env: { ...process.env, HOME: home, USERPROFILE: home, KENJI_CLAUDE_MANAGED_DIR: join(home, "no-policy"), ...env },
+      encoding: "utf8",
+    });
+    const killed = () => {
+      const r = run(killFlags, { KENJI_TEST_KILL: kill }, ["--require", killShim]);
+      expect(r.stderr.includes("kill-shim fired"), `fixture: the install was not killed at ${kill}: ${r.stderr}`);
+    };
+    const before = treeOf(home);
+    killed();
+    const v = run(["--verify", ...killFlags]);
+    expect(v.status === 1 && v.stderr.includes("did not finish"), `killed at ${kill}: --verify does not say the install did not finish (exit ${v.status})`);
+    const un = run(["--uninstall", "--yes"]);
+    expect(un.status === 0, `killed at ${kill}: uninstall failed: ${un.stderr}`);
+    let diff = treeDiff(before, treeOf(home));
+    expect(!diff.length, `killed at ${kill}: uninstall did not put the home back: ${diff.slice(0, 5).join(", ")}${diff.length > 5 ? ` and ${diff.length - 5} more` : ""}`);
+
+    // The user edits a file after the kill, then installs again: that run
+    // finishes the job, and uninstall gives back the edited file.
+    if (kill !== "before|.claude/settings.json") continue;
+    killed();
+    put(".claude/settings.json", '{"theme":"light"}\n');
+    const edited = { ...before, ".claude/settings.json": '{"theme":"light"}\n' };
+    const again = run(killFlags);
+    expect(again.status === 0 && again.stdout.includes("did not finish"), `install after a killed one failed, or did not mention it: ${again.stderr}`);
+    const v2 = run(["--verify", ...killFlags]);
+    expect(v2.status === 0, `--verify failed after the install was run again: ${v2.stderr}`);
+    run(["--uninstall", "--yes"]);
+    diff = treeDiff(edited, treeOf(home));
+    expect(!diff.length, `killed, edited, installed again: uninstall did not put the home back: ${diff.slice(0, 5).join(", ")}`);
+  }
+
   // --typecheck-hook writes a per-repo asyncRewake Stop hook, idempotently,
   // keeps the user's hooks, flags a blocking typecheck hook, and refuses a
   // repo with no typecheck script.
@@ -591,7 +697,9 @@ try {
       { type: "command", command: "npm run type-check" },
     ] }] },
   }));
-  const runHook = () => execFileSync(process.execPath, [installer, "--typecheck-hook"], { cwd: repo7, stdio: "pipe", encoding: "utf8" });
+  const runHook = () => execFileSync(process.execPath, [installer, "--typecheck-hook"], {
+    cwd: repo7, env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox }, stdio: "pipe", encoding: "utf8",
+  });
   const firstRun = runHook();
   runHook();
   const s7 = JSON.parse(readFileSync(join(repo7, ".claude", "settings.json"), "utf8"));
@@ -604,9 +712,9 @@ try {
   expect(existsSync(join(repo7, ".claude", "hooks", "stop-typecheck.mjs")), "--typecheck-hook did not copy stop-typecheck.mjs");
   expect(firstRun.includes("blocking typecheck Stop hook is still registered"), "--typecheck-hook did not flag the blocking typecheck hook");
   writeFileSync(join(repo7, "package.json"), JSON.stringify({ name: "probe", scripts: {} }));
-  let refused = false;
-  try { runHook(); } catch { refused = true; }
-  expect(refused, "--typecheck-hook accepted a repo with no typecheck script");
+  let refused = {};
+  try { runHook(); } catch (err) { refused = err; }
+  expectRefused(refused, 'script. Pass the name', "--typecheck-hook accepted a repo with no typecheck script");
 
   // Merge must overwrite same-name skills and commands (not leave stale text).
   const marker = "KENJI-OVERWRITE-PROBE-DO-NOT-SHIP";
@@ -645,8 +753,8 @@ try {
       env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox },
       stdio: "pipe",
     });
-  } catch {
-    verifyFailed = true;
+  } catch (err) {
+    verifyFailed = err.status === 1 && String(err.stderr).includes("research");
   }
   expect(verifyFailed, "--verify did not fail after dest corruption");
 
@@ -831,7 +939,7 @@ try {
     expect(briefVerify.status === 0, `install under a brief lock did not verify: ${briefVerify.stdout}${briefVerify.stderr}`);
 
     const stuck = runLocked(join(sandbox, "lock-stuck"), -1);
-    expect(stuck.status !== 0, "install reported success although every copy was locked");
+    expect(stuck.status === 1, "install reported success although every copy was locked");
     expect(stuck.stderr.includes("another program is holding"), `no lock hint on a stuck lock: ${stuck.stderr}`);
   }
 
@@ -845,7 +953,7 @@ try {
   expect(!existsSync(promptsDir), "--codex alone wrote ~/.codex/prompts");
   expect(spawnAs(codexPrompts, ["--verify", "--codex"]).status === 0,
     "--verify --codex required prompt files that --codex no longer writes");
-  expect(spawnAs(codexPrompts, ["--verify", "--codex", "--codex-prompts"]).status !== 0,
+  expectRefused(spawnAs(codexPrompts, ["--verify", "--codex", "--codex-prompts"]), "missing destination",
     "--verify --codex --codex-prompts passed with no prompt files");
   runAs(codexPrompts, ["--codex", "--codex-prompts"]);
   for (const name of portableNames) {
@@ -920,7 +1028,7 @@ try {
   expect(spawnAs(firstHome, ["--verify", "--claude"]).status === 0, "--verify failed after a first install");
   runAs(firstHome, ["--claude", "--profile", "all"]);
   writeFileSync(join(firstSkills, nonCore[0], "SKILL.md"), "old copy\n");
-  expect(spawnAs(firstHome, ["--verify", "--claude"]).status !== 0, "--verify missed an old skill in a full install");
+  expectRefused(spawnAs(firstHome, ["--verify", "--claude"]), nonCore[0], "--verify missed an old skill in a full install");
   runAs(firstHome, ["--claude"]);
   expect(!readFileSync(join(firstSkills, nonCore[0], "SKILL.md"), "utf8").startsWith("old copy"), "updating a full install left an old skill behind");
 
@@ -1029,7 +1137,7 @@ try {
   expect(String(autoRun).includes("/kenji "), "the install did not end with a first thing to try");
   expect(!existsSync(join(autoVerify, ".cursor")), "--auto with only ~/.claude also installed for Cursor");
   expect(spawnAs(autoVerify, ["--verify", "--auto"]).status === 0, "--verify --auto failed right after --auto");
-  expect(spawnAs(autoVerify, ["--verify", "--all"]).status !== 0, "fixture: --verify --all should fail after --auto on one tool");
+  expectRefused(spawnAs(autoVerify, ["--verify", "--all"]), "missing destination", "fixture: --verify --all should fail after --auto on one tool");
 
   // Unknown profile: exit 1, the valid names printed, nothing written.
   const badProfile = join(sandbox, "profile-unknown");
@@ -1082,7 +1190,7 @@ try {
   expect(String(recWeb.stdout).includes("no match"), "--recommend did not report a job that matched nothing");
   const recText = spawnAs(recHome, ["--recommend", "review my changes before the PR"]);
   expect(String(recText.stdout).includes("→ audit-code-review"), `--recommend did not match a plain request: ${recText.stdout}`);
-  expect(spawnAs(recHome, ["--recommend"]).status !== 0, "--recommend without jobs did not fail");
+  expectRefused(spawnAs(recHome, ["--recommend"]), "--recommend needs a value", "--recommend without jobs did not fail");
   expect(readdirSync(recHome).length === 0, "--recommend wrote files");
 
   // 2.18.0 moves Cursor's copy of the pack from ~/.cursor/skills to
@@ -1357,7 +1465,7 @@ try {
     expect(!existsSync(join(sandboxAgy, ".agents")), "--antigravity must not write ~/.agents");
     execFileSync(process.execPath, [installer, "--antigravity", "--verify"], { env: agyEnv, stdio: "pipe" });
   } finally {
-    rmSync(sandboxAgy, { recursive: true, force: true });
+    removeTree(sandboxAgy);
   }
 
   // Packed tarball (what npm publish ships) must expose a working bin.
@@ -1385,12 +1493,13 @@ try {
       }
     }
   } finally {
-    rmSync(packDir, { recursive: true, force: true });
+    removeTree(packDir);
   }
 } catch (err) {
   fail.push("installer threw: " + (err.stderr?.toString() || err.message));
 } finally {
-  rmSync(sandbox, { recursive: true, force: true });
+  removeTree(sandbox);
+  removeTree(repoRoot);
 }
 
 if (fail.length) {

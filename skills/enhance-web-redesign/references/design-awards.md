@@ -10,11 +10,11 @@ quote a date, a fee or a category.
 
 | Award | Fits | What counts | What the jury sees |
 |:--|:--|:--|:--|
-| [Good Design Award](https://www.g-mark.org/en/apply/gda/screening/perspective) (Japan) | apps, software, services, things, projects | Four viewpoints without weights: human, industrial, social, time. Software units look at novelty, function and usability | First round: the text and pictures you send. Second round: the product itself |
+| [Good Design Award](https://www.g-mark.org/en/apply/gda/screening/perspective) (Japan) | apps, software, services, things, projects | Screening perspectives without weights: what it gives users, industry and society, and whether it lasts. Software units add [key points](https://www.g-mark.org/en/apply/gda/screening/keyperspective) such as novelty, functionality and usability | First round: the text and pictures you send. Second round: the product itself |
 | [Awwwards](https://www.awwwards.com/about-evaluation/) | websites | Design 40%, usability 30%, creativity 20%, content 10% | At least 18 jurors score the site; the three marks furthest from the average are dropped |
 | [Webby Awards](https://www.webbyawards.com/judging-criteria/) | websites, mobile sites, apps, software | No weights. Content, structure and navigation, visual design, function, interactivity, innovation, overall experience | A live product with working links |
 | [Apple Design Awards](https://developer.apple.com/design/awards/) | apps and games on Apple devices | Six categories in 2026: delight and fun, inclusivity, innovation, interaction, social impact, visuals and graphics | Apple chooses; the page read gives no weights |
-| [iF Design Award](https://ifdesign.com/en/if-design-award-and-jury) | products, apps, services | Idea, form, function, differentiation, sustainability, 20% each | Not read: the official page refused the request. The criteria are from [Dezeen](https://dezeen.com/2026/10/23/if-design-award-2027-calls-for-projects) |
+| [iF Design Award](https://ifdesign.com/en/if-design-award-and-jury) | products, apps, services | Idea, form, function, differentiation, sustainability. The 20% each is from [Dezeen](https://dezeen.com/2026/10/23/if-design-award-2027-calls-for-projects), not the official page | A preselection round, then the final jury. Entries for 2027 closed on 4 November 2026 |
 
 ## Good Design Award, more closely
 
@@ -28,8 +28,10 @@ quote a date, a fee or a category.
   text about background, purpose and results carries weight.
 - There is no fixed pass rate. In 2026, 1,484 of 5,111 entries won.
 - The 2026 round took entries from 1 April to 21 May, with results on 15
-  October. The fees listed for 2026 were 16,500, 71,500 and 181,500 yen for
-  successive stages. The 2027 dates were not out on 2026-12-26.
+  October ([schedule](https://www.g-mark.org/en/apply/gda/schedule)). The
+  [fees](https://www.g-mark.org/en/apply/gda/fees) listed for 2026 were 16,500,
+  71,500 and 181,500 yen for successive stages, 269,500 yen for a winner. The
+  2027 dates were not out on 2026-12-26.
 
 ## What this means for the work
 
@@ -40,6 +42,10 @@ quote a date, a fee or a category.
 
 ## Check the review and the entry
 
+- First search the repo for earlier award notes and decisions (a draft entry,
+  "no paid awards"). They set what the owner already chose.
+- Pictures of the product in the repo may be older than the product. Say which
+  screens you did not see as they are now.
 - One numbered list of fixes, each with what to do. No second list beside it.
 - Every page and state has its line, or is named as not seen.
 - Name the known product a juror will say it looks like, and mixed picture

@@ -44,7 +44,21 @@ Neighbors: `audit-ux-journeys`, `enhance-web-ux`, `enhance-ux-laws`, `enhance-on
   skipped it wrote good page notes and missed what the newcomers named at once:
   numbers that disagree, locked buttons nobody had mentioned, a page for programmers.
 - List every route from the code, not from the menu: detail pages, settings,
-  sign-in, dialogs and out-of-credit screens are what gets left behind.
+  sign-in, dialogs and out-of-credit screens are what gets left behind. Inside
+  each route, list every step and every ending of a long action.
+- Read the app's recorded decisions on the menu, names and help text first,
+  and the tests that pin a menu's size or names. They win over these checks:
+  a recorded name stays and its purpose line carries the meaning. A clash
+  goes to the owner as a finding.
+- Count what is drawn, not what is written. Follow one purpose line from its
+  page to the shared header: an explanation may sit in the code and never
+  reach the screen. Search the text files for purpose lines nothing shows.
+- More than about 25 pages: list them all in one table, fix the shared parts,
+  then the one menu group whose names are hardest to tell apart. Report the
+  rest as "listed, not looked at".
+- No menu, only a row of screens: test their order. Two menus (tabs and a
+  bottom bar, phone and desktop): the same names in both, and every entry
+  works from every page.
 - Write the job as 3 to 6 steps. If two kinds of people use the app, write both.
 - Shared navigation is what everybody has learned. Build one real page and the
   menu with the app's own parts and data, show before and after, and get a yes
@@ -63,7 +77,14 @@ Neighbors: `audit-ux-journeys`, `enhance-web-ux`, `enhance-ux-laws`, `enhance-on
 - No two entries could both be the answer to the same question.
 - A renamed page still opens at its old address with its parameters, and search
   finds it by its old name. Search the docs, emails and help texts for the old name.
-- The page title, the menu entry and the browser tab say the same thing.
+- The page title, the menu entry and the browser tab say the same thing
+  (unless the entry opens a tab inside that page), and
+  each language's names mean the same: a translation can give one page two
+  names. Compare the language files, and give the newcomer a second language.
+- A phone app with tabs: for each page without a tab, name the tab that leads
+  to it and count the presses.
+- Each page has its own address, so Back and a sent link work. A page that is
+  only a state inside another page is a finding.
 - Words that sound alike (approval, acceptance, application) are told apart
   where they first meet, or one of them goes.
 - A page in developer words (keys, types, table names) is rewritten for the
@@ -73,8 +94,11 @@ Neighbors: `audit-ux-journeys`, `enhance-web-ux`, `enhance-ux-laws`, `enhance-on
 
 - One or two plain sentences: what this page is for, and when to come here.
   Where it helps, how things stand now, from real data.
-- It names the next step. One filled button per view; the others are quieter.
-- The person can hide the note and bring it back. No tour laid over the page:
+- It names the next step. One filled button per view or pane; the others are
+  quieter. No page header: the line goes at the top of the first thing a phone
+  shows.
+- One line may stay. A longer note can be hidden and brought back. No automatic tour laid over the page
+  (one the person starts → `enhance-onboarding`):
   people skip those and forget them
   ([NN/g](https://www.nngroup.com/articles/onboarding-tutorials/)).
 - Leave out what the page already shows. A note that repeats the title is noise.
@@ -83,18 +107,30 @@ Neighbors: `audit-ux-journeys`, `enhance-web-ux`, `enhance-ux-laws`, `enhance-on
 - One note per page. Merge it with a banner that is already there. On a phone
   and at 1440x900 the first real record or control stays on the first screen.
 - What this person cannot do here, and how to get it, is said on the first page,
-  not after they press a locked button.
+  not after they press a locked button. The one exception is a purchase the
+  store rules forbid in this build: that button is hidden.
+- A page opened from a link someone sent says whose it is, and offers only what
+  that visitor may do.
 
 ### After a press
 
 - Something changes at the place of the press within 0.1 s. Past 1 s it says
   what is running; past 10 s it shows progress and a way to leave or stop
   ([NN/g](https://www.nngroup.com/articles/response-times-3-important-limits/)).
+  The full list of waiting and failing states is in `audit-ui-states`.
 - It ends in a result the person can see: the saved thing, a count, a link to it.
 - Three endings, three texts: done, refused with the reason, and no answer.
   "No answer" says what is not known and where to look. It never says "failed"
-  when nobody reported a failure.
+  when nobody reported a failure. If the press may have cost money, it says so
+  and how to check before trying again.
 - Pressing twice does not do it twice.
+- In a row of steps, Next and Back name where they lead, and a refusal names
+  the fields that are still empty.
+- A hint names the gesture the control takes: tap, hold or swipe. The text
+  after a press says what happened, not the name of the key.
+- After a failure the strongest button fits the cause: the same input again,
+  new input, or wait.
+- "Saved" is true only if the value shows up somewhere. Find that place in the code.
 - Show the effect on the person's own content where you can, before they commit.
 
 ### Honest states
@@ -103,13 +139,15 @@ Neighbors: `audit-ux-journeys`, `enhance-web-ux`, `enhance-ux-laws`, `enhance-on
   unknown is never green.
 - Write down every count on every first screen. The same thing has the same
   number everywhere, or the label says why not (period, filter, tax). A number
-  that counts up shows wrong values until it stops, so show the final one.
+  that counts up for more than a second shows wrong values, so show the final one.
 - Each status and each way to finish has its own meaning in words on the page:
   what is the difference between checked, done, sent and put away?
 - What a newcomer looks for and the app does not have (yesterday's work, undo,
   starting over) goes to the owner as a list. Do not hide it behind a label.
+  Search the code first: a reset or undo that nothing calls is a fix to make,
+  not a question for the owner.
 - One function decides a status. Two places that work it out themselves will
-  disagree on screen one day.
+  disagree on screen one day. A later press does not undo an earlier status.
 - Empty, loading, not allowed and broken look different, and each has a next step.
 
 ## The newcomer test
@@ -117,21 +155,32 @@ Neighbors: `audit-ux-journeys`, `enhance-web-ux`, `enhance-ux-laws`, `enhance-on
 Run it before the first change and again after the last, with the same tasks:
 
 1. Write 8 to 12 tasks in the person's words, without using any menu word.
-2. Give a fresh agent only the menu text and one screenshot per page: no repo
-   and no history. If you cannot start one, ask someone who has not seen the
-   app. Do not grade it yourself.
-3. For each task ask where they would click first, and why. For each
-   screenshot ask what the page is for and what they would do next.
-4. Report right first choices out of the total, and fix the misses.
+   Write the right answer beside each one before you send them.
+2. Give a fresh agent only the menu text and one screenshot per page, and per
+   wait, error and limit state: no repo and no history. If you cannot start
+   one, ask someone who has not seen the app. Do not take the test yourself.
+3. No current screenshot? Copy each screen's words in order from the code that
+   draws it, not from the strings file: icon-only buttons, hints and the
+   labels shown after a press included, the filled button marked. Check the
+   copy before you send it, and say that layout was not tested.
+4. For each task ask where they would click first, why, and whether they are
+   sure or guessing. For each screen ask what it is for and what they would
+   do next.
+5. Report right first choices and how many of them were sure, out of the
+   total. A right guess is a miss to fix.
+6. Use a new agent for each run: one that saw "before" is no longer new. No
+   agent and no person available? Write "not run" and why, give no score, and
+   walk each press in the code to its ending instead.
 
 This stands in for real people. Report it as that, never as user research.
 
 ## Self-critique before reporting
 
 - Every page from the code is either changed or named as left alone, with the reason
-- Looked at 375 and 1440 px, in the longest language the app ships
+- Looked at 375 and 1440 px (phone app: smallest phone, largest text setting),
+  in the longest language the app ships. Not looked at? Say so.
 - Slow and failed answers were forced, not imagined
-- Old addresses were opened, and old names searched
+- Old addresses and links into the app were opened, and old names searched
 - The report gives the test score before and after, and what got worse
 
 ## Sources

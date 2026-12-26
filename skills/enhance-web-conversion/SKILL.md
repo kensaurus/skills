@@ -3,8 +3,8 @@ name: enhance-web-conversion
 description: >
   Conversion pass for landing, pricing, and upgrade paths: positioned hero,
   one CTA, real proof, anchored tiers, upgrade prompts at value moments. Use
-  when "pricing page", "improve conversion", or "paywall UX". Page build →
-  enhance-web-landing.
+  when "pricing page", "improve conversion", "paywall UX", or "checkout looks
+  like a scam". Page build → enhance-web-landing.
 license: MIT
 ---
 
@@ -108,29 +108,52 @@ pricing CTA. Fabricated or anonymous "Jane D., CEO" quotes are removed, not kept
 Fixing a "looks like a scam" plan, credit or checkout page is about clarity,
 not badges. In a 2025 Baymard survey 19% had left a checkout because they did
 not trust the site with their card
-([Baymard](https://baymard.com/blog/perceived-security-of-payment-form)).
+([Baymard](https://baymard.com/research-articles/perceived-security-of-payment-form)).
 
+- What does not apply: with no store build, skip the store checks; with
+  one-time packs, skip the renewal and plan-change checks. Where the
+  vendor draws the card page, check what you send it, and say "plus tax" beside
+  the price if the total is not known yet. With no browser, read the checkout
+  session settings and say the page was not seen.
 - First find what buyers really meet. Follow every buy button on the web, in the
   iPhone build and in the Android build. If a payment vendor's ready-made page
   opens first and your own page is only the fallback, that is the cause: show
   your own page and let the vendor or the store do the charge.
-- A button that leads to "can't be bought here" is hidden, not explained.
-- Terms, support page, checkout and store text give the same refund rule.
-- The billed amount, in the buyer's currency, is the largest figure and is there
-  before any charge. Credits and tokens say what they buy in real use.
-- The total with tax and fees comes before the card fields. No late conditions.
-- Open the real checkout, in the store build too: product name, seller name,
-  icon, language, refund terms and a contact match the app. An unknown company
-  name or a code request without a reason reads as fraud.
-- The smallest plan that fits is chosen first, never the dearest. One name for
+- A button that leads to "can't be bought here" is hidden, not explained. A
+  phone app that sells only through the stores: the purchase code is
+  `audit-monetization-iap`'s; these checks cover the words and the order. Where
+  the words cannot be true without a code change, list the change.
+- Terms, support page, checkout and store text give the same refund, renewal,
+  cancel and limit rules. Where they differ, report it: the owner picks, not you.
+- An offer reads the same on the prompt, your page and the checkout: free days,
+  the first charge, who gets it.
+- Press each buy button signed out: sign-in opens there and returns to the
+  chosen plan.
+- The billed amount, in the buyer's currency, with tax and fees, is the largest
+  figure and is there before any charge. Credits and tokens say what they buy in real use. Billing
+  by use shows the unit price, the default cap in money and the most one bill
+  can be. No fixed "save 40%" beside prices a store sets per country.
+- Open the real checkout in the vendor's test mode or the store sandbox,
+  never with a real card: product name, seller name,
+  icon, language, refund terms and a contact match the app.
+- A plan or credit picker never starts on the dearest choice. A default
+  recorded in the code or in a decision is reported, not changed. One name for
   the thing on sale, everywhere.
-- Every promise on the page names the check in code that delivers it. Remove
-  what is free already.
-- The card fields sit in one framed block. A payment page has no confetti,
-  crowns, glow, offers or menu, and no layout faults.
-- The button says the next step ("Pay ¥480"). An error keeps what was typed.
-- Test success, cancel, a slow confirmation, a refused card and "already
-  bought". Each ends in words that say whether money moved.
+- Every promise on the page is kept by code you can point to. Where
+  part is free, say how much before the price.
+- Before the first buy button: one payment or a renewing one, and who charges.
+- The screen with the card fields or the last buy button has no confetti,
+  crowns, glow, offers or menu, and no line or mascot that tells the buyer
+  to buy. A reason to buy belongs one screen earlier.
+- The button says the next step ("Pay ¥480"). Where it opens the vendor's page
+  or the store's sheet it names the thing and the price ("Get 500 credits ·
+  $5"), and that page does the paying. An error keeps
+  what was typed.
+- In test mode, test success, cancel, a slow confirmation, a refused card and "already
+  bought", and a plan change made outside checkout. Each ends in words that say
+  whether money moved. No answer: say it is not known and where to look, never
+  "nothing was charged". Store builds: payment waiting for approval and
+  "already owned" never say "try again". On a device → `mobile-emulator-test`.
 
 ### 4. In-app upgrade prompts  [HIGH freedom]
 
