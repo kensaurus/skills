@@ -250,12 +250,16 @@ build: {
       manualChunks: {
         'react-vendor': ['react', 'react-dom'],
         'router': ['react-router-dom'],
-        'charts': ['recharts'], // or whatever charting lib
       },
     },
   },
 },
 ```
+
+Never name a group for a library that only a lazy route uses: React can end up inside
+that chunk, and then every page downloads it. On Vite 8 use `codeSplitting.groups` with
+React at the highest priority. After each change, open every lazy route: groups that
+import each other can crash a page.
 
 **Next.js** — configure `splitChunks` in `next.config.*` only if the default
 chunking is creating sub-optimal splits. Prefer `dynamic()` over manual config.

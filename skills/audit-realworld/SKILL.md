@@ -116,7 +116,7 @@ RealWorld reference chosen: <stack impl> (spec-compliant? maintained?)
 ### 1c. Research current best practices
 
 Follow the `/research` protocol for the detected stack (Context7 for library
-docs; Firecrawl for current patterns, dated to now). Anchor recommendations to
+docs; web search for current patterns, dated to now). Anchor recommendations to
 the versions actually installed in the repo.
 
 ---

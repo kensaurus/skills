@@ -112,10 +112,10 @@ Resolve each major dependency (`@tanstack/react-query`, `axios`, `zod`), then qu
 "staleTime gcTime retry error handling optimistic updates" (TanStack Query v5 renamed `cacheTime` to `gcTime`). Call bodies:
 [references/research-calls.md](references/research-calls.md) §Context7.
 
-### 1b. Firecrawl — Current API Patterns
+### 1b. Current API patterns
 
 Search `<FRAMEWORK> API integration best practices [current year]` (limit 5, web source), then one
-query per topic below. Call body: [references/research-calls.md](references/research-calls.md) §Firecrawl.
+query per topic below. Call body: [references/research-calls.md](references/research-calls.md) §Web search.
 
 | Topic | Query |
 |-------|-------|

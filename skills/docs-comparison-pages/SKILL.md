@@ -59,7 +59,7 @@ real query; skip alternatives nobody compares against.
 
 ### 2. Verify facts  [LOW freedom — run exactly]
 
-For each alternative: fetch its pricing page, feature/limits page, and docs this session (Firecrawl or WebFetch) — recognizing the product's name is not knowing its current prices or limits, so fetch even for products you know well. Record `URL · fetched date · quote` in a source
+For each alternative: fetch its pricing page, feature/limits page, and docs this session (any search or fetch tool) — recognizing the product's name is not knowing its current prices or limits, so fetch even for products you know well. Record `URL · fetched date · quote` in a source
 block at the bottom of the page. Product-side facts come from the repo
 (`pricing`, limits, feature flags) with file references. Anything
 unverifiable is omitted, not softened.

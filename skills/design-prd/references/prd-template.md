@@ -4,7 +4,7 @@ The full ten-section PRD skeleton that SKILL.md §Step 4 fills in. Copy it to `t
 
 ## Contents
 
-- Template (sections 1–10: Overview, Goals, User Stories, Functional Requirements, Non-Goals, Technical Feasibility, Competitive Analysis, UI/UX Considerations, Data Model, Open Questions)
+- Template (sections 1–11: Overview, Goals, User Stories, Functional Requirements, Non-Goals, Technical Feasibility, Competitive Analysis, UI/UX Considerations, Data Model, Acceptance criteria, Open Questions)
 
 ## Template
 
@@ -95,7 +95,7 @@ The full ten-section PRD skeleton that SKILL.md §Step 4 fills in. Copy it to `t
 ## 7. Competitive Analysis
 
 ### How Others Solve This
-[Summary from Firecrawl research]
+[Summary of the research, with links]
 
 | Product | Approach | Strength | Weakness |
 |---------|----------|----------|----------|
@@ -130,23 +130,24 @@ The full ten-section PRD skeleton that SKILL.md §Step 4 fills in. Copy it to `t
 |-------|-------------|---------|
 | [table] | [columns] | [why needed] |
 
-### New Tables / Changes
-```sql
--- New table or ALTER TABLE
-CREATE TABLE IF NOT EXISTS [table_name] (
- id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
- [columns...],
- created_at timestamptz NOT NULL DEFAULT now(),
- updated_at timestamptz NOT NULL DEFAULT now()
-);
-```
+### New data to store
+| What | Why | Who may read it | Who may change it |
+|------|-----|-----------------|-------------------|
 
-### RLS Policies Needed
-- [Policy description]
+(No SQL: the build step writes it.)
 
 ---
 
-## 10. Open Questions
+## 10. Acceptance criteria
+
+- [Given / when / then, one per P0 requirement]
+- [Who or what is left out of each success metric, such as people on leave]
+
+---
+
+## 11. Open Questions
+
+Each with the default used until it is answered.
 
 - [ ] Q1: [Unresolved question]
 - [ ] Q2: [Unresolved question]

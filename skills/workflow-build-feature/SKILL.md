@@ -108,6 +108,9 @@ Before any browser action, apply `protocol-browser-anti-stall` rules.
 
 ## Phase 5: PR (read workflow-pr)  [LOW freedom — hand off]
 
+Only when the user asked for a PR or a push. Otherwise leave the work uncommitted and put
+the PR text in the report.
+
 > Load the `workflow-pr` skill now and follow it.
 
 Include in the PR description:
@@ -125,4 +128,4 @@ Include in the PR description:
 - [ ] Unit tests cover happy path + at least one error path
 - [ ] Smoke test drove the live app and found no blockers
 - [ ] DB migration applied and verified (if applicable)
-- [ ] PR open with description and evidence
+- [ ] PR open with description and evidence, if the user asked for a PR or a push. If not: the work left uncommitted, the PR text in the report, and one line saying so

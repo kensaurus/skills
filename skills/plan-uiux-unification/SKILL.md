@@ -165,7 +165,7 @@ P0 = broken/inaccessible/brand-breaking · P3 = cosmetic. Quantify where possibl
 
 ## Phase 6 — Research  [HIGH freedom]
 
-Firecrawl / web for **current year** best practices — search each named standard as written rather than answering from memory; cite sources:
+Web search for **current year** best practices — search each named standard as written rather than answering from memory; cite sources:
 
 - Token architecture (semantic/layered, W3C DTCG)
 - IA + visual hierarchy · UX writing · anti-AI-slop aesthetics · WCAG 2.2
@@ -214,7 +214,7 @@ unless the user explicitly approves execution in a follow-up.
 
 | MCP | Use |
 |-----|-----|
-| Firecrawl | Phase 6 research, anti-AI-slop patterns, WCAG/token governance |
+| Web search | Phase 6 research, anti-AI-slop patterns, WCAG/token governance |
 | Playwright browser | Optional Phase 3 visual evidence; own named session (`-s=…`) per `protocol-browser-anti-stall` |
 | Context7 | Component library / Tailwind docs when naming canonical primitives |
 | Sequential Thinking | Not needed — the IA map and collision analysis go in the deliverable |

@@ -97,7 +97,7 @@ git diff --stat "$(git merge-base origin/main HEAD)"   # committed and uncommitt
 
 3. **Stack & dev URL** (only what you need): `scripts.dev` port; auth +
    test credentials (`.env.local`, `.env.test`, README — ask once if none);
-   backend MCPs this session: Supabase, Sentry, Firecrawl.
+   backend MCPs this session: Supabase, Sentry.
 
 4. **Write the test plan** before opening the browser:
 

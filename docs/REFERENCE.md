@@ -57,7 +57,7 @@ The skills are text, so they run nothing by themselves. Your agent runs what the
 - use a Langfuse project: read its traces, scores and prompts, and create prompt versions (2)
 - read `.env` files: which variables exist, and test sign-ins kept there (41)
 - check a live deployment, and roll it back if it fails (16)
-- look up current docs (web search and fetch, or the Context7 and Firecrawl MCP servers if you connected them) (29)
+- look up current docs (web search and fetch, or the Context7 and Firecrawl MCP servers if you connected them) (23)
 - save a summary of the current conversation to your system's temp folder, when you ask for a handoff (1)
 - write progress files in the repo (`.cursor/*-state.md`) (14)
 <!-- ACTIONS:END -->

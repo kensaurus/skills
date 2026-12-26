@@ -136,7 +136,7 @@ Use MCP when available:
 |-----|-----|
 | Supabase | `list_tables`, policies, advisors — verify tables/RLS exist |
 | Sentry | Production errors on related routes — swallowed failures |
-| Firecrawl | Current-year Supabase RLS + Sentry instrumentation patterns |
+| Web search | Current-year Supabase RLS + Sentry instrumentation patterns |
 | Playwright | Click dead-looking controls; observe network/nav |
 
 Never invent table names or endpoints.
@@ -160,7 +160,7 @@ Group by page/screen. Quantify totals.
 
 Per confirmed stub: proposed wiring (target, contract, auth, states) + one-line "what must keep working."
 
-**Industry-standard enhancements** (cite current year via Firecrawl):
+**Industry-standard enhancements** (cite current year via web search):
 
 - Typed Supabase client + generated types; RLS on every public table; test as non-owner
 - Replace empty `catch` with handling + Sentry capture; breadcrumbs/tags/release

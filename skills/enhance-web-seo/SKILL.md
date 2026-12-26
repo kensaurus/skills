@@ -149,7 +149,7 @@ Validate each JSON-LD block found in Phase 1a:
 
 ## Phase 3: Research current best practices  [HIGH freedom]
 
-Follow `/research`: Context7 for the framework's metadata, sitemap, and robots API; Firecrawl for current Google guidance on CWV, structured data, and rich results, dated to now. Anchor to the framework version actually installed.
+Follow `/research`: Context7 for the framework's metadata, sitemap, and robots API; web search for current Google guidance on CWV, structured data, and rich results, dated to now. Anchor to the framework version actually installed.
 
 ---
 

@@ -1,6 +1,6 @@
 # Research call shapes
 
-Context7 and Firecrawl MCP call bodies for Step 1 of `SKILL.md`.
+Context7 call bodies and web search topics for Step 1 of `SKILL.md`.
 
 ## Context7: library documentation
 
@@ -22,7 +22,7 @@ context7:query-docs
 
 Run for each major dependency (e.g., `@tanstack/react-query`, `axios`, `zod`).
 
-## Firecrawl: current API patterns
+## Web search: current API patterns
 
 Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
 

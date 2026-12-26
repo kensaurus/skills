@@ -61,7 +61,7 @@ forms, bow out.
 ## Phase 1 — Research + prioritize  [HIGH freedom]
 
 Follow `/research`: Context7 for the detected form/validation library's current API;
-Firecrawl for current form UX/a11y guidance dated to now. Prioritize forms by traffic and
+Web search for current form UX/a11y guidance dated to now. Prioritize forms by traffic and
 risk (auth, payment, destructive actions first).
 
 ---

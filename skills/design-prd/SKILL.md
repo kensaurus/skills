@@ -211,7 +211,7 @@ Numbered questions, lettered A–D options, closing with `Reply with selections 
 
 ### Template
 
-Ten sections, in order: Overview (problem, proposed solution) → Goals table with success metrics → User Stories (primary + edge case) → Functional Requirements as P0/P1/P2 checkboxes → Non-Goals → Technical Feasibility (existing vs new infrastructure, complexity table) → Competitive Analysis table from the Firecrawl research → UI/UX Considerations (screens, borrowed patterns, accessibility) → Data Model (tables used, SQL for new tables, RLS policies) → Open Questions.
+Eleven sections, in order: Overview (problem, proposed solution) → Goals table with success metrics → User Stories (primary + edge case) → Functional Requirements as P0/P1/P2 checkboxes → Non-Goals → Technical Feasibility (existing vs new infrastructure, complexity table) → Competitive Analysis table from the research → UI/UX Considerations (screens, borrowed patterns, accessibility) → Data Model (tables used, new data to store, who may read it; no SQL) → Acceptance criteria, including who is left out of each success metric → Open Questions, each with the default used until answered.
 
 Full template: [references/prd-template.md](references/prd-template.md).
 
@@ -223,13 +223,13 @@ List the feature's key user actions (usually one to five). For each, hand off to
 
 ## Step 5: Iterate  [HIGH freedom]
 
-Present the PRD, take the user's edits, resolve the open questions, and confirm it is ready to save before writing the file.
+Save the PRD as a draft with a default for each open question. Then present it, take the user's edits and update the file.
 
 ---
 
 ## Step 6: Save  [LOW freedom — run exactly]
 
-**Location:** `tasks/prd-[feature-name].md`
+**Location:** where the repo already keeps PRDs, specs or plans (often `docs/`). Only when there is no such folder: `tasks/prd-[feature-name].md`
 
 **Naming:**
 - All lowercase

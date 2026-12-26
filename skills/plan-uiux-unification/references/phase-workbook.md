@@ -76,7 +76,7 @@ See `output-templates.md`. Group by severity; quantify; include risk column.
 
 ## Phase 6 — Best-practice research (current year)
 
-Use Firecrawl / web research; cite findings; note where this app diverges:
+Use web search; cite findings; note where this app diverges:
 
 - Design-system governance + token architecture (layered/semantic, W3C DTCG)
 - IA + visual hierarchy

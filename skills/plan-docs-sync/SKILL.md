@@ -100,7 +100,7 @@ Quantify: e.g. "9 phantom env vars, 14 undocumented endpoints, 6 onboarding step
 
 Per drift: before/after correction + "what's still accurate here". **Plan only — no rewrites until approval.**
 
-**Industry enhancements** (Firecrawl, current year): docs-as-code, doc-in-same-PR, CI drift vs `.env.example` + CLI help, generated API refs, `llms.txt`.
+**Industry enhancements** (web search, current year): docs-as-code, doc-in-same-PR, CI drift vs `.env.example` + CLI help, generated API refs, `llms.txt`.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 

@@ -75,7 +75,7 @@ Read `references/preservation-contract.md`. Follow it; do not restate it.
 8. Guardrails + research citations
 ```
 
-Sentry MCP: security-related production errors. Firecrawl: current OWASP + Supabase patterns.
+Sentry MCP: security-related production errors. Web search: current OWASP + Supabase patterns.
 
 Delegate a scan pass to a subagent only when it is sizeable, independent of the others, and its raw output (audit dumps, grep results) has no place in the plan; brief it with the exact commands and the columns to return, and it inherits this pass's rules — it edits nothing and never pastes a secret value. Long sweeps are expected — context compaction exists, so finish the inventory rather than wrapping up early.
 

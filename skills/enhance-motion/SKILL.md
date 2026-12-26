@@ -91,7 +91,7 @@ INCOHERENCE FOUND: <e.g. 4 easing curves, 3 durations for the same interaction>
 
 ### 1a. Research (current)
 
-Follow the `/research` protocol: Context7 for the chosen library's current API, Firecrawl
+Follow the `/research` protocol: Context7 for the chosen library's current API, web search
 for current patterns dated to now. Anchor to versions actually installed. Motion (formerly
 Framer Motion) is `motion` on npm.
 

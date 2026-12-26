@@ -77,7 +77,7 @@ component structural traversal.
 
 Record: target type (web / RN/Expo / Capacitor / mixed); dev URL/port;
 auth pattern; test credentials (`.env.local`, `.env.test`, README);
-backend MCPs (Supabase, Sentry, Firecrawl).
+backend MCPs (Supabase, Sentry).
 
 ### 0b. Pick the automation driver
 
@@ -256,7 +256,7 @@ Priority (highest real-world impact first):
 | 5 | Security headers | Missing CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` |
 | 6 | Capacitor MASVS | `allowUniversalAccessFromFileURLs`? Unvalidated bridge? XSS → native plugin? |
 
-Correlate with Sentry (401/403/CSP, last 30 days) and current OWASP via Firecrawl.
+Correlate with Sentry (401/403/CSP, last 30 days) and current OWASP via web search.
 
 ---
 
