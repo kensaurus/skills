@@ -3,8 +3,7 @@ name: meta-mcp-builder
 description: >
   Build Model Context Protocol (MCP) servers that expose services, APIs, and
   data as typed tools for agents. Use when "build an MCP server", "give Claude
-  access to X", "create an MCP tool", "expose my API to an agent", or "AI
-  agent integration".
+  access to X", or "expose my API to an agent".
 license: MIT
 ---
 

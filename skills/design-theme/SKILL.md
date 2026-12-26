@@ -2,9 +2,8 @@
 name: design-theme
 description: >
   Apply one of 11 preset themes (colors, fonts) to slides, docs, or landing
-  pages. Use when "apply theme", "color palette", "brand colors", "styling
-  slides", "presentation design", "visual identity", or styling artifacts
-  consistently.
+  pages. Use when "apply theme", "color palette", "brand colors", or "styling
+  slides".
 license: MIT
 ---
 

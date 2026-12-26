@@ -33,7 +33,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 ---
 
-## Skills (165)
+## Skills (167)
 
 ### Enhance
 
@@ -56,6 +56,16 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 **Triggers:** "apply UX laws", "too many choices", "hard to tap", "users drop off mid-flow", "CTA doesn't stand out", "no progress indicator"
 **What it does:** Measure-then-fix pass on one screen or flow against seven Laws of UX (Fitts, Hick, Miller, Jakob, Zeigarnik, Goal-Gradient, Von Restorff). A browser probe measures tap targets, competing accents, choice sets, unlabeled fields and progress cues at phone and desktop widths; an eight-check flow walk covers what the DOM cannot show (resume after reload, dead controls, pasted codes). Each law carries its precondition and what it does not say, so it will not cap menus at seven or apply Hick to a lookup list. Progress and resume cues must read real state; drafts never store card numbers or codes. Reports before → after per metric.
 **Related:** `enhance-web-ux`, `audit-ux`, `audit-accessibility`, `enhance-web-forms`, `enhance-onboarding`, `enhance-web-conversion`, `audit-responsive`
+
+#### `enhance-self-explaining-ui`
+**Triggers:** "I don't know what this page is", "confusing app", "not logical", "what do I do here"
+**What it does:** Whole-app pass so that a newcomer can use it without help: the menu in the order of the person's job, plain page names (old addresses and names still work), one purpose line per page, and an answer from every button, including an honest "no answer came". Tested before and after by a fresh agent that sees only the menu and screenshots.
+**Related:** `audit-ux-journeys`, `enhance-web-ux`, `enhance-ux-laws`, `enhance-onboarding`, `audit-ui-states`
+
+#### `enhance-immersive-ui`
+**Triggers:** "make it immersive", "feel like a game", "still looks like a web page"
+**What it does:** Turns a flat app into picture-led screens and checks what usually breaks: words on pictures, bars that eat a phone screen, endless motion, repeated art, forgotten dialogs, weight.
+**Related:** `enhance-mobile-native-feel`, `enhance-motion`, `design-generative-art`, `enhance-web-web3d`
 
 #### `enhance-web-landing`
 **Triggers:** "build a landing page", "portfolio", "marketing site", "anti-slop", "Awwwards-style", "premium frontend", "make it not look AI-generated", "taste"

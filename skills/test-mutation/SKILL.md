@@ -3,8 +3,7 @@ name: test-mutation
 description: >
   Run mutation testing (StrykerJS, mutmut) to measure whether tests assert
   behavior, not just execute lines. Use when "add mutation testing", "are our
-  tests real", "can our test suite be gamed", or after an agent bulk-generated
-  tests.
+  tests real", or after an agent bulk-generated tests.
 license: MIT
 ---
 

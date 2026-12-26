@@ -2,8 +2,7 @@
 name: plan-docs-sync
 description: >
   Plan-only audit of documentation against actual code behavior. Use when
-  "docs drift", "sync docs with code", "audit documentation", "stale README",
-  "onboarding docs broken", "phantom docs", or "docs out of date".
+  "docs drift", "audit documentation", "stale README", or "docs out of date".
   Decisions/ADRs → docs-adr.
 license: MIT
 effort: high

@@ -10,6 +10,11 @@
  * fails if an edit no longer matches its source or a name has no phrase.
  */
 const PHRASES = {
+  "enhance-self-explaining-ui": "a pass that makes the app explain itself",
+  "enhance-web-redesign": "a redesign of an existing app",
+  "enhance-immersive-ui": "a picture-led redesign",
+  "audit-ui-states": "a check of loading, empty and error states",
+  "enhance-web-conversion": "a pricing and checkout pass",
   "audit-agent-speed": "an agent-speed audit",
   "audit-auth-flows": "a sign-in and session audit",
   "audit-codemod-safety": "a review of the bulk transform",

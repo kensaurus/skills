@@ -3,8 +3,7 @@ name: plan-dependency-provenance
 description: >
   Plan-only audit of dependencies for hallucinated or slopsquatted packages,
   supply-chain risk, and license gaps. Use when "check my dependencies", "is
-  this package real", "slopsquatting", "SBOM", or "did the AI hallucinate a
-  package".
+  this package real", or "SBOM".
 license: MIT
 effort: high
 ---

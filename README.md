@@ -8,7 +8,7 @@
 
 ## TL;DR
 
-- **What it is:** 165 free recipes, called skills, for AI coding agents such as Claude Code and Cursor. A recipe says what to check, what to test, and when to stop and ask you.
+- **What it is:** 167 free recipes, called skills, for AI coding agents such as Claude Code and Cursor. A recipe says what to check, what to test, and when to stop and ask you.
 - **How you use it:** run one command, restart your agent, then type `/kenji` and the job in your own words.
 - **Start here:** `npx @kensaurus/skills@latest --claude` (or `--cursor`, `--codex`, `--gemini`). It writes only to your home folder, and `--uninstall` puts everything back.
 - **Does it help?** On long plans it stops the agent from quitting early. On many ordinary jobs a good agent does as well without it. [The numbers](#-does-it-help) say where.
@@ -55,7 +55,7 @@ npx @kensaurus/skills@latest --claude --dry-run
 
 **Good to know**
 
-- **You get the 32 everyday skills first.** Add `--profile all` for all 165, or [pick a set](#skill-sets).
+- **You get the 32 everyday skills first.** Add `--profile all` for all 167, or [pick a set](#skill-sets).
 - **Your own files stay.** Only files with the same name are replaced. For Claude Code it also adds [a stop check](docs/INSTALL.md#the-stop-hook), [notifications and a status line](docs/INSTALL.md#notifications-and-the-status-line). To leave those out, add `--only skills,commands,agents,rules`.
 - **To remove it,** run `npx @kensaurus/skills@latest --uninstall`. It lists what goes, asks first, and puts back the files you had.
 
@@ -99,6 +99,7 @@ Sometimes. We gave agents the same job with a skill and without it, and compared
 | Answers for beginners, with the [starter](docs/START-WITHOUT-A-TERMINAL.md): 24 questions | 19 | 5 | 0 |
 
 - **Why 2.20.0 lost:** long reports, and extra work that nobody asked for. Version 2.21.0 rewrites 159 skills because of that, and is now about even with a good agent on its own.
+- **New design skills in 2.22.0:** about even with a good agent on its own. One for design awards lost all four of its tests, so we left it out.
 - **What a skill always saves you** is typing the steps, every time.
 - **You may not need this pack** if your agent already does the job well when you just ask, or if your jobs are mostly one-line edits.
 
@@ -108,7 +109,7 @@ The first two rows ran in Cursor with a Grok model, one run each way. [How we te
 
 <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/skill-anatomy.png" width="100%" alt="What is written in a skill, in five rows. When to use it: fix this bug, it is broken; this one line is all your agent reads until the job comes up. The steps, in order: make the bug happen, find the cause, fix it, test it again. What to prove: the bug is gone and the checks were run again after the last change. When to stop and ask: before it touches your live site, real users' data, money or keys. What to tell you: what changed, what was checked, and what was not.">
 
-Besides the 165 skills there are 63 slash commands, 6 subagents, rules, and settings for connecting tools such as Supabase. The skills come from React, Next.js and Supabase projects; most work on any stack. [Reference →](docs/REFERENCE.md)
+Besides the 167 skills there are 63 slash commands, 6 subagents, rules, and settings for connecting tools such as Supabase. The skills come from React, Next.js and Supabase projects; most work on any stack. [Reference →](docs/REFERENCE.md)
 
 ### Skill sets
 
@@ -117,12 +118,12 @@ Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @
 | Profile | Skills | Installed, with `core` | What it covers |
 |:--------|-------:|----------------------:|:---------------|
 | `core` | 32 | 32 | Orient, grill, build, fix, review, test, ship. Part of every profile. |
-| `web` | 48 | 77 | Design, polish, and audit web front ends |
+| `web` | 50 | 79 | Design, polish, and audit web front ends |
 | `backend` | 36 | 67 | APIs, databases, auth, resilience, LLM features |
-| `mobile` | 17 | 49 | React Native, Capacitor, emulators, store readiness |
+| `mobile` | 19 | 51 | React Native, Capacitor, emulators, store readiness |
 | `growth` | 24 | 56 | Go to market, onboarding, SEO, pricing, launch copy |
 | `maintain` | 29 | 61 | CI gates, dead code, docs sync, agent setup, pack authoring |
-| `all` | 165 | 165 | Everything |
+| `all` | 167 | 167 | Everything |
 
 <details>
 <summary><b>Skill families, with counts</b></summary>
@@ -135,7 +136,7 @@ Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @
 |:-------|------:|:----------------|
 | [Audit — inspect; some then fix](docs/SKILLS.md#audit--inspect-some-then-fix-34) | **34** | Check the codebase: security, UX, analytics, IAP, the skill pack |
 | [Plan — audit first, change only after you approve](docs/SKILLS.md#plan--audit-first-change-only-after-you-approve-23) | **23** | Write a fix plan you approve before any code changes |
-| [Enhance — improve what already exists](docs/SKILLS.md#enhance--improve-what-already-exists-23) | **23** | Polish UI, forms, motion, SEO, PWA, email deliverability |
+| [Enhance — improve what already exists](docs/SKILLS.md#enhance--improve-what-already-exists-25) | **25** | Polish UI, forms, motion, SEO, PWA, email deliverability |
 | [Design — build something new](docs/SKILLS.md#design--build-something-new-11) | **11** | Create new UI, APIs, emails, themes from scratch |
 | [Backend — server & data patterns](docs/SKILLS.md#backend--server--data-patterns-5) | **5** | Auth, caching, queues, realtime, observability |
 | [Mobile — React Native / Capacitor](docs/SKILLS.md#mobile--react-native--capacitor-5) | **5** | RN screens, emulators, Capacitor, App Store prep |
@@ -153,9 +154,9 @@ Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @
 | [Third-party (upstream-maintained)](docs/SKILLS.md#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
 | [Core & cross-cutting](docs/SKILLS.md#core--cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
 | [Cursor IDE skills](docs/SKILLS.md#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **177** | [Every skill, one line each](docs/SKILLS.md) |
+| **Total** | **179** | [Every skill, one line each](docs/SKILLS.md) |
 
-_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **177 skills.** The full list is [docs/SKILLS.md](docs/SKILLS.md); trigger phrases are in [docs/CATALOG.md](docs/CATALOG.md)._
+_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **179 skills.** The full list is [docs/SKILLS.md](docs/SKILLS.md); trigger phrases are in [docs/CATALOG.md](docs/CATALOG.md)._
 
 <!-- SKILL-INDEX:END -->
 
@@ -180,7 +181,7 @@ You talk normally. The agent matches your words against each skill's `descriptio
 <details>
 <summary><b>How many skills, and where do the counts come from?</b></summary>
 
-**165** agent skills in `skills/` plus **12** Cursor-specific skills in `skills-cursor/` (**177** total). Cursor, Codex, Gemini, and the skills CLI get the first set. Claude Code gets both sets. Every count in this README comes from the filesystem: `npm run check:skills` fails CI when a number here drifts, and `npm run fix:skills` rewrites it. The family table is generated by `npm run gen:skill-index`.
+**167** agent skills in `skills/` plus **12** Cursor-specific skills in `skills-cursor/` (**179** total). Cursor, Codex, Gemini, and the skills CLI get the first set. Claude Code gets both sets. Every count in this README comes from the filesystem: `npm run check:skills` fails CI when a number here drifts, and `npm run fix:skills` rewrites it. The family table is generated by `npm run gen:skill-index`.
 
 </details>
 
@@ -201,7 +202,7 @@ Copy `mcp/mcp.json.template` to `~/.cursor/mcp.json` and set the environment var
 <details>
 <summary><b>Why not put the steps in my own rules file?</b></summary>
 
-A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 165 of them.
+A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 167 of them.
 
 </details>
 

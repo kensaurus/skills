@@ -27,6 +27,9 @@ Copy this checklist and tick items as you go:
 
 Neighbors: `housekeep-dead-code`, `housekeep-files`.
 
+Several repos, old branches or old worktrees: read
+[references/many-repos.md](references/many-repos.md) before the first change.
+
 ## How to reason
 
 1. Observe: README drift, unused files, outdated deps

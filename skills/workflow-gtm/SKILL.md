@@ -3,8 +3,7 @@ name: workflow-gtm
 description: >
   Take a shipped repo to market: plan-gtm audit and interview, approval, then
   measure, message, activate, get found, launch, and a weekly loop. Use when
-  "go to market", "grow users", or "increase traffic and visibility". Strategy
-  only → plan-gtm.
+  "go to market" or "grow users". Strategy only → plan-gtm.
 license: MIT
 metadata:
   chain: "plan-gtm audit-analytics enhance-web-conversion audit-registry-listing enhance-readme enhance-onboarding enhance-lifecycle-email enhance-web-seo docs-comparison-pages plan-aeo-readiness docs-launch-kit enhance-growth-loops"

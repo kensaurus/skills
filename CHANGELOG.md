@@ -4,6 +4,64 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
+## [2.22.0] — 2026-12-27
+
+Two new skills for design complaints people type often: "what is this page for?"
+and "it still looks like a web page". `research` now sends such a request to the
+right skill. The pack now has 167 skills.
+
+### Added
+
+- **`enhance-self-explaining-ui`** makes a whole app explain itself. The menu
+  follows the order of the job, pages have plain names, each page says what it is
+  for, the same number is the same everywhere, and every button answers. A
+  newcomer test runs before the first change and after the last.
+- **`enhance-immersive-ui`** makes screens picture-led and game-like, and checks
+  that text stays readable, the content keeps its room on a phone held sideways,
+  and motion stops for people who asked for less of it.
+- **Design awards: a page in `enhance-web-redesign`** with what five juries
+  weigh, dated facts, and checks for an honest entry.
+- **`workflow-housekeep`: many repos in one pass.** How to clean up old
+  worktrees and branches without losing work, and how to merge only what was
+  reviewed.
+
+### Changed
+
+- **`enhance-web-conversion`** checks pages that take money: what the buyer
+  really meets on the web, iPhone and Android, the full price before the card
+  fields, one refund rule everywhere, and whether money moved.
+- **`audit-ui-states`** covers waiting. "No answer came" is its own state and is
+  never shown as "failed".
+- **`research`** names one skill for each design complaint and loads it first.
+- **`complete-everything`** asks of every screen whether a newcomer can say what
+  it is for and what to do next.
+- 14 descriptions are shorter, with the same routing scores, so the new
+  skills fit in the same listing budget.
+
+### Tested
+
+We ran the design work on copies of real apps, once with the skill and once with
+the same agent without it. A fresh agent then compared the results without
+knowing which was which, unless noted.
+
+- Whole app explains itself, two apps: a tie both times, by our count of the
+  newcomers' own scores; no judge compared these. Newcomers were as sure
+  of the menu in both versions (37 of 50 points each time), against 32 and 33 for
+  the original apps. The newcomers were agents, not people.
+- Immersive screens, one app: the skill's version won narrowly. On a phone held
+  sideways its bars left the page free; the other covered 186 of 390 pixels.
+- Payment pages, two apps: the plain agent was better on the first, so a check was
+  added. On the second it was about even. We judged these two ourselves, not blind.
+- Design award review, four apps: the plain agent was narrowly better every
+  time, also after three rewrites. That skill is not in the pack. The award facts
+  and entry checks are now a page in `enhance-web-redesign`.
+- The checks that came out of the last round were added afterwards and not run again.
+- Live routing, one run each: four of four requests loaded the right skill, one of
+  them with `/research` typed in front. For design awards this only shows that the
+  page is found, not that it makes the review better.
+
+---
+
 ## [2.21.0] — 2026-12-26
 
 159 of the 165 skills changed. Each one was run on a real repository beside a

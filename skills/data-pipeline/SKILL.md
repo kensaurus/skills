@@ -3,8 +3,7 @@ name: data-pipeline
 description: >
   Wire ETL, ingestion, cron, and queue jobs with idempotency, atomic writes,
   data contracts, and dead-letters. Use for "build a pipeline", "sync X into
-  Y", "cron double-counts", "dedupe", "backfill", or "the numbers are wrong
-  after a retry".
+  Y", "backfill", or "cron double-counts".
 license: MIT
 ---
 

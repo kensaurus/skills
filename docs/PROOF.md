@@ -43,6 +43,21 @@ The evals above are short tasks. On 2026-12-26 we tested the skills on longer on
 - The second test was made mostly of skills that had lost the first one, so the two rows can't be compared directly. About eleven skills got small fixes after their second run, and those fixes were not run again.
 - We started 159 jobs, one for each skill we could test this way. Eleven gave no fair result: the run failed, or one side could see something it should not. In one of them, the run without the skill downloaded this very pack.
 
+## Design work on real apps (2.22.0)
+
+On 26 and 27 December 2026 we tried the new design skills on copies of real apps. The same agent, a Claude model, did each job twice, with the skill and without it. The version without it could still use the rest of the pack.
+
+| Job | Apps | Result |
+|:--|--:|:--|
+| Make the whole app explain itself | 2 | Tie both times, by our count of the newcomers' answers. Asked where they would press for ten tasks, newcomers were equally sure in both versions (37 of 50 points), and less sure in the original apps (32 and 33) |
+| Immersive, picture-led screens | 1 | Narrowly better with the skill, judged blind |
+| Payment page that looks trustworthy | 2 | One worse, one about even, by our own scoring |
+| Design award review | 4 | Narrowly worse with the skill every time, judged blind |
+
+**What we did about it.** The award skill was rewritten three times, still lost, and was dropped. Its dated facts are now a page in `enhance-web-redesign`. The other skills got the checks that the tests showed were missing. The checks from the last round were not run again.
+
+**What this does not show.** Nine pairs of one run each are too few to prove a difference. The newcomers were agents looking at screenshots, not people using the app.
+
 ## Lean enough to stay whole
 
 <img src="screenshots/sizes-chart-en.svg" width="100%" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte line. mobile-rn-screen 23,448 to 16,530 bytes, enhance-web-web3d 21,868 to 16,439, enhance-capacitor-ui 21,395 to 16,380, audit-ux 18,720 to 16,226, mobile-emulator-test 18,059 to 17,673, housekeep-dead-code 18,029 to 16,856.">

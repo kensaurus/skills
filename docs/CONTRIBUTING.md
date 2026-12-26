@@ -131,7 +131,7 @@ The `description` field is critical — it's how Cursor decides when to use the 
 
 **Rules:**
 - Open with an action verb (`Fix`, `Wire`, `Build`, `Audit`, `Release` …)
-- Keep ≤320 characters (same folding as `scripts/validate-skills.mjs`) — every description rides in every request, ~168 of them, so each character is always-on context
+- Keep ≤320 characters (same folding as `scripts/validate-skills.mjs`) — every description rides in every request, ~167 of them, so each character is always-on context
 - Include 3-6 trigger keywords/phrases users actually type
 - Never write "This skill provides…" or "This skill should be used when…"
 - No AI-tells: avoid `leverage`, `seamless`, `robust`, `powerful`, `elevate`, `cutting-edge`, `delve`, `comprehensive solution`
