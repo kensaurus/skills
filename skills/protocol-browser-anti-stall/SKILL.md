@@ -190,10 +190,16 @@ Actionable information beats a silent freeze.
 
 ## 9. Artifacts  [LOW freedom — run exactly]
 
-- Screenshots, snapshots, and logs go under **`.playwright-mcp/`** (gitignored):
+- Before the first capture, hide both folders from git. This changes nothing in the repo:
+
+  ```bash
+  for d in .playwright-mcp .playwright-cli; do git check-ignore -q "$d/x" || echo "$d/" >> "$(git rev-parse --git-path info/exclude)"; done
+  ```
+
+- Screenshots, snapshots, and logs go under **`.playwright-mcp/`**:
   `screenshot --filename .playwright-mcp/home-390.png`. Name by route + viewport/step.
-- The CLI also auto-writes snapshot `.yml` files to `.playwright-cli/` in the working directory —
-  also gitignored, never committed.
+- The CLI also auto-writes snapshot `.yml` files to `.playwright-cli/` in the working directory;
+  never commit them.
 - Sweep any stray root-level `*.png` / `*.log` into `.playwright-mcp/` before ending the session.
 
 ## 10. Parallel agents  [LOW freedom — run exactly]
