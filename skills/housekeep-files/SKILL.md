@@ -31,11 +31,13 @@ Neighbors: `housekeep-backlog`, `plan-data-integrity`, `plan-secrets-audit`.
 2. Area: company / finance / product / client / site / tax / identity.
 3. Doc type and date: invoice, receipt, contract, tax-return, payroll,
    registration, lease, cv, brand, plan, correspondence, other. Date from
-   the filename first, then the parent folder, else `undated`.
+   the filename first, then the text of the file, then the parent folder,
+   else `undated`. Write a date from the text in the `date` column of `plan.tsv`.
 4. Copy or index: signing keys, credentials, media over the size cap,
    installers: never copied, only cataloged where they already are.
 
-An ambiguous file goes to `90_inbox` with its best-guess tags. Guessing an
+A file whose owner or type is still unclear after reading it goes to
+`90_inbox` with its best-guess tags. Guessing an
 owner wrong files company A's receipt under company B; `90_inbox` files it
 nowhere wrong.
 
@@ -61,7 +63,14 @@ which folders already exist at the destination, and which names repeat
 in more than one place. Then offer the options below and let the person
 choose; each is a different tree, so the plan cannot be written first.
 
-### Option A — Root per owner (default)
+### Small pile (default for under about 30 loose files)
+
+One folder per doc type. Name each copy `{date}-{subject}`. Skip a second
+identical copy and list it. Use `90_inbox` only when the type is unclear. No
+catalog and no scripts: hash the originals, copy, compare the hashes, and skip
+Phases 1 and 2.
+
+### Option A — Root per owner
 
 ```
 <Drive>/<Owner-A>/   00_company  10_finance  20_<site-or-venture>  30_products  40_clients  90_inbox
@@ -132,6 +141,9 @@ source	destination	entity	area	project	doc_type	tags	prefix	catalog_root
   inside a folder row to catalog in place instead of copying: a code
   checkout beside its own zip, a cache. `node_modules`, `.git`,
   `__pycache__`, `.venv`, `.next`, `.cache` are always skipped.
+- `date` (optional 11th column) — a date read from the text of a loose file:
+  `yyyy`, `yyyy-mm` or `yyyy-mm-dd`. Used only when the name has none. Add
+  `exclude` and `date` to the header, in that order, when you use them.
 
 Keep dated expense month-folders and app folders exactly as named. Do not
 plan rows for RAW, video, camera-card dumps, or installers; list those
@@ -179,8 +191,8 @@ What the scripts enforce, identically on both platforms:
   every copy, recounts every count-only folder, and exits non-zero on the
   first missing file. Its `work/verify-report.txt` is the evidence.
 
-Leave a `README-MOVED.txt` in the old root naming the new roots and
-stating that the old tree was not removed.
+Write nothing into the source folder. Name the new roots in the report and say
+that the originals were copied, not moved.
 
 ## Self-critique before reporting
 

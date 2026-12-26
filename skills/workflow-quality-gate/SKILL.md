@@ -28,17 +28,19 @@ Copy this checklist and tick items as you go:
 - [ ] Step 4: Gate 3: bundle size against the 200 KB and 400 KB thresholds
 - [ ] Step 5: Gate 4: performance against the LCP, CLS, INP thresholds
 - [ ] Step 6: Gate 5: unit tests; suite passes, coverage gaps named
-- [ ] Step 7: Verdict: any Critical is NO-GO; 2+ High unmitigated is not GO
+- [ ] Step 7: Verdict: any Critical, or any High without an owner and deadline, is NO-GO
 ```
 
 Neighbors: `workflow-launch-ready`.
 
 ## How to reason
 
-1. Observe: what did each gate actually return?
+1. Observe: first read the repo's own release gates and ADRs, and what kind of
+   release this is. Then note what each gate returned. A limit from this skill that
+   the repo does not set is a recommendation, not a blocker, unless users would be harmed.
 2. Interpret: blocker vs recommended; plan-only fork vs apply-now
 3. Classify: GO / GO WITH CONDITIONS / NO-GO
-4. Severity: any Critical, or 2+ High without a named mitigation, is NO-GO
+4. Severity: any Critical, or any High without an owner and deadline, is NO-GO
 
 ## Worked example
 
@@ -50,7 +52,7 @@ Neighbors: `workflow-launch-ready`.
 ## Self-critique before reporting
 
 - Gates in order: an earlier Critical paused the remaining sweep or was explicitly continued
-- Verdict matches rubric: Critical ⇒ NO-GO; 2+ High without owner+deadline ⇒ not GO
+- Verdict matches rubric: Critical, or any High without owner+deadline ⇒ NO-GO
 - Plan-only honored: user said plan-only ⇒ `plan-security-audit`, not `audit-security` fixes
 - Right owner: dirty tree to a PR → `workflow-release-prep`; silent-bypass of CI → `audit-gate-logic`
 
@@ -75,7 +77,8 @@ their scope.
 **Plan-only fork:** if the user asked for a burndown and no code changes,
 replace Gate 2 with `plan-security-audit` (and `plan-rls-audit` /
 `plan-secrets-audit` when those are the symptom). `audit-security` may
-fix inline; do not use it when the user said plan-only.
+fix inline; do not use it when the user said plan-only. A question such as "is
+this ready to ship?" is report-only: change no code unless the user asks for fixes.
 
 ---
 
@@ -124,7 +127,7 @@ Threshold: first-load JS > 200 KB (gzip) is a Medium defect; > 400 KB is High.
 > Load the `audit-performance` skill now and follow it.
 
 Thresholds (Lighthouse mobile, simulated 4G):
-- LCP > 4 s → High
+- LCP > 4 s → High. Use the median of at least 3 runs; one slow run is a note, not a defect
 - CLS > 0.25 → High  
 - INP > 500 ms → Medium
 
@@ -135,7 +138,9 @@ Thresholds (Lighthouse mobile, simulated 4G):
 > Load the `test-unit` skill now and follow it.
 
 Check: does the existing test suite pass? Are there obvious coverage gaps in
-the code path that was changed for this release?
+the code path that was changed for this release? If the repo has no test suite,
+report it as Medium. Make it High only when this release changes payment, login
+or stored user data.
 
 ---
 
@@ -164,7 +169,7 @@ the code path that was changed for this release?
 
 **GO** = no Critical or High blockers, all gates passed
 **GO WITH CONDITIONS** = High defects present but agreed to fix post-release with a named owner + deadline
-**NO-GO** = any Critical defect, or 2+ High defects without mitigation plan
+**NO-GO** = any Critical defect, or any High defect without an owner and deadline
 
 This skill *runs* the sweep. Whether those gates can be silently bypassed or
 gamed is `audit-gate-logic`. Taking the local working tree to a merge-ready
