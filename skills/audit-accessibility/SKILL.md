@@ -359,96 +359,16 @@ Light gray text on white background is the most common contrast failure. Flag fi
 
 ## Phase 6: Report
 
-```
-═══════════════════════════════════════════════════════
- WCAG 2.2 ACCESSIBILITY AUDIT REPORT
- Project: <PROJECT_NAME>
- Date: <DATE>
- Standard: WCAG 2.2 Level AA
- Pages Tested: <COUNT>
-═══════════════════════════════════════════════════════
+1. Answer first, in two or three plain sentences: can someone using only a
+   keyboard, or a screen reader, finish the main tasks? If not, where do they get
+   stuck?
+2. Findings, worst first: who is blocked and how, the WCAG criterion and level,
+   page or `file:line`, evidence (axe rule, Tab snapshot, contrast ratio), the
+   fix. Level A = P0, Level AA = P1, best practice = P2. Group repeats of one
+   cause into one row.
+3. Per page that was scanned: axe violations by impact, and whether Tab order,
+   focus visibility and focus return worked. Only pages with a problem get a
+   row; name the clean ones in one line.
+4. What was not tested, and how to test it by hand.
 
-## 1. EXECUTIVE SUMMARY
-
-| Metric | Result |
-|---------------------------|-----------------|
-| Pages tested | X |
-| Total violations | N |
-| Critical violations | N |
-| Serious violations | N |
-| Level A criteria failed / checked | N / M |
-| Level AA criteria failed / checked | N / M |
-| axe-core rules passed | N |
-| Keyboard navigable pages | X/Y |
-
-## 2. AXE-CORE SCAN RESULTS (per page)
-
-| Page | Critical | Serious | Moderate | Minor | Pass | Worst level failed (A / AA / none) |
-|------|----------|---------|----------|-------|------|------|
-| / | ... | ... | ... | ... | ... | A / AA / none |
-| /about | ... | ... | ... | ... | ... | A / AA / none |
-
-## 3. VIOLATIONS BY WCAG CRITERION
-
-| WCAG SC | Name | Level | Pages Affected | Elements | Impact | Status |
-|---------|------|-------|----------------|----------|--------|--------|
-| 1.1.1 | Non-text Content | A | ... | ... | ... | PASS/FAIL |
-| 1.3.1 | Info and Relationships | A | ... | ... | ... | PASS/FAIL |
-| 1.4.3 | Contrast (Minimum) | AA | ... | ... | ... | PASS/FAIL |
-| 2.1.1 | Keyboard | A | ... | ... | ... | PASS/FAIL |
-| 2.4.3 | Focus Order | A | ... | ... | ... | PASS/FAIL |
-| 2.4.4 | Link Purpose | A | ... | ... | ... | PASS/FAIL |
-| 2.4.7 | Focus Visible | AA | ... | ... | ... | PASS/FAIL |
-| 2.4.11 | Focus Not Obscured (Minimum) | AA | ... | ... | ... | PASS/FAIL |
-| 2.5.7 | Dragging Movements | AA | ... | ... | ... | PASS/FAIL |
-| 2.5.8 | Target Size (Minimum) | AA | ... | ... | ... | PASS/FAIL |
-| 3.1.1 | Language of Page | A | ... | ... | ... | PASS/FAIL |
-| 3.3.8 | Accessible Authentication (Minimum) | AA | ... | ... | ... | PASS/FAIL |
-| 4.1.2 | Name, Role, Value | A | ... | ... | ... | PASS/FAIL |
-
-## 4. KEYBOARD NAVIGATION
-
-| Page | Tab Order Logical | Focus Visible | No Focus Trap | Skip Link | Worst level failed |
-|------|-------------------|---------------|---------------|-----------|-------|
-| / | ... | ... | ... | ... | A / AA / none |
-
-## 5. INTERACTIVE COMPONENTS
-
-| Component | Location | ARIA Roles | Keyboard Operable | Focus Managed | Worst level failed |
-|-----------|----------|------------|-------------------|---------------|-------|
-| Modal | ... | ... | ... | ... | A / AA / none |
-| Dropdown | ... | ... | ... | ... | A / AA / none |
-
-## 6. SENTRY ASSISTIVE TECHNOLOGY ERRORS
-
-| Issue | Error Type | Events | Browser/AT | Fix Needed |
-|-------|------------|--------|------------|------------|
-| ... | ... | ... | ... | ... |
-
-## 7. STATIC CODE FINDINGS
-
-| Pattern | Files | Count | Risk |
-|---------|-------|-------|------|
-| onClick without role/tabIndex | ... | N | High |
-| Custom interactive without ARIA | ... | N | High |
-| Low-contrast text classes | ... | N | Medium |
-
-## 8. CRITICAL FINDINGS (Action Required)
-
-P0 — Level A violations (legal risk):
-1. [finding with WCAG SC, element, page, evidence]
-
-P1 — Level AA violations (compliance gap):
-1. [finding with WCAG SC, element, page, evidence]
-
-P2 — Best practice improvements:
-1. [finding with rationale]
-
-## 9. RECOMMENDATIONS
-
-| # | WCAG SC | Current | Recommended | Effort | Files to Change |
-|---|---------|---------|-------------|--------|-----------------|
-| 1 | ... | ... | ... | S/M/L | ... |
-
-═══════════════════════════════════════════════════════
-```
+Leave out empty sections and count tables. Never print a criterion as PASS that you did not check.

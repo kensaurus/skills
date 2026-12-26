@@ -159,31 +159,16 @@ rg -n -i "gtag|googletagmanager|G-[A-Z0-9]{6,}|posthog|clarity\.ms|hotjar|amplit
 
 ## Phase 4 — Prioritized report  [HIGH freedom]
 
-```markdown
-## UX Journey & IA Audit — [product] — [date]
-**Trigger:** [scenario] · **Stories audited:** N · **Evidence:** [analytics available? which]
-**Working well:** [1–3 genuine strengths — always present]
+1. Answer first: which of the main tasks can a user finish, which not, and the
+   first thing to fix.
+2. Task table: story, result, steps (and target), where it breaks, evidence tag.
+3. Findings, worst first: what happens to the user and at which step, severity,
+   evidence tag, the fix, effort, the skill that does it. Mark the quick wins.
+4. Navigation and structure (IA1 to IA9): only checks that fail.
+5. To validate next: each [judgment] finding and what would settle it.
+6. One line: what already works well.
 
-### Task-completion matrix
-| Story | Result | Steps | Frictions | Breakdowns | Blockers | Evidence |
-|---|---|---|---|---|---|---|
-| Reorder as returning customer | COMPLETED-WITH-FRICTION | 7 (target ≤4) | 3 | con 1, lang 2 | – | [observed] |
-| Find pricing from landing | BLOCKED (mobile) | – | – | dead 1 | menu unreachable | [observed] |
-
-### IA verdicts (IA1–IA9)
-| Check | Verdict | Evidence |
-|---|---|---|
-
-### Findings (each: severity · evidence tag · story · impact×effort quadrant)
-| # | Finding | Code | Severity | Evidence | Story/step | Impact | Effort | Repair path | Fix via |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Checkout loses cart on refresh at step 3 | con | Blocker | observed | buy §5 | High | Med | auto (restore the cart) | debug-error → enhance-web-ux |
-
-### Quick wins (high impact · low effort — do first)
-### Roadmap (high impact · high effort)
-### Deprioritized (low impact — listed, not scheduled)
-### Validate next (all [judgment] findings + the instrumentation to settle them)
-```
+Leave out empty sections and count tables.
 
 Language discipline: neutral, behavior-grounded observations ("3 of 5
 walkthrough runs backtracked at X"), never accusatory. One observation per

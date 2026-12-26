@@ -313,30 +313,14 @@ new Intl.NumberFormat(locale, { style: 'currency', currency: 'JPY' }).format(123
 
 ---
 
-## Phase 6: i18n audit report
+## Phase 6: Report
 
-```markdown
-## i18n Audit Report — [App] — [Date]
+1. Answer first: can someone use the app fully in each language, and what still
+   shows in the wrong one?
+2. What you changed, grouped by kind (hardcoded text, missing key, wrong wording,
+   date, number or plural), with the count and the two or three most visible
+   examples, before and after.
+3. Keys that still need a native speaker, and strings you left alone and why.
+4. Coverage per language in one line: keys present / total.
 
-### Active locales
-[list with coverage % — keys present / total keys]
-
-### Hardcoded strings found
-| File | Line | String | Action |
-|------|------|--------|--------|
-| src/components/Foo.tsx | 42 | "Save" | Extracted to key `buttons.save` |
-
-### Translation quality issues fixed
-| Locale | Key | Before | After | Issue type |
-|--------|-----|--------|-------|-----------|
-| ja | errors.email_invalid | "無効なメールアドレス" | "メールアドレスが正しくないようです。入力内容をご確認ください。" | Too literal, not helpful |
-
-### Missing keys added
-[count per locale]
-
-### Formatting fixes
-[date/number/currency issues found and fixed]
-
-### Still needs native review
-[keys that need a native speaker's check]
-```
+Leave out empty sections and count tables. The full list of changed keys is in the diff; don't repeat it.

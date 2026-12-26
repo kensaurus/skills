@@ -318,33 +318,15 @@ context7:resolve-library-id
 5. No-false-safety: no `memo`/`useMemo` without a measured re-render; measure again after the fix
 6. LCP named: prove which element is LCP before recommending image fixes (no attribution data = guess, not audit)
 
-## Output: Performance Audit Report
+## Output
 
-```markdown
-## Performance Audit: [Project Name]
+1. Answer first, in plain words: what the user waits for, how long, and the one
+   cause that matters most.
+2. Measurements in one small table: LCP, INP, CLS and time until usable, each
+   with its source (field, or lab with the throttling used). Leave out what you
+   could not measure.
+3. Findings, worst first: cause with its proof (trace, chunk size, query time),
+   `file:line`, the fix, the expected gain, the effort.
+4. One line: what is already fast.
 
-### Production Metrics (from Sentry)
-- LCP: [value] — [good/needs work/poor]
-- INP: [value] — [good/needs work/poor]
-- CLS: [value] — [good/needs work/poor]
-- Slowest transactions: [list with p95 times]
-
-### Critical Issues (fix immediately)
-| # | Area | Issue | Impact | Fix |
-|---|------|-------|--------|-----|
-| 1 | DB | N+1 on /users endpoint | p95 = 2.3s | Eager load orders relation |
-
-### Optimizations (prioritized)
-| # | Area | Issue | Impact | Effort | Fix |
-|---|------|-------|--------|--------|-----|
-| 1 | FE | Bundle 450KB gzipped | High | Low | Code split routes |
-
-### Already Optimized
-- [list of performance areas that are well-implemented]
-
-### Monitoring Recommendations
-- [what to add to track performance over time]
-
-### Research Sources
-- [URL] — [what optimization pattern it provided]
-```
+Leave out empty sections and count tables.

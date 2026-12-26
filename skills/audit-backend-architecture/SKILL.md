@@ -95,8 +95,11 @@ Record a **topology profile** and pick the tier:
 | **T2 — Containers, few services** | Dockerfiles, 2–10 services, maybe a broker | + real gateway, BFF-per-client, bulkhead, outbox+relay, saga, backpressure, ACL, mTLS |
 | **T3 — Kubernetes / microservices / event-driven** | k8s manifests, broker, gRPC/federation, 10+ services | + sidecar/service mesh (ambient), CQRS/event-sourcing, cell-based, full saga orchestration, CDC |
 
-If there are **no** backend services (static site / pure frontend), stop and report reduced
-applicability — hand any API-client concerns to `audit-fe-api`.
+If there are **no** backend services (static site / pure frontend), say so in one line and skip the
+matrix, but still look at what stands in for a backend: every outside service the client calls and who
+picks the address; which keys or user data go there; hosting, headers and edge functions that are set up
+by hand and not in the repo; leftover server config, SQL or docs that describe a backend that is gone and
+could be run by mistake. Report those as findings. API-client detail → `audit-fe-api`.
 
 ---
 

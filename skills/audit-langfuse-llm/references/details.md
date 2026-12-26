@@ -65,13 +65,9 @@ For each flagged prompt, create an improved version based on the audit findings.
 
 **Step 1: Research the specific improvement needed**
 
-```json
-firecrawl:firecrawl_search
-{
-  "query": "<WEAKNESS_TYPE> prompt engineering best practices [current year]",
-  "limit": 5
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<WEAKNESS_TYPE> prompt engineering best practices [current year]`
 
 Example queries by weakness type:
 - Missing guardrails: `"LLM safety guardrails system prompt best practices [current year]"`
@@ -81,14 +77,7 @@ Example queries by weakness type:
 
 Scrape the top 1-2 results for concrete patterns:
 
-```json
-firecrawl:firecrawl_scrape
-{
-  "url": "<BEST_RESULT_URL>",
-  "formats": ["markdown"],
-  "onlyMainContent": true
-}
-```
+Read: <BEST_RESULT_URL>
 
 **Step 2: Draft the improved prompt**
 

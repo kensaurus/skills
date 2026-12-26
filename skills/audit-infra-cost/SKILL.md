@@ -123,10 +123,11 @@ Protect `plan-backup-dr` items. Do not expire backups to save cents.
 
 ## Output format
 
-1. Spend surface: resource | model | rough share
+1. Answer first: the biggest saving, and anything that can run away with no limit
 2. Findings: leak | est. saving | fix | risk. Only what is worth over $1 a month or can run away, biggest first; put everything already cheap in one line
-3. Fix plan: safe-quick-win → structural
-4. Read-only until approved
+3. Spend surface in one short table: resource, pricing model, rough share
+4. Fix plan: safe-quick-win → structural
+5. Read-only until approved
 
 ## Related
 

@@ -41,25 +41,13 @@ Check what IS and IS NOT being monitored:
 
 Search for the latest Sentry recommendations for the detected framework:
 
-```json
-firecrawl:firecrawl_search
-{
-  "query": "<FRAMEWORK> sentry best practices configuration <current year>",
-  "limit": 5,
-  "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<FRAMEWORK> sentry best practices configuration <current year>`
 
 Scrape the Sentry official docs for the framework:
 
-```json
-firecrawl:firecrawl_scrape
-{
-  "url": "https://docs.sentry.io/platforms/<platform>/",
-  "formats": ["markdown"],
-  "onlyMainContent": true
-}
-```
+Read: https://docs.sentry.io/platforms/<platform>/
 
 Platform paths: `javascript/guides/nextjs`, `javascript/guides/react`, `javascript/guides/vue`, `javascript/guides/node`, `python/integrations/django`, `python/integrations/flask`, `go`, `java/guides/spring-boot`, `ruby/guides/rails`.
 

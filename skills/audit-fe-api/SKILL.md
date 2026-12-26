@@ -275,14 +275,16 @@ Full code for 6a–6e: [references/fix-patterns.md](references/fix-patterns.md).
 
 ---
 
-## Output Template
+## Output
 
-Report sections, in order: header (date, framework, client, state library) → Production Error
-Summary (Sentry) → Critical Issues → Warnings → Optimization Opportunities (caching, prefetching,
-batching) → API Inventory (endpoint, method, FE file, BE route, status) → Type Safety Status →
-Research Findings Applied → Next Steps checklist.
+1. Answer first: do the frontend and backend agree, and what fails for the user
+   if not?
+2. Findings, worst first: what the user sees, the frontend `file:line`, the
+   backend `file:line`, the fix. Production errors from Sentry go beside the
+   finding they prove.
+3. Endpoints: only those that do not match. Give the number that do in one line.
 
-Full template: [references/report-template.md](references/report-template.md).
+Leave out empty sections and count tables.
 
 ---
 

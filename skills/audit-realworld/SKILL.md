@@ -230,6 +230,7 @@ parity means production-ready:
 ```markdown
 ## RealWorld Full-Stack Audit — [repo] — [date]
 
+**Verdict:** conformant | not conformant (N of 19 endpoints) | not a RealWorld app, compared on patterns only. The three gaps worth fixing: …
 **Mode:** Conformance | Benchmark
 **Stack:** FE [..] · BE [..] · DB/ORM [..] · tests [..]
 **Reference:** [closest-stack impl] (spec-compliant: yes/no)

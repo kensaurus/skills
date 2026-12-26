@@ -130,10 +130,13 @@ Save evidence under `.playwright-mcp/`.
 
 ## Output format
 
-1. State matrix: screen × state → present / missing / broken
-2. Findings: screen | state | code | severity | renders now | should
-3. Live log: state forced | result | screenshot
-4. Fix plan: empty/error first, then loading/offline
+1. Answer first: which screen fails its user worst, and in what state?
+2. Findings, worst first: screen, state, what shows now, what should show,
+   `file:line`, the fix.
+3. Matrix: only screens with a missing or broken state; name the complete ones in
+   one line.
+4. What you forced live and what you only read in code.
+5. Fix order: empty and error first, then loading and offline
 
 ## Related
 

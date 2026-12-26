@@ -73,32 +73,19 @@ Do **not** fire for "make the README prettier" → `enhance-readme`.
 ### E · Install path
 - On a clean profile (temp HOME): install one-liner → first successful action; note every prompt, restart, or missing-key stop; time it.
 
-## Report template
+## Report
 
-```markdown
-# Registry Listing Audit — <package>
+1. What a stranger understands in ten lines: what it is, for whom, how to
+   install, what is missing.
+2. The three changes that would bring the most new visitors.
+3. Other gaps, major first, at most 10 rows: surface, gap, evidence, the skill
+   that fixes it. The small ones share one last line.
+4. Install test: steps, time, where it stopped. Tarball: size and unexpected
+   files.
+5. Handoff: `enhance-readme` (hero, screenshots), `docs-writer` (prose),
+   `deploy-npm` (`files`, metadata), repo settings (description, topics, preview).
 
-## Surfaces checked
-| Surface | URL | Fetched |
-
-## Ten-line verdict (stranger read)
-What it is: … · For whom: … · How to install: … · Missing: …
-
-## Findings
-First the three changes that would bring the most new visitors.
-Then at most 10 rows, major first; the small ones share one last line.
-
-| # | Surface | Gap | Evidence | Sev | Owner skill |
-
-## Tarball
-`npm pack --dry-run` — N files, X MB; unexpected: …
-
-## Install path
-Steps … · Time … · Stops …
-
-## Handoff
-`enhance-readme` (hero/screenshots) · `docs-writer` (prose) · `deploy-npm` (`files`, metadata) · repo settings (description, topics, preview)
-```
+Leave out empty sections and count tables.
 
 ## Guardrails
 

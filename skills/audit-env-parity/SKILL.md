@@ -119,10 +119,13 @@ review flag.
 
 ## Output format
 
-1. Parity matrix: key × env (present/absent/unknown) + demanded-by-code
-2. Findings: missing/dead/misnamed/leaked-prefix/hardcoded/drift
-3. Secret handoff: `plan-secrets-audit`
-4. Fix plan: prod-missing first, then leaks, then drift
+1. The answer in three lines: which environments exist, and the worst gaps.
+2. Findings, worst first: what breaks and where, the name, the fix. Kinds:
+   missing, dead, misnamed, leaked prefix, hardcoded, drift.
+3. Check by hand: names you could not look up, in one list.
+4. Matrix, last: only names that differ between environments or are missing.
+5. Fix order: prod-missing first, then leaks, then drift. Secrets →
+   `plan-secrets-audit`.
 
 ## Related
 

@@ -290,6 +290,15 @@ $PW -s=bundle-check console                       # no new errors
 
 ---
 
+## Report
+
+1. Answer first: what a first visit downloads, before and after, and what made
+   the difference.
+2. What you changed, biggest saving first, with sizes measured the same way.
+3. What is left, biggest first, and why you left it.
+
+Leave out empty sections.
+
 ## Quick-reference: size targets
 
 | Asset | Target | Review if |

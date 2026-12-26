@@ -65,6 +65,10 @@ Record:
 
 ## Phase 1 — OWASP LLM Top 10 (2025)  [HIGH freedom]
 
+Start with the one or two features where outside text meets a tool or private
+data, and follow that text from its source to every place the answer ends up. Then
+use the table to catch what the trace missed.
+
 For each applicable class, cite `file:line` and severity (Critical if a
 demonstrated leak or unscoped tool).
 
@@ -125,10 +129,14 @@ run" and go on.
 
 ## Output format
 
-1. Surface map: feature | model | tools | data in context
-2. Findings: LLM-id | severity | evidence | fix shape | execute-via skill
-3. Agency table: tool | privilege | confirm required?
-4. Handoff: cost → `plan-llm-cost-guardrails`; input → `plan-input-validation`; quality → `audit-langfuse-llm`
+1. Answer first: what can a stranger, or a poisoned page or file, make the model
+   do or reveal?
+2. Findings, worst first: what happens, the LLM id, evidence with `file:line`,
+   the fix, the skill that does it.
+3. Tools that can act (send, pay, write, read secrets) without a confirm step.
+4. One line: classes that are sound or don't apply. Handoffs: cost →
+   `plan-llm-cost-guardrails`; input → `plan-input-validation`; quality →
+   `audit-langfuse-llm`
 
 ## Related
 

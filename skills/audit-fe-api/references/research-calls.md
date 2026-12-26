@@ -24,11 +24,6 @@ Run for each major dependency (e.g., `@tanstack/react-query`, `axios`, `zod`).
 
 ## Firecrawl: current API patterns
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<FRAMEWORK> API integration best practices [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<FRAMEWORK> API integration best practices [current year]`

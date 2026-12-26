@@ -394,60 +394,16 @@ Grep: "(bg-white|bg-black|text-white|text-black)" glob "*.tsx" output_mode "coun
 
 ---
 
-## Output Template
+## Output
 
-```markdown
-## UI Design System Audit Report
+1. Answer first: does the UI look like one product, and what breaks that most?
+2. Findings, worst first: what a user notices, the count and the main files, the
+   token or component to use instead. Kinds: raw values, duplicate components,
+   missing states or feedback, contrast and focus.
+3. The few places to fix first that remove the most drift.
+4. One line: what is consistent already.
 
-**Date:** [date]
-**Framework:** [detected]
-**CSS:** [Tailwind v3/v4 / CSS Modules / etc.]
-**Component library:** [shadcn / Radix / MUI / custom]
-**Pages Audited:** [count]
-**Issues Found:** [count]
-
----
-
-### Design Token Compliance
-
-| Token Category | Defined | Violations | Status |
-|----------------|---------|------------|--------|
-| Colors | [count] | [count] raw hex/rgb | [pass/warn/fail] |
-| Typography | [count] | [count] arbitrary sizes | [pass/warn/fail] |
-| Spacing | [count] | [count] arbitrary values | [pass/warn/fail] |
-| Radii | [count] | [count] arbitrary radii | [pass/warn/fail] |
-| Shadows | [count] | [count] inconsistent | [pass/warn/fail] |
-
----
-
-### Component Health
-
-| Component | Used In | Variants | Issues |
-|-----------|---------|----------|--------|
-| Button | [N] files | [N] | [notes] |
-| Input | [N] files | [N] | [notes] |
-| Card | [N] files | [N] | [notes] |
-
----
-
-### Duplicate / Redundant Components
-
-| Pattern | Locations | Recommendation |
-|---------|-----------|----------------|
-| Raw `<button>` | [files] | Use `<Button>` from `components/ui` |
-| Custom modal | [file] | Use `<Dialog>` from `components/ui` |
-
----
-
-### Visual Accessibility
-
-| Criteria | Status | Issues |
-|----------|--------|--------|
-| Color contrast | [pass/warn/fail] | [details] |
-| Focus indicators | [pass/warn/fail] | [details] |
-| Alt text | [pass/warn/fail] | [details] |
-| Semantic HTML | [pass/warn/fail] | [details] |
-```
+Leave out empty sections and count tables.
 
 ---
 

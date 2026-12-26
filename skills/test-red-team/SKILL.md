@@ -308,42 +308,19 @@ Scan DEFECT cells for chains before the report:
 
 ---
 
-## Phase 7: Defect report (the deliverable)  [LOW freedom — this shape]
+## Phase 7: Defect report (the deliverable)
 
-```markdown
-## Red-Team Defect Report — [App / Repo] — [Date]
+1. Verdict in one line: ready, ready after the critical fixes, or not ready, and
+   the one or two reasons.
+2. Defects, worst first, in one table: severity, what an attacker or user can
+   do, `file:line`, evidence (request, screenshot, log), the fix.
+3. Chains: finding + finding → what they allow together.
+4. Coverage in one short table: feature × UI, pipeline, security, speed. Mark
+   what was not tested and why.
+5. One line each: scope and environment, backend checks (Sentry, Supabase),
+   test data removed (`RT-TEST-*`).
 
-### Scope
-- Target type: [web | RN | Capacitor | mixed]
-- Dev URL: [...]  Auth: [...]
-- Features red-teamed: [list]
-- Coverage matrix: [link or inline]
-
-### Critical Defects (fix before any release)
-| # | Feature | Surface / Component+State | Finding | Evidence | File | Remediation |
-|---|---------|--------------------------|---------|----------|------|-------------|
-| 1 | Auth | Login / error | IDOR: B reads A via GET /api/docs/:id | Screenshot+network | src/app/api/docs/[id]/route.ts | `WHERE user_id = auth.uid()` |
-
-### High / Medium / Low / Info
-Same columns. Group by severity.
-
-### Attack chains identified
-1. [Finding #N] + [Finding #M] → [combined impact and path]
-
-### Coverage matrix (final)
-| Feature | Surface/Component+State | UI/UX | Pipeline | Security | Perf |
-|---------|------------------------|-------|----------|----------|------|
-
-### Backend truth-check
-- Sentry: [new/related — count + highest severity]
-- Supabase: [advisors, logs, RLS results]
-
-### Launch-readiness verdict
-**Ready / Ready after Critical fixes / Not ready** — [2-sentence justification]
-
-### Test data cleanup
-- RT-TEST-* rows deleted: [Y/N / N-A]
-```
+Leave out empty sections and count tables.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 

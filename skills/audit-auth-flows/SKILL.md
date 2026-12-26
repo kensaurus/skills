@@ -249,14 +249,14 @@ Challenge every finding against this rubric; drop or downgrade any that fail:
 
 ## Output format
 
-1. Route × gate matrix: the table, gaps highlighted
-2. Findings: issue | layer (edge/route/data) | severity (critical =
-   unauth access / auth bypass) | file:line or probe | fix shape — each
-   finding in the worked-example shape
-3. Provider-trap list: exact call to change (`getSession` →
-   `getUser`, etc.)
-4. Probe log: P5-x | expected | actual | evidence
-5. Fix plan: auth-bypass and getSession-authz first, then session
-   lifecycle, then enumeration/OAuth. Handoffs: `plan-rls-audit`,
-   `plan-secrets-audit`, `plan-security-audit`, `backend-patterns`.
-   Present and stop.
+1. The answer in three lines: who can reach what, and the worst gap.
+2. Findings, worst first, one row each: what someone can do, layer (edge, route,
+   data), severity (critical = access without sign-in), `file:line` or probe, the
+   exact fix (such as `getSession` → `getUser`).
+3. Route × gate matrix: rows with a gap; name the sound routes in one line.
+4. Probes: only those that failed. Name the ones not run in one line.
+5. Fix order: auth bypass first, then session lifecycle, then enumeration and
+   OAuth. Handoffs: `plan-rls-audit`, `plan-secrets-audit`,
+   `plan-security-audit`, `backend-patterns`. Present and stop.
+
+Keep your reasoning steps out of the report.

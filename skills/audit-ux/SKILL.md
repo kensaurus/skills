@@ -312,6 +312,17 @@ Navigate to the landing/home page. In the first 5 seconds of the screenshot:
 | Do you know what to do first? | [clear CTA, obvious starting point] |
 | Does it feel like a real product or a template? | [personality, craft, vs generic bootstrap] |
 
+## Output
+
+1. Answer first: what does this page or flow make hard for its user, and which
+   one thing would help most?
+2. Findings, worst first: what happens to the user, where (`file:line` or
+   screenshot), the fix, and which heuristic or law it rests on. At most 12;
+   group small ones.
+3. One line: what already works well.
+
+Leave out empty sections, scores and heuristics without a finding.
+
 ## Further reading
 
 - [5b. Emotional Friction Map and more](references/details.md)

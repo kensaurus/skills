@@ -244,23 +244,12 @@ SELECT * FROM users -- select only needed columns
 
 ## Review Response Template
 
-Leave out any section that would be empty.
+1. Verdict in one line: ready to merge or not, and why.
+2. Blocking, worst first: `file:line`, what goes wrong, the fix.
+3. Suggestions, the same way. Nits in one line each.
+4. Questions, only if the answer would change a finding.
 
-```markdown
-## Code Review: [PR Title / File]
-
-### Summary
-[1-2 sentence overall assessment — is this ready to merge?]
-
-### Critical (blocking)
-[List any must-fix findings]
-
-### Suggestions (recommended)
-[List recommended improvements]
-
-### Questions
-[Clarifying questions about intent or design decisions]
-```
+Leave out any part that would be empty, and never list a finding twice.
 
 ---
 

@@ -98,6 +98,11 @@ Patterns that indicate security findings:
 
 ## Step 3: Automated Code Scan  [HIGH freedom]
 
+Follow the app's most valuable secret or record first: where it is stored, every
+request that carries it, who picks the address, who can call the code that reads
+it. That trace leads the report. The lists below only catch what it missed; a
+missing header or ignore pattern is Low unless it opens a hole you can name.
+
 ### Authentication Audit
 
 - [ ] Passwords hashed with bcrypt/argon2/scrypt (not MD5/SHA1/SHA256 for passwords)
@@ -225,41 +230,15 @@ const env = envSchema.parse(process.env);
 4. Right owner: session/route×gate/`getSession` → `audit-auth-flows`; RLS → `plan-rls-audit`; LLM → `audit-llm-security`
 5. No-false-safety: headers or middleware alone ≠ authorization
 
-## Output: Security Audit Report
+## Output
 
-```markdown
-## Security Audit: [Project Name]
+1. Verdict in one line: can someone read, change or spend what isn't theirs
+   today?
+2. One table, worst first: severity, what an attacker gains, `file:line`, the
+   fix. An advisory counts only if the vulnerable code is reachable here.
+3. One line each: what you checked and found sound, what you could not check.
 
-### Tech Stack
-- Framework: [name + version]
-- Auth: [library + pattern]
-- Database: [ORM + provider]
-- Security packages: [list]
-
-### Critical Issues (must fix)
-| # | Category | Finding | File | Recommendation |
-|---|----------|---------|------|----------------|
-| 1 | Auth | JWT secret hardcoded | config.ts:12 | Move to env var |
-
-### High Risk (should fix soon)
-| # | Category | Finding | File | Recommendation |
-|---|----------|---------|------|----------------|
-
-### Medium Risk (improve when possible)
-| # | Category | Finding | File | Recommendation |
-|---|----------|---------|------|----------------|
-
-### Passed Checks
-- [list of security areas that are properly implemented]
-
-### Dependencies
-- Critical CVEs: [count] — [details]
-- High CVEs: [count]
-- Outdated packages: [count]
-
-### Research Sources
-- [URL] — [what it confirmed or revealed]
-```
+Leave out empty sections and count tables.
 
 Session / route×gate / `getSession()` findings belong on `audit-auth-flows`,
 not in this OWASP checklist.
