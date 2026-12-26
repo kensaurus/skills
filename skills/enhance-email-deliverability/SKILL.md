@@ -61,7 +61,9 @@ Neighbors: `plan-privacy-compliance`, `audit-analytics`.
 Not `+all`.
 
 **DKIM** — Signing on at the provider; public key in DNS; **real message
-headers** signed (not DNS-only). 2048-bit keys.
+headers** signed (not DNS-only).
+Prefer 2048-bit keys. 1024-bit is still accepted: score it as a warning, and check
+that the provider offers 2048-bit before you suggest rotation.
 
 **DMARC** — Record present. `p=none` (monitor) vs `quarantine` / `reject`.
 `rua` reporting address. Gmail/Yahoo require DMARC for bulk senders.
@@ -81,6 +83,10 @@ blocklisted.
 
 **List hygiene (marketing)** — Opted-in only (cross-check
 `plan-privacy-compliance`). No purchased lists. Inactive addresses removed.
+
+**Send limits** — Read the auth provider's hourly cap and the mail provider's daily
+and monthly quota. Compare them with expected sign-ins. A cap that blocks
+sign-in mail is the first finding.
 
 **Sending patterns** — Warm new domains. Separate transactional vs marketing
 so a campaign complaint does not sink password resets.
@@ -122,10 +128,12 @@ plain-text → `design-email`.
 
 ## Output format
 
+Start with the three worst problems, in plain words. Then:
+
 1. Auth table: SPF / DKIM / DMARC / alignment — pass/fail + exact fix
 2. Hygiene: bounce / complaint / list / warming
 3. Compliance: unsubscribe / footer / law
-4. Fix plan: auth first, then hygiene, then compliance
+4. Fix plan: first whatever stops mail being sent or used (caps, quotas, a missing code or link), then auth, hygiene, compliance
 5. Apply approved DNS/config; templates → `design-email`
 
 ## Related
