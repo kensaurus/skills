@@ -288,7 +288,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 |:------|:-------------|
 | `burndown-full` | Drive a planned mechanical change to 100% repo coverage after a run stopped early |
 | `complete-everything` | Closure mode for one approved plan: finish every open item and connected deferral, verify each acceptance criterion, require… |
-| `handoff` | Compact the current conversation into a handoff document for a fresh agent: state, next steps, suggested skills, gotchas, saved to the OS… — `/handoff` only |
+| `handoff` | Compact the current conversation into a handoff document for a fresh agent: state, next steps, suggested skills, gotchas, saved to… — `/handoff` only |
 | `kenji` | Pick and start the right kenji playbook from a plain request — `/kenji` only |
 | `research` | Research current practice in official docs and on the web before a non-trivial change: gap analysis and a file-mapped plan, then the change… |
 

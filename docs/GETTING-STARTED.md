@@ -135,7 +135,7 @@ When you ask it to finish a whole plan (`complete everything`), a gate checks th
 /handoff finish the referral UI tomorrow
 ```
 
-You get a compact handoff document saved to your OS temp directory (never inside the repo), and the command prints its path. Tomorrow, paste that path into a fresh chat.
+You get a compact handoff document saved in `~/handoffs` (never inside the repo), and the command prints its path. Tomorrow, paste that path into a fresh chat.
 
 **The rhythm: orient → grill → build → prove → hand off.**
 

@@ -791,7 +791,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `handoff` *(adapted from mattpocock/skills, MIT; user-invoked via `/handoff`)*
 **Triggers:** `/handoff` only — `disable-model-invocation: true`, so it costs zero always-on context
-**What it does:** Compact the current conversation into a handoff document (state, ordered next steps, suggested skills, gotchas) saved to the OS temp directory, with secrets redacted, artifacts referenced by path instead of copied, and verification claims held to the `verification-before-completion` ladder.
+**What it does:** Compact the current conversation into a handoff document (state, ordered next steps, suggested skills, gotchas) saved in `~/handoffs`, with secrets redacted, artifacts referenced by path instead of copied, and verification claims held to the `verification-before-completion` ladder.
 **Related:** `verification-before-completion`, `workflow-parallel-agents`, `docs-adr`
 
 ---

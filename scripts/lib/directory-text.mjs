@@ -60,6 +60,7 @@ const PHRASES = {
   "workflow-feature-flag": "a feature-flag rollout",
   "workflow-feedback-to-closure": "a ticket-by-ticket feedback pass",
   "workflow-launch-ready": "a launch-readiness pass",
+  "workflow-merge-conflicts": "a merge-conflict pass",
   "workflow-mobile-native-uiux": "a mobile UI pass",
 };
 
