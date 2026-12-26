@@ -53,13 +53,19 @@ iOS 100-char keyword field, long description, screenshots + captions, preview
 video, icon, category, ratings state. Note machine-translated or EN-only
 locales.
 
+If the repo holds the listing files, read the scripts that upload them. Check that
+every locale and field is sent. One that is skipped is a high finding: no copy
+change there can reach the store.
+
 ---
 
 ## Phase 1 — Discoverability (find)  [HIGH freedom]
 
-**iOS keywords** — 100 chars fully used, comma-separated, no wasted spaces, no
+**iOS keywords** — up to 100 chars, comma-separated, no wasted spaces, no
 repeats of title/subtitle words, no plural+singular waste. Core use-case terms
-present.
+present. First read the repo's word rules (ADRs, backlog, listing check) and drop
+banned words. Mark each proposed word "rank not checked" unless you have data. An
+empty slot is better than a wrong or banned word.
 
 **Title & subtitle** — Title carries the #1 keyword beyond brand. Subtitle is
 a keyword-bearing value line, not a slogan.
@@ -68,8 +74,9 @@ a keyword-bearing value line, not a slogan.
 natural density, not stuffed.
 
 **Localization** — Each locale is a separate keyword surface. JP + EN need
-*locale-native* keywords, not translated English. Untapped locales are the
-cheap win.
+*locale-native* keywords, not translated English. Take the key markets from
+installs or impressions by country, and cite them. No data: say so, and do not call
+a market core. Suggest a new locale only with that evidence.
 
 **Category & competitors** — Right primary category? Terms competitors rank
 that this listing ignores?
@@ -96,8 +103,8 @@ launch). Reviews responded to.
 
 ## Phase 3 — Prioritized plan (approve before executing)  [HIGH freedom — plan only]
 
-- Quick: fill keyword field, drop redundant title words, add missing
-  core-market locale, reorder screenshots value-first
+- Quick: fill keyword field, drop redundant title words, add a
+  locale the install data supports, reorder screenshots value-first
 - Medium: benefit captions, localized screenshot text, preview video,
   well-timed rating prompt
 - Ongoing: locale expansion, review cadence, store A/B on icon/shots,
