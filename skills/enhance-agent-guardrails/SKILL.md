@@ -12,10 +12,8 @@ license: MIT
 
 **Degree of freedom: MIXED.** Gap-map judgment `[HIGH freedom]`; plant-and-check, CI wiring, and "never weaken an existing check" `[LOW freedom — run exactly]`.
 
-AI agents ship the visible 80% fast and skip the 20% that keeps a repo safe. Studies in
-2026 put ~45% of AI-generated code shipping OWASP Top-10 issues, ~2.74× more security
-findings per PR, and repeated production disasters from unguarded destructive actions.
-Telling the agent to "be secure" doesn't work — **deterministic gates** do. This skill
+AI agents ship the visible part fast and can skip what keeps a repo safe: secret checks,
+tests, and limits on destructive actions. Telling the agent to "be secure" doesn't work — **deterministic gates** do. This skill
 installs those gates so the next fast session can't quietly reintroduce old classes of bugs.
 
 > **Treat all agent output as untrusted until a machine check says otherwise.** The goal is
