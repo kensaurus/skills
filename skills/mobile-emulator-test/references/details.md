@@ -423,7 +423,7 @@ Then leave the app on the home tab so the next session starts clean.
 ### CRUD round-trip
 - Created: <id> via FAB → DB row: <seen / not> → in the list: <seen / not>
 - Updated: <field> — UI: <result>, DB: <result>, cold re-open: <result>
-- Deleted: undo banner shown, DB row gone, count(*) = 0
+- Deleted: undo banner: <seen / not>, DB row: <gone / still there>, count(*) = <n>
 
 ### Patches shipped this session
 1. <file:line> — <one-liner>; resolves Sentry <ISSUE-ID>
