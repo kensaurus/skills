@@ -102,8 +102,10 @@ Neighbors: `mobile-capacitor-platform`, `enhance-mobile-native-feel`, `audit-res
 > **Per-form-factor squint test.** "Looks good at 1440" is one cell of
 > a six-cell grid (3 form factors × 3 platforms minimum, plus pointer
 > on/off). Before declaring an enhancement done, view it at compact
-> (≤640px), medium (768–1023px), and expanded (≥1024px), on web + iOS
+> (≤640px), medium (641–1023px), and expanded (≥1024px), on web + iOS
 > WebView + Android WebView (or the closest available native shell).
+> Also check one pixel below and at each breakpoint the app itself uses,
+> in its longest language: things wrap at the first width after a switch.
 > Any cell that looks "templated" or "broken" was not actually
 > enhanced — it was avoided.
 
@@ -220,6 +222,10 @@ rg -n '\b(md|lg|xl|2xl):' \
  --glob 'design-system/**' \
  --glob 'components/**/!(@(app-shell|bottom-nav|side-nav|side-rail))*' . \
  | wc -l
+
+# Is room for the phone bar still kept where that bar is gone? Scroll one long
+# page at the widest layout too. Remove the room, keep the safe-area inset
+rg -n 'bottom-nav-h|tab-bar-h|dock-height|safe-area-inset-bottom' .
 ```
 
 Build the conflation table:
@@ -306,8 +312,9 @@ console.table({
 // On Capacitor iOS: send to background and resume — does any value get stale?
 ```
 
-Any `(not set)` cell at first paint is a bug — your context hook is
-running too late.
+A `(not set)` cell at first paint is a bug only if some code or CSS reads that
+attribute; then the context hook runs too late. An app that splits its layouts
+with media queries alone does not need them, so do not list them as open work.
 
 ### 3c. Container-query gate
 

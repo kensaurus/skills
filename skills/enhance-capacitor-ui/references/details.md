@@ -467,7 +467,7 @@ guardrail. The rest can come incrementally without regressions.
 After each enhancement, view the surface at every cell. Any cell that
 "just looks templated" is a missed axis. Mark each cell pass / fail.
 
-|              | Compact (≤640) | Medium (768–1023) | Expanded (≥1024) |
+|              | Compact (≤640) | Medium (641–1023) | Expanded (≥1024) |
 |--------------|----------------|-------------------|------------------|
 | **Web**      |                |                   |                  |
 | **iOS**      |                | (iPad portrait)   | (iPad landscape) |
