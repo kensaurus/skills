@@ -23,7 +23,7 @@ Copy this checklist and tick items as you go:
 - [ ] Step 1: Stack and entry points: manifest, README, root, routes
 - [ ] Step 2: Data and auth layer: schema, client init, env names only
 - [ ] Step 3: Recent context: git log and recent diff stat
-- [ ] Step 4: Orientation briefing: eight sections, scannable
+- [ ] Step 4: Orientation briefing: nine sections, scannable
 - [ ] Step 5: Guardrails: no env values; missing files said out loud
 ```
 
@@ -58,6 +58,7 @@ Read these (grep finds fragments; the briefing needs the whole file). The table 
 |------|-----------------|
 | `package.json` / `pyproject.toml` / `Cargo.toml` | Runtime, framework, key deps, scripts |
 | `README.md` | Stated purpose, setup steps, architecture notes |
+| `AGENTS.md` / `CLAUDE.md` / `.cursorrules` / `CONTRIBUTING.md` | House rules, forbidden commands, checks to run |
 | `src/app/layout.tsx` / `pages/_app.tsx` / `App.tsx` | Root component, providers, global context |
 | `src/app/**/page.tsx` / `src/routes/**` / `app/routes/**` | Route tree → feature map |
 | `capacitor.config.*` / `app.json` / `app.config.*` | Mobile targets (Expo/RN/Capacitor) |
@@ -98,6 +99,7 @@ Produce a structured briefing covering:
 6. How to run: exact commands from `package.json` scripts
 7. Environment: required env vars (names only) and where to find values
 8. Top 3 to understand first: the areas with the most business logic or complexity
+9. Before your first change: the house rules (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `CONTRIBUTING.md`), the checks to run, what a push to the main branch deploys (`.github/workflows/`), and the commands the docs forbid
 
 Format as a scannable briefing, not a wall of text. Use short tables where helpful.
 
@@ -107,4 +109,4 @@ Format as a scannable briefing, not a wall of text. Use short tables where helpf
 
 - Never print `.env` values — names only
 - If the codebase is a monorepo, scope the briefing to the specific app/package the user is working in (ask if unclear)
-- If critical files are missing (no README, no schema), say so explicitly rather than guessing
+- If something a newcomer needs is missing (README, schema, setup steps), say so in one line. Skip table rows that do not fit this stack, and do not mention this skill or its steps

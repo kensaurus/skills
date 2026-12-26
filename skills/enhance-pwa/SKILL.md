@@ -85,8 +85,10 @@ The manifest is what makes the app installable. Create or improve
   "theme_color": "#6366f1",
   "orientation": "portrait-primary",
   "icons": [
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable any" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable any" }
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
     { "src": "/screenshots/home.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide" },
@@ -123,6 +125,10 @@ worker code. Choose the right caching strategy per asset type:
 | Images | CacheFirst, 30-day expiry | Rarely changes |
 | Fonts | CacheFirst, 1-year expiry | Never changes |
 | Analytics/telemetry | NetworkOnly | No value in caching |
+
+Pages behind a session or a data loader need more than cached responses: open
+one offline after a real load. Replace a saved copy only when every request
+succeeded, clear it at sign-out, and never fill gaps with invented rows.
 
 ### Vite (vite-plugin-pwa)
 
@@ -192,8 +198,11 @@ if (event.request.url.includes('capacitor://') ||
 
 ## Phase 4: Offline page and graceful degradation  [HIGH freedom]
 
-When the network is unavailable and a cached response does not exist, show a
-helpful offline page rather than a browser error:
+In a single-page app with `navigateFallback: 'index.html'`, skip `offline.html`:
+it never shows. Put a "no saved data yet" message in the app instead.
+
+For server-rendered pages, when the network is unavailable and a cached response
+does not exist, show a helpful offline page rather than a browser error:
 
 ```html
 <!-- public/offline.html -->
