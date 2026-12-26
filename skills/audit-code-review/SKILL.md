@@ -49,6 +49,8 @@ CONTRIBUTING.md (code standards)
 
 Run the repo's own lint and typecheck on the change, or say in one line why not,
 and report only new failures.
+A review leaves the tree as it found it: `git status` is the same before and
+after, lockfiles included.
 
 If reviewing a PR or commit:
 ```bash
@@ -103,6 +105,8 @@ Before line-by-line review:
 - [ ] Edge cases handled (null, empty, overflow, concurrent access)
 - [ ] No obvious bugs (off-by-one, wrong operator, missing await)
 - [ ] Every save, pay or confirm runs once: list all its triggers (button, Enter, timer, effect) and check that the first one disables the others
+- [ ] New stored data or content is added to every list that must know it: delete-my-data, export, backup, cache clearing, age or permission gates. Search for where an older sibling is listed
+- [ ] Text the change makes false (ADR, privacy text, help) is named as a finding
 - [ ] Error handling is full and appropriate
 - [ ] Async code handles race conditions and cleanup (AbortController, etc.)
 
