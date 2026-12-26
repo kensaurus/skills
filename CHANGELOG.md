@@ -9,7 +9,8 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 159 of the 165 skills changed. Each one was run on a real repository beside a
 run of the same task without it, and the two results were compared without
 saying which was which. The skills lost more of those comparisons than they won,
-so most of this release removes what made them worse.
+so most of this release removes what made them worse. In a second test of 112 of
+those jobs the rewritten skills won 56, the plain agent 51, and 5 were ties.
 
 ### Changed: skills ask before they touch anything live
 

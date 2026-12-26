@@ -95,10 +95,10 @@ Sometimes. We gave agents the same job with a skill and without it, and compared
 | What we tested | With the skill | Without it | Tie |
 |:--|--:|--:|--:|
 | Version 2.20.0: 148 jobs on real repositories | 55 | 89 | 4 |
-@@ROW@@
+| Version 2.21.0: 112 of those jobs again, mostly ones the skill had lost | 56 | 51 | 5 |
 | Answers for beginners, with the [starter](docs/START-WITHOUT-A-TERMINAL.md): 24 questions | 19 | 5 | 0 |
 
-- **Why 2.20.0 lost:** long reports, and extra work that nobody asked for. Version 2.21.0 rewrites 159 skills because of that.
+- **Why 2.20.0 lost:** long reports, and extra work that nobody asked for. Version 2.21.0 rewrites 159 skills because of that, and is now about even with a good agent on its own.
 - **What a skill always saves you** is typing the steps, every time.
 - **You may not need this pack** if your agent already does the job well when you just ask, or if your jobs are mostly one-line edits.
 

@@ -29,18 +29,18 @@ The evals above are short tasks. On 2026-12-26 we tested the skills on longer on
 | | Skill better | No skill better | Tie |
 |:--|--:|--:|--:|
 | Version 2.20.0, 148 fair pairs | 55 | 89 | 4 |
-@@ROW@@
+| Version 2.21.0, 112 fair pairs, mostly skills that had lost | 56 | 51 | 5 |
 
 **Why the skills lost.** Reports were longer and had empty template sections. Some skills did things nobody asked for: extra files, a commit, a package. A few had wrong or old instructions. And ten would have changed something live without asking, such as turning a feature on for real users.
 
-**What changed in 2.21.0.** 159 skills were rewritten. They answer first, leave out empty parts, say "not checked" when something was not checked, and ask before they touch anything live.
+**What changed in 2.21.0.** 159 skills were rewritten. They answer first, leave out empty parts, say "not checked" when something was not checked, and ask before they touch anything live. In the second test both sides found about the same number of serious problems (295 with the skill, 294 without) and made about the same number of false claims (11 and 13). So a skill does not make a good model find more. It saves you typing the steps.
 
 **What this does not show.**
 
 - One run for each side of each job. The same job can go the other way next time.
 - The reviewer was not always fully blind: in about a third of the first pairs, the wording gave the skill away. The win rate was about the same in those pairs.
 - One model did the jobs. Claude Code with a Claude model may differ.
-- The second test was made mostly of skills that had lost the first one, so the two rows can't be compared directly.
+- The second test was made mostly of skills that had lost the first one, so the two rows can't be compared directly. About eleven skills got small fixes after their second run, and those fixes were not run again.
 - We started 159 jobs, one for each skill we could test this way. Eleven gave no fair result: the run failed, or one side could see something it should not. In one of them, the run without the skill downloaded this very pack.
 
 ## Lean enough to stay whole
