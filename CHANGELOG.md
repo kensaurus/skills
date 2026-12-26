@@ -4,6 +4,58 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
+## [2.21.0] — 2026-12-26
+
+159 of the 165 skills changed. Each one was run on a real repository beside a
+run of the same task without it, and the two results were compared without
+saying which was which. The skills lost more of those comparisons than they won,
+so most of this release removes what made them worse.
+
+### Changed: skills ask before they touch anything live
+
+Several skills told the agent to do these without asking. They now stop and ask,
+or leave the step in the report:
+
+- **Real users and live data.** `workflow-feature-flag` turned features on for
+  real users and deleted flags; `workflow-fix-and-ship` and `workflow-spec-tdd`
+  changed the live database; `mobile-emulator-test` deleted rows by a text
+  pattern instead of the ids it had made; `workflow-ship-and-observe` wrote test
+  data and rolled back production; `audit-langfuse-llm` published a prompt.
+- **Keys, upgrades and packages.** `workflow-housekeep` rotated keys and applied
+  major upgrades; `mobile-capacitor-platform` started a major upgrade before a
+  small fix; `deploy-npm` could pass a branch rule with `--admin`.
+- **Commits, pull requests, CI and issue trackers.** Commits, PRs, CI jobs, lint
+  rules and hooks need your word. Sentry issues are closed only when the fix is
+  live and you agreed.
+
+### Changed: reports say only what was seen
+
+- Report templates no longer come with "passed" or a finding already filled in.
+  Results are `pass`, `fail` or `not run`, and "not checked" never counts as
+  healthy (`mushi-health` could report all green after reaching one of seven
+  functions).
+- Percentages without a source are gone, and design skills no longer invent
+  dates, customers or numbers for a page.
+- Audits and plans answer the question first, worst problem first, and leave out
+  empty tables and phases. They read the repository's own decisions before they
+  advise against them.
+
+### Changed: wrong or outdated instructions
+
+- `mobile-capacitor-platform`: the Android back recipe closed the app from a
+  sub-page. `enhance-web-seo`: Google retired the sitelinks search box.
+  `plan-aeo-readiness`: search bots and training bots are told apart.
+  `meta-mcp-builder`: the current TypeScript SDK. `housekeep-files`: a small-pile
+  default, and checks that work on Windows paths.
+- **`handoff` saves to `~/handoffs/`** instead of a temp folder that is cleared.
+
+### Added
+
+- `validate-skills` fails when the `kenji` index misses a skill that only you can
+  start.
+
+---
+
 ## [2.20.0] — 2026-12-26
 
 ### Added
