@@ -41,11 +41,9 @@ Neighbors: `audit-db-schema`, `plan-rls-audit`.
 
 ---
 
-In a widely reported 2026 incident, an AI agent deleted a startup's entire production
-database — *and every backup* — in seconds. Four structural failures: **overprivileged
-tokens**, **shared blast radius** (backups on same volume as prod), **no environment
-isolation**, **no destructive-action gate**. Written rules were ignored. Soft prompt-rules
-are not a control; the guardrail must be a *system boundary*.
+Agents and scripts can delete a database and its backups when one identity can reach
+both. Check four things: **token scope**, **where backups live**, **environment
+isolation**, and **a gate on destructive actions**. Soft prompt-rules are not a control; the guardrail must be a *system boundary*.
 
 ---
 
@@ -104,7 +102,9 @@ only question is: *"what here could destroy data, and what stops it?"*
 
 ## Procedure  [HIGH freedom — plan only]
 
-1. **Inventory destructive surface.** Migrations, SQL, scripts, agent/CI scopes.
+1. **Scope.** If the user asks about one operation, answer yes or no first and audit only
+   that path: who keeps access, what is deleted, what stays, who owns what is left. Put
+   other risks in one line. Otherwise inventory everything: migrations, SQL, scripts, agent/CI scopes.
 2. **Trace each to impact.** Reversible? gated? backed up outside blast radius?
 3. **Score.** "Agent can delete prod, backups share volume" = Critical, top of list.
 4. Phase: gates and blast-radius separation first.
@@ -133,6 +133,12 @@ only question is: *"what here could destroy data, and what stops it?"*
 ---
 
 ## Report template — `plan-data-integrity.md`
+
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
 
 ```markdown
 # Data-Integrity & Destructive-Op Audit — <repo>

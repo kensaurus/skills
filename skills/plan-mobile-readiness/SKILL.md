@@ -72,6 +72,9 @@ compliance and rejection-risk*.
 - Android Data Safety: matches actual permissions and SDK collection.
 - Third-party SDK disclosure: analytics/ad SDKs in Data Safety.
 - Privacy policy URL: live, public, matches collection.
+- Account deletion: starts in the app and removes the account and its data (5.1.1(v)). Read the
+  code for cases that keep something; a delete button alone is not a pass.
+- Permission texts exist in every language the app ships.
 
 ### B · Functionality & completeness (4.2 / thin-app)
 - Placeholder / TODO UI: cross-hand to `plan-stub-checker`.
@@ -114,7 +117,9 @@ A fail here is a rejection risk on its own and the strongest signal for a
 
 ## Procedure  [HIGH freedom — plan only]
 
-1. **Inventory** Capacitor/RN config, manifests, permissions, listing, IAP.
+1. **Inventory** Capacitor/RN config, manifests, permissions, listing, IAP. If the app is live,
+   also read the release notes, changelog and backlog: version in review, staged rollout, open
+   store-form changes, server deploys this build needs.
 2. **Run A–F**, map to guidelines. **Blocking** vs **Risk**.
 3. **Score & order** by likelihood × launch-delay cost.
 4. Phase: privacy + functionality first.
@@ -143,6 +148,12 @@ A fail here is a rejection risk on its own and the strongest signal for a
 
 ## Report template — `plan-mobile-readiness.md`
 
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
+
 ```markdown
 # Mobile Store-Readiness Audit — <app>
 
@@ -154,10 +165,12 @@ _Audit-only. Pre-submission. Nothing changes until each phase is approved._
 ## Verdict
 | Area | Blocking | Risk | Worst item |
 |------|----------|------|-----------|
-| Privacy | n | n | Data Safety mismatch |
-| Functionality | n | n | 4.2 thin web-view app |
+| Privacy | n | n | <worst item, none found, or not checked> |
+| Functionality | n | n | <same> |
 
 ## Findings
+Blockers only, in the order to do them, each with who does it. Risks go in a second table;
+leave out what is fine.
 | # | Item | Store | Guideline | Blocking? | Direction |
 |---|------|-------|-----------|-----------|-----------|
 

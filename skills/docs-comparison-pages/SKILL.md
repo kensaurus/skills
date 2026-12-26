@@ -15,8 +15,7 @@ effort: high
 fact verification, per-page uniqueness, and the freshness contract
 `[LOW freedom — run exactly]`.
 
-Apply-now. In one 162-page programmatic test, comparison pages were 28% of
-the pages and took 78% of the clicks and six of seven leads. They also sit
+Apply-now. Buyers read comparison pages just before they choose. They also sit
 squarely inside Google's scaled-content-abuse policy when generated in bulk.
 This skill writes a few pages that survive both a buyer and a reviewer.
 
@@ -73,7 +72,7 @@ Shape per page (order may vary, sections may not be skipped):
 3. Where the alternative wins: honest, specific.
 4. Where this product wins: with a screenshot or a real artifact.
 5. **Migration** (migrate-from pages) — steps, code, data export/import, what does not carry over.
-6. FAQ: 3–5 real objections (→ FAQ JSON-LD via `enhance-web-seo`).
+6. FAQ: 3–5 real objections. Add FAQ JSON-LD (`enhance-web-seo`) only when a site serves the page as HTML; never in a plain Markdown file.
 7. Sources: the dated block from step 2.
 
 Voice: first person plural, plain claims, no superlatives, no mannered prose (throat-clearing openers, stacked hedges, triplets for rhythm, a closing line that restates the paragraph). If a paragraph

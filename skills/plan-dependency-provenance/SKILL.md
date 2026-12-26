@@ -41,10 +41,8 @@ build the provenance table, phase remediations, emit `plan-dependency-provenance
 **Verify every package is real, safe, and licensed. Install nothing until approved.**
 
 In a vibe-coding loop "just install the suggested package" is the default move —
-and it's now a documented attack surface. The Cloud Security Alliance's 2026
-research found AI coding tools recommend **non-existent package names ~20% of the
-time**, and **43% of those hallucinated names recur on every run of the same prompt.**
-Consistent hallucinations are predictable; predictable names are registerable.
+and it's an attack surface. AI tools sometimes suggest package names that do not
+exist, and often repeat the same ones. Predictable names are registerable.
 Attackers pre-register them on npm/PyPI — **slopsquatting** — then wait for
 developers (or autonomous agents) to run the exact `npm install` / `pip install`
 the AI just wrote. With agents executing their own generated install commands, the
@@ -93,8 +91,11 @@ who published it, when, and under what license?*
 
 ### C · Provenance & patch history
 - **Source repo reachable**, actively maintained, not archived.
-- Known vulnerabilities: flag deps with open advisories (recommend Socket.dev /
-  Phylum / `npm audit` / `pip-audit` in execution).
+- Known vulnerabilities: run the lockfile audit now (`npm audit`, `pip-audit`). A clean
+  result is no proof: for the framework, auth, database and upload packages, also read the
+  project's own security page or release notes and compare with the locked version. No
+  network: write `not checked`, never `keep`.
+- List only packages that need a decision; sum up the rest in one line.
 - Install scripts: postinstall reaching network/filesystem: flag for review.
 
 ### D · Licensing
@@ -144,6 +145,12 @@ For each finding: package, issue, evidence, severity, remediation *direction*.
 ---
 
 ## Report template — `plan-dependency-provenance.md`
+
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
 
 ```markdown
 # Dependency Provenance & Supply-Chain Audit — <repo>

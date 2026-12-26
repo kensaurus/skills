@@ -58,6 +58,9 @@ Neighbors: `design-system`.
 
 ## Phase 0 — Detect and scope  [HIGH freedom]
 
+Do only the part the user named. For one component, skip the 3-layer tokens and the icon and
+colour sweeps, and list other drift in the report.
+
 ### 0a. Consume an existing plan
 
 If a `plan-uiux-unification` plan exists (in `.cursor/plans/` or provided), read it fully —
@@ -90,7 +93,8 @@ canonical token file as the SSOT and note where duplicate/parallel token sets li
 ## Phase 2 — Detect every conflict (the drift inventory)  [LOW freedom — run the searches exactly]
 
 Search the whole repo (use Shell/`rg`, not the plan's file list) and build a durable
-checklist at `.cursor/housekeep-design-state.md`. Hunt each conflict class:
+checklist at `.cursor/housekeep-design-state.md`. Put the final decisions in the components
+README or the token file, because `.cursor/` is often git-ignored. Hunt each conflict class:
 
 ```bash
 # Raw values that should be tokens

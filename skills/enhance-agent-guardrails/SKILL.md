@@ -89,7 +89,9 @@ Map the documented AI failure classes to the repo's current coverage and pick wh
 
 ## Phase 3 — Install the guardrails  [HIGH freedom]
 
-Install only the missing pieces. Keep each additive and clearly named.
+Install only the guards for what the user named ("secrets and tests" is a secret scan and a
+test gate). List other gaps in the report as offers. Add a package or scanner only if the
+repo has nothing that does the job. Keep each piece additive and clearly named.
 
 ### 3a. Agent policy files (steer up front)
 
@@ -103,10 +105,14 @@ Install only the missing pieces. Keep each additive and clearly named.
 - Wire the repo's hook manager (`husky` + `lint-staged` for Node, or
   `.pre-commit-config.yaml`): run secret scan on staged files, lint + typecheck on changed
   files, and fail the commit on any finding. Keep it fast (staged-only).
+- Check the hook on each system the team commits from, Windows Git Bash included. If the
+  scanner cannot be installed there, print how to install it, and say what was not tested.
 
 ### 3c. CI gate (block before merge — the authoritative gate)
 
-- Add/extend a CI job that treats agent output as untrusted: secret scan (full history or
+- Show the CI change and add it only after a yes, unless the user asked for CI. Keep it out of
+  the deploy job's path: a failed scanner download must not stop a release.
+- It treats agent output as untrusted: secret scan (full history or
   diff), SAST, dependency audit, typecheck, lint, test. Fail the PR on high-severity
   findings. This is the gate that matters even if a local hook is skipped.
 

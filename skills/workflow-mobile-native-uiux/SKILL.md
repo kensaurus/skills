@@ -112,7 +112,9 @@ fill the `enhance-mobile-native-feel` scorecard. These are the "before" set.
 > Load the `enhance-capacitor-ui` skill now and follow it.
 
 Done when no `useIsMobile` answers platform or pointer, chrome visibility is
-CSS-gated, and the six-cell matrix was viewed.
+CSS-gated, and the six-cell matrix was viewed. If the app has no such hook and the bars
+already switch in CSS, write "nothing to change" and go on. Add an attribute, variant or token
+only with the code that uses it.
 
 ## Step 2: Plumbing (read mobile-capacitor-platform)  [LOW freedom — run exactly]
 
@@ -179,9 +181,9 @@ the user asked.
 |---|---|---|
 | 1 Surfaces | done / skipped (<reason>) | |
 | 2 Plumbing | done / skipped (<reason>) | probe outputs |
-| 3 Native feel | done | before/after paths |
+| 3 Native feel | done / partly / not done (<reason>) | before/after paths |
 | 4 Accessibility | n fixed · n listed | SC per finding |
-| 5 Layout | done | landscape + tablet shots |
+| 5 Layout | done / partly / not done (<reason>) | landscape + tablet shots |
 | 6 Device QA | Android <pass / fail / not run> · iOS <pass / fail / not run> | probe table |
 | 7 PR | <url, or not asked for> | store build: yes / no |
 **Open:** <what still fails and why>

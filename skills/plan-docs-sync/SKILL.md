@@ -22,7 +22,7 @@ architecture notes, `.env.example`, CLI `--help`, changelogs. **Audit & plan onl
 
 Neighbors: `docs-writer`, `workflow-housekeep`, `plan-stub-checker`.
 
-**Loop position:** run **last** in the six-skill plan loop. See `docs/PLAN-LOOPS.md`.
+**Loop position:** run **last** in the six-skill plan loop.
 
 ## How to reason (every plan item)
 
@@ -66,7 +66,6 @@ Core guardrail: **docs describe real, current behavior — never aspirational or
 4. Onboarding replay (.env.example + CLI help)
 5. Signature + cross-doc consistency + links
 6. Burndown + phased sync plan
-7. Research + guardrails (docs-as-code, CI drift checks)
 ```
 
 ---
@@ -94,13 +93,9 @@ Every drift: **doc claim** + **code truth** (path:line). Can't verify → `[NEED
 
 ## Phase 6 — Burndown + sync plan  [HIGH freedom — plan only]
 
-Template: `references/output-templates.md`
-
-Quantify: e.g. "9 phantom env vars, 14 undocumented endpoints, 6 onboarding steps that fail".
+Follow the output section below: `Doc line | What the code does (file:line) | Fix`, worst first.
 
 Per drift: before/after correction + "what's still accurate here". **Plan only — no rewrites until approval.**
-
-**Industry enhancements** (web search, current year): docs-as-code, doc-in-same-PR, CI drift vs `.env.example` + CLI help, generated API refs, `llms.txt`.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 

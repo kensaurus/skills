@@ -122,6 +122,12 @@ prerequisite — note and hand that layer to `enhance-web-seo`.
 
 ## Report template — `plan-aeo-readiness.md`
 
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
+
 ```markdown
 # Answer-Engine Readiness Audit — <site>
 

@@ -42,6 +42,10 @@ deploy. This skill gives that discipline to any feature.
 
 ## Phase 0: Detect existing flag infrastructure  [LOW freedom — run exactly]
 
+First read the deploy workflow and docs: which build do visitors get? The flag must work there.
+On a static site nothing runs per request: choose the cohort in the browser from a percentage in
+a small JSON file fetched at run time.
+
 ```
 package.json         → @launchdarkly/node-server-sdk (formerly launchdarkly-node-server-sdk),
                        @launchdarkly/js-client-sdk, @launchdarkly/react-sdk,
@@ -263,7 +267,8 @@ CLEANUP CHECKLIST:
 - Error rate delta: [%]
 
 ### Outcome
-**Promoted to 100% / Rolled back** — [reason]
+**Code only, not deployed / Live at n% / Promoted to 100% / Rolled back** — [reason]
+Leave out the timeline and health tables until a stage has really run.
 
 ### Cleanup scheduled
 [Date to remove the flag from code]

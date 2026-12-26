@@ -109,7 +109,7 @@ Wire the full state machine for each form and submit:
 | Idle | Clean, submit enabled/disabled per validity policy |
 | Validating | Inline field feedback (see Phase 3 timing) |
 | Submitting | Submit shows spinner/label swap + `disabled` + `aria-busy`; prevent double-submit |
-| Success | Confirmation (toast/inline/redirect); reset or lock as appropriate |
+| Success | Confirmation (toast/inline/redirect); reset or lock as appropriate; the new or changed record shows in the list behind the form without a reload |
 | Error | Preserve entered values; surface the failure; keep the user's place; retry path |
 | Empty/optional | Sensible defaults; empty state for dependent selects |
 

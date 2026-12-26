@@ -181,7 +181,9 @@ Verify: [how to confirm it is fixed]
 Risk: [low / medium — explain if medium+]
 ```
 
-Present the plan to the user. Get confirmation before making changes.
+If the user asked you to run the round or fix things, show the list and go on with the
+code fixes. Ask first for a schema change, live data, or a visible redesign. If they
+asked only what to improve, stop here.
 
 ---
 
@@ -217,9 +219,10 @@ $PW -s=post-launch screenshot --filename ".playwright-mcp/fixed-<flow>.png"
 For Supabase fixes, re-run the failing query with `execute_sql` and confirm
 the performance improvement or policy correction.
 
-For Sentry issues: mark as resolved only after live verification confirms the
-fix, not before: call `update_issue` with the issue short ID and status
-`resolved` (or `resolvedInNextRelease` when the fix is not deployed yet).
+For Sentry issues: say which ones are ready to resolve. Resolve one only when the user
+asked for it or the approved list names it, and only after the fix is live and checked:
+call `update_issue` with the issue short ID and status
+`resolved`.
 
 `update_issue` needs the Triage skill on the Sentry MCP connection; if the tool
 is missing, resolve the issue in the Sentry UI instead.
@@ -234,7 +237,7 @@ is missing, resolve the issue in the Sentry UI instead.
 ### Signal sources checked
 - Sentry: [issue count, date range]
 - Supabase logs: [service, date range]
-- Supabase advisors: [ERROR count / WARN count]
+- Supabase advisors: [ERROR count / WARN count, or "not read: reason". Never write 0 for a source you could not read]
 - Live walkthrough: [pages tested]
 
 ### Improvements implemented

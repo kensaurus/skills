@@ -99,6 +99,8 @@ This skill owns the *boundary where untrusted data enters*.
 
 1. **Map boundaries.** Enumerate every untrusted entry point. Skip absent ones.
 2. **Test each.** For every boundary: validated? sanitized? authenticated?
+   Then follow one bad value to its effect: which screen opens, what is sent, what costs money.
+   That effect sets the severity.
 3. **Score.** Severity = reachability × impact.
 4. **Phase** into shippable groups mapped to execution skills.
 5. **Emit `plan-input-validation.md`, then end the turn** with a standalone recap in chat: the two or three highest-impact findings and the first phase to approve. The file is the deliverable — write it before the recap. **Do not edit code.**
@@ -126,6 +128,12 @@ This skill owns the *boundary where untrusted data enters*.
 
 ## Report template — `plan-input-validation.md`
 
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
+
 ```markdown
 # Input-Validation & Trust-Boundary Audit — <repo>
 
@@ -151,9 +159,10 @@ _Audit-only. Nothing changes until each phase is approved._
 | I3 | profile update | actions/profile.ts:8 | validate (mass assignment) | High | Zod allowlist; drop role/credits |
 
 ## Phased burndown
+Use only phases with work in them. Name absent classes in one line.
 - **Phase 1 — Forgeable money/data paths** → `backend-patterns` — webhooks, mass-assign
 - **Phase 2 — XSS / rendered content** → `backend-error-handling` / `enhance-web-ux` — I2…
-- **Phase 3 — Schema validation pass** → `backend-patterns` — Zod at every boundary
+- **Phase 3 — Schema validation pass** → `backend-patterns` — the validator the repo already has; a new package needs the owner's yes
 - **Phase 4 — Uploads & concurrency** → `audit-security` — files, races
 
 ## Execution handoff

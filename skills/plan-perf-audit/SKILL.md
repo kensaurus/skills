@@ -120,6 +120,12 @@ Phases: (1) P0 hot-path wins → (2) structural → (3) polish.
 
 ## Required output (in order)
 
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
+
 1. The two or three measured issues that matter most, and the phase to approve
    first (one line: "Plan only, no code changed")
 2. Measured baselines per layer
