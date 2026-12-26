@@ -1,11 +1,13 @@
 name: pages
 
-# Publishes site/ to GitHub Pages. Runs only when the site changes.
+# Publishes site/ to GitHub Pages, with kenji-starter.zip built from plugins/.
+# Runs only when one of them changes.
 on:
   push:
     branches: [main]
     paths:
       - "site/**"
+      - "plugins/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -27,6 +29,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Zip the starter plugin for people without a terminal
+        run: git archive --format=zip -o site/kenji-starter.zip HEAD:plugins/kenji-starter
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:

@@ -10,9 +10,23 @@
   },
   "plugins": [
     {
+      "name": "kenji-starter",
+      "source": "./plugins/kenji-starter",
+      "description": "New to code? Start here. One skill that checks each answer for beginner traps. Works in a normal chat, with no terminal.",
+      "homepage": "https://github.com/kensaurus/skills/blob/main/docs/START-WITHOUT-A-TERMINAL.md",
+      "repository": "https://github.com/kensaurus/skills",
+      "license": "MIT",
+      "category": "education",
+      "keywords": [
+        "beginner",
+        "learn-to-code",
+        "no-terminal"
+      ]
+    },
+    {
       "name": "kenji",
       "source": ".",
-      "description": "165 agent skills, 63 slash commands, 6 subagents for Claude Code. Install: /plugin install kenji@kenji",
+      "description": "For people who code with Claude Code. 165 agent skills, 63 slash commands, 6 subagents. Install: /plugin install kenji@kenji",
       "homepage": "https://github.com/kensaurus/skills#readme",
       "repository": "https://github.com/kensaurus/skills",
       "license": "MIT",

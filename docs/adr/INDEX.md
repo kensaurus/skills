@@ -38,6 +38,7 @@ purpose.
 | [0023](0023-cursor-skills-live-in-agents-skills.md) | Cursor's copy of the pack lives in ~/.agents/skills only | Accepted | Grok Build and Cursor 3.35 read ~/.agents/skills; pack moved out of ~/.cursor/skills (backed up); `--no-agents-mirror` keeps the old layout; skills use `<skill-dir>`, never a home path |
 | [0024](0024-improve-the-two-skills-that-run.md) | Improve the skills that run, where they run | Accepted | `research` makes the change when the same message asks for it; `complete-everything` carries its checks inline and names specialists only as detail; `docs-writer` owns "humanize"; outcome cases for all three |
 | [0025](0025-check-what-steers-the-agent.md) | Check what steers the agent, and never call it safe | Accepted | `/audit-agent-safety`: a script that only reads finds places to look, the agent judges them in context; user-only; reports its limits and never says "safe" |
+| [0026](0026-a-starter-plugin-for-people-without-a-terminal.md) | A starter plugin for people without a terminal | Accepted | `kenji-starter` in the same marketplace: text only, one skill for a plain chat that adds a check and prescribes nothing, outside the 165; no MCP server |
 
 ## Conventions
 

@@ -51,6 +51,12 @@ or leave the step in the report:
 
 ### Added
 
+- **A way in without a terminal.** The new `kenji-starter` plugin can be added to the
+  Claude app by clicking, or uploaded as a ZIP from the website. It has one skill,
+  `new-to-code`, which checks an answer for the traps beginners fall into. It won 19 of
+  24 blind comparisons with plain Claude. Steps: `docs/START-WITHOUT-A-TERMINAL.md`,
+  reasons: ADR-0026. The full `kenji` plugin can't be added in the Claude chat app,
+  because it has a `bin/` folder; Claude Code is not affected.
 - **A 25-second film and two pictures that show how a skill works**, in the README,
   the start page and the website. The start page is rewritten for people who have
   never used an agent, with a list of the words they will meet.

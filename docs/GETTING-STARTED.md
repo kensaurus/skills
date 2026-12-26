@@ -1,6 +1,6 @@
 # Getting started with kenji skills
 
-For people who have never used an agent skill. You don't need to be a programmer to read this page. You do need an AI coding agent on your computer, because that is what does the work.
+For people who have never used an agent skill. You don't need to be a programmer to read this page. You do need an AI coding agent on your computer, because that is what does the work. If you only have a chat app, or you never open a terminal, use [Start without a terminal](START-WITHOUT-A-TERMINAL.md) instead.
 
 ## What a skill is
 

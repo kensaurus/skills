@@ -12,7 +12,9 @@ A skill is a recipe for your AI agent: what to check first, what to do in which 
 
 Written steps can't force an agent to obey. One part does enforce something: on a long plan, a [stop check](#the-check-that-does-not-take-done-for-an-answer) sends the agent back to work while checklist items are open. It gives up after three tries with no progress, so it can't loop forever.
 
-Try it on one agent first, and look before it writes anything:
+**No terminal, or new to code?** Add the small [starter](docs/START-WITHOUT-A-TERMINAL.md) to the Claude app by clicking. It checks each answer for the traps beginners fall into, such as unexplained words and steps that fail quietly.
+
+**With a terminal,** try it on one agent first, and look before it writes anything:
 
 ```bash
 npx @kensaurus/skills@latest --claude --dry-run   # lists every file it would write, changes nothing

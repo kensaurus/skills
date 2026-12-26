@@ -41,11 +41,18 @@ for (const [rel, pick] of [
   [".claude-plugin/plugin.json", (j) => j.version],
   [".claude-plugin/marketplace.json", (j) => j.metadata?.version],
   [".cursor-plugin/plugin.json", (j) => j.version],
+  ["plugins/kenji-starter/.claude-plugin/plugin.json", (j) => j.version],
 ]) {
   const text = read(rel);
   if (!text) continue;
   const found = pick(JSON.parse(text));
   if (found !== version) errors.push(`${rel}: version ${found} does not match package.json ${version}`);
+}
+
+// The chat app refuses a whole plugin that has a top-level bin/ folder, and
+// ignores hooks, so the starter plugin holds text only (ADR-0026).
+for (const name of existsSync(join(root, "plugins/kenji-starter")) ? readdirSync(join(root, "plugins/kenji-starter")) : []) {
+  if (![".claude-plugin", "skills", "LICENSE"].includes(name)) errors.push(`plugins/kenji-starter/${name}: the starter plugin holds skills only`);
 }
 
 // The installer rejects options it does not know, so every option the docs show
@@ -66,6 +73,11 @@ for (const [rel, pick] of [
       }
     }
   }
+}
+
+// A marker left for a number that was not known yet must not ship.
+for (const rel of ["README.md", "CHANGELOG.md", "site/index.html", ...readdirSync(join(root, "docs"), { recursive: true }).map((f) => `docs/${f}`.replace(/\\/g, "/")).filter((f) => f.endsWith(".md"))]) {
+  for (const m of read(rel).matchAll(/@@[A-Z]+@@/g)) errors.push(`${rel}: unfinished marker ${m[0]}`);
 }
 
 // The README profile table states a skill count per profile; it must match
