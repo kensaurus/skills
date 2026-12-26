@@ -122,7 +122,7 @@ const EDITS = {
     ["> **Do not** delete design-token cleanup token work — that is another skill.", "> **Do not** delete design-token work — that is another job."],
     ["a dead-code audit → dead-code removal (dead-code removal)", "a dead-code audit → dead-code removal"],
   ],
-  "skills/workflow-pr/SKILL.md": [["a loop that keeps the PR green owns the green loop;", "Keeping the PR green afterwards is a separate loop;"]],
+  "skills/workflow-pr/SKILL.md": [["a loop that keeps the PR green owns the green loop if the host has it; otherwise run Phase 2 here.", "Keep the PR green with Phase 2 here."]],
   "skills/workflow-quality-gate/SKILL.md": [["gamed is an audit of the CI gates.", "gamed needs an audit of the CI gates."]],
   "skills/workflow-release-prep/SKILL.md": [
     ["markers a backlog inventory / a stub check hunt:", "markers a backlog inventory or a stub check looks for:"],
