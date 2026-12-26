@@ -72,6 +72,9 @@ rg -n "@keyframes|animation:|transition:" -g "*.css" .
 rg -n "animate-|transition-|duration-|ease-" -g "*.{tsx,jsx,vue,svelte}" -c .
 # Existing JS motion
 rg -n "motion\.|useSpring|AnimatePresence|useScroll|gsap|autoAnimate" -g "*.{tsx,jsx}" -c .
+# Endless loops, and the rules the repo wrote about motion (ADRs, design docs)
+rg -n "Infinity|infinite" -g "*.{tsx,jsx,css}" .
+rg -il "motion|animation" -g "*.md" -g "!node_modules" .
 # Reduced-motion support (critical)
 rg -n "prefers-reduced-motion|motion-safe|motion-reduce|useReducedMotion" -g "*.{tsx,jsx,css}" .
 ```
@@ -144,8 +147,9 @@ use the lightest fitting tier from 1b.
   "component transitions only" scope — no heavyweight route choreography by default).
 - **Scroll narratives / hero timelines:** Tier 4 GSAP only if genuinely needed.
 
-Preserve all existing functionality and states — motion is additive. Never remove a
-handler or state to "simplify."
+Preserve all existing functionality and states. Never remove a handler or state to
+"simplify." Stop a loop that breaks a motion rule written in the repo; ask before
+removing any other motion.
 
 ---
 
@@ -153,14 +157,20 @@ handler or state to "simplify."
 
 - **Reduced motion:** every animation degrades under `prefers-reduced-motion: reduce`.
   Use `useReducedMotion()` (Motion), `motion-safe:`/`motion-reduce:` (Tailwind), or a CSS
-  media query that drops durations to ~0. Essential feedback stays (opacity), spatial
+  media query that drops durations to ~0. `MotionConfig reducedMotion="user"` covers
+  the `x`/`y`/`scale` props only: guard a `transform` string and every endless loop by
+  hand. Essential feedback stays (opacity), spatial
   movement is removed.
 - **GPU-only:** animate `transform` / `opacity` only. No animating `width/height/top/left`.
 - **No CLS:** transitions must not shift layout unexpectedly; reserve space.
 - **Interruptibility:** enter/exit must not trap state if toggled rapidly.
 
 ```bash
-rg -n "(transition|animate)-\[[^]]*(width|height|top|left|margin)" -g "*.{tsx,jsx,css}" .   # flag layout-triggering
+# Layout-triggering: Motion props, CSS transitions, Tailwind classes. No hit is not
+# proof; say what you searched, not "none left"
+rg -nU "(animate|initial|exit|while\w+)=\{\{[^}]*\b(width|height|top|left|margin|padding)\b" -g "*.{tsx,jsx}" .
+rg -n "transition(-property)?:[^;]*\b(width|height|top|left|margin|padding)\b" -g "*.css" .
+rg -n "(transition|animate)-\[[^]]*(width|height|top|left|margin|padding)" -g "*.{tsx,jsx,css}" .
 rg -n "prefers-reduced-motion|useReducedMotion|motion-reduce" -g "*.{tsx,css}" .  # confirm coverage
 ```
 
