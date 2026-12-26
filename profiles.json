@@ -192,6 +192,7 @@
       "title": "Maintain",
       "description": "CI gates, dead code, docs sync, agent setup, pack authoring.",
       "skills": [
+        "audit-agent-safety",
         "audit-agent-speed",
         "audit-cicd",
         "audit-codemod-safety",

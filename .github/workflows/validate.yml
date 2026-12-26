@@ -65,6 +65,8 @@ jobs:
         run: node scripts/shorten-skill-descriptions.mjs --self-test
       - name: Completion-gate tests (Cursor + Claude Stop payloads)
         run: node scripts/test-completion-gate.mjs
+      - name: Agent safety scan (planted cases, harmless look-alikes, no secret printed)
+        run: node scripts/test-agent-safety-scan.mjs
       - name: Install smoke test (files preserved, --skill works)
         run: node scripts/test-install.mjs
       - name: Uninstall round trips (byte-identical home for every target)

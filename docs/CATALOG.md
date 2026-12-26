@@ -33,7 +33,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 ---
 
-## Skills (164)
+## Skills (165)
 
 ### Enhance
 
@@ -503,6 +503,11 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 **Triggers:** "tenant isolation", "multi-tenant audit", "can one customer see another's data", "SaaS data leak between accounts"
 **What it does:** Read-only audit of tenant isolation in application code: the tenant resolved once from the token or host (Supabase `app_metadata`, never `user_metadata`), every query scoped and raw SQL flagged, cache, file and search keys prefixed with the tenant, jobs that carry and check the tenant, offboarding, per-tenant rate limits and metering. Each finding cites `file:line`; ends with a JSON findings block. Database RLS and policies → `plan-rls-audit`.
 **Related:** `plan-rls-audit`, `audit-auth-flows`, `audit-security`, `audit-llm-security`, `plan-llm-cost-guardrails`, `audit-db-schema`
+
+#### `audit-agent-safety` (you start it)
+**Triggers:** `/audit-agent-safety`, "are my skills safe", "find malware in my skills", "check this skill before I install it"
+**What it does:** Scans the skills, rules, plugins, hooks, settings and MCP servers that steer your agents with a script that only reads, then judges each match in context: hostile, risky, broken or fine. Lists everything that runs by itself and what was not read. Never runs what it checks, never prints a secret, never says "safe". Changes nothing without a yes.
+**Related:** `audit-skill-conflicts`, `enhance-agent-guardrails`, `plan-dependency-provenance`, `audit-llm-security`
 
 #### `audit-agent-speed`
 **Triggers:** "Claude is slow", "CPU is pinned with several agents", "speed up my agent setup", "why are my hooks slow"

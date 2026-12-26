@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Written steps your coding agent follows from a plain request. They say what to check, and what to show before saying done.",
-    "version": "2.19.0"
+    "version": "2.20.0"
   },
   "plugins": [
     {
       "name": "kenji",
       "source": ".",
-      "description": "164 agent skills, 63 slash commands, 6 subagents for Claude Code. Install: /plugin install kenji@kenji",
+      "description": "165 agent skills, 63 slash commands, 6 subagents for Claude Code. Install: /plugin install kenji@kenji",
       "homepage": "https://github.com/kensaurus/skills#readme",
       "repository": "https://github.com/kensaurus/skills",
       "license": "MIT",

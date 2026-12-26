@@ -4,7 +4,7 @@ The short version is in the [README](../README.md). This page has every flag, ev
 
 ## Install a profile
 
-The full pack is 164 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick a near-miss. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
+The full pack is 165 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick a near-miss. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
 
 ```bash
 npx @kensaurus/skills --list-profiles           # show the profiles
@@ -36,7 +36,7 @@ The short version is in the [README](../README.md). This page has every flag, ev
 
 ## Install a profile
 
-The full pack is 164 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick a near-miss. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
+The full pack is 165 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick a near-miss. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
 
 ```bash
 npx @kensaurus/skills --list-profiles           # show the profiles

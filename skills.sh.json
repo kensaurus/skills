@@ -18,6 +18,7 @@
       "description": "Inspect the repo; some skills then fix.",
       "skills": [
         "audit-accessibility",
+        "audit-agent-safety",
         "audit-agent-speed",
         "audit-analytics",
         "audit-auth-flows",

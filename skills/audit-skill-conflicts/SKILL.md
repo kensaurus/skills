@@ -31,6 +31,10 @@ greedy description that fires constantly and burns context.
 
 Neighbors: `enhance-agent-guardrails`, `plan-docs-sync`.
 
+Malicious, risky or broken skills, rules, hooks and settings are another job:
+`/audit-agent-safety`. Only the person can start it; if they ask for that check
+in other words, tell them the command.
+
 Do **not** fire for "create a skill" → `meta-skill-creator`.
 Do **not** fire for "audit my app's UI" → `audit-ux` / `audit-responsive` /
 `audit-ui-states` (this skill would *flag* that cluster).
