@@ -66,6 +66,39 @@ try {
     writeGif("before-after", dir, frames);
   }
 
+  // The "how a skill works" film: a GIF for the README, an MP4 for the site, and two still pictures.
+  if (want("how")) {
+    const dir = join(tmp, "how");
+    mkdirSync(dir, { recursive: true });
+    const src = pathToFileURL(join(root, "docs/screenshots/src/showcase.html")).href;
+    const page = await browser.newPage({ width: 1200, height: 675 });
+    await page.goto(`${src}?view=how&theme=light`);
+    await page.evaluate(() => document.fonts.ready);
+    const FPS = 12, SECONDS = 23;
+    for (let i = 0; i < FPS * SECONDS; i++) {
+      await page.evaluate((t) => window.draw(t), i / FPS);
+      await page.screenshot({ path: join(dir, `${String(i).padStart(4, "0")}.png`) });
+    }
+    for (const [name, height] of [["how-still", 1010], ["anatomy", 820]]) {
+      await page.setViewportSize({ width: 1200, height });
+      await page.goto(`${src}?view=${name}&theme=light`);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(200);
+      const out = join(root, "docs", "screenshots", name === "anatomy" ? "skill-anatomy.png" : "how-it-works.png");
+      await page.screenshot({ path: out });
+      copyFileSync(out, join(root, "site", name === "anatomy" ? "skill-anatomy.png" : "how-it-works.png"));
+    }
+    const mp4 = join(root, "site", "how-it-works.mp4"), gif = join(root, "docs", "screenshots", "how-it-works.gif");
+    const input = ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", "%04d.png"];
+    execFileSync(ffmpeg, [...input, "-vf", "tpad=stop_mode=clone:stop_duration=2,crop=1200:674", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], { cwd: dir });
+    execFileSync(ffmpeg, [...input, "-vf", "tpad=stop_mode=clone:stop_duration=2,scale=900:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", "-loop", "0", gif], { cwd: dir });
+    for (const f of [mp4, gif]) {
+      const bytes = statSync(f).size;
+      if (bytes > MAX_BYTES) throw new Error(`${f} is ${bytes} bytes; the limit is ${MAX_BYTES}`);
+      console.log("✓", f.slice(root.length + 1), `${Math.round(bytes / 1024)} KB`);
+    }
+  }
+
   const scenes = ["fix", "gate", "profiles"].filter(want);
   if (scenes.length) execFileSync(process.execPath, [join(root, "scripts/render-walkthrough.mjs"), "--frames", tmp]);
   for (const scene of scenes) {

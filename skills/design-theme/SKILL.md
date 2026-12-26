@@ -183,6 +183,7 @@ After a preferred theme is selected:
 2. Apply the specified colors and fonts consistently throughout
 3. Ensure proper contrast and readability
 4. Maintain the theme's visual identity across all elements
+5. Check that pictures and screenshots on the page show the current look; an old one stands out
 
 ## Create Your Own Theme  [HIGH freedom]
 

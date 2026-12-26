@@ -86,6 +86,7 @@ Check the remaining surfaces against each row. Finding the keyword is not enough
 | **Rate limiting** | Public/expensive endpoints are rate-limited per client | Prevents abuse and cost blowups |
 | **Cancellation** | Long/aborted requests are cancellable (`AbortSignal`/context) | Frees resources on navigation/timeout |
 | **Graceful degradation** | Fallback/empty/cached path when a dependency is down | App stays usable, not white-screen |
+| **Partial results** | A result with failed pieces is marked partial and retried, never cached as complete | Half an answer looks finished for good |
 | **Error propagation** | Failures surface as structured errors, not swallowed | Silent catch hides outages |
 
 ```bash

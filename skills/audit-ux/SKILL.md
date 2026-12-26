@@ -125,6 +125,7 @@ Search `*.tsx` for feedback patterns: `loading|isLoading|isPending|skeleton|Skel
 
 | Signal | Pass | Fail |
 |--------|------|------|
+| Controls during a slow or paid action | Leaving, editing or starting again is blocked, or keeps the result | One tap on another control loses what the user paid for |
 | Loading states | Skeleton/spinner visible during data fetch | Blank screen or frozen UI |
 | Form submission | Button shows loading, success/error feedback | No feedback, user clicks again |
 | Progress indication | Multi-step flows show step count | User doesn't know where they are |

@@ -186,7 +186,7 @@ If similar functionality already exists, the PRD should extend it rather than du
 
 ### Rules
 
-1. Ask only what is truly unclear: usually a handful; if nothing is, say so and proceed
+1. Ask only what is truly unclear: five at most; if nothing is, say so and proceed
 2. **Number all questions** (1, 2, 3...)
 3. **Provide lettered options** (A, B, C, D) for easy response
 4. Make responding easy: user can reply "1A, 2C, 3B"

@@ -124,7 +124,9 @@ Verdicts: `Pass / Fail / N-A` with `file:line` or route evidence. IA6 requires t
 
 If the backend is unreachable, first serve the repo's schema and seed data from a
 local stand-in (`protocol-browser-anti-stall` §4) and walk against that. Mark a story
-BLOCKED by the environment only after this fails.
+BLOCKED by the environment only after this fails. The stand-in must enforce the schema's
+`CHECK`, `NOT NULL` and enum rules. If it does not, compare each form's fields with them by
+hand before you write that a save works. Undo your config edits at the end.
 
 Walk **every** story from Phase 0, entry → completion signal, desktop **and**
 mobile viewport (390px — most real friction is mobile). Per story record:

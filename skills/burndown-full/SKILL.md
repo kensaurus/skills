@@ -99,7 +99,7 @@ Deliberately hunt the categories plans habitually miss:
 
 If MATCH is multi-form (e.g. a symbol imported several ways), run a query per form and union the results. Don't trust a single grep to capture every flavor.
 
-**Write the result to a durable checklist file: `.cursor/burndown-state.md`.** This file is your working memory; it must survive context truncation. If it already describes a different change, leave it and write `.cursor/burndown-<change>.md` instead. One line per (file + occurrence/role). Format:
+**Write the result to a durable checklist file: `.cursor/burndown-state.md`.** This file is your working memory; it must survive context truncation. If it already describes a different change, leave it and write `.cursor/burndown-<change>.md` instead. Keep it out of the commit, and change no docs beyond the lines the change touches. One line per (file + occurrence/role). Format:
 
 ```md
 # Burndown: <one-sentence change definition>

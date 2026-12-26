@@ -89,6 +89,10 @@ Core rules, each mapped to the confirmed model:
 
 ## Phase 2 — Grandfather, then ratchet  [LOW freedom — shrink-only baseline]
 
+Fix a violation instead of recording it when the fix is a few lines. Run the check inside
+the lint and CI jobs the repo has. If you add a git hook, start the tool in a way that works
+on Windows too (a bare `node_modules/.bin/<tool>` does not).
+
 Do not weaken the rules to fit existing violations, and do not block the
 repo on fixing them all.
 

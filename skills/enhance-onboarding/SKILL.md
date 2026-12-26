@@ -27,7 +27,7 @@ Do **not** fire for "add a product tour" as stated — tours are a last resort h
 
 1. Define: the activation event is the first outcome the user came for, not signup or tour-end
 2. Measure: current steps and drop-off from landing to that event (instrument first if blind)
-3. Cut: every field, screen, decision, countdown, confirm dialog, minimum length and permission screen before the event that can wait. Relax a limit for the first use only; leave returning users' settings alone
+3. Cut: every field, screen, decision, countdown, confirm dialog, minimum length and permission screen before the event that can wait. Relax a limit for the first use only; leave returning users' settings alone. Move a sign-in or upload prompt to later; do not delete it
 4. Guide: what remains gets a template, sample data, a ≤5-item checklist, or one contextual hint
 5. Verify: a fresh user reaches the event in fewer steps; events fire; nothing else regressed
 

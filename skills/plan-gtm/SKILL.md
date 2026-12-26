@@ -99,7 +99,8 @@ already answered.
 8. Constraints: brand, legal, store policy, team, "never do X".
 
 Interview skipped or impossible: take the last decision recorded in the repo, else
-your recommendation. Mark it "assumed" in one line and build the plan on it. Do not
+your recommendation. When a repo decision already answers a point (a store subtitle, a price),
+read its reasons and do not list it as a fault. Mark it "assumed" in one line and build the plan on it. Do not
 list what was not given.
 
 Stop when the plan can be written. Close with the **decision log**. If the

@@ -168,6 +168,7 @@ Select, both pagination styles, batching and count: [references/queries.md](refe
 - Data rarely changes
 - Complex joins are slow
 
+- A trigger that keeps a stored value runs with the caller's rights unless it is `SECURITY DEFINER`. Every function it calls needs `EXECUTE` for `authenticated`, or normal saves fail. Test one save as a signed-in user.
 - Normalized: a `post_stats(post_id PK → posts, view_count, like_count)` table; denormalized: counters as columns on `posts`.
 - Data types: `UUID` ids, `VARCHAR(n)` for bounded strings, `DECIMAL(10,2)` for money, `TIMESTAMPTZ` always, `ENUM` for fixed sets.
 - Soft deletes: nullable `deletedAt` with `@@index([deletedAt])`; every read filters `deletedAt: null`.

@@ -4,7 +4,13 @@
 
 **Say the job. Your AI agent follows the written steps for it.**
 
-kenji skills is a free pack of 165 skills for AI coding agents such as Claude Code and Cursor. A skill is a written procedure: what to check first, what to test, and what to prove before saying "done". Your agent reads the skill that fits your job and follows it. Text alone can't force an agent to obey. The one part that does enforce something is a stop check for long plans: while checklist items are open, it sends the agent back to work.
+A skill is a recipe for your AI agent: what to check first, what to do in which order, what to test, and when to stop and ask you. kenji skills is a free pack of 165 of them, for AI coding agents such as Claude Code and Cursor. You say the job in your own words, and your agent follows the recipe that fits.
+
+<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/how-it-works.gif" width="100%" alt="A short film in four steps. 1, you type /kenji the login page is broken. 2, kenji finds the written steps for that job among many, here Fix a bug. 3, your AI agent does them in order: make the bug happen, find the cause, fix it, test it again. 4, you see an example report and decide whether it goes live. A skill is a recipe for your AI agent.">
+
+[The same story as one picture](docs/screenshots/how-it-works.png) · [As a video](https://kensaurus.github.io/skills/) · [New to this? Start here](docs/GETTING-STARTED.md)
+
+Written steps can't force an agent to obey. One part does enforce something: on a long plan, a [stop check](#the-check-that-does-not-take-done-for-an-answer) sends the agent back to work while checklist items are open. It gives up after three tries with no progress, so it can't loop forever.
 
 Try it on one agent first, and look before it writes anything:
 
@@ -23,8 +29,6 @@ Then restart your agent, and type `/kenji` and the job. `/kenji` picks the skill
 /kenji the login page is broken
 ```
 
-<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/before-after.gif" width="100%" alt="Before and after. Your tests fail. Without a skill, you type the steps, every time, and on a long plan you check it all yourself. With kenji skills, you type /kenji CI is red, the steps are already written, and on a long plan a stop check sends the agent back while items are open.">
-
 Why not paste those steps into your own rules file? A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 165 of them. The pack is named after its author, Kenji.
 
 165 agent skills · 63 slash commands · 6 subagents. Written on React, Next.js and Supabase projects; most of it works on any stack.
@@ -32,6 +36,8 @@ Why not paste those steps into your own rules file? A rules file loads into ever
 [![npm version](https://img.shields.io/npm/v/@kensaurus/skills?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/@kensaurus/skills) [![License: MIT](https://img.shields.io/github/license/kensaurus/skills?style=flat-square&color=444)](LICENSE)
 
 ## Before and after
+
+<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/before-after.gif" width="100%" alt="Before and after. Your tests fail. Without a skill, you type the steps, every time, and on a long plan you check it all yourself. With kenji skills, you type /kenji CI is red, the steps are already written, and on a long plan a stop check sends the agent back while items are open.">
 
 | | Without the pack | With the pack |
 |:--|:--|:--|
@@ -110,7 +116,9 @@ We send the same request with the pack and without it, and a judge model grades 
 
 Current models already handle most of these short tasks alone, and three runs is a small sample. Since 2.17.0 the results are scored by outcome, not by how often a skill loads: over every stored result the pack rescued one of 10 paired task cases and broke none, at $0.30 a success against $0.13 without it. Six cases ask for "cause only", "fix but don't commit", and the same in Japanese; they pass with and without the pack. [All the numbers, and how to run them yourself](docs/PROOF.md).
 
-**You may not need this pack** if your jobs are mostly one-line edits, or if you already keep your own written steps and your agent follows them.
+**On bigger jobs the pack lost more often than it won.** On 2026-12-26 we compared 148 skills of version 2.20.0 with no skill at all: the same job on the same real repository, once each way, in Cursor with a Grok model. Claude compared the two results without being told which was which: no skill won 89, the skill won 55, and 4 were ties. The usual reasons were long reports and extra work nobody asked for. Version 2.21.0 rewrites 159 skills because of that. @@RETEST@@ [How we tested](docs/PROOF.md#real-jobs-on-real-repositories).
+
+**You may not need this pack** if your agent already does the job well when you just ask, if your jobs are mostly one-line edits, or if you already keep your own written steps and your agent follows them.
 
 **Known gaps:**
 
@@ -119,6 +127,8 @@ Current models already handle most of these short tasks alone, and three runs is
 - The pack is not on the Cursor Marketplace. We applied on 2026-09-09 and are waiting for review.
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/inside.png" width="28" height="28" alt="" align="absmiddle"> What's inside
+
+<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/skill-anatomy.png" width="100%" alt="What is written in a skill, in five rows. When to use it: fix this bug, it is broken; this one line is all your agent reads until the job comes up. The steps, in order: make the bug happen, find the cause, fix it, test it again. What to prove: the bug is gone and the checks were run again after the last change. When to stop and ask: before it touches your live site, real users' data, money or keys. What to tell you: what changed, what was checked, and what was not.">
 
 - **Skills** are written procedures, one for each kind of job. They start from a plain request.
 - **Slash commands** start with `/`.

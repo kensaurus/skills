@@ -51,6 +51,11 @@ or leave the step in the report:
 
 ### Added
 
+- **A 25-second film and two pictures that show how a skill works**, in the README,
+  the start page and the website. The start page is rewritten for people who have
+  never used an agent, with a list of the words they will meet.
+- `docs/PROOF.md` has the results of the test on real repositories, including where
+  the skills lost.
 - `validate-skills` fails when the `kenji` index misses a skill that only you can
   start.
 

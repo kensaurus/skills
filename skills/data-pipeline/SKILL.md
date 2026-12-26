@@ -92,6 +92,8 @@ Each layer is rebuildable from the one before it. Never transform-in-place on ra
 - `pg_cron` runs one instance of a job at a time and queues a late run (https://github.com/citusdata/pg_cron), but a job that only calls `net.http_post` returns at once, so the Edge Function runs it starts can overlap → make the SQL/function idempotent and guard with an advisory lock (`pg_try_advisory_xact_lock` inside the job's transaction when connecting through a transaction-mode pooler; session locks do not survive one, https://www.pgbouncer.org/features.html).
 - Edge-function workers triggered by table inserts: dedupe on the row's natural key; the trigger can fire more than once.
 - Heavy aggregation belongs in SQL / materialized views (refresh on a schedule), not in a function looping row-by-row.
+- On Supabase, a new function can be called by `anon` and `authenticated` by default. Revoke
+  `EXECUTE` from both as well as from `PUBLIC`, above all for `SECURITY DEFINER`.
 - Deploy only when the user asked to ship; then verify the function, cron and policies on the remote (`full-stack-ship-discipline`). Otherwise say what still has to be applied.
 
 ## Definition of done  [LOW freedom — do not skip]
