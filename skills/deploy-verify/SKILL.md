@@ -173,7 +173,7 @@ This provides:
 - 0 new issues → **PASS**
 - New issues but low frequency (<5 events) and non-critical → **MONITOR**
 - New high-frequency issues or regressions → **FAIL** (potential rollback trigger)
-- Seer identifies a one-line fix → **APPLY FIX** instead of rollback
+- Seer identifies a one-line fix → **HOTFIX** instead of rollback
 
 ---
 
@@ -404,6 +404,9 @@ Aggregate all phase results into a final verdict.
 | Any phase FAIL with a quick fix available | **HOTFIX** — Apply fix and re-verify |
 | Any critical phase FAIL (auth broken, data loss, 5xx on main feature) | **ROLLBACK** — Revert immediately |
 | Seer identifies a simple root cause for the only FAIL | **HOTFIX** — Apply Seer's fix, re-verify |
+
+The verdict is a recommendation. Run a rollback or ship a hotfix only when the user
+asked for it, and say first if the rollback could lose data.
 
 ### Report
 

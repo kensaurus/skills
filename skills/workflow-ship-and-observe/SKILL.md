@@ -66,7 +66,8 @@ Never guess where or what you are shipping. Establish:
    data operations always ask first.
 5. Rollback plan: the concrete, executable way to revert this target
    (previous deployment promotion, image/tag rollback, revert-and-redeploy,
-   migration down-path). If no rollback exists, say so before shipping.
+   migration down-path). If no rollback exists, say so before shipping. Show it to
+   the user when you confirm the environment, and say if it could lose data.
 6. Signals: where errors and latency are observed (Sentry, provider logs,
    Supabase logs/advisors, uptime checks) and the thresholds that mean "roll
    back."
@@ -89,6 +90,7 @@ Monitor window: <duration> · thresholds: <error rate / latency / crash-free>
 - [ ] production smoke: <critical flows>
 - [ ] monitoring window elapsed within thresholds
 - [ ] stable OR rollback/hotfix executed
+- [ ] files the build changed are named in the report or put back
 
 ## Evidence
 - <step>: <command/result>
@@ -98,10 +100,13 @@ The state file is the source of truth across context compaction and across the m
 ## Phase 1 — Preflight  [LOW freedom — run exactly]
 
 - Confirm the release SHA is merged and green. Do not ship red or unmerged code.
+  If it is not merged, stop and ask; do not merge or push to the main branch
+  yourself unless the user asked for that.
 - Deploy and verify backend dependencies first, so the frontend does not hit a
   missing table/function on first request. Verify objects exist as the role the
   client uses.
-- Confirm the rollback procedure is real and, where possible, dry-run it.
+- Confirm the rollback procedure is real: the previous version still exists and
+  the command is right. Do not run it on production.
 
 ## Phase 2 — Deploy  [LOW freedom — run exactly]
 
@@ -116,7 +121,9 @@ The state file is the source of truth across context compaction and across the m
   provider's deployment metadata, a `/version`/build-id endpoint, a build stamp,
   or asset hashes. A reachable URL alone is not proof.
 - Run production smoke checks on the critical flows: real navigation, auth,
-  a primary read and a primary write path. Capture console, network (2xx where
+  and a primary read. Test a write path only if the user agreed to it for this
+  release, with a test account and data you can remove; otherwise report it as
+  not run. Capture console, network (2xx where
   expected), and screenshots as evidence. Keep artifacts under `.playwright-mcp/`.
 
 ## Phase 4 — Observe the stability window  [LOW freedom — run exactly]
@@ -129,21 +136,24 @@ The state file is the source of truth across context compaction and across the m
 
 ## Phase 5 — Roll back or hotfix (only if a threshold is crossed)  [HIGH freedom]
 
-- If signals breach thresholds: execute the rollback procedure immediately,
+- If signals breach thresholds: run the rollback the user agreed to in Phase 0
+  immediately. Ask first if it includes a down-migration or could lose data. Then
   confirm the prior healthy revision is live, and re-verify smoke checks.
 - If forward-fix is clearly faster and safer than rollback, ship a hotfix
-  through the same pipeline and re-enter Phase 3. Record the decision and why.
+  through the same pipeline and re-enter Phase 3. A hotfix is new code: show the
+  user the change and get a yes before it ships. If nobody answers, roll back.
+  Record the decision and why.
 - Never leave production in a known-bad state to "monitor more."
 
 ## Phase 6 — Report  [LOW freedom — do not skip]
 
 ```md
 ## Ship & Observe — report
-Released: <sha> → <environment/provider>
+Revision: <sha> · Target: <environment/provider> · Live: yes, proven by <evidence> | no | not proven
 ### Result: STABLE | ROLLED BACK | HOTFIXED | BLOCKED
 ### Evidence
 - deploy: <log/status>
-- revision live: <how confirmed> = <sha>
+- revision live: yes, <how confirmed> | no | not proven
 - smoke: <flows> → <result + artifacts>
 - monitoring: <window> → error rate <x>, latency <y>, crash-free <z>
 ### Rollback/hotfix (if any)

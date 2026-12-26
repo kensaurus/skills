@@ -127,6 +127,9 @@ Navigate the app's 3–5 most-used flows as a real user. Look for:
 - Empty/error states that have no message
 - Console errors and network failures during normal use
 
+Reading is always fine. Submit a form, create data or start an AI call on production
+only with a test account or the user's yes; otherwise stop before that click and say so.
+
 ```bash
 PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=post-launch open --headed "<app-url>"     # then `goto` each primary page
@@ -205,7 +208,7 @@ After each fix, drive the specific flow that was broken:
 ```bash
 $PW -s=post-launch goto "<affected-page>"
 $PW -s=post-launch snapshot                       # confirm page renders correctly
-# … reproduce the original scenario as a real user …
+# … reproduce the original scenario as a real user (same rule for writes as 1c) …
 $PW -s=post-launch console                        # green (no new errors)
 $PW -s=post-launch requests                       # 2xx where it was failing
 $PW -s=post-launch screenshot --filename ".playwright-mcp/fixed-<flow>.png"
