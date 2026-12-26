@@ -86,6 +86,8 @@ types are `files`, `exports`, `types`, `dependencies`, `catalog`.
 > pass it by itself.
 
 After **every** category: typecheck → affected tests → build → commit.
+Start on a new branch when the current one is the default; never commit there
+and never push unless asked.
 
 ### C1 · Unused files — the pre-approved list only
 

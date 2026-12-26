@@ -80,8 +80,8 @@ Copy and track:
 - [ ] Step 2: Capture screenshots (playwright-cli, 1600x1000 viewport)
 - [ ] Step 3: Generate hero + tour markdown (run scripts/generate-readme-blocks.mjs)
 - [ ] Step 4: Refine captions and weave into README
-- [ ] Step 5: Update tech badges + Tech Stack table to current versions
-- [ ] Step 6: Add .playwright-mcp/ to .gitignore and commit (push only when asked)
+- [ ] Step 5: Check every fact in the README against the code; update badges and Tech Stack
+- [ ] Step 6: Add .playwright-mcp/ to .gitignore; leave the changes uncommitted unless asked
 - [ ] Step 7 (optional): Record guided-tour GIF (run scripts/record-readme-tour.mjs)
 ```
 
@@ -99,7 +99,7 @@ Look for theme switching:
 - Check for `[data-theme="dark"]` → toggle with `document.documentElement.dataset.theme = 'light'`
 - Check `localStorage` keys: `theme`, `color-mode`, `prefers-color-scheme`
 
-Confirm credentials if the app has auth. Most demos use `admin/demo`, `test/test`, or there's a hint on the login page.
+If the app has a login, use only credentials the user, the README or the login page gives you. Never guess one on a live site.
 
 ---
 
@@ -143,15 +143,15 @@ If any file exceeds 10 MB the script exits non-zero — compress with `oxipng -o
 
 ## Step 4: Weave Blocks Into README  [HIGH freedom]
 
-Paste the HERO block **directly under the badges**, replacing any existing tagline, and add one line each for *why it exists* and *who it's for* under the hero. Paste the TOUR block **right after the hero**, before the existing Demo / Features / Getting Started sections.
+Paste the HERO block **directly under the badges**, replacing the existing tagline only (quick links and the run, check and deploy lines stay, below it if needed), and add one line each for *why it exists* and *who it's for* under the hero. Paste the TOUR block **right after the hero**, before the existing Demo / Features / Getting Started sections.
 Replace each generated `TODO short caption` with a one-line technical description naming a specific library or pattern visible in the screenshot — natural, slightly playful, no marketing fluff.
 Placement markdown, good vs bad caption patterns, the GitHub rendering reference, and the inline backup templates (hero, tour GIF, 2x2 tour grid): [references/weave-templates.md](references/weave-templates.md).
 
 ---
 
-## Step 5: Update Tech Badges + Tech Stack  [LOW freedom — match package.json]
+## Step 5: Sync the Facts  [LOW freedom — match the code]
 
-While editing the README, sync the badges and Tech Stack table to actual `package.json` versions. Common drift:
+Check every fact in the README against the code: versions, button and menu names, routes, env names, setup steps, CI steps, npm scripts, and what is really deployed. Read each script the README names, and fix what is stale below the first screen too. Common drift:
 
 - badges still showing the major the project started on (React, TypeScript, Vite, the Node prerequisite) — read the current majors from `package.json` and the lockfile, never from memory
 
@@ -165,7 +165,7 @@ Use shields.io URLs:
 
 ---
 
-## Step 6: Gitignore + Commit  [LOW freedom — run exactly]
+## Step 6: Gitignore, and Commit Only When Asked  [LOW freedom — run exactly]
 
 Add to `.gitignore` (create if missing):
 
@@ -175,7 +175,7 @@ Add to `.gitignore` (create if missing):
 .playwright-cli/
 ```
 
-Commit with a conventional-commits message:
+Leave the changes uncommitted and list them in the report. Only when the user asked for a commit, make it on a branch if the current one is the default, with a message like:
 
 ```
 docs(readme): hero showcase + tour grid with theme-aware screenshots
@@ -198,7 +198,7 @@ A short autoplaying GIF placed above the static screenshots gives a clearer feel
 The companion script handles everything: launches a headless Chromium, dismisses onboarding overlays, optionally logs in, runs an editorial 4-stop scroll tour, and converts the recording to a palette-dithered GIF.
 
 Run `node <skill-dir>/scripts/record-readme-tour.mjs --url=… --out=docs/screenshots/tour.gif`; combine `--user`/`--pass`, `--routes` (relative paths), and `--storage` for authenticated multi-page tours; if the 10 MB hard cap fails, lower `--width` first, then `--fps`.
-Embed the GIF **directly under the static hero `<picture>` block** (tagline → animated tour → static hero → tour grid) and commit it in its own commit.
+Embed the GIF **directly under the static hero `<picture>` block** (tagline → animated tour → static hero → tour grid). If a commit was asked for, the GIF goes in its own.
 Flags, size budget table, embed order, and the GIF commit message (7a–7d): [references/capture.md](references/capture.md) §Step 7.
 
 ---
@@ -216,10 +216,10 @@ The skill is done when:
 - The README's first screen answers **what / why / who** in plain language — not just a pretty picture (see `docs-writer`)
 - A theme-aware hero renders at the top of the README on github.com in both dark and light viewer themes
 - The Tour grid has at least 2 cells (ideally 4) with concrete captions
-- All screenshots are committed under `docs/screenshots/`, total < 10 MB
+- All screenshots are saved under `docs/screenshots/`, total < 10 MB
 - `.playwright-mcp/` is in `.gitignore`
-- Tech badges + Tech Stack table reflect actual `package.json` versions
-- One conventional-commits commit ships the README, screenshots, and badge sync; the optional GIF goes in its own commit (7d)
+- Every fact in the README matches the code, below the first screen too; what you could not check is named in the report
+- Nothing is committed or pushed unless the user asked for it
 - Optional: an animated `tour.gif` lives at `docs/screenshots/tour.gif`, autoplays under the static hero, and weighs less than 8 MB
 
 ## Further reading

@@ -51,7 +51,7 @@ logo, and favicon from one file, `docs/screenshots/src/showcase.html`, with
    before anything else.
 5. Pull counts from `package.json` so the images never go stale, and document
    the render command in `docs/screenshots/README.md`.
-6. Commit the PNGs. Keep `.playwright-mcp/` out of git.
+6. Save the PNGs; commit them only when the user asked for a commit. Keep `.playwright-mcp/` out of git.
 
 ## Anti-slop check before commit
 

@@ -21,7 +21,7 @@ Copy this checklist and tick items as you go:
 - [ ] Step 3: Dead file cleanup: validate before deleting; fix .gitignore
 - [ ] Step 4: Dependency updates: research the changelog before a major bump
 - [ ] Step 5: Verify build, lint, and tests after updates
-- [ ] Step 6: Research-driven general cleanup; commit each phase separately
+- [ ] Step 6: Research-driven general cleanup; keep each phase apart (commit only if asked)
 - [ ] Step 7: Summary report from the Housekeep Report template
 ```
 
@@ -62,8 +62,10 @@ Works with **any project** — auto-detects tech stack, package manager, and str
 > **README must reflect reality, not aspiration.**
 > Only document what currently exists in the codebase.
 
-> **Commit each phase separately.**
+> **Keep each phase apart.**
 > Documentation, cleanup, and dependency updates are independent concerns.
+> Commit only when the user asked for it, one commit per phase, on a branch
+> when the current one is the default. Otherwise list the files per phase.
 
 > **Parked-work register is a different skill.**
 > Unfinished plans, TODOs, skipped tests → `housekeep-backlog`. This skill
