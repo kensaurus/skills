@@ -44,9 +44,9 @@ Copy this checklist and tick items as you go:
 ## Worked example
 
 > **Surface:** "add AI chat to the dashboard" — "AI" and "dashboard" are both overloaded.
-> **Depend:** audience (internal ops vs customers) gates model, retention, and auth.
-> **Recommend:** internal ops assistant on existing `/dashboard` — cheapest test of the idea.
-> **Confirm:** user picks customers instead; log that, then ask the next downstream (retention vs ephemeral).
+> **Depend:** nothing is decided, so first: who needs it, and what can they not do today?
+> **Recommend:** "Not now, unless you can name one person who asked. The search box already finds a number."
+> **Confirm:** the user names two customers; log that, then ask the next one (kept history or none).
 
 ## Self-critique before reporting
 
@@ -58,7 +58,9 @@ Copy this checklist and tick items as you go:
 ## Rules of the session  [LOW freedom — run exactly]
 
 1. **One question at a time.** Ask a single question, then wait for the answer
-   before continuing. Asking multiple questions at once is bewildering.
+   before continuing. Asking multiple questions at once is bewildering. End the
+   first turn with one line that names the decisions still to come, five at most,
+   in order: names only. Update it when an answer removes one.
 2. **Recommend an answer with every question.** State your recommended answer and
    why, so the user can accept it with a single word or push back. If that
    answer reverses a decision recorded in the repo, say so in the same sentence,
