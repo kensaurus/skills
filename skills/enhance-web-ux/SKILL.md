@@ -26,7 +26,7 @@ Neighbors: `enhance-ux-laws`.
 ## How to reason
 
 1. Recon: journey, primary task, unused data, primitives
-2. Forensics: 1440/1024/800 + rects + silent-pain catalogue
+2. Forensics: 1440/1024/800/390 + rects + silent-pain catalogue
 3. Map: each pain → NN/g + existing primitive (no inventions)
 4. Verify: before/after + uniformity recheck + category squint
 
@@ -68,14 +68,14 @@ Neighbors: `enhance-ux-laws`.
 > **Make feedback data-backed.** If users need clearer feedback to know what is
 > happening, first find the real data that should drive it (status enum,
 > timestamp, count, queue state, error code, audit trail, sync state, etc.). If
-> the data does not exist but is necessary for solid UX, propose or implement
-> the smallest schema/backend/API enhancement rather than layering decorative UI
-> over missing product state.
+> the data does not exist but is necessary for solid UX, propose the
+> smallest schema/backend/API change in the write-up rather than layering decorative
+> UI over missing product state. Change a schema, API or live service only if asked.
 
 > **Every change must cite a heuristic.** "Looks bad" is not a justification. "Violates NN/g
 > #6 Recognition not Recall — all folder icons identical, forces reading names" is.
 
-> **Verify at three viewports.** Desktop (1440), tablet (1024), narrow (800). Catch
+> **Verify at four viewports.** Desktop (1440), tablet (1024), narrow (800), phone (390). Catch
 > wrap / overflow / collision before claiming done.
 
 > **Named AI-tells:** identical-padding sections, generic 3-column icon-title-description grids,
@@ -97,7 +97,7 @@ ENHANCE /<route>
 - [ ] 0. PRODUCT TIER: domain class → colour-tier (A vibrant / B expressive /
  C productive / D restrained) — see enhance-web-ui §1.5
 - [ ] 1. RECON: route, components, data shape, primitives, tokens, wrappers
-- [ ] 2. LIVE: playwright-cli at 1440 / 1024 / 800, screenshots, console
+- [ ] 2. LIVE: playwright-cli at 1440 / 1024 / 800 / 390, screenshots, console
 - [ ] 2.5 DOM FORENSICS: rect widths/heights for repeated tiles, conditional
  slot zero-state, dup-datum scan per fold (see Step 2.5)
 - [ ] 3. PAIN INVENTORY: user-reported + silent issues + DOM forensics, with
@@ -126,7 +126,7 @@ Glob/Grep/Read recipes and the component-tree example (1a–1e): [references/for
 
 ## Step 2 — LIVE: Observe the Real Page, Not the Code  [LOW freedom — run exactly]
 
-Use playwright-cli; always `resize` **before** navigating. Capture 1440 × 900, 1024 × 700, and 800 × 700 with `snapshot`, `screenshot`, and `console` at each.
+Use playwright-cli; always `resize` **before** navigating. Capture 1440 × 900, 1024 × 700, 800 × 700, and 390 × 844 with `snapshot`, `screenshot`, and `console` at each.
 Click into representative states: an empty container, a populated one with diverse children, the row with the most badges, and search-with-no-results.
 Record 2-3 lines per capture of what you see, not what you expect.
 Viewport table, playwright-cli loop, and the recording example (2a–2c): [references/forensics.md](references/forensics.md) §Step 2.
@@ -147,7 +147,7 @@ Rect script, symptoms, and tier rules: [references/forensics.md](references/fore
 ## Step 3 — PAIN INVENTORY  [HIGH freedom]
 
 Maintain a single table (`# | Source | Pain | Viewport | Notes`) with user-reported pains AND the silent ones you discovered. **Do not skip silent pains** — the user reports the loudest issue but rarely the worst one.
-After the user-reported rows, walk the Silent-Pain Catalogue S1–S18 and add every match as its own row. A good plan catches **2–4 silent pains per user-reported pain**; an inventory with only user-reported rows means Step 2.5 was skipped.
+After the user-reported rows, walk the Silent-Pain Catalogue S1–S18 and add every match as its own row. List only problems you saw. If the catalogue finds none, say so.
 Example inventory and the full S1–S18 catalogue (class, where to look, NN/g, symptom): [references/pain-catalogue.md](references/pain-catalogue.md) §Step 3.
 
 ---

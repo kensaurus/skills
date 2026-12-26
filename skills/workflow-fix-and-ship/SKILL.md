@@ -61,7 +61,7 @@ The turn ends at the Done criteria (Phase 6 only when a deploy is in scope) or a
 
 - Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
 - End each phase with one short result in plain words: what it produced, the evidence, and the next phase.
-- From the second phase on, keep `.cursor/workflow-fix-and-ship-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file; delete it when the run is done.
+- From the second phase on, keep `.cursor/workflow-fix-and-ship-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file. Delete it before the final report, also when you stop blocked; if a later session needs it, keep it and name it in the report.
 - After a compaction, or in a new session, load this skill again, read that file, check it against `git status` and the diff, and resume at the first unfinished phase. Only the user's own words are an approval: quote them in the file when they give one, and ask again when the file has no quote.
 - A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
 
@@ -96,7 +96,7 @@ Required output: one-sentence root cause statement — "The bug is X because Y."
 Rules:
 - Surgical change only — do not refactor unrelated code
 - Write the regression test first and run it red on the unfixed code; after the fix, re-run the same command and see it pass
-- If the fix requires a schema change, apply via Supabase MCP and write the migration file
+- If the fix requires a schema change, write the migration file and test it on a local or branch database. Apply it to the live project only when the user asked to ship; otherwise report it as still to apply
 - A pre-existing bug you notice on the way is a follow-up in the PR description, not part of this fix
 - The regression test is the only test this change adds unless the repo already keeps others for this path; scratch repro scripts stay out of the repo
 
@@ -108,9 +108,16 @@ Rules:
 
 Drive the live app through the exact repro scenario. Confirm the fix resolves it. Check that nearby flows still work (regression scope = files touched ± 1 level).
 
+If the fix makes code run again or for longer, check what now runs each time
+(error reports, banners, writes, paid calls), and have the regression test assert
+that the user is told once.
+
 ---
 
 ## Phase 5: PR (read workflow-pr)  [LOW freedom — hand off]
+
+Only when the user asked for a PR, a push or to ship. Otherwise leave the work
+uncommitted and put the PR text in the report.
 
 > Load the `workflow-pr` skill now and follow it.
 
@@ -132,8 +139,9 @@ Resolve the Sentry issue after confirming the fix is live in production.
 ## Done criteria  [LOW freedom — do not skip]
 
 - [ ] Reproduced locally with exact steps
-- [ ] Root cause identified (not just "it was broken")
+- [ ] Root cause identified (not just "it was broken"); a test that mocks the part under suspicion proves nothing about it
 - [ ] Regression test added
 - [ ] Smoke test confirms fix and no new breakage
-- [ ] PR open with root cause + evidence
+- [ ] `git status --short` and `git diff --stat` read last: every changed file belongs to the fix; a file a tool wrote (dev server, formatter, lockfile) is reverted or named in the report
+- [ ] PR open with root cause + evidence. If it cannot be opened, the final message starts with "not shipped" and why, and gives the PR title and body ready to paste
 - [ ] Sentry issue resolved (after deploy confirmation)

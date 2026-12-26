@@ -42,6 +42,10 @@ deploy. This skill gives that discipline to any feature.
 
 ## Phase 0: Detect existing flag infrastructure  [LOW freedom — run exactly]
 
+First read the deploy workflow and docs: which build do visitors get? The flag must work there.
+On a static site nothing runs per request: choose the cohort in the browser from a percentage in
+a small JSON file fetched at run time.
+
 ```
 package.json         → @launchdarkly/node-server-sdk (formerly launchdarkly-node-server-sdk),
                        @launchdarkly/js-client-sdk, @launchdarkly/react-sdk,
@@ -165,6 +169,10 @@ exercise both branches (flag on and flag off) so the old path still passes.
 
 ## Phase 3: Stage the rollout  [LOW freedom — run exactly]
 
+If the request was only "add a flag", stop after Phase 2 with the flag off and say how to
+turn it on. Each stage below changes what real people get: show the health numbers and
+wait for the user's yes before you enable the next one.
+
 ### Step 1: Internal only (0% of real users)
 
 Set the flag enabled only for internal team accounts / test emails.
@@ -177,7 +185,7 @@ only if it asks for `organizationSlug`.
 
 ### Step 2: 5% rollout
 
-Enable for 5% of real users (random cohort). Monitor for 24–48 hours.
+On the user's yes, enable for 5% of real users (random cohort). Monitor for 24–48 hours.
 
 Define the health gates before enabling:
 - Error rate for the flagged feature path must stay < baseline + 0.5%
@@ -194,7 +202,7 @@ supabase:query_logs
 
 ### Step 3: 25% → 50% → 100%
 
-Each step: enable, wait 24 h, check Sentry + Supabase + business metrics.
+Each step: ask, enable, wait 24 h, check Sentry + Supabase + business metrics.
 Only proceed when the health gates are green.
 
 ---
@@ -217,8 +225,9 @@ Once the feature is stable at 100% for at least 1 week:
 
 1. Remove the flag check from the code — ship the new path as the default
 2. Delete the fallback code (old path)
-3. Delete the flag from the flag platform (LaunchDarkly / PostHog / etc.)
-4. Remove the env var from all environments
+3. Once the release without the flag check is live, ask, then delete the flag from the
+   flag platform (LaunchDarkly / PostHog / etc.). Code still running may read it
+4. The same for the env var in every environment
 5. Delete the flag from `src/lib/flags.ts` (for the env-var approach)
 
 **Why cleanup matters:** Stale flags become permanent conditions. Code that says
@@ -248,9 +257,9 @@ CLEANUP CHECKLIST:
 ### Rollout timeline
 | Date | Stage | Duration | Health status |
 |------|-------|----------|---------------|
-| ... | 0% → Internal | 2 days | ✅ Green |
-| ... | Internal → 5% | 2 days | ✅ Green |
-| ... | 5% → 100% | 3 days | ✅ Green |
+| ... | 0% → Internal | [actual] | [gate result] |
+| ... | Internal → 5% | [actual] | [gate result] |
+| ... | 5% → 100% | [actual] | [gate result] |
 
 ### Health gate checks
 - Sentry new issues at each stage: [count]
@@ -258,7 +267,8 @@ CLEANUP CHECKLIST:
 - Error rate delta: [%]
 
 ### Outcome
-**Promoted to 100% / Rolled back** — [reason]
+**Code only, not deployed / Live at n% / Promoted to 100% / Rolled back** — [reason]
+Leave out the timeline and health tables until a stage has really run.
 
 ### Cleanup scheduled
 [Date to remove the flag from code]

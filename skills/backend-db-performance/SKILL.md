@@ -130,12 +130,15 @@ CREATE INDEX idx_posts_user_created ON posts(user_id, created_at DESC);  -- comp
 CREATE INDEX idx_posts_published ON posts(created_at) WHERE published = true;  -- partial
 ```
 
+On a table in use, write `CREATE INDEX CONCURRENTLY` in its own migration, outside a
+transaction, then drop the index it replaces: a plain `CREATE INDEX` blocks writes.
+
 All six index forms and the Prisma model: [references/schema-and-indexes.md](references/schema-and-indexes.md) §Index types, §Prisma index syntax.
 
 ## Query Optimization Patterns  [HIGH freedom]
 
 - Select only needed fields: `select: { id, name, email }` instead of the whole row.
-- Pagination: offset (`skip`/`take`) is fine for small pages; cursor (`cursor: { id }`, `skip: 1`) for large or infinite lists; return `nextCursor` from the last row.
+- Pagination: offset (`skip`/`take`) is fine for small pages; cursor (`cursor: { id }`, `skip: 1`) for large or infinite lists; return `nextCursor` from the last row. In SQL, page with `(sort_col, id) < (last_sort, last_id)` and an index that ends in `id`; `a < x OR (a = x AND id < y)` cannot seek.
 - Batch: `createMany({ skipDuplicates })` instead of a create loop; `$transaction([...])` for related writes.
 - Count: `db.post.count({ where })`; pair it with the page query inside one `$transaction`.
 
@@ -165,6 +168,7 @@ Select, both pagination styles, batching and count: [references/queries.md](refe
 - Data rarely changes
 - Complex joins are slow
 
+- A trigger that keeps a stored value runs with the caller's rights unless it is `SECURITY DEFINER`. Every function it calls needs `EXECUTE` for `authenticated`, or normal saves fail. Test one save as a signed-in user.
 - Normalized: a `post_stats(post_id PK → posts, view_count, like_count)` table; denormalized: counters as columns on `posts`.
 - Data types: `UUID` ids, `VARCHAR(n)` for bounded strings, `DECIMAL(10,2)` for money, `TIMESTAMPTZ` always, `ENUM` for fixed sets.
 - Soft deletes: nullable `deletedAt` with `@@index([deletedAt])`; every read filters `deletedAt: null`.

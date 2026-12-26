@@ -1,0 +1,20 @@
+{
+  "name": "kenji-starter",
+  "displayName": "kenji starter",
+  "description": "For people who are new to code. One skill that checks each answer for the traps beginners fall into, such as unexplained words and steps that fail quietly. Works in a normal chat: no terminal needed.",
+  "version": "2.21.0",
+  "author": {
+    "name": "kensaurus",
+    "email": "kensaurus@gmail.com",
+    "url": "https://kensaur.us/"
+  },
+  "homepage": "https://github.com/kensaurus/skills/blob/main/docs/START-WITHOUT-A-TERMINAL.md",
+  "repository": "https://github.com/kensaurus/skills",
+  "license": "MIT",
+  "keywords": [
+    "beginner",
+    "learn-to-code",
+    "explain",
+    "no-terminal"
+  ]
+}

@@ -77,10 +77,11 @@ Copy this checklist and tick items as you go:
 
 Skip step 1 when the app has no web surface, and step 2 for Expo / React Native
 (their shell recipes live in `enhance-mobile-native-feel`). Name every skip in the
-report. Work on one branch and commit after each step (`workflow-git-commit`
-format), so step 7 starts from a committed branch.
+report. Commit after each step (`workflow-git-commit` format) and open the step-7
+PR only if the user asked for a PR or to ship. Otherwise leave the work
+uncommitted and end at step 6 with the PR text in the report.
 
-The turn ends at the step-7 PR or at a real gate: a decision only the user can
+The turn ends at the last step that applies or at a real gate: a decision only the user can
 make, a missing credential, a device that will not boot. A step summary is a
 progress note, not a stopping point.
 
@@ -90,7 +91,7 @@ progress note, not a stopping point.
 
 - Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
 - End each phase with one short result in plain words: what it produced, the evidence, and the next phase.
-- From the second phase on, keep `.cursor/workflow-mobile-native-uiux-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file; delete it when the run is done.
+- From the second phase on, keep `.cursor/workflow-mobile-native-uiux-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file. Delete it before the final report, also when you stop blocked; if a later session needs it, keep it and name it in the report.
 - After a compaction, or in a new session, load this skill again, read that file, check it against `git status` and the diff, and resume at the first unfinished phase. Only the user's own words are an approval: quote them in the file when they give one, and ask again when the file has no quote.
 - A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
 
@@ -111,7 +112,9 @@ fill the `enhance-mobile-native-feel` scorecard. These are the "before" set.
 > Load the `enhance-capacitor-ui` skill now and follow it.
 
 Done when no `useIsMobile` answers platform or pointer, chrome visibility is
-CSS-gated, and the six-cell matrix was viewed.
+CSS-gated, and the six-cell matrix was viewed. If the app has no such hook and the bars
+already switch in CSS, write "nothing to change" and go on. Add an attribute, variant or token
+only with the code that uses it.
 
 ## Step 2: Plumbing (read mobile-capacitor-platform)  [LOW freedom — run exactly]
 
@@ -178,10 +181,10 @@ the user asked.
 |---|---|---|
 | 1 Surfaces | done / skipped (<reason>) | |
 | 2 Plumbing | done / skipped (<reason>) | probe outputs |
-| 3 Native feel | done | before/after paths |
+| 3 Native feel | done / partly / not done (<reason>) | before/after paths |
 | 4 Accessibility | n fixed · n listed | SC per finding |
-| 5 Layout | done | landscape + tablet shots |
-| 6 Device QA | Android ✓ · iOS ✓ / not run | probe table |
-| 7 PR | <url> | store build: yes / no |
+| 5 Layout | done / partly / not done (<reason>) | landscape + tablet shots |
+| 6 Device QA | Android <pass / fail / not run> · iOS <pass / fail / not run> | probe table |
+| 7 PR | <url, or not asked for> | store build: yes / no |
 **Open:** <what still fails and why>
 ```

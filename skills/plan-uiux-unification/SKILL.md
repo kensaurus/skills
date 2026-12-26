@@ -46,7 +46,7 @@ Neighbors: `audit-responsive`, `audit-uiux-design-system`, `audit-ux`, `enhance-
 
 Read `references/preservation-contract.md` in full before Phase 0.
 
-**Acknowledge in output #1** — restate what you will NOT do:
+**Follow these limits; do not restate them:**
 
 - No feature/route/screen/state/prop/handler removal
 - No fabricated data, content, copy, or API fields
@@ -105,7 +105,7 @@ Output short **design-system spec** (current state + proposed enhancements).
 
 ## Phase 2 — Surface inventory  [HIGH freedom]
 
-Exhaustive checklist table — every route, modal, drawer, toast, empty/loading/error state,
+For yourself, not part of the plan: a checklist of every route, modal, drawer, toast, empty/loading/error state,
 auth/onboarding, responsive + dark per surface. Mark audited only after Phase 3 review.
 
 Delegate an inventory pass to a subagent only when it is sizeable, independent of the others, and its raw output (glob lists, token-grep counts) has no place in the plan; brief it with the exact commands and the columns to return. It edits nothing, like this pass. Long sweeps are expected — context compaction exists, so finish the inventory rather than wrapping up early.
@@ -165,7 +165,7 @@ P0 = broken/inaccessible/brand-breaking · P3 = cosmetic. Quantify where possibl
 
 ## Phase 6 — Research  [HIGH freedom]
 
-Firecrawl / web for **current year** best practices — search each named standard as written rather than answering from memory; cite sources:
+Web search for **current year** best practices — search each named standard as written rather than answering from memory; cite sources:
 
 - Token architecture (semantic/layered, W3C DTCG)
 - IA + visual hierarchy · UX writing · anti-AI-slop aesthetics · WCAG 2.2
@@ -184,16 +184,15 @@ Note where this app diverges from research.
 
 ## Required output (in order)
 
-1. Preservation-contract acknowledgment
-2. Context & IA summary (per area)
-3. Design-system spec (current + enhancements)
-4. Surface inventory checklist
-5. Per-surface violation log
-6. Burndown table (with risk column)
-7. Unification + enhancement plan + phased roadmap (+ content/voice guide)
-8. Guardrails / tooling recommendations
-9. Research notes + citations
-10. Open questions / `[NEEDS REAL CONTENT]` list
+1. What makes the UI look like several products, worst first: what a user sees, how
+   often, the main files, the component or token to use instead
+2. Unification plan, phased, with what must keep working (one line: "Plan only")
+3. Design system: what is canonical today and the gaps
+4. Layout and hierarchy problems, per area that has one
+5. Remaining violations in one table with a risk column
+6. `[NEEDS REAL CONTENT]`; surfaces not checked, one line
+
+Leave out checklists of surfaces that are fine and empty sections.
 
 Deliver as a single markdown doc (or canvas for large repos), then end the turn with a standalone recap in chat: the two or three highest-impact violations and the first phase to approve. The document is the deliverable — write it before the recap. **Do not open PRs or edit UI code**
 unless the user explicitly approves execution in a follow-up.
@@ -215,7 +214,7 @@ unless the user explicitly approves execution in a follow-up.
 
 | MCP | Use |
 |-----|-----|
-| Firecrawl | Phase 6 research, anti-AI-slop patterns, WCAG/token governance |
+| Web search | Phase 6 research, anti-AI-slop patterns, WCAG/token governance |
 | Playwright browser | Optional Phase 3 visual evidence; own named session (`-s=…`) per `protocol-browser-anti-stall` |
 | Context7 | Component library / Tailwind docs when naming canonical primitives |
 | Sequential Thinking | Not needed — the IA map and collision analysis go in the deliverable |

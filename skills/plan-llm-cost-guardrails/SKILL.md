@@ -99,7 +99,8 @@ performance, or trace visibility (`plan-error-handling`). This owns *bounded spe
 
 ## Procedure  [HIGH freedom]
 
-1. **Inventory LLM call sites** and public AI endpoints.
+1. **Inventory LLM call sites**, public AI endpoints, and what starts each one: a click,
+   opening a screen, a timer, a retry. Count the paid calls that one user action makes.
 2. **Test each against Layers 1–3.**
 3. **Score** = worst-case spend × reachability.
 4. Phase: Layer 1 caps and daily kill switch first.
@@ -110,7 +111,8 @@ performance, or trace visibility (`plan-error-handling`). This owns *bounded spe
 ## Guardrails  [LOW freedom — run exactly]
 
 - **Plan only.** No limits, gateway config, or routing changes.
-- Spend cap is non-negotiable for launch: flag absence as at least High.
+- First say whose key pays. Owner's key: per-user caps and a global daily stop; none is at least
+  High. Visitor's own key: caps per action and per key hash, no global stop.
 - Token-aware or it doesn't count: don't credit RPM-only limits.
 - **Bounded blast radius**, not zero runaways.
 - **Cross-hand abuse** to `plan-input-validation`.
@@ -127,6 +129,12 @@ performance, or trace visibility (`plan-error-handling`). This owns *bounded spe
 
 ## Report template — `plan-llm-cost-guardrails.md`
 
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
+
 ```markdown
 # LLM Cost-Guardrail Audit — <repo>
 
@@ -138,13 +146,18 @@ _Audit-only. No limits or routing change until each phase is approved._
 ## Verdict
 | Layer | Present? | Worst gap |
 |-------|----------|-----------|
-| 1 Limits (token-aware) | partial | unbounded max_tokens |
-| 2 Circuit breakers     | ❌ | no daily kill switch |
-| 3 Fallback chain       | ❌ | limit = hard error |
+| 1 Limits (token-aware) | <in place, partial or none> | <what you saw, file:line> |
+| 2 Circuit breakers     | <same> | <same> |
+| 3 Fallback chain       | <same> | <same> |
 
 ## Findings
 | # | Call site | Unbounded path | Worst-case | Missing layer | Sev | Direction |
 |---|-----------|----------------|------------|---------------|-----|-----------|
+
+## Proposed limits
+A number in every row, marked as a proposal.
+| Feature | Now | Per request | Per day | Normal use, from the code | Message at the limit |
+|---------|-----|-------------|---------|---------------------------|----------------------|
 
 ## Phased burndown
 - **Phase 1 — Caps & kill switch** → `backend-patterns`

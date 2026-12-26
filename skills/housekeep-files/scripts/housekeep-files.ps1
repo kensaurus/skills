@@ -165,7 +165,10 @@ function Expand-Plan($rows) {
       # Parent-folder date only inside a folder row; a loose file's parent is the old root, whose name says nothing about the file.
       $parentForDate = ''
       if ($srcItem.PSIsContainer -and $f.Directory.FullName -ne $srcItem.FullName) { $parentForDate = $f.Directory.Name }
-      $date = Get-DateToken $f.Name $parentForDate
+      $date = Get-DateToken $f.Name ''
+      # A date the plan gives (read from the file's text) beats the parent folder's name, never the file's own.
+      if ($date -eq 'undated' -and $row['date'] -match '^20\d{2}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$') { $date = $row['date'] }
+      if ($date -eq 'undated') { $date = Get-DateToken $f.Name $parentForDate }
       $newName = $f.Name
       if ($action -eq 'copy' -and $row['prefix'] -eq 'yes') {
         $entityTok = $row['entity']

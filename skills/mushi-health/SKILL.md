@@ -13,7 +13,8 @@ effort: low
 # Mushi Health Check
 
 **Degree of freedom: MIXED.** First-red diagnosis `[HIGH freedom]`;
-Steps 1–6 in order `[LOW freedom — run exactly]`.
+Steps 1–6 in order `[LOW freedom — run exactly]`. A check, not a repair: change
+nothing until the user says yes.
 
 ## How to reason
 
@@ -24,26 +25,30 @@ Steps 1–6 in order `[LOW freedom — run exactly]`.
 
 ## Worked example
 
-> **Observe:** `mushi doctor` green; `mushi deploy check` ✗ `qa-story-runner`; `qa_story_runs` empty for 2h.
+> **Observe:** `mushi doctor` OK; `mushi deploy check` prints `Health: OK (200)`; function logs show `qa-story-runner` errors; `qa_story_runs` empty for 2h.
 > **Interpret:** first red is the runner; empty cron is downstream.
-> **Classify:** function-down — check `query_logs` for `qa-story-runner`; do not add keys yet.
-> **Verify:** stop at Step 2; fix the runner; continue remaining steps only after it is green.
+> **Classify:** function-down — quote the log lines for `qa-story-runner`; do not suggest new keys yet.
+> **Verify:** finish the other steps, mark what you could not reach `not checked`, and offer the fix as a command.
 
 ## Self-critique before reporting
 
-- In order: did not skip ahead of the first ❌
+- Complete: every check I could reach ran, also after a ❌
 - Evidence: each row cites command output or a query, not memory
-- Stopped to fix: first red was remediated before later steps
+- Unknown is not healthy: a part I did not contact says `not checked` and why
+- Nothing changed: no login, key, test run or migration without a yes
 - Right owner: e2e loop proof → `mushi-integration`; targeted diagnosis → `diagnose_setup`
 
-Run these checks in order. Stop and fix at the first ❌ before continuing.
+Run every check you can reach, even after a ❌. Mark a part you could not reach
+`not checked` with the reason, never ✅. Change nothing: no login, key, test run or
+migration. List each fix as a command and ask first. With no credentials, still do
+what needs none: the installed version, the config, and the code that calls Mushi.
 
 ## Component map
 
 | # | Component | How to check |
 |---|-----------|-------------|
 | 1 | CLI credentials | `mushi doctor` |
-| 2 | API + edge functions | `mushi deploy check` |
+| 2 | API | `mushi deploy check` |
 | 3 | Project overview | `mushi status` |
 | 4 | BYOK key pool | `mushi keys list` or MCP `list_byok_keys` |
 | 5 | Supabase logs | Supabase MCP `query_logs` |
@@ -57,39 +62,21 @@ Run these checks in order. Stop and fix at the first ❌ before continuing.
 mushi doctor
 ```
 
-Expected output — all lines green:
+Every line should be OK. Copy the real lines into the report.
 
-```
-✓  ~/.mushirc found
-✓  MUSHI_API_KEY valid (mushi_...)
-✓  MUSHI_API_ENDPOINT reachable (200 OK)
-✓  MUSHI_PROJECT_ID matches a live project
-✓  Feature flags fetched
-```
-
-**Fix if red:** Re-run `mushi login --api-key mushi_... --endpoint https://<ref>.supabase.co/functions/v1/api --project-id <pid>`.
+**Fix if red (ask first):** re-run `mushi login --api-key mushi_... --endpoint https://<ref>.supabase.co/functions/v1/api --project-id <pid>`.
 
 ---
 
-## Step 2 — API + edge functions  [LOW freedom — run exactly]
+## Step 2 — API  [LOW freedom — run exactly]
 
 ```bash
 mushi deploy check
 ```
 
-Probes each edge function with a lightweight ping. Healthy output:
-
-```
-✓  api
-✓  classify-report
-✓  fix-worker
-✓  story-mapper
-✓  test-gen-from-story   # Mushi edge function, not a pack skill
-✓  pdca-runner
-✓  qa-story-runner
-```
-
-A `✗` on any line means that function is down. Check its logs in Step 5.
+Calls only the `api` function's `/health` and prints one `Health: OK (200)` line. It
+says nothing about the other functions: mark each one `not checked` unless its Step 5
+logs show a recent successful call.
 
 ---
 
@@ -101,8 +88,9 @@ mushi status
 
 Confirm:
 - Report count is non-zero (or expected zero for a brand-new project).
-- `autofix_agent` shows the expected agent (`cursor_cloud`, `mcp`, etc.).
-- No `billing: quota_exceeded` warning.
+
+It does not print billing or the autofix agent: mark those `not checked`, or read them
+in the Mushi console.
 
 ---
 
@@ -122,11 +110,11 @@ list_byok_keys(projectId)
 
 **Healthy:** at least one `anthropic` key with `status=active`, at least one `firecrawl` key with `status=active`.
 
-**Fix:** Add a missing or exhausted key:
+**Fix (ask first, it changes the live key pool):** the user runs it with the key in
+`MUSHI_BYOK_KEY`, so it never lands in shell history or in this chat:
 
 ```bash
-mushi keys add --provider anthropic --key sk-ant-... --label "primary" --priority 100
-mushi keys add --provider firecrawl --key fc-...   --label "primary" --priority 100
+mushi keys add --provider anthropic --label "primary" --priority 100
 ```
 
 ---
@@ -149,12 +137,8 @@ Look for `ERROR` lines in the last 15 minutes, especially from these
 - `pdca-runner` — failed PDCA cycle
 - `qa-story-runner` — Browserbase quota or Firecrawl error
 
-If the Supabase MCP is not wired in Cursor, use the CLI:
-
-```bash
-supabase functions logs story-mapper --project-ref <ref>
-supabase functions logs qa-story-runner --project-ref <ref>
-```
+Without the Supabase MCP, the user can open the function's Logs tab in the Supabase
+dashboard. If nobody can, mark the functions `not checked`.
 
 ---
 
@@ -169,12 +153,14 @@ WHERE created_at > NOW() - INTERVAL '2 hours'
 GROUP BY status;
 ```
 
-**Healthy output:** at least one `completed` row in the last 2 hours (if you have enabled stories).
+**Healthy output:** at least one `passed` or `failed` row in the last 2 hours, if an
+enabled story is due in that time. `failed` means the cron works but the app's test
+failed. Only `error`, `timeout` or `skipped` rows: ❌.
 
 If `qa_story_runs` is empty:
 1. Confirm at least one story has `enabled = true` and `approval_status = 'approved'`.
-2. Confirm the pg_cron job is registered: `SELECT jobname, schedule FROM cron.job WHERE jobname LIKE 'qa%';`
-3. Manually trigger: `mushi tdd run <qa-story-id>` and re-check.
+2. Confirm the pg_cron job is registered: `SELECT jobname, schedule FROM cron.job WHERE jobname = 'qa-story-runner-tick';`
+3. Offer a manual run, `mushi tdd run <qa-story-id>`. It queues a real test run, so ask first.
 
 ---
 
@@ -184,14 +170,15 @@ After running all steps, record results:
 
 | Component | Status | Notes |
 |-----------|--------|-------|
-| CLI credentials | ✅ / ❌ | |
-| Edge functions | ✅ / ❌ | Which ones failed? |
-| Project overview | ✅ / ❌ | Billing ok? |
-| BYOK key pool | ✅ / ❌ | Missing providers? |
-| Supabase logs | ✅ / ❌ | Any ERRORs? |
-| QA cron | ✅ / ❌ | Last run at? |
+| CLI credentials | ✅ / ❌ / not checked | |
+| API | ✅ / ❌ / not checked | Status and latency |
+| Other edge functions | ✅ / ❌ / not checked | Which ones, from which log lines? |
+| Project overview | ✅ / ❌ / not checked | Billing ok? |
+| BYOK key pool | ✅ / ❌ / not checked | Missing providers? |
+| Supabase logs | ✅ / ❌ / not checked | Any ERRORs? |
+| QA cron | ✅ / ❌ / not checked | Last run at? |
 
-If all ✅ → pipeline is healthy.  
+Healthy only if every row is ✅. With any `not checked` row, say which parts are unknown.  
 If any ❌ → run the mushi MCP `diagnose_setup` tool for targeted diagnosis when the Mushi MCP server is configured (the `@mushi-mushi/mcp` package; this pack does not bundle it). Without it, run `mushi doctor` and follow `debug-error` on the failing component.
 
 ---
@@ -201,6 +188,6 @@ If any ❌ → run the mushi MCP `diagnose_setup` tool for targeted diagnosis wh
 | Symptom | Likely cause | Fix |
 |---------|-------------|-----|
 | `mushi doctor` can't reach endpoint | Wrong `MUSHI_API_ENDPOINT` in `~/.mushirc` | Re-run `mushi login --endpoint https://...` |
-| All edge functions ❌ | Supabase project paused (free tier) | Restore the project in the Supabase dashboard |
-| BYOK keys all `quota_exhausted` | Rate limits hit on all keys | Add a backup key for each provider |
-| QA cron never fires | pg_cron job missing | Re-run migration `20260602000003_pdca_qa_improve_cron.sql` |
+| API ❌ and no function logs | Supabase project paused (free tier) | Restore the project in the Supabase dashboard |
+| BYOK keys all `quota_exhausted` | Rate limits hit on all keys | Add a backup key for each provider (ask first) |
+| QA cron never fires | pg_cron job missing | Report the missing `qa-story-runner-tick` job and ask before changing the database |

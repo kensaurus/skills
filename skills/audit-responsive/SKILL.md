@@ -66,9 +66,9 @@ then propose the lightest fit and ask before adding a dependency.
 rg -l '"next"|"react"|"vue"|"svelte"|"@angular"' package.json
 rg -l 'tailwindcss|styled-components|@emotion|@mui/material|@chakra-ui|@radix-ui' package.json
 # Tokens / containers / breakpoints
-rg -n "screens|breakpoints|max-w-|container|@theme|--spacing" -g '*.{css,ts,js,mjs}' -g '!node_modules' | head -40
+rg -n "screens|breakpoints|max-w-|container|@theme|--spacing" -g '*.{css,ts,js,mjs}' -g '!node_modules' . | head -40
 # Icon set already in use
-rg -n "from 'lucide-react'|from '@heroicons'|from 'react-icons'|phosphor" -g '*.{tsx,jsx,vue,svelte}' | head -20
+rg -n "from 'lucide-react'|from '@heroicons'|from 'react-icons'|phosphor" -g '*.{tsx,jsx,vue,svelte}' . | head -20
 ```
 
 ---
@@ -99,7 +99,8 @@ Live evidence — resize **before** `goto` (viewport persists across navigation)
 ```bash
 PW="npx --yes @playwright/cli@0.1.25"; S="-s=responsive-audit"
 $PW $S open --headed "<app-url>"
-for wh in "375 812" "768 1024" "1440 900"; do
+# add the width at which each table or grid in scope switches layout
+for wh in "375 812" "768 1024" "1024 768" "1440 900"; do
   $PW $S resize $wh
   $PW $S goto "<app-url>/<route>"
   $PW $S snapshot                # blank → sleep 2 → snapshot again
@@ -109,8 +110,17 @@ done
 
 If the 1440 screenshot is a stretched phone, that is a **blocker** for the page.
 
-Shipped as a native app (Capacitor, Expo, RN)? Add `844 390` (phone landscape) and
-`1024 768` (tablet / unfolded foldable) to the loop. For apps targeting Android 16,
+Four widths miss most breaks. Also measure, without a screenshot each:
+
+- Both sides of every breakpoint the repo defines (639 and 640, 1023 and 1024), plus 320, 1920 and phone landscape `844 390`. The width where a new column appears is usually the tightest.
+- At each width, elements whose `scrollWidth` is larger than their `clientWidth`, and the height left for the main content.
+- Every panel, drawer and menu open, not only the resting page. Does the main content survive?
+- Narrow, then wide again: do stored panel sizes recover?
+- Controls that only appear on hover: can a finger reach them?
+- The longest language the app ships.
+
+Shipped as a native app (Capacitor, Expo, RN)? Add `844 390` (phone landscape)
+to the loop; `1024 768` also covers tablets and unfolded foldables. For apps targeting Android 16,
 displays ≥ 600dp ignore orientation and resizability locks, so a portrait-locked phone
 layout appears stretched there. Confirm on the tablet AVD with `mobile-emulator-test`.
 
@@ -180,7 +190,9 @@ Hand off leftover polish (motion, microcopy, token drift) — do not absorb it.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
-1. Three viewports: no "done" from code inspection alone
+1. Four viewports: no "done" from code inspection alone. No browser: add up the
+   minimum widths (headers, padding, gaps) against the content width at each
+   size, show the sums, and write "not checked in a browser"
 2. Repo tokens first: do not invent a second scale
 3. Wireframe before CSS: Phase 3 is the contract
 4. Right owner: touch/gestures → `design-mobile-first`; empty states → `audit-ui-states`
@@ -189,15 +201,16 @@ Hand off leftover polish (motion, microcopy, token drift) — do not absorb it.
 
 ## Output format
 
+0. The worst problem, what you changed, and what you checked, in three lines
 1. Findings table: `file:line` | anti-pattern | severity | one-line fix
-2. Token sheet: extracted or proposed (mark which)
-3. Per-screen wireframes: 375 / 768 / 1440, ASCII
+2. Token sheet (extracted or proposed): only when a fix needs a new token
+3. Wireframes 375 / 768 / 1440, ASCII: only when a screen needs a new layout
 4. Fix plan: severity order, PR-sized chunks
 5. Then implement chunk by chunk (or wait if the user is reviewing 1–4)
 
 **Forbidden:** inventing a new design system when one exists; stacking a
-desktop skin on a single-column DOM; claiming done from code inspection
-without the three viewport screenshots; routing a linearized-desktop complaint
+desktop skin on a single-column DOM; claiming done without the
+screenshots or, with no browser, the width sums; routing a linearized-desktop complaint
 to `design-mobile-first`.
 
 ---

@@ -80,7 +80,7 @@ don't guess:
   be separate workspaces or they report 100% unused.
 - Generated code: `types/supabase.ts`, `*.gen.ts`, GraphQL codegen,
   Prisma client, route trees
-- Dynamic reference: `rg "import\.meta\.glob|require\.context|await import\(|lazy\(" `
+- Dynamic reference: `rg "import\.meta\.glob|require\.context|await import\(|lazy\(" . `
 - Existing config: `knip.json`, `knip.jsonc`, `package.json#knip`,
   `.jscpd.json`, `tsconfig` `noUnusedLocals`/`noUnusedParameters`
 - Test/coverage state: is behavior locked by tests yet? Record it.
@@ -97,8 +97,9 @@ generated paths, dynamic-import mechanisms, whether tests pass today.
 
 ## Phase 1 — Author the config, then trust the output  [LOW freedom — config before findings]
 
-Install as a devDependency (never a global): `npm i -D knip`. Requires the
-project's own TypeScript.
+Run it with `npx knip@6.53.0`. Do not install it or change `package.json` in this
+pass. Keep the config outside the repo and pass it with `--config`, or delete it at
+the end. Requires the project's own TypeScript.
 
 **1a. First run, read hints only.**
 
@@ -171,7 +172,7 @@ hint** when a tag becomes unnecessary, so the exemption cannot rot.
 
 ---
 
-## Phase 3 — The seven surfaces Knip cannot see  [MIXED — greps run exactly]
+## Phase 3 — The eight surfaces Knip cannot see  [MIXED — greps run exactly]
 
 Knip owns the module graph. These are the classes a vibe-coded repo
 accumulates that it will never report. Count each; fix nothing. Exact
@@ -190,11 +191,17 @@ commands, false positives, and the fix column are in
 - 3e Orphan assets: every filename under `public/`, `assets/`, `static/` cross-referenced against source, CSS, and HTML; a folder referenced only by template string is `needs-owner`, not dead
 - 3f Env var drift, both directions: referenced-but-undeclared vs declared-but-unreferenced, diffed against `.env.example`; names only, **never print values**
 - **3g Dead database schema** [read-only this pass] — `supabase db lint`, `supabase inspect db unused-indexes`, `supabase inspect db seq-scans`, cross-referenced with `.from(` / `.rpc(` / `functions.invoke(` usage; low scans on a young or read-light database are not evidence; **no `DROP` is authored in this pass**
-Full commands, caveats, and routing for 3a–3g: [references/residue-greps.md](references/residue-greps.md) §The seven surfaces.
+- 3h Mounted but unused: context providers whose hooks nobody calls, UI behind props no caller passes, flags that are always off, CSS classes no file uses; search callers for each provider and optional prop
+
+Full commands, caveats, and routing for 3a–3g: [references/residue-greps.md](references/residue-greps.md) §The surfaces.
 
 ---
 
 ## Phase 4 — Write `plan-dead-code.md`  [LOW freedom on format]
+
+Order the file: what to delete, grouped, with proof; what looks unused but stays, and
+why; the order and checks. Config, counts and the ratchet go in an appendix of at most
+25 lines, without zero rows.
 
 **4a. Baseline table** — the ratchet's starting line. Numbers only ever go down.
 Metric | command | today rows (Knip both modes, unused locals, duplication %, debug residue, suppressions, orphan assets, env drift, schema): [references/output-templates.md](references/output-templates.md) §Baseline table (4a).
@@ -232,7 +239,7 @@ cause so execution fixes one thing instead of forty.
 3. Interpreted, not transcribed: every `kill` names its evidence;
    dynamic/generated/Deno paths were actively checked
 4. Nothing deleted: no file, export, dep, asset, or row changed
-5. Non-graph surfaces counted: all seven of Phase 3, or explicitly
+5. Non-graph surfaces counted: all eight of Phase 3, or explicitly
    `not run` with a reason
 6. No secret values: env findings are names only
 7. Baseline is real: every number came from an executed command, not
@@ -251,12 +258,18 @@ cause so execution fixes one thing instead of forty.
 - [ ] Both `--production` and default baselines captured
 - [ ] Findings read files → unresolved → exports → deps
 - [ ] Keep-working list built; tags proposed instead of config where they fit
-- [ ] Seven non-graph surfaces counted or marked `not run` with a reason
+- [ ] Eight non-graph surfaces counted or marked `not run` with a reason
 - [ ] `plan-dead-code.md` written: baseline, keep/kill list, phases, ratchet
 - [ ] Root causes named (barrels, dumping grounds) — not just item counts
 - [ ] Zero deletions this pass; execution handed to `housekeep-dead-code`
 
 ## Output format
+
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
 
 Full template: [`references/output-templates.md`](references/output-templates.md).
 

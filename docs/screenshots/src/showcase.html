@@ -6,7 +6,7 @@
 <!--
   One source for every shipped brand image. Render with:
     node scripts/render-brand-assets.mjs
-  Views (?view=): hero · ladder · architecture · pieces · grill · build · audit · ship · og · logo · logo-light · favicon · icon&name=<glyph>&bg=<lime|yellow|coral>
+  Views (?view=): hero · ladder · architecture · pieces · grill · build · audit · ship · og · logo · logo-light · favicon · how&t=<seconds> · how-still · anatomy · icon&name=<glyph>&bg=<lime|yellow|coral>
   Theme (?theme=): dark (default) · light
   System: hand-built pixel kensaurus, Bricolage Grotesque display, Press Start 2P labels,
   JetBrains Mono code, lime / yellow / coral on ink or paper, 3px borders, hard offset shadows.
@@ -125,6 +125,42 @@
   .card2 code { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px; letter-spacing: -0.04em; white-space: nowrap; }
   .lane.with .card2 { background: var(--lime-2); } .lane.with .card2.end { background: var(--lime); }
   .card2.off { visibility: hidden; }
+  /* how: the "how a skill works" film, 1200x675. draw(t) sets everything from the time in seconds,
+     so scripts/render-gifs.mjs can take any frame. how-still and anatomy are the still pictures. */
+  .how { display: block; padding: 0; border: 3px solid var(--ink); overflow: hidden; }
+  .how .bar { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 4px solid var(--ink); }
+  .how .bar div { padding: 15px 0 15px 22px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; background: #F1F2EF; color: #5B6470; border-right: 4px solid var(--ink); }
+  .how .bar div:last-child { border-right: 0; }
+  .how .bar div.on { background: var(--lime); color: var(--ink); }
+  .how .scene { position: absolute; inset: 72px 0 0; padding: 40px 52px; }
+  .how h2, .panel h2 { margin: 0; font-size: 66px; line-height: 1; font-weight: 800; letter-spacing: -0.035em; }
+  .how .abs { position: absolute; }
+  .chat { background: #fff; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); padding: 26px 30px; font: 700 42px/1.25 "JetBrains Mono", monospace; letter-spacing: -0.04em; }
+  .chat small { display: block; font: 700 25px/1 "Bricolage Grotesque", sans-serif; letter-spacing: 0; color: #4B5563; margin-bottom: 16px; }
+  .chat b { background: var(--lime); padding: 0 6px; }
+  .bk { background: #fff; border: 4px solid var(--ink); font-size: 33px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; padding: 14px 16px; display: grid; align-content: center; }
+  .todo { background: var(--lime-2); border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); padding: 22px 30px; }
+  .todo .ttl { font-size: 28px; font-weight: 800; margin-bottom: 8px; color: #33400F; }
+  .todo .row { display: flex; align-items: center; gap: 22px; font-size: 43px; font-weight: 800; letter-spacing: -0.025em; height: 66px; }
+  .todo .tk { width: 44px; height: 44px; border: 4px solid var(--ink); background: #fff; display: grid; place-items: center; flex: none; }
+  .todo .tk.ok { background: var(--lime); }
+  .proof { background: #fff; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); padding: 26px 30px; font-size: 38px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+  .proof small { display: block; font-size: 25px; color: #4B5563; margin-bottom: 10px; letter-spacing: 0; }
+  .btns { display: flex; gap: 18px; margin-top: 20px; }
+  .btns span { border: 4px solid var(--ink); padding: 9px 26px; font-size: 36px; font-weight: 800; background: #fff; }
+  .btns span.y { background: var(--lime); }
+  .still { padding: 40px 44px 48px; gap: 30px; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; border: 3px solid var(--ink); }
+  .panel { border: 4px solid var(--ink); padding: 26px 28px; background: #fff; display: grid; grid-template-rows: auto 1fr; gap: 20px; overflow: hidden; }
+  .panel h2 { font-size: 42px; display: flex; gap: 16px; align-items: center; }
+  .panel h2 i { font-style: normal; background: var(--lime); border: 4px solid var(--ink); width: 58px; height: 58px; display: grid; place-items: center; font-size: 36px; flex: none; }
+  .panel .in { display: grid; align-content: center; }
+  .anat { padding: 36px 44px 44px; border: 3px solid var(--ink); grid-template-rows: auto 1fr; gap: 22px; }
+  .anat h2 { margin: 0; font-size: 54px; font-weight: 800; letter-spacing: -0.035em; }
+  .anat .rows { display: grid; gap: 16px; }
+  .anat .r { display: grid; grid-template-columns: 330px 1fr; border: 4px solid var(--ink); }
+  .anat .r > div { padding: 14px 22px; display: grid; align-content: center; }
+  .anat .r .a { font-size: 35px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; border-right: 4px solid var(--ink); }
+  .anat .r .b { font-size: 31px; font-weight: 500; line-height: 1.22; background: #fff; }
   /* icon tile */
   .icontile { display: grid; place-items: center; background: var(--lime); }
 </style>
@@ -203,7 +239,7 @@
   const counts = { skills: params.get("skills") || "160", commands: params.get("commands") || "63", tools: "4" };
 
   const size = { hero: [1600, 900], grill: [1200, 700], build: [1200, 700], audit: [1200, 700], ship: [1200, 700],
-                 og: [1200, 630], social: [1280, 640], "before-after": [900, 560], ladder: [1600, 760], architecture: [1600, 760], pieces: [1600, 420], icon: [96, 96], logo: [1024, 1024], "logo-light": [1024, 1024], "logo-dark": [1024, 1024], favicon: [64, 64] }[view] || [1600, 900];
+                 og: [1200, 630], social: [1280, 640], "before-after": [900, 560], how: [1200, 675], "how-still": [1200, 1010], anatomy: [1200, 820], ladder: [1600, 760], architecture: [1600, 760], pieces: [1600, 420], icon: [96, 96], logo: [1024, 1024], "logo-light": [1024, 1024], "logo-dark": [1024, 1024], favicon: [64, 64] }[view] || [1600, 900];
   const app = document.getElementById("app");
   Object.assign(document.body.style, { width: size[0] + "px", height: size[1] + "px" });
   Object.assign(app.style, { width: size[0] + "px", height: size[1] + "px" });
@@ -226,6 +262,9 @@
       </div>`;
   };
 
+  const TICK = (n = 26) => `<svg width="${n}" height="${n}" viewBox="0 0 26 26"><path d="M3 14l7 7L23 5" fill="none" stroke="#0E1116" stroke-width="5"/></svg>`;
+  const HOW_BOOKS = ["Write a README", "Check security", "Fix a bug", "Make it faster", "Plan a feature", "Get ready to ship"];
+  const HOW_STEPS = ["Make the bug happen", "Find the cause", "Fix it", "Test it again"];
   const views = {
     hero: () => {
       app.style.padding = "56px 64px 52px";
@@ -334,6 +373,27 @@
         </div>
       </div>`;
     },
+    how: () => { app.classList.add("how"); return ""; },
+    "how-still": () => {
+      app.classList.add("still");
+      const p = (n, h, inner) => `<div class="panel"><h2><i>${n}</i>${h}</h2><div class="in">${inner}</div></div>`;
+      const row = (x) => `<div class="row" style="height:56px;font-size:35px;gap:16px"><span class="tk ok" style="width:38px;height:38px">${TICK(22)}</span>${x}</div>`;
+      return p(1, "You say the job", `<div class="chat" style="font-size:33px;box-shadow:none"><small>You type</small><b>/kenji</b> the login page is broken</div>`)
+        + p(2, "It finds the steps", `<div style="display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;align-items:center"><div style="grid-row:span 3">${sprite({ size: 6 })}</div>${HOW_BOOKS.map((b, i) => `<div class="bk" style="font-size:25px;height:72px;padding:6px 12px;${i === 2 ? "background:var(--lime)" : ""}">${b}</div>`).join("")}</div>`)
+        + p(3, "Your agent works", `<div class="todo" style="box-shadow:none;padding:14px 22px">${HOW_STEPS.map(row).join("")}</div>`)
+        + p(4, "You decide", `<div class="proof" style="box-shadow:none;font-size:33px;padding:18px 24px"><small>Example report</small>The login works again.<br>All tests pass.<br>Put it live?<div class="btns" style="margin-top:12px"><span class="y" style="font-size:29px">Yes</span><span style="font-size:29px">Not yet</span></div></div>`);
+    },
+    anatomy: () => {
+      app.classList.add("anat");
+      const r = (bg, a, b) => `<div class="r"><div class="a" style="background:${bg}">${a}</div><div class="b">${b}</div></div>`;
+      return `<h2>What is written in a skill</h2><div class="rows">
+        ${r("var(--yellow)", "When to use it", "“Fix this bug”, “it’s broken”. This one line is all your agent reads until the job comes up.")}
+        ${r("var(--lime-2)", "The steps, in order", "Make the bug happen. Find the cause. Fix it. Test it again.")}
+        ${r("var(--sky)", "What to prove", "The bug is gone, and the checks were run again after the last change.")}
+        ${r("var(--coral)", "<span style='color:#fff'>When to stop and ask</span>", "Before it touches your live site, real users’ data, money or keys.")}
+        ${r("#F1F2EF", "What to tell you", "What changed, what was checked, and what was not.")}
+      </div>`;
+    },
     social: () => {
       app.classList.add("og");
       app.style.padding = "48px 60px 48px";
@@ -364,6 +424,46 @@
     favicon: () => { app.className = "logo"; return sprite({ size: 6, map: HEAD, palette: MONO }); },
   };
   app.innerHTML = (views[view] || views.hero)();
+
+  // The film. Scenes: you say the job (0-5s), it finds the steps (5-10.5s), the agent does them (10.5-17s), you decide (17-23s).
+  window.draw = (t) => {
+    const ease = (from, dur) => { const x = Math.min(1, Math.max(0, (t - from) / dur)); return 1 - Math.pow(1 - x, 3); };
+    const CUT = [0, 5, 10.5, 17], scene = CUT.filter((c) => t >= c).length - 1, at = CUT[scene];
+    const bar = `<div class="bar">${["1 You ask", "2 It finds", "3 It works", "4 You decide"].map((x, i) => `<div class="${i === scene ? "on" : ""}">${x}</div>`).join("")}</div>`;
+    const rise = (d) => `opacity:${ease(at + d, .35)};transform:translateY(${(1 - ease(at + d, .45)) * 26}px)`;
+    const scenes = [
+      () => {
+        const cmd = "/kenji", job = " the login page is broken", n = Math.floor(Math.max(0, t - 1) * 13), typed = (cmd + job).slice(0, n);
+        const caret = t < 4.2 && Math.floor(t * 2.5) % 2 === 0 ? "▌" : "";
+        return `<h2>You say the job.</h2>
+          <div class="chat abs" style="left:52px;right:62px;top:150px;height:190px"><small>You type this to your AI agent</small><b>${typed.slice(0, 6)}</b>${typed.slice(6)}${caret}</div>
+          <div class="abs" style="left:52px;top:400px;font-size:38px;font-weight:700;width:760px;line-height:1.2;${rise(3.3)}">In your own words. You don’t have to know how to fix it.</div>
+          <div class="abs" style="right:62px;top:352px">${sprite({ size: 9 })}</div>`;
+      },
+      () => {
+        const pick = ease(at + 2.6, .5), W = 340, H = 118;
+        return `<h2>kenji finds the written steps for it.</h2>
+          <div class="abs" style="left:46px;top:${215 - Math.abs(Math.sin(Math.min(t - at, 2.4) * 5)) * 10}px">${sprite({ size: 11 })}</div>
+          ${HOW_BOOKS.map((b, i) => { const on = i === 2, x = 380 + (i % 2) * (W + 24), y = 145 + Math.floor(i / 2) * (H + 24), a = ease(at + .3 + i * .14, .35);
+            return `<div class="bk abs" style="left:${x}px;top:${y - (on ? pick * 8 : 0)}px;width:${W}px;height:${H}px;opacity:${a * (on ? 1 : 1 - pick * .62)};${on && pick > 0 ? `background:var(--lime);box-shadow:${pick * 10}px ${pick * 10}px 0 var(--ink);z-index:2` : ""}">${b}</div>`; }).join("")}`;
+      },
+      () => {
+        return `<h2>Your agent does them in order.</h2>
+          <div class="todo abs" style="left:52px;top:138px;width:720px"><div class="ttl">Fix a bug</div>
+          ${HOW_STEPS.map((x, i) => { const ok = t >= at + 1.5 + i * 1.15; return `<div class="row"><span class="tk ${ok ? "ok" : ""}">${ok ? TICK() : ""}</span>${x}</div>`; }).join("")}</div>
+          <div class="abs" style="left:838px;top:${200 - Math.abs(Math.sin((t - at) * 4)) * 12}px">${sprite({ size: 12 })}</div>`;
+      },
+      () => {
+        return `<h2>You see the proof, and you decide.</h2>
+          <div class="proof abs" style="left:52px;top:138px;width:520px;height:270px;${rise(.4)}"><small>Example report</small>The login works again.<br>It was an expired key.<br>All tests pass.</div>
+          <div class="proof abs" style="left:620px;top:138px;width:500px;height:270px;background:var(--yellow);${rise(1.7)}"><small style="color:#0E1116">It asks before it goes live</small>Put it live?<div class="btns"><span class="y">Yes</span><span>Not yet</span></div></div>
+          <div class="abs" style="left:52px;top:462px;font-size:44px;font-weight:800;letter-spacing:-.03em;${rise(3)}">A skill is a recipe for your AI agent.</div>
+          <div class="abs" style="right:66px;top:426px;${rise(3)}">${sprite({ size: 5 })}</div>`;
+      },
+    ];
+    app.innerHTML = `${bar}<div class="scene">${scenes[scene]()}</div>`;
+  };
+  if (view === "how") window.draw(Number(params.get("t") || 22.5));
 </script>
 </body>
 </html>

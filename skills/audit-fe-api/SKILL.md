@@ -67,6 +67,7 @@ Glob: **/src/routes/**/*.ts → Express/Hono/Fastify routes
 Glob: **/server/api/**/*.ts → Nuxt server routes
 Glob: **/src/app.py → Flask/Django
 Glob: **/main.go → Go backend
+Glob: **/supabase/functions/*/index.ts → Supabase edge functions
 ```
 
 ### 0c. Find API Service Files
@@ -111,10 +112,10 @@ Resolve each major dependency (`@tanstack/react-query`, `axios`, `zod`), then qu
 "staleTime gcTime retry error handling optimistic updates" (TanStack Query v5 renamed `cacheTime` to `gcTime`). Call bodies:
 [references/research-calls.md](references/research-calls.md) §Context7.
 
-### 1b. Firecrawl — Current API Patterns
+### 1b. Current API patterns
 
 Search `<FRAMEWORK> API integration best practices [current year]` (limit 5, web source), then one
-query per topic below. Call body: [references/research-calls.md](references/research-calls.md) §Firecrawl.
+query per topic below. Call body: [references/research-calls.md](references/research-calls.md) §Web search.
 
 | Topic | Query |
 |-------|-------|
@@ -155,7 +156,7 @@ For each Sentry error: identify the endpoint, `Grep` the FE caller, check error/
 Grep (not bash grep):
 
 ```
-Grep: pattern "fetch\(|axios\.|api\.(get|post|patch|put|delete)" glob "*.{ts,tsx,js,jsx}"
+Grep: pattern "fetch\(|axios\.|api\.(get|post|patch|put|delete)|functions\.invoke|\.from\(|\.rpc\(" glob "*.{ts,tsx,js,jsx}"
 Grep: pattern "useQuery|useMutation|useInfiniteQuery|useSuspenseQuery" glob "*.{ts,tsx}"
 Grep: pattern "createApi|injectEndpoints" glob "*.{ts,tsx}"
 ```
@@ -210,7 +211,7 @@ Compare columns/types to FE TypeScript interfaces.
 | Issue | Impact | Detection |
 |-------|--------|-----------|
 | Endpoint does not exist | 404 errors | Grep backend for route — not found |
-| Missing required parameter | 500/422 errors | Compare FE params with BE schema |
+| Missing required parameter | 4xx errors | A real caller omits it. Optional in the type but always sent is a warning |
 | Wrong HTTP method | 405 errors | FE uses GET, BE expects POST |
 | Auth header missing | 401 errors | Check API client interceptor |
 | Type mismatch | Runtime errors | FE interface vs BE response shape |
@@ -237,6 +238,9 @@ Compare columns/types to FE TypeScript interfaces.
 ---
 
 ## Phase 6: Frontend Optimizations
+
+Only when the user asked about speed, or you saw a duplicate or N+1 call.
+Otherwise leave this section out of the report.
 
 ### 6a. Caching Strategy
 
@@ -271,14 +275,16 @@ Full code for 6a–6e: [references/fix-patterns.md](references/fix-patterns.md).
 
 ---
 
-## Output Template
+## Output
 
-Report sections, in order: header (date, framework, client, state library) → Production Error
-Summary (Sentry) → Critical Issues → Warnings → Optimization Opportunities (caching, prefetching,
-batching) → API Inventory (endpoint, method, FE file, BE route, status) → Type Safety Status →
-Research Findings Applied → Next Steps checklist.
+1. Answer first: do the frontend and backend agree, and what fails for the user
+   if not?
+2. Findings, worst first: what the user sees, the frontend `file:line`, the
+   backend `file:line`, the fix. Production errors from Sentry go beside the
+   finding they prove.
+3. Endpoints: only those that do not match. Give the number that do in one line.
 
-Full template: [references/report-template.md](references/report-template.md).
+Leave out empty sections and count tables.
 
 ---
 

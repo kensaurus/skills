@@ -93,6 +93,11 @@ import { serve } from 'https://deno.land/std/http/server.ts';
 import { Resend } from 'npm:resend';
 
 serve(async (req) => {
+  // The URL is public: only the database webhook knows this secret.
+  const secret = Deno.env.get('EMAIL_WEBHOOK_SECRET');
+  if (!secret || req.headers.get('x-webhook-secret') !== secret) {
+    return new Response('Unauthorized', { status: 401 });
+  }
   const { record } = await req.json(); // from a database webhook
   const resend = new Resend(Deno.env.get('RESEND_API_KEY'));
   await resend.emails.send({

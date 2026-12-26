@@ -67,7 +67,7 @@ The extended rules and the Step 3 sub-passes: two squint passes, the DOM uniform
 > taller, no wider, no extra padding). The active *signal* should come from
 > a micro-cue: text-color shift + font-weight bump (`font-medium` →
 > `font-semibold`), an underline, an icon-wrapping pill (Material 3
-> NavigationBar pattern: 32×16 `bg-secondaryContainer` rounded-full pill
+> NavigationBar pattern: 64×32 `bg-secondaryContainer` rounded-full pill
 > wrapping the icon, NOT the whole cell), or a count-badge tint swap. Full
 > background washes on active tabs/buttons/cells inflate *perceived weight*
 > 50%+ even when the bounding box is identical; the user reads the active

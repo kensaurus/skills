@@ -41,10 +41,10 @@ failure mode is these being copy-pasted per route/function and drifting.
 
 **Detect**
 ```bash
-rg -n "cors\(|Access-Control-Allow" -g '*.{ts,js,py,go}'          # CORS: central vs per-handler
-rg -n "verifyJwt|requireAuth|getSession|auth\(\)|withAuth" -g '*.{ts,js}' -c   # auth check spread
-rg -n "ratelimit|rateLimit|Ratelimit|throttle" -g '*.{ts,js,py}' -c
-rg -n "kong|apisix|traefik|envoy|nginx|api-?gateway|middleware" -l
+rg -n "cors\(|Access-Control-Allow" -g '*.{ts,js,py,go}' .          # CORS: central vs per-handler
+rg -n "verifyJwt|requireAuth|getSession|auth\(\)|withAuth" -g '*.{ts,js}' -c .   # auth check spread
+rg -n "ratelimit|rateLimit|Ratelimit|throttle" -g '*.{ts,js,py}' -c .
+rg -n "kong|apisix|traefik|envoy|nginx|api-?gateway|middleware" -l .
 ```
 **Good.** Auth/rate-limit/CORS/logging applied once in shared middleware or a gateway (Kong/APISIX/
 Traefik/Envoy, Next middleware, an edge layer); consistent error shape; cache headers/TTL centralized.
@@ -61,8 +61,8 @@ don't over/under-fetch. Owned by the client team; sits **behind** the gateway (g
 shaping). At 5+ domain teams, GraphQL federation replaces N hand-rolled BFFs.
 **Detect**
 ```bash
-fd -H 'bff|for-frontend|edge-api' ; rg -n "aggregat|composition|orchestrat" -g '*.{ts,js}' -l
-rg -n "graphql|apollo|@apollo/gateway|federation|subgraph|trpc" -l
+fd -H 'bff|for-frontend|edge-api' ; rg -n "aggregat|composition|orchestrat" -g '*.{ts,js}' -l .
+rg -n "graphql|apollo|@apollo/gateway|federation|subgraph|trpc" -l .
 ```
 **Good.** Distinct shaping for distinct clients OR a single shared API that genuinely serves all
 clients equally; aggregation isolated from domain logic; N+1 handled (batch/DataLoader).
@@ -80,7 +80,7 @@ threads waiting on a dead dependency (cascading failure). **This audit only conf
 architecturally around each external dependency** — per-call tuning belongs to `audit-resilience`.
 **Detect**
 ```bash
-rg -n "circuit.?breaker|CircuitBreaker|opossum|cockatiel|resilience4j|polly|hystrix|gobreaker" -g '*.{ts,js,py,go,java,cs}' -c
+rg -n "circuit.?breaker|CircuitBreaker|opossum|cockatiel|resilience4j|polly|hystrix|gobreaker" -g '*.{ts,js,py,go,java,cs}' -c .
 ```
 **Good.** Every synchronous outbound dependency wrapped; breaker has a fallback; half-open recovery.
 **Red flags.** Bare `fetch`/`axios` to a third party with no breaker and no timeout; retries without a
@@ -96,8 +96,8 @@ service can't exhaust system-wide capacity. The ship's-hull metaphor: one floode
 sink the vessel.
 **Detect**
 ```bash
-rg -n "semaphore|bulkhead|maxConcurren|pool.?size|poolSize|Sema(phore)?\(|limit.?concurrency|p-limit" -g '*.{ts,js,py,go,java}' -c
-rg -n "max_connections|connectionLimit|pool" -g '*.{ts,js,py,go,ini,toml,yaml}' -c   # DB/HTTP pools
+rg -n "semaphore|bulkhead|maxConcurren|pool.?size|poolSize|Sema(phore)?\(|limit.?concurrency|p-limit" -g '*.{ts,js,py,go,java}' -c .
+rg -n "max_connections|connectionLimit|pool" -g '*.{ts,js,py,go,ini,toml,yaml}' -c .   # DB/HTTP pools
 ```
 **Good.** Separate connection/thread pools or concurrency limits per downstream; a saturated
 dependency degrades only its own calls.
@@ -113,7 +113,7 @@ concurrency to any single dependency.
 instead of accepting unbounded work and collapsing.
 **Detect**
 ```bash
-rg -n "queue|bull|bee-queue|sqs|rabbitmq|kafka|backpressure|highWaterMark|drop|shed|429|Retry-After" -g '*.{ts,js,py,go}' -c
+rg -n "queue|bull|bee-queue|sqs|rabbitmq|kafka|backpressure|highWaterMark|drop|shed|429|Retry-After" -g '*.{ts,js,py,go}' -c .
 ```
 **Good.** Bounded queues; producer slows or requests rejected with `Retry-After` when full; async
 load leveling between spiky producers and steady consumers.
@@ -131,9 +131,9 @@ writes the event to an outbox table **in the same transaction** as the state cha
 (polling, or Debezium CDC off the WAL) publishes it afterward.
 **Detect**
 ```bash
-rg -n "outbox|transactional.?outbox|debezium|cdc|wal|logical.?replication" -g '*.{ts,js,py,go,sql}' -l
+rg -n "outbox|transactional.?outbox|debezium|cdc|wal|logical.?replication" -g '*.{ts,js,py,go,sql}' -l .
 # Red-flag heuristic: DB write and broker publish adjacent, not in one txn
-rg -n "publish|producer\.send|sqs.*send|kafka.*produce|emit\(" -g '*.{ts,js,py,go}' -C3
+rg -n "publish|producer\.send|sqs.*send|kafka.*produce|emit\(" -g '*.{ts,js,py,go}' -C3 .
 ```
 **Good.** State + event in one ACID transaction; relay publishes and marks sent; consumers idempotent
 (dedup window 24–72h) for at-least-once delivery.
@@ -153,7 +153,7 @@ irreversible pivot (e.g. payment capture); retriable steps after — once past t
 completion, don't compensate.
 **Detect**
 ```bash
-rg -n "saga|compensat|orchestrat|temporal|stepfunction|state.?machine|workflow" -g '*.{ts,js,py,go,java}' -l
+rg -n "saga|compensat|orchestrat|temporal|stepfunction|state.?machine|workflow" -g '*.{ts,js,py,go,java}' -l .
 ```
 **Good.** Each step commits locally + emits; compensation coded as deliberately as the happy path;
 stuck-saga timeout detection; observability (saga age, compensation rate, DLQ).
@@ -170,7 +170,7 @@ Event sourcing stores state as an immutable event log (replayable, auditable). *
 read and write loads genuinely diverge** — it is not a default.
 **Detect**
 ```bash
-rg -n "cqrs|command.?handler|query.?handler|event.?store|eventsourc|projection|materializ|aggregate" -g '*.{ts,js,py,go,java,cs}' -l
+rg -n "cqrs|command.?handler|query.?handler|event.?store|eventsourc|projection|materializ|aggregate" -g '*.{ts,js,py,go,java,cs}' -l .
 ```
 **Good.** CQRS scoped to high-divergence areas; read models rebuilt from events; clear command/query
 split.
@@ -187,9 +187,9 @@ or HTTP. Adapters implement ports at the edges. Result: logic is testable withou
 the framework/vendor is swappable.
 **Detect**
 ```bash
-rg -n "port|adapter|domain/|application/|infrastructure/|hexagonal|ports.?and.?adapters" -l
+rg -n "port|adapter|domain/|application/|infrastructure/|hexagonal|ports.?and.?adapters" -l .
 # Leak heuristic: framework/ORM imports inside domain/business layers
-rg -n "import .*(express|next|prisma|supabase|axios|fetch)" -g 'src/{domain,core,application}/**' 
+rg -n "import .*(express|next|prisma|supabase|axios|fetch)" -g 'src/{domain,core,application}/**' . 
 ```
 **Good.** Domain layer imports no framework/IO; repositories/gateways behind interfaces; unit tests
 run with in-memory adapters, no DB.
@@ -205,7 +205,7 @@ domain rules inline; can't test a use-case without spinning up the DB.
 their schema/quirks don't leak into and corrupt your model (DDD).
 **Detect**
 ```bash
-rg -n "anti.?corruption|acl|translat|mapper|adapter|dto|normaliz" -g '*.{ts,js,py,go}' -l
+rg -n "anti.?corruption|acl|translat|mapper|adapter|dto|normaliz" -g '*.{ts,js,py,go}' -l .
 ```
 **Good.** External payloads mapped to internal types at one boundary; domain never references vendor
 field names/shapes.
@@ -221,7 +221,7 @@ as domain enums.
 the new implementation — instead of a risky big-bang rewrite.
 **Detect**
 ```bash
-rg -n "legacy|strangler|proxy|facade|feature.?flag|routing|v1|v2|deprecat" -g '*.{ts,js,py,go,yaml}' -l
+rg -n "legacy|strangler|proxy|facade|feature.?flag|routing|v1|v2|deprecat" -g '*.{ts,js,py,go,yaml}' -l .
 ```
 **Good.** A façade routes traffic; new/old coexist; slices migrated + verified incrementally;
 decommission plan.
@@ -239,7 +239,7 @@ ambient: node-level ztunnel for mTLS + optional per-namespace waypoint proxies f
 sidecars for net-new clusters.
 **Detect**
 ```bash
-rg -n "istio|linkerd|consul-connect|envoy|ztunnel|waypoint|sidecar|VirtualService|DestinationRule|PeerAuthentication" -g '*.{yaml,yml}' -l
+rg -n "istio|linkerd|consul-connect|envoy|ztunnel|waypoint|sidecar|VirtualService|DestinationRule|PeerAuthentication" -g '*.{yaml,yml}' -l .
 ```
 **Good.** mTLS + identity-based authz from the mesh; retries/circuit-breaking/traffic-splitting via
 mesh policy; consistent observability; ambient mode for new clusters.
@@ -256,7 +256,7 @@ to regions/tenant tiers, so a failure or noisy neighbor is contained to one cell
 Regional/tenant routing directs users to their cell.
 **Detect**
 ```bash
-rg -n "cell|shard|tenant|region|partition|blast.?radius|shuffle.?shard" -g '*.{ts,js,py,go,yaml,tf}' -l
+rg -n "cell|shard|tenant|region|partition|blast.?radius|shuffle.?shard" -g '*.{ts,js,py,go,yaml,tf}' -l .
 ```
 **Good.** Cells share nothing at runtime; same artifact deployed to all cells; cell-scoped
 identity/routing; centralized observability with cell labels.
@@ -272,7 +272,7 @@ no per-cell routing.
 identity), not "it's on the VPC so it's fine".
 **Detect**
 ```bash
-rg -n "mtls|mutual.?tls|spiffe|spire|PeerAuthentication|serviceaccount|workload.?identity|client.?cert" -l
+rg -n "mtls|mutual.?tls|spiffe|spire|PeerAuthentication|serviceaccount|workload.?identity|client.?cert" -l .
 ```
 **Good.** Service-to-service calls authenticated; secrets scoped per workload; internal endpoints not
 implicitly trusted.
@@ -289,7 +289,7 @@ plaintext internal traffic.
 define "healthy".
 **Detect**
 ```bash
-rg -n "opentelemetry|@opentelemetry|otel|traceparent|trace.?id|correlation.?id|x-request-id|span|SLO|error.?budget" -g '*.{ts,js,py,go}' -l
+rg -n "opentelemetry|@opentelemetry|otel|traceparent|trace.?id|correlation.?id|x-request-id|span|SLO|error.?budget" -g '*.{ts,js,py,go}' -l .
 ```
 **Good.** Trace/correlation ID propagated end-to-end; spans around external calls; dashboards +
 alerts; SLOs defined before scaling.
@@ -305,7 +305,7 @@ symptoms only; no SLO.
 clients↔BFF and service↔service agree, so an upstream change can't silently break a downstream.
 **Detect**
 ```bash
-rg -n "pact|contract.?test|openapi|swagger|schemathesis|dredd|json.?schema|consumer.?driven" -l
+rg -n "pact|contract.?test|openapi|swagger|schemathesis|dredd|json.?schema|consumer.?driven" -l .
 ```
 **Good.** Contracts versioned + verified in CI; provider verification gates deploys; breaking changes
 caught before release.
@@ -334,10 +334,10 @@ effects, bridged by the outbox (#6).
 
 **Detect**
 ```bash
-rg -n "fetch\(|axios|got\(|httpx|HttpClient|grpc|\.rpc\(" -g '*.{ts,js,py,go}' -c        # sync calls
-rg -n "publish|emit\(|producer\.send|queue|kafka|rabbitmq|sqs|sns|nats|pubsub|EventBridge" -c  # async
+rg -n "fetch\(|axios|got\(|httpx|HttpClient|grpc|\.rpc\(" -g '*.{ts,js,py,go}' -c .        # sync calls
+rg -n "publish|emit\(|producer\.send|queue|kafka|rabbitmq|sqs|sns|nats|pubsub|EventBridge" -c .  # async
 # Anti-pattern heuristic: many blocking downstream calls inside one handler
-rg -n "await .*(fetch|axios|rpc|client\.)" -g '*.{ts,js}' -C1
+rg -n "await .*(fetch|axios|rpc|client\.)" -g '*.{ts,js}' -C1 .
 ```
 **Good.** Each cross-boundary call matches the interaction; a durable queue/DLQ for async; sync calls
 have timeouts + a breaker (see `audit-resilience`).
@@ -356,9 +356,9 @@ the cache first; on a miss, read the DB and populate the cache. Turns ~100ms DB 
 reads and sheds DB load. The correctness lives in **invalidation**, not the read.
 **Detect**
 ```bash
-rg -n "redis|memcached|upstash|unstable_cache|revalidate|cache\.(get|set)|lru|node-cache" -g '*.{ts,js,py,go}' -l
+rg -n "redis|memcached|upstash|unstable_cache|revalidate|cache\.(get|set)|lru|node-cache" -g '*.{ts,js,py,go}' -l .
 # Red-flag heuristic: hot read straight to the DB with no cache
-rg -n "findUnique|findFirst|SELECT .* WHERE id" -g '*.{ts,js,py,sql}' -C2
+rg -n "findUnique|findFirst|SELECT .* WHERE id" -g '*.{ts,js,py,sql}' -C2 .
 ```
 **Good.** Read-through on hot paths with an explicit TTL; a clear invalidation path on write
 (delete/update the key, or tag-based revalidate); protection against stampede/thundering-herd on
@@ -377,8 +377,8 @@ and scaling real. At T1 the same discipline applies logically (separate schemas 
 even on one physical database.
 **Detect**
 ```bash
-rg -n "JOIN .*\." -g '*.{sql,ts,js,py}' -l                 # cross-domain joins (ownership leak?)
-rg -n "schema|search_path|DATABASE_URL|datasource" -g '*.{ts,js,py,prisma,toml,env}' -l
+rg -n "JOIN .*\." -g '*.{sql,ts,js,py}' -l .                 # cross-domain joins (ownership leak?)
+rg -n "schema|search_path|DATABASE_URL|datasource" -g '*.{ts,js,py,prisma,toml,env}' -l .
 ```
 **Good.** One writer per table/aggregate; cross-service data via API/events (or an outbox); modular
 monolith with separated schemas and interface-only access between modules.

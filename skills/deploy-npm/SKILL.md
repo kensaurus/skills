@@ -149,10 +149,10 @@ gh run watch <run-id> --exit-status
 ## Phase 3 — Merge feature PR to master
 
 ```bash
-gh pr merge <pr-number> --squash --admin --subject "release: <one-line summary>"
+gh pr merge <pr-number> --squash --subject "release: <one-line summary>"
 ```
 
-`--admin` is needed if the user has admin rights and a required status check is stuck (e.g., `CodeQL` alert summary showing failure when the actual scan workflow passed).
+Never add `--admin` on your own: it skips required checks. If a check is stuck (for example the `CodeQL` alert summary fails while its scan workflow passed), name the check, show the evidence, and use `--admin` only after the user says yes to skipping it.
 
 Immediately after merge, the `Release` workflow fires on `push` to `master`. Watch it:
 
@@ -199,7 +199,7 @@ gh run watch <new-run-id> --exit-status
 Once CI is green:
 
 ```bash
-gh pr merge <version-pr-number> --squash --admin --subject "chore: version packages (release <month> <year>)"
+gh pr merge <version-pr-number> --squash --subject "chore: version packages (release <month> <year>)"
 ```
 
 Wait ~10 seconds, then check whether the `Release` workflow auto-fired:
@@ -354,7 +354,7 @@ If `changeset publish` fails with `404 Not Found - "<pkg>@<version>" is not in t
 1. **Editing `.changeset/*.md` after `changeset version` ran** — those files are deleted by `version` and re-creating them won't re-bump. Make a new changeset for follow-up changes.
 2. Force-pushing the changesets-release/master bot branch: the bot owns it and will overwrite next push to master. Empty commits are fine; rewrites are not.
 3. Manually editing `CHANGELOG.md`: Changesets owns it. Edit the changeset markdown before `version`, or write a follow-up changeset.
-4. Publishing without `--admin` to bypass CodeQL alert summary: only acceptable when the workflow CodeQL (`javascript-typescript`) actually passed and you've reviewed the alerts to confirm they're informational. Document the call in the umbrella release notes under "Known follow-ups".
+4. Merging past a red CodeQL alert summary: only when the CodeQL workflow (`javascript-typescript`) passed, you have read the alerts and confirmed they are informational, and the user agreed. Document the call in the umbrella release notes under "Known follow-ups".
 5. Running `pnpm publish` locally: circumvents provenance, breaks Trusted Publisher chain. Always go through the workflow.
 
 ---
@@ -382,7 +382,7 @@ gh run view <run-id> --log | grep -E "🦋.*info publishing|warn.*already publis
 
 ## When to deviate from this skill
 
-- Repo doesn't use Changesets → use whatever it uses (`semantic-release`, manual `npm version` + tag, `release-please`), but keep Phases 0/2/7 verbatim.
+- Repo doesn't use Changesets → use whatever it uses (`semantic-release`, manual `npm version` + tag, `release-please`), but keep Phases 0/2/7 verbatim. Follow the repo's own publishing doc: bump every file it lists, run its checks, commit, then create the tag or release it asks for. No remote access: stop after the local commit and list the remaining commands.
 - Repo publishes a single package, not a monorepo → skip Phase 8's per-package stubs.
 - Repo doesn't use OIDC Trusted Publisher → drop the OIDC gotchas section, but **never** add a long-lived `NPM_TOKEN` without flagging the security trade-off to the user first.
 

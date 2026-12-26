@@ -48,7 +48,7 @@ npx --no vitest run src/utils/discount.test.ts
 # Expected: all tests pass
 ```
 
-Commit when all tests pass with minimal implementation.
+If commits are allowed, commit when all tests pass with the minimal code.
 
 ### Phase REFACTOR — clean with tests green
 

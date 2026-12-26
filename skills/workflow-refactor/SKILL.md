@@ -29,7 +29,7 @@ those skills; deletions do not leave from here.
 
 > **Observe:** three copy-pasted date formatters; tests only cover one.
 > **Interpret:** same behavior, three implementations.
-> **Classify:** extract `formatDate`; add the missing two call-site tests first (red), then extract (green).
+> **Classify:** extract `formatDate`; add tests for the two untested call sites and see them pass on the old code, then extract and see the same tests still pass.
 > **Verify:** same output; no new features.
 
 ## Self-critique before reporting
@@ -63,8 +63,8 @@ Use `Grep` and `SemanticSearch` to find:
 
 Before changing any function, class, or component:
 ```bash
-rg "functionName" --type ts # find all callers
-rg "import.*from.*module" --type ts # find all importers
+rg "functionName" --type ts . # find all callers
+rg "import.*from.*module" --type ts . # find all importers
 ```
 
 List every file that will be affected by the change.
@@ -73,25 +73,13 @@ List every file that will be affected by the change.
 
 If the refactoring introduces a new pattern, verify it's current best practice:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> <pattern> best practice <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<framework> <pattern> best practice <current year>`
 
 Scrape the most authoritative result:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<best-result-url>",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: <best-result-url>
 
 This prevents refactoring FROM one outdated pattern TO another outdated pattern.
 
@@ -114,7 +102,7 @@ Before refactoring, state:
 1. Behavior stays the same: tests pass before and after
 2. Small steps: one change at a time, verify after each
 3. Test frequently: run tests after each change
-4. Commit often: easy to revert if something breaks
+4. Keep each step easy to undo: commit only when the user or the repo's rules allow it; otherwise finish and check one step before the next
 5. Research first: don't replace old patterns with other old patterns
 6. Scope holds: a smell outside the named target is a note in the report, not part of this refactor; a bug you find is a follow-up. Tests added here cover the seam being moved or match what the repo already keeps; scratch checks stay out of the repo. Move code in place rather than rewriting whole files.
 
@@ -228,7 +216,7 @@ function createUser(params: CreateUserParams) { ... }
 ## Refactoring Process  [LOW freedom — run exactly]
 
 ```
-1. Verify tests pass → 2. Make one small change → 3. Verify tests pass → 4. Commit → 5. Repeat
+1. Verify tests pass → 2. Make one small change → 3. Verify tests pass → 4. Commit if allowed → 5. Repeat
 ```
 
 ### Commit Message Format
@@ -244,7 +232,7 @@ refactor(scope): description of structural change
 ## Refactoring Checklist  [LOW freedom — do not skip]
 
 ### Before Starting
-- [ ] Tests pass (if no tests, write them first)
+- [ ] Tests pass (if there are none, write tests that pass on the current code first)
 - [ ] Understand current behavior
 - [ ] All dependent files identified
 - [ ] Pattern researched (if introducing new pattern)
@@ -253,11 +241,12 @@ refactor(scope): description of structural change
 ### During Refactoring
 - [ ] One change at a time
 - [ ] Tests run after each change
-- [ ] Working states committed
+- [ ] Each step checked before the next
 
 ### After Refactoring
 - [ ] All tests still pass
 - [ ] Code is more readable
+- [ ] For a split: no single function still holds most of the old file. If one does, move its state into a hook or module and its layout into components, or say why you stopped. Report line counts before and after
 - [ ] No behavior changes
 - [ ] Performance not degraded
 - [ ] All dependent files updated

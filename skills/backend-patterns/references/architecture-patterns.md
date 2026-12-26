@@ -129,18 +129,29 @@ await db.$transaction(async (tx) => {
 ```
 ```ts
 // 2a. Relay: poll the outbox and publish (simple, ~20–50ms added latency)
-setInterval(async () => {
-  const rows = await db.outbox.findMany({ where: { sentAt: null }, take: 100, orderBy: { createdAt: "asc" }});
+// Claim the rows first: without the claim, two workers publish the same row.
+const claim = () => db.$queryRaw`
+  UPDATE outbox SET locked_until = now() + interval '5 minutes'
+  WHERE id IN (
+    SELECT id FROM outbox
+    WHERE sent_at IS NULL AND (locked_until IS NULL OR locked_until < now())
+    ORDER BY created_at LIMIT 10 FOR UPDATE SKIP LOCKED
+  ) RETURNING id, type, payload`;
+while (running) {
+  const rows = await claim();
   for (const row of rows) {
-    await broker.publish(row.type, row.payload);
+    await broker.publish(row.type, row.payload, { messageId: row.id });
     await db.outbox.update({ where: { id: row.id }, data: { sentAt: new Date() } });
   }
-}, 200);
+  if (rows.length === 0) await sleep(200);
+}
 ```
 ```sql
 -- 2b. Higher throughput: Debezium CDC reads the WAL — no polling load on the DB.
 -- outbox table + logical replication → Kafka Connect (Debezium) → topic
 ```
+- Give each publish a timeout, and keep the lock longer than the slowest batch.
+- A crash between publish and `sentAt` publishes the row again. Say so; never call it exactly-once.
 - Make consumers **idempotent** (dedupe on a message id, 24–72h window) — delivery is at-least-once.
 - This is the reliable substrate for saga step events.
 

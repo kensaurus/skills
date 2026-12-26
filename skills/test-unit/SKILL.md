@@ -80,7 +80,10 @@ dirs, global setup, module aliases.
 If c8 / istanbul/nyc / coverage.py is configured, grep `package.json`
 scripts for `coverage` / `c8` / `nyc` / `istanbul`.
 
-### 0e. Record Discovery
+### 0e. Note for yourself (do not print it)
+
+In the reply, name the function, why it is the riskiest, the cases and the test output.
+Mention the setup only if you changed it.
 
 ```
 TEST ENVIRONMENT:
@@ -109,15 +112,11 @@ context7:resolve-library-id
 
 Then `context7:query-docs` for mocking, setup, teardown.
 
-Firecrawl — one current-year search, scrape the most authoritative result:
+One current-year search; read the most authoritative result:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<FRAMEWORK> unit testing best practices [current year]",
- "limit": 5, "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<FRAMEWORK> unit testing best practices [current year]`
 
 Optional second query: `<framework> mocking API calls` or `React Testing
 Library component testing patterns [current year]`.
@@ -126,7 +125,7 @@ Library component testing patterns [current year]`.
 
 ## Step 2: Analyze Coverage Gaps (Sentry Integration)  [HIGH freedom]
 
-Call `search_issues` with `query: "is:unresolved level:error"`, `period: "30d"`, the project as `projectSlugOrId` and `limit: 25`. The query is Sentry search syntax, run as written; the tools default to the user's organization.
+No Sentry: skip this step and choose by reading the code, money, access and data loss first, then the number of callers. Otherwise call `search_issues` with `query: "is:unresolved level:error"`, `period: "30d"`, the project as `projectSlugOrId` and `limit: 25`. The query is Sentry search syntax, run as written; the tools default to the user's organization.
 
 For each issue: stack-trace file → `Glob: **/<filename>.test.*` → does a
 test cover the failing path? No file, or happy-path-only → prioritize it.

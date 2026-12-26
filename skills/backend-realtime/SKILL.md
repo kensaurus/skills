@@ -47,18 +47,18 @@ Implement live, collaborative features using WebSockets, Supabase Realtime, and 
 1. **Check for existing real-time setup:**
 ```bash
 cat package.json | grep -i "socket\|realtime\|pusher\|ably"
-rg "supabase.*channel|useSubscription|WebSocket" --type ts   # ts covers .tsx; rg has no tsx type
+rg "supabase.*channel|useSubscription|WebSocket" --type ts .   # ts covers .tsx; rg has no tsx type
 ```
 
 2. **Check for existing patterns:**
 ```bash
-rg "postgres_changes|\.subscribe\(" --type ts   # rg regex: plain | alternates, \| is a literal pipe
+rg "postgres_changes|\.subscribe\(" --type ts .   # rg regex: a plain | alternates
 ls -la src/hooks/use*Realtime* src/lib/realtime* 2>/dev/null
 ```
 
 3. **Check Supabase config:**
 ```bash
-rg "createClient|supabaseUrl" --type ts -l
+rg "createClient|supabaseUrl" --type ts -l .
 grep -oh "SUPABASE_[A-Z_]*" .env* 2>/dev/null | sort -u   # names only — never print values
 ```
 
@@ -83,7 +83,7 @@ useEffect(() => {
 }, [roomId, supabase])
 ```
 
-Postgres Changes fires only for tables in the `supabase_realtime` publication: ship `alter publication supabase_realtime add table messages;` as a migration and apply it to the remote. `DELETE` events cannot be filtered, so check `payload.old` in the handler (https://supabase.com/docs/guides/realtime/postgres-changes).
+Postgres Changes fires only for tables in the `supabase_realtime` publication: ship `alter publication supabase_realtime add table messages;` as a migration. Apply it to the remote only when the user asked to ship; otherwise say it still has to be applied. `DELETE` events cannot be filtered, so check `payload.old` in the handler (https://supabase.com/docs/guides/realtime/postgres-changes).
 
 ### Presence (Online Users)
 
@@ -148,7 +148,7 @@ Full `useTypingIndicator` hook: [references/patterns.md](references/patterns.md)
 
 After implementing real-time features:
 
-1. **Connection handling** → Reconnects on disconnect, shows status
+1. **Connection handling** → Reconnects on disconnect, shows status. Missed changes are not replayed: after every reconnect (`SUBSCRIBED` again) and when the tab becomes visible, fetch the list again and merge by id
 2. **Error handling** → Graceful degradation when real-time unavailable
 3. **Memory leaks** → All subscriptions cleaned up on unmount
 4. **Duplicate subscriptions** → No multiple listeners for same event

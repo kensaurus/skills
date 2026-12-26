@@ -19,7 +19,7 @@ Read-only. Most other `audit-*` skills inspect an app or repository you
 ship. This one inspects **the skill pack it lives in**.
 
 `npm run validate:skills` checks each file in isolation (name = dir, description
-≤320, body <500). It cannot see two skills giving opposite advice, six
+≤320, body under 18,000 bytes). It cannot see two skills giving opposite advice, six
 descriptions all matching "audit my UI", a handoff to a renamed skill, or a
 greedy description that fires constantly and burns context.
 
@@ -85,12 +85,9 @@ alias, but bare/backticked `responsive-audit` is not a skill handoff.
 (e.g. "fix inline" vs "never edit in the audit pass"). Rules-vs-skill is
 worst. List every pair that cannot both be honored.
 
-**Trigger overlap / mis-routing** — Phrases that match many skills. Example
-cluster in this pack:
-
-> "audit my UI" → `audit-ux`, `audit-uiux-design-system`, `audit-responsive`,
-> `audit-ui-states`, `thirdparty-web-interface-guidelines`,
-> `plan-uiux-unification`
+**Trigger overlap / mis-routing** — Phrases that match many skills. Take the
+phrases from the descriptions themselves and list every skill that claims the
+same one.
 
 Overlap is fine **if** each description carves out *when it, specifically,*
 applies. Flag members that do not disambiguate.
@@ -155,6 +152,10 @@ dry-run ran.
 5. **Nothing rewritten** until approved; description fixes first (routing)
 
 ## Output format
+
+Start with the five changes that matter most: both quotes and the new text.
+Then only the rows where a wrong skill would start or two instructions clash;
+skip empty sections.
 
 1. Conflict table: A | B (or rule) | type | why they can't coexist | severity
 2. Trigger-overlap clusters: phrase | skills | who should win | description fix

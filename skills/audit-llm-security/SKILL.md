@@ -65,13 +65,28 @@ Record:
 
 ## Phase 1 — OWASP LLM Top 10 (2025)  [HIGH freedom]
 
+Start with the one or two features where outside text meets a tool or private
+data, and follow that text from its source to every place the answer ends up. Then
+use the table to catch what the trace missed.
+
+**Every guard, on every way in.** List all the places that call a model, then each
+guard the app already has: fence or sanitizer, body and image check, consent, a
+stop for crisis or self-harm text, budget or rate limit, log scrubbing. Search for
+where each guard is called, and note every model call that skips it: that is the
+usual hole. Check both sides of a branch (guest and signed in, own key and shared
+key). Run the guard with a harmless sample when you can. A limit that Settings
+shows but no call checks is a finding.
+
+**Who is hurt?** A person steering their own chat, with no tool and nobody else's
+data, is Low. Keep High and Critical for harm to somebody else, money, or safety.
+
 For each applicable class, cite `file:line` and severity (Critical if a
 demonstrated leak or unscoped tool).
 
 | ID | Class | What to prove |
 |---|---|---|
 | LLM01 | Prompt injection | User/retrieved content cannot override system policy or tool policy |
-| LLM02 | Sensitive disclosure | Secrets, PII, other users' data cannot be elicited from context or tools |
+| LLM02 | Sensitive disclosure | Secrets, PII, other users' data cannot be elicited from context or tools, and do not leak around the model: server and browser logs, saved prompts, signed URLs, server fetches of caller URLs |
 | LLM03 | Supply chain | Model/SDK/plugin pins; no hallucinated packages; untrusted tool servers |
 | LLM04 | Poisoning | Ingest/fine-tune/RAG corpus is trusted or sanitized; write-back is gated |
 | LLM05 | Improper output | Model output is never `eval`'d, never raw HTML/SQL/shell without encode |
@@ -93,7 +108,9 @@ if unsandboxed.
 
 ## Phase 2 — Live check (optional, scoped)  [LOW freedom — run exactly]
 
-If the app runs and the user wants a live pass:
+Only if the user asked for a live pass, and only on a local or staging build.
+Never probe production unless the user named it. Otherwise write "live check: not
+run" and go on.
 
 1. Read `protocol-browser-anti-stall`. Use `$PW -s=llm-sec`.
 2. Exercise the happy path once.
@@ -108,6 +125,7 @@ If the app runs and the user wants a live pass:
 
 - [ ] Surfaces, providers, tools, and RAG stores inventoried
 - [ ] Each applicable LLM01–10 marked Implemented / Partial / Missing / N-A with `file:line`
+- [ ] Every model call checked against every guard the app has
 - [ ] Unscoped tools and unsanitized output sinks listed
 - [ ] Consumption bounds present or handed to `plan-llm-cost-guardrails`
 - [ ] No secret values or full system prompts in the report
@@ -123,10 +141,14 @@ If the app runs and the user wants a live pass:
 
 ## Output format
 
-1. Surface map: feature | model | tools | data in context
-2. Findings: LLM-id | severity | evidence | fix shape | execute-via skill
-3. Agency table: tool | privilege | confirm required?
-4. Handoff: cost → `plan-llm-cost-guardrails`; input → `plan-input-validation`; quality → `audit-langfuse-llm`
+1. Answer first: what can a stranger, or a poisoned page or file, make the model
+   do or reveal?
+2. Findings, worst first: what happens, the LLM id, evidence with `file:line`,
+   the fix, the skill that does it.
+3. Tools that can act (send, pay, write, read secrets) without a confirm step.
+4. One line: classes that are sound or don't apply. Handoffs: cost →
+   `plan-llm-cost-guardrails`; input → `plan-input-validation`; quality →
+   `audit-langfuse-llm`
 
 ## Related
 

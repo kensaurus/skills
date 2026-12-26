@@ -56,6 +56,9 @@ Do **not** fire for "make the pricing page prettier" alone → `enhance-web-land
 
 ### 1. Hero and CTA  [LOW freedom — check; HIGH freedom — write]
 
+Only when the task includes the landing page or its message. For a pricing or
+upgrade task, report hero problems and leave the copy.
+
 Five-second check on the current hero: **who** (ICP named or implied), **what**
 (outcome, not feature count), **why not the alternative**, **one CTA** above the
 fold. Rewrite what fails. Sub-headline carries the mechanism; the H1 carries the
@@ -84,6 +87,8 @@ outcome. Model-matched CTA copy:
   amount, and a live estimate; bill shock is the top objection.
 - **Feature table** lists outcomes people search for; hide internals.
 - **FAQ** answers cancel, refund, data export, security — the objections that stall checkout.
+  Take each answer from the published terms, support and privacy pages; if they
+  disagree, report it and leave that answer out.
 - A dual CTA (free plan **or** 14-day card trial) lifted premium trial starts
   26% in one 2026 case; offer it only when `plan-gtm` chose both paths.
 - Benchmarks to set expectations (2026, ChartMogul × Kyle Poyar × ProductLed):
@@ -116,7 +121,10 @@ checkout_started · checkout_completed { plan, interval }
 upgrade_prompt_shown { trigger } · upgrade_prompt_clicked { trigger }
 ```
 
-Reconcile with `audit-analytics`; consent-gated; no PII.
+First list the pricing and purchase events the app already sends. Keep their
+names, add only the missing ones, and never send two events for one action. Read
+the send code before you write "consent-gated" or "kept on this device". No PII.
+Reconcile with `audit-analytics`.
 
 ### 6. Verify
 

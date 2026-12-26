@@ -278,7 +278,9 @@ Use this structure:
 ## Complete Everything — report
 
 **Goal:** <approved outcome>
-**Closed:** N planned + D previously parked + G discovered
+**Changed:** <what now works, and where>
+**Users will see:** <any text, format or behaviour that differs from before, or none>
+**Closed:** <each item by name: planned, parked, discovered>
 **Blocked on you:** none | <real blocker and one precise question>
 
 ### Evidence
@@ -286,8 +288,8 @@ Use this structure:
 - typecheck: `<command>` → <result>
 - lint: `<command>` → <result>
 - tests: `<command>` → <result>
-- API / FE-BE: ran / n/a — <result>
-- performance: measured / n/a — <result>
+- API / FE-BE: `<check>` → <result>
+- performance: `<measurement>` → <result>
 - build: `<command>` → <result>
 - user flow: `<flow>` → <result>
 - screens and text: `<screenshots looked at>` → <what was fixed>
@@ -300,12 +302,16 @@ Use this structure:
 - none | <explicit user non-goal or protected human gate>
 ```
 
+Leave out evidence rows that do not apply. Keep the checks that ran and the ones still
+owed.
+
 Forbidden success language: "left as follow-up", "out of scope for now", "can
 be done later", "should work", "probably fine", or any claim unsupported by
 fresh evidence.
 
-The person may read only your last message. If the stop hook or a late check
-sends you back after the report, end with the whole report again: what changed
+The person may read only your last message. Send the report once, after the judge has
+passed. If the stop hook or a late check still sends you back after it, end with the
+whole report again: what changed
 and where, what was not checked, what you need from them.
 
 Leave `.cursor/complete-everything-state.md` fully ticked as the audit trail

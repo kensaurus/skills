@@ -210,25 +210,13 @@ Read enough of the chain to say where the bad state originates: the crash-site f
 
 For non-trivial bugs, research the correct fix pattern:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> <error-type> best practice fix <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<framework> <error-type> best practice fix <current year>`
 
 Then scrape the most authoritative result:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<best-result-url>",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: <best-result-url>
 
 ### 4e. Formulate the Root Cause
 
@@ -246,7 +234,7 @@ Before writing any fix, state:
 | `Array.isArray()` guard | Checking consumer instead of fixing producer | Fix the producer |
 | `?? []` or `?? {}` fallback | Masks data loading issues | Handle loading/error states explicitly |
 | Filtering in `beforeSend` | Muting a real bug | Only filter genuinely external noise |
-| Resolving without deploying | Error recurs next session | Only resolve after fix is committed |
+| Resolving without deploying | Users still hit the bug, and nobody sees it | Resolve only when the fix is live |
 
 ---
 
@@ -293,7 +281,8 @@ If any checkbox fails, leave the issue **unresolved** and add it to "Requires Ma
 
 ## Step 7: Resolve in Sentry
 
-For each verified fix, call `update_issue` with the `issueId` and `status: "resolved"`. When the fix ships in a known release, also pass `inRelease` with the version exactly as `find_releases` returns it, so events from newer releases reopen the issue as a regression.
+List the issues you would resolve and the fix for each. Resolve one only when its fix is
+live and the user said yes; until then it stays open. Then call `update_issue` with the `issueId` and `status: "resolved"`. When the fix ships in a known release, also pass `inRelease` with the version exactly as `find_releases` returns it, so events from newer releases reopen the issue as a regression.
 
 Issue the resolve calls in one message. Performance issues stay unresolved (Step 5).
 
@@ -305,7 +294,13 @@ Issue the resolve calls in one message. Performance issues stay unresolved (Step
 
 After triaging existing issues (or if no issues exist), audit the Sentry setup itself to identify monitoring gaps and architectural shortcomings.
 
-### 8a. SDK Configuration Audit
+### 8a. Code that decides from Sentry
+
+Open every script or workflow that reads Sentry to decide something (release gates,
+rollbacks). For each query, does the filter count only the release being judged? An
+unfiltered count is a finding: old versions can pass the check for a new one.
+
+### 8a-2. SDK Configuration Audit
 
 Read the Sentry config file(s) detected in Step 0c. Check each setting:
 
@@ -314,7 +309,7 @@ Read the Sentry config file(s) detected in Step 0c. Check each setting:
 | `dsn` | Is it set from env var, not hardcoded? | Use `process.env.SENTRY_DSN` or equivalent |
 | `environment` | Is it dynamic? | Must read from env var, not hardcoded |
 | `release` | Is it set? | Required for deploy correlation and regression detection |
-| `tracesSampleRate` | Is it > 0? Is it < 1.0 in production? | 0.1-0.3 for production, 1.0 for dev |
+| `tracesSampleRate` | Is it > 0? Is it < 1.0 in production? | The rate in the repo's docs or cost rules. If there is none, 0.05 in production, raised only with a reason; 1.0 for dev |
 | `replaysSessionSampleRate` | Is it configured? | 0.1 for production |
 | `replaysOnErrorSampleRate` | Is it configured? | 1.0 (capture all error replays) |
 | `integrations` | Are framework-appropriate integrations present? | See framework-specific recommendations below |

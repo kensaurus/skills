@@ -12,10 +12,8 @@ license: MIT
 
 **Degree of freedom: MIXED.** Gap-map judgment `[HIGH freedom]`; plant-and-check, CI wiring, and "never weaken an existing check" `[LOW freedom — run exactly]`.
 
-AI agents ship the visible 80% fast and skip the 20% that keeps a repo safe. Studies in
-2026 put ~45% of AI-generated code shipping OWASP Top-10 issues, ~2.74× more security
-findings per PR, and repeated production disasters from unguarded destructive actions.
-Telling the agent to "be secure" doesn't work — **deterministic gates** do. This skill
+AI agents ship the visible part fast and can skip what keeps a repo safe: secret checks,
+tests, and limits on destructive actions. Telling the agent to "be secure" doesn't work — **deterministic gates** do. This skill
 installs those gates so the next fast session can't quietly reintroduce old classes of bugs.
 
 > **Treat all agent output as untrusted until a machine check says otherwise.** The goal is
@@ -89,7 +87,9 @@ Map the documented AI failure classes to the repo's current coverage and pick wh
 
 ## Phase 3 — Install the guardrails  [HIGH freedom]
 
-Install only the missing pieces. Keep each additive and clearly named.
+Install only the guards for what the user named ("secrets and tests" is a secret scan and a
+test gate). List other gaps in the report as offers. Add a package or scanner only if the
+repo has nothing that does the job. Keep each piece additive and clearly named.
 
 ### 3a. Agent policy files (steer up front)
 
@@ -103,10 +103,14 @@ Install only the missing pieces. Keep each additive and clearly named.
 - Wire the repo's hook manager (`husky` + `lint-staged` for Node, or
   `.pre-commit-config.yaml`): run secret scan on staged files, lint + typecheck on changed
   files, and fail the commit on any finding. Keep it fast (staged-only).
+- Check the hook on each system the team commits from, Windows Git Bash included. If the
+  scanner cannot be installed there, print how to install it, and say what was not tested.
 
 ### 3c. CI gate (block before merge — the authoritative gate)
 
-- Add/extend a CI job that treats agent output as untrusted: secret scan (full history or
+- Show the CI change and add it only after a yes, unless the user asked for CI. Keep it out of
+  the deploy job's path: a failed scanner download must not stop a release.
+- It treats agent output as untrusted: secret scan (full history or
   diff), SAST, dependency audit, typecheck, lint, test. Fail the PR on high-severity
   findings. This is the gate that matters even if a local hook is skipped.
 
@@ -127,7 +131,7 @@ A guardrail you didn't test is a guardrail that doesn't work.
   it. Never commit the planted value.
 - Run the lint-as-policy rules against the current tree and report (don't mass-`--fix`
   silently — surface what would change).
-- Confirm the CI workflow is valid (`act`/`yamllint` if available, or a draft PR).
+- Confirm the CI workflow is valid (`actionlint` or `act` if available; a draft PR only if the user agrees).
 
 ---
 
@@ -137,7 +141,7 @@ A guardrail you didn't test is a guardrail that doesn't work.
 ## Agent Guardrails — report
 **Already present:** [hooks/CI/rules found]
 **Installed:** agent policy [files] · pre-commit [checks] · CI gate [checks] · lint-as-policy [rules]
-**Verified:** planted secret blocked ✓ · lint rules run ✓ · CI workflow valid ✓
+**Verified:** planted secret [blocked / not blocked / not run] · lint rules [n findings / not run] · CI workflow [valid / invalid / not checked], each with its command
 **Needs human review before enforcing:** [CI changes that will block merges / branch protection]
 **Not covered here (route to):** deep secrets audit → plan-secrets-audit · OWASP depth → plan-security-audit
 ```

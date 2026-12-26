@@ -41,7 +41,7 @@ Neighbors: `audit-bundle-size`, `backend-db-performance`, `mobile-rn-performance
 
 ## ⛔ Preservation Contract  [LOW freedom — run exactly]
 
-Read `references/preservation-contract.md`. Acknowledge in output #1.
+Read `references/preservation-contract.md`. Follow it; do not restate it.
 
 **Hardest guardrail:** no fix proposed without a measured baseline (or explicit `[NEEDS PROFILING]`).
 
@@ -84,6 +84,10 @@ Establish baselines before any fix proposal:
 | API | Sentry transactions, server logs |
 | DB | Supabase advisors, `EXPLAIN ANALYZE`, slow query logs |
 
+No database or login: serve the production build with a small local stand-in (fake
+session, sample rows) and measure those pages too. Say that the data was fake.
+Remove your build output and stand-in at the end; the repo stays as it was.
+
 Scope detail: `references/audit-scope.md`
 
 ---
@@ -116,13 +120,20 @@ Phases: (1) P0 hot-path wins → (2) structural → (3) polish.
 
 ## Required output (in order)
 
-1. Preservation-contract acknowledgment
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
+
+1. The two or three measured issues that matter most, and the phase to approve
+   first (one line: "Plan only, no code changed")
 2. Measured baselines per layer
 3. Per-layer issue inventory
 4. Burndown table (measured current + target + risk)
 5. Optimization + enhancement plan, phased
 6. Guardrails/tooling
-7. Research notes + citations
+7. Sources, only those that changed a decision
 8. Open questions / `[NEEDS PROFILING]` list
 
 End the turn with a standalone recap in chat: the two or three highest-impact measured issues and the first phase to approve. The plan is the deliverable — write it before the recap.

@@ -139,11 +139,12 @@ the page lays out at the target width from first paint:
 | 1440 × 900 | desktop, full data density |
 | 1024 × 700 | tablet / split-screen — first place buttons & badges break |
 | 800 × 700 | narrow — first place column truncation & wrap appear |
+| 390 × 844 | phone — stacked layout, touch targets, anything hidden or cut off |
 
 ```bash
 PW="npx --yes @playwright/cli@0.1.25"; S="-s=ux-<route>"
 $PW $S open --headed "<app-url>"
-for wh in "1440 900" "1024 700" "800 700"; do
+for wh in "1440 900" "1024 700" "800 700" "390 844"; do
   $PW $S resize $wh
   $PW $S goto "<app-url>/<route>"           # full URL; navigate AFTER resize
   $PW $S snapshot                           # blank → sleep 2 → snapshot again

@@ -47,12 +47,19 @@ To apply consistent, professional styling to presentation slide decks or other a
 
 To apply styling to a slide deck or other artifact:
 
+If the project has its own colors and fonts, use them and say so; offer the presets only
+as an alternative. If nobody can answer, use the project look, or the closest preset when
+there is none, and name the choice. To pick a preset:
+
 1. Show available themes: Display the theme options to allow users to see all available themes
 2. Ask for their choice: Ask which theme to apply
 3. Wait for selection: Get explicit confirmation about the chosen theme
 4. Apply the theme: Apply the selected theme's colors and fonts
 
 ## Themes Available
+
+Primary and accent are for fills and large marks. Check 4.5:1 against the background
+before using any theme color for text.
 
 The following 11 themes are available:
 
@@ -176,6 +183,7 @@ After a preferred theme is selected:
 2. Apply the specified colors and fonts consistently throughout
 3. Ensure proper contrast and readability
 4. Maintain the theme's visual identity across all elements
+5. Check that pictures and screenshots on the page show the current look; an old one stands out
 
 ## Create Your Own Theme  [HIGH freedom]
 
@@ -200,12 +208,15 @@ After generating, show it for review before applying.
 1. **Check for existing theme/design system:**
 ```bash
 cat tailwind.config.* 2>/dev/null | grep -A30 "colors\|fontFamily"
-cat src/styles/globals.css docs/THEME_GUIDE.md 2>/dev/null
+rg -l "@theme|:root|--color-|--font-" -g "*.css" -g "!node_modules" .
+rg --files -g "*{theme,design}*.md" -g "!node_modules"
 ```
+
+Read the files it prints. Nothing printed: say "no design system found".
 
 2. **Check for existing CSS variables:**
 ```bash
-rg "var\(--" --type css --type ts | head -20
+rg "var\(--" --type css --type ts . | head -20
 ```
 
 3. **Check for existing brand colors:**

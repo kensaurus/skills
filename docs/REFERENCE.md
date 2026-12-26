@@ -46,7 +46,7 @@ The skills are text, so they run nothing by themselves. Your agent runs what the
 - push commits with `git push` (3)
 - open and update pull requests with the GitHub CLI (`gh`) (5)
 - publish packages with `npm publish` (2)
-- install, update or audit dependencies (npm, pip, cargo, go, bundler) (21)
+- install, update or audit dependencies (npm, pip, cargo, go, bundler) (20)
 - download and run npm tools with `npx`, each at a fixed version (`@capgo/capgo-sec`, `@langfuse/cli`, `@lhci/cli`, `@modelcontextprotocol/inspector`, `@next/codemod`, `@playwright/cli`, `bundle-phobia-cli`, `jscpd`, `knip`, `lighthouse`, `npm-check-updates`, `remove-unused-vars`, `serve`, `shadcn`, `source-map-explorer`) (32)
 - drive a real browser with `playwright-cli`, and keep its sign-ins in a profile folder under your home folder (33)
 - control an Android device or emulator with `adb` (7)
@@ -56,9 +56,9 @@ The skills are text, so they run nothing by themselves. Your agent runs what the
 - read Sentry issues, through its MCP server if you connected it (18)
 - use a Langfuse project: read its traces, scores and prompts, and create prompt versions (2)
 - read `.env` files: which variables exist, and test sign-ins kept there (41)
-- check a live deployment, and roll it back if it fails (15)
-- look up current docs (web search and fetch, or the Context7 and Firecrawl MCP servers if you connected them) (36)
-- save a summary of the current conversation to your system's temp folder, when you ask for a handoff (1)
+- check a live deployment, and roll it back if it fails (16)
+- look up current docs (web search and fetch, or the Context7 and Firecrawl MCP servers if you connected them) (23)
+- save a summary of the current conversation in a `handoffs` folder in your home directory, when you ask for a handoff (1)
 - write progress files in the repo (`.cursor/*-state.md`) (14)
 <!-- ACTIONS:END -->
 

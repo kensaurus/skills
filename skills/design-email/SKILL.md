@@ -56,6 +56,7 @@ src/emails/         → email template directory
 |--------------------|----------|
 | React Email (`@react-email/components`) | JSX components, preview server, multi-client export |
 | MJML | XML-like syntax, battle-tested cross-client output |
+| The repo's own mail renderer, or an ADR about email | Use it; add no email package |
 | None | Implement React Email (current best practice) |
 
 ---
@@ -87,14 +88,9 @@ If templates already exist, walk through each one and check:
 
 ## Phase 2: Research best practices  [HIGH freedom]
 
-```json
-firecrawl:firecrawl_search
-{
-  "query": "transactional email design best practices [current year] React Email",
-  "limit": 3,
-  "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `transactional email design best practices [current year] React Email`
 
 Fetch React Email docs if using it:
 ```json
@@ -145,7 +141,8 @@ This link expires in 1 hour. After that, you'll need to request a new one.
 
 ## Phase 4: Build the template (React Email)  [LOW freedom — run exactly]
 
-Install if not present:
+Needs two packages. Not installed: name them and ask. For a copy review, or a repo with plain
+HTML or MJML templates, install nothing.
 ```bash
 npm install react-email @react-email/components
 ```
@@ -179,13 +176,20 @@ Code: [references/react-email-and-send.md](references/react-email-and-send.md) �
 
 ### Add a Supabase Edge Function trigger (if using Supabase)
 
-`supabase/functions/send-welcome-email/index.ts`: Deno `serve`, read `record` from the database webhook body, `npm:resend` with `Deno.env.get('RESEND_API_KEY')`, send rendered HTML, return `OK`.
+`supabase/functions/send-welcome-email/index.ts`: Deno `serve`, read `record` from the database webhook body, `npm:resend` with `Deno.env.get('RESEND_API_KEY')`, check a shared secret header first, send rendered HTML, return `OK`.
 Code: [references/react-email-and-send.md](references/react-email-and-send.md) §Supabase Edge Function trigger.
 
-Deploy:
+Deploy, only when the user asked for sending, and after a yes to the live secret and the
+public function. Asked for an email only: stop at the template and say nothing sends it
+yet.
 ```bash
+supabase secrets set EMAIL_WEBHOOK_SECRET=<long random value>
 supabase functions deploy send-welcome-email --no-verify-jwt
 ```
+
+`--no-verify-jwt` makes the URL public, so the secret check is what stops
+strangers sending mail from your domain. Add the same value as the
+`x-webhook-secret` header on the database webhook.
 
 ---
 

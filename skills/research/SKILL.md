@@ -289,6 +289,12 @@ the approach, the changes made, gotchas and sources:
 ```markdown
 ## Research: [Topic]
 
+### Recommended Approach
+[Pattern name] — [one-line why this is best for this project]
+
+### Implementation Plan
+[Ordered list of file changes with before/after]
+
 ### Context
 - Tech stack: [framework, libraries, versions]
 - Current implementation: [brief description]
@@ -297,16 +303,10 @@ the approach, the changes made, gotchas and sources:
 ### Findings
 [Key patterns and recommendations from research]
 
-### Recommended Approach
-[Pattern name] — [one-line why this is best for this project]
-
 ### Gap Analysis
 - Missing: [what the project should add]
 - Replace: [what the project should change]
 - Keep: [what the project already does well]
-
-### Implementation Plan
-[Ordered list of file changes with before/after]
 
 ### Gotchas
 - [Edge case or risk 1]

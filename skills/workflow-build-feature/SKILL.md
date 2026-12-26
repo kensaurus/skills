@@ -35,7 +35,7 @@ catches a class of defects the next phase can't.
 
 - Phases intact: none of spec / RED / unit / smoke / PR were skipped
 - RED was real: the failing test existed before implementation
-- Full-stack: if data was touched, the migration was applied and verified
+- Full-stack: if data was touched, the migration was applied and verified (on the remote only if the user asked to ship)
 
 ---
 
@@ -56,7 +56,7 @@ The turn ends at the Done criteria or at a real gate — a decision only the use
 
 - Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
 - End each phase with one short result in plain words: what it produced, the evidence, and the next phase.
-- From the second phase on, keep `.cursor/workflow-build-feature-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file; delete it when the run is done.
+- From the second phase on, keep `.cursor/workflow-build-feature-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file. Delete it before the final report, also when you stop blocked; if a later session needs it, keep it and name it in the report.
 - After a compaction, or in a new session, load this skill again, read that file, check it against `git status` and the diff, and resume at the first unfinished phase. Only the user's own words are an approval: quote them in the file when they give one, and ask again when the file has no quote.
 - A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
 
@@ -81,7 +81,7 @@ Implement against the spec. Rules:
 - Re-run the exact RED command from Phase 1 until it passes, and keep its output for the PR
 - One logical change per commit
 - Match the file patterns already in the repo — no new abstractions unless the spec calls for them
-- Full-stack: if the feature reads/writes data, verify the DB migration is applied before the frontend ships (see full-stack-ship-discipline rule)
+- Full-stack: if the feature reads/writes data, test the migration on a local or branch database; apply it to the remote only if the user asked to ship, and then before the frontend
 - Scope stays where the spec put it. A pre-existing bug you find on the way is a follow-up in the PR description, not part of this change. Scratch scripts and one-off checks stay out of the repo. Edit files surgically — change the lines the feature needs, do not rewrite the file around them.
 
 ---
@@ -108,6 +108,9 @@ Before any browser action, apply `protocol-browser-anti-stall` rules.
 
 ## Phase 5: PR (read workflow-pr)  [LOW freedom — hand off]
 
+Only when the user asked for a PR or a push. Otherwise leave the work uncommitted and put
+the PR text in the report.
+
 > Load the `workflow-pr` skill now and follow it.
 
 Include in the PR description:
@@ -124,5 +127,5 @@ Include in the PR description:
 - [ ] Implementation makes test GREEN
 - [ ] Unit tests cover happy path + at least one error path
 - [ ] Smoke test drove the live app and found no blockers
-- [ ] DB migration applied and verified (if applicable)
-- [ ] PR open with description and evidence
+- [ ] DB migration (if any) applied and verified on the remote if the user asked to ship; otherwise tested locally and named as still to apply
+- [ ] PR open with description and evidence, if the user asked for a PR or a push. If not: the work left uncommitted, the PR text in the report, and one line saying so

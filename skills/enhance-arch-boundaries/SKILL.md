@@ -63,7 +63,8 @@ layering first.
 
 ## Phase 1 — Install the rule set  [HIGH freedom; mapped to the confirmed model]
 
-Tool by stack: **dependency-cruiser** (framework-agnostic JS/TS),
+Start from the lint the repo already runs. When a few import rules in it cover the
+confirmed model, use those and add no tool. Otherwise, tool by stack: **dependency-cruiser** (framework-agnostic JS/TS),
 **eslint-plugin-boundaries** (when living inside ESLint is preferable),
 Nx module-boundary tags, import-linter (Python).
 
@@ -88,6 +89,10 @@ Core rules, each mapped to the confirmed model:
 
 ## Phase 2 — Grandfather, then ratchet  [LOW freedom — shrink-only baseline]
 
+Fix a violation instead of recording it when the fix is a few lines. Run the check inside
+the lint and CI jobs the repo has. If you add a git hook, start the tool in a way that works
+on Windows too (a bare `node_modules/.bin/<tool>` does not).
+
 Do not weaken the rules to fit existing violations, and do not block the
 repo on fixing them all.
 
@@ -96,6 +101,9 @@ repo on fixing them all.
 - The baseline is a **shrink-only ratchet**: new violations fail;
   existing ones are tracked debt; the baseline file can only get smaller
   without review — same reset policy as `housekeep-gates`.
+  In CI, compare the baseline with the pull request's base commit (fetch it
+  first), never with HEAD: HEAD already contains the change. Prove it by
+  committing one extra baseline entry on a scratch branch; the check must fail.
 - File the grandfathered list as a burndown, worst edges first (cycles
   and client→server-secrets before cosmetic layer skips).
 
@@ -103,16 +111,21 @@ repo on fixing them all.
 
 ## Phase 3 — Wire and make agent-legible  [HIGH freedom]
 
-- Add the check to CI wired into the aggregator gate (`housekeep-gates`)
-  and mirror it in local hooks (same command, two callers).
-- Generate the dependency **graph visualization** into docs; regenerate
-  it on the scheduled run so it cannot go stale.
+- Add the check as a step in the job or script that already runs lint
+  (aggregator gate: `housekeep-gates`), and mirror it in the local hooks the
+  repo already has. Same command, two callers. Run that command once on the
+  owner's system: `npx` called from a Node script fails on Windows without a shell.
+- Generate the dependency **graph visualization** into docs, with the one
+  command that refreshes it. Use a scheduled run only if the repo already has
+  one; never add a cron or a new CI job unless asked.
 - Write the ten-line model + "how to fix a boundary violation" into
   agent rules *referencing the mechanical check* — the rule text
   explains, the gate enforces.
 - Record the architecture decision as an ADR (`docs-adr`) so a future
   session knows the layering was chosen, by whom, and why the rejected
-  alternative lost.
+  alternative lost. If the owner has not confirmed the model, write
+  Status: Proposed and say so in the ADR. If the repo has no ADR folder, put
+  the decision in the existing docs instead of starting one.
 
 ---
 
@@ -122,7 +135,7 @@ repo on fixing them all.
 - [ ] Rules installed: layer direction, feature isolation via public surfaces, no cycles, forbidden edges (incl. server-only → client), no orphans, dep hygiene
 - [ ] Existing violations grandfathered into a shrink-only baseline; burndown filed worst-first
 - [ ] Check in the aggregator gate + local hooks with one shared command
-- [ ] Graph visualization generated into docs with a regeneration schedule
+- [ ] Graph visualization generated into docs with its refresh command
 - [ ] Agent rules updated to state the model and point at the gate; decision recorded via `docs-adr`
 - [ ] Deliberate-violation probe: a test import that breaks each rule class fails CI
 
@@ -130,7 +143,7 @@ repo on fixing them all.
 
 1. Model confirmed: or you stopped; you did not invent a layering
 2. Baseline shrink-only: new violations fail; no silent growth
-3. Probe per rule class: a test import failed CI
+3. Probe per rule class: a test import failed the check, and every rule the docs state has a probe
 4. Right owner: pattern advice → `audit-backend-architecture`; why → `docs-adr`
 5. Aggregator wired: `housekeep-gates`
 

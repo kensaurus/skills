@@ -40,8 +40,7 @@ blast radius × invisibility, phase remediations, emit `plan-error-handling.md`.
 **Find what fails in silence. Make it observable. Change nothing until approved.**
 
 AI coding agents optimize for *making the error message go away*, not for making
-failure visible. **Error-handling gaps are nearly twice as common in AI-generated
-pull requests** as in human ones — empty `catch` blocks, missing guards, unhandled
+failure visible. Typical gaps are empty `catch` blocks, missing guards, unhandled
 promise rejections, and handlers that leak stack traces into capture systems. The
 dangerous part isn't the crash you see; it's the failure you *don't*.
 
@@ -91,7 +90,8 @@ Walk every error path:
 
 ## Plane 2 · LLM observability (Langfuse)  [HIGH freedom]
 
-For any AI/LLM feature:
+For any AI/LLM feature that is switched on and deployed. If it is off, write one line, "AI is
+off; re-audit before enabling", with no table and no phase.
 
 - Untraced calls: model/tool/retrieval calls with no `@observe` /
   Langfuse generation wrapping them.
@@ -114,7 +114,7 @@ For any AI/LLM feature:
 - Error ↔ trace correlation: can a Sentry error tie back to its Langfuse
   trace (shared request/trace id)?
 - Structured logging: JSON + correlation ids vs `console.log` soup?
-- User recovery: judge each user-facing failure by "can the user recover?", not "was it caught?". It needs a recovery type (`retry`, `reauth`, `edit_input`, `contact`, `none_needed`) and a next step. Propose moving each one up the repair order: prevent, user fixes on the spot, guided, fallback, auto, AI or owner fix, escalation. [Error shape](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-CONTRACT.md#common-error-shape), [repair order](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md#repair).
+- User recovery: judge each user-facing failure by "can the user recover?", not "was it caught?". Follow each control to the screen: after Retry succeeds, does the failed part show the new data? After a save that worked, can a failed reload say the save failed? A button alone is not recovery. It needs a recovery type (`retry`, `reauth`, `edit_input`, `contact`, `none_needed`) and a next step. Propose moving each one up the repair order: prevent, user fixes on the spot, guided, fallback, auto, AI or owner fix, escalation. [Error shape](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-CONTRACT.md#common-error-shape), [repair order](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md#repair).
 
 ---
 
@@ -153,6 +153,12 @@ For any AI/LLM feature:
 ---
 
 ## Report template — `plan-error-handling.md`
+
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
 
 ```markdown
 # Error-Handling & Observability Audit — <repo>

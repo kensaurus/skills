@@ -96,7 +96,7 @@ Rules: exactly one `<h1>` per page; `<h2>` never skips to `<h4>` without `<h3>`.
 ```javascript
 const images = await page.evaluate(() =>
   [...document.querySelectorAll('img')]
-    .filter(img => !img.alt || img.alt.trim() === '')
+    .filter(img => !img.hasAttribute('alt'))  // alt="" is right for a decorative image
     .map(img => img.src.slice(-60))
 );
 ```
@@ -127,7 +127,7 @@ Record before/after p75 in this skill's re-measure step.
 Navigate to `/sitemap.xml` or `/sitemap-index.xml`. Check:
 - Exists and is valid XML
 - Contains all important public routes (not just `/`)
-- `<lastmod>` dates are current, not hardcoded to a past date
+- Each `<lastmod>` equals the day that page's content last changed: compare every entry with the page's printed update date or `dateModified`. Never the build date. Fix mismatches in the generator, reading the date from the page
 - No 404 or noindex pages included
 
 ### 2c. Structured data (JSON-LD)
@@ -135,7 +135,7 @@ Navigate to `/sitemap.xml` or `/sitemap-index.xml`. Check:
 Validate each JSON-LD block found in Phase 1a:
 - `@context: "https://schema.org"` present
 - `@type` matches the page content (Article, Product, Organization, WebSite, BreadcrumbList, FAQPage, etc.)
-- Required fields for the type are present (check `references/structured-data-types.md`)
+- Required fields for the type are present (check that type's page in Google's structured data docs, developers.google.com/search/docs/appearance/structured-data)
 - No syntax errors in the JSON
 
 ### 2d. Canonical URLs
@@ -149,7 +149,7 @@ Validate each JSON-LD block found in Phase 1a:
 
 ## Phase 3: Research current best practices  [HIGH freedom]
 
-Follow `/research`: Context7 for the framework's metadata, sitemap, and robots API; Firecrawl for current Google guidance on CWV, structured data, and rich results, dated to now. Anchor to the framework version actually installed.
+Follow `/research`: Context7 for the framework's metadata, sitemap, and robots API; web search for current Google guidance on CWV, structured data, and rich results, dated to now. Anchor to the framework version actually installed.
 
 ---
 
@@ -157,8 +157,9 @@ Follow `/research`: Context7 for the framework's metadata, sitemap, and robots A
 
 ### Priority 1 — Page title and meta description (every page)
 
-Every public page needs a unique, descriptive title (50–60 chars) and
-meta description (150–160 chars).
+Every public page needs a unique, descriptive title and meta
+description. Put the key words first. Google cuts by width and sets no character
+limit, so do not rewrite good text to hit a count.
 
 **Next.js App Router:**
 ```typescript
@@ -226,12 +227,8 @@ const jsonLd = {
   '@type': 'WebSite',
   name: 'Brand Name',
   url: 'https://yourdomain.com',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: 'https://yourdomain.com/search?q={search_term_string}',
-    'query-input': 'required name=search_term_string',
-  },
 };
+// No SearchAction: Google retired the sitelinks search box in November 2024.
 // Inject via: <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
 ```
 
@@ -258,11 +255,11 @@ After fixes, re-run Phase 1 checks on each modified page. Confirm:
 
 ```
 Per page:
-- [ ] Unique descriptive title (50–60 chars)
-- [ ] Meta description (150–160 chars), not cut off
+- [ ] Unique descriptive title, key words first
+- [ ] Unique meta description, key words first
 - [ ] Exactly one <h1>
 - [ ] Heading hierarchy correct (no skipped levels)
-- [ ] All images have alt text
+- [ ] Images that carry meaning have alt text; decorative ones have `alt=""`
 - [ ] Canonical URL present and correct
 - [ ] OG title, description, image
 - [ ] Twitter card meta

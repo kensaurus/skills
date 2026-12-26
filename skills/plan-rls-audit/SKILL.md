@@ -82,6 +82,12 @@ security advisor). For **every** table and view:
   especially). Any table with RLS **off** is fully readable/writable through the
   anon key. This is finding #1, severity Critical, every time it appears.
 - Views: confirm they don't silently bypass RLS (`security_invoker` vs definer).
+- **Functions:** list every `SECURITY DEFINER` function that `anon` or
+  `authenticated` may execute. It skips RLS, so its body must apply the same row
+  rules as the table policies, not only a membership check. A body weaker than the
+  policy is Critical for reads, High for writes. Check `search_path` is set. Do the same for roles with `BYPASSRLS`.
+- **Sync and replica rules** (PowerSync, Realtime): they skip RLS too. Compare each
+  filter with the policy, condition by condition.
 - Don't forget junction/lookup tables — they leak relationships even when the
   "main" tables are protected.
 
@@ -133,12 +139,14 @@ severity, and a remediation *direction* (not the SQL — that's execution).
 1. **Inventory.**  [LOW freedom — run exactly] List every table/view in exposed schemas with its
    `relrowsecurity` state and policy set. State how you accessed it (MCP /
    migrations / advisor) and any tables you couldn't see.
-2. **Classify.** Run each through checklist A–E. Tag severity:
+2. **Classify.** First read the repo's ADRs and policy comments for who is meant
+   to see each table; a documented share is not a leak. Then run each through
+   checklist A–E. Tag severity:
    **Critical** (RLS off, `USING(true)`, service_role client-side, inverted
    policy), **High** (ownership not enforced, missing operation coverage),
    **Med** (perf-trap auth calls, view bypass), **Low** (hardening nits).
-3. **Build the access matrix.** A who-can-do-what table the user can eyeball —
-   the deliverable's most useful artifact.
+3. **Build the access matrix.** Check every table, print only those with a gap, and
+   sum up the rest as "n tables checked, no gap". Findings come before the matrix.
 4. **Phase the burndown.** Critical first (data is exposed *right now*), then
    High, then Med/Low. Each phase maps to an execution skill.
 5. **Emit `plan-rls-audit.md`, then end the turn** with a standalone recap in chat: the two or three highest-impact findings and the first phase to approve. The file is the deliverable — write it before the recap. **Do not write or run any SQL.**
@@ -171,6 +179,12 @@ severity, and a remediation *direction* (not the SQL — that's execution).
 ---
 
 ## Report template — `plan-rls-audit.md`
+
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
 
 ```markdown
 # RLS & Access-Control Audit — <project>

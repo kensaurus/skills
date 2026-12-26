@@ -14,6 +14,10 @@ effort: high
 playwright/axe/Tab sequences `[LOW freedom — run exactly]`. Read
 `protocol-browser-anti-stall` before any browser step.
 
+**No browser or no running app:** say so once, skip Phases 2 to 4 and their report
+sections, and check labels, names, headings, focus code, `lang` and token
+contrast from source. Never print an empty axe, keyboard or Sentry table.
+
 Neighbors: `thirdparty-web-interface-guidelines`, `workflow-mobile-native-uiux`.
 
 ## How to reason
@@ -79,42 +83,19 @@ Record: `APP_URL`, `PAGES`, `CSS_FRAMEWORK`, `COMPONENT_LIB`, `EXISTING_A11Y_TOO
 
 ## Phase 1: Research Current WCAG Guidelines
 
-### 1a. Firecrawl Research
+### 1a. Web research
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "WCAG 2.2 success criteria checklist web accessibility [current year]",
- "limit": 5
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "axe-core automated accessibility testing best practices common false positives",
- "limit": 5
-}
-```
+Search: `WCAG 2.2 success criteria checklist web accessibility [current year]`
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<CSS_FRAMEWORK> <COMPONENT_LIB> accessibility best practices common issues",
- "limit": 5
-}
-```
+Search: `axe-core automated accessibility testing best practices common false positives`
+
+Search: `<CSS_FRAMEWORK> <COMPONENT_LIB> accessibility best practices common issues`
 
 Scrape 2–3 authoritative results:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<BEST_RESULT_URL>",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: <BEST_RESULT_URL>
 
 ### 1b. Framework-Specific a11y Docs (Context7)
 
@@ -348,7 +329,7 @@ issue short ID and `tagKey` `browser`.
 ### 5a. Missing ARIA Attributes
 
 ```
-Grep(pattern: "<(div|span)[^>]*onClick", glob: "*.{tsx,jsx}")
+Grep(pattern: "<(div|span|tr|td|th|li|section|article)\b[^>]*onClick", glob: "*.{tsx,jsx}", multiline: true)
 ```
 
 Ripgrep has no lookahead by default, so read each hit for `role` and `tabIndex`.
@@ -378,96 +359,16 @@ Light gray text on white background is the most common contrast failure. Flag fi
 
 ## Phase 6: Report
 
-```
-═══════════════════════════════════════════════════════
- WCAG 2.2 ACCESSIBILITY AUDIT REPORT
- Project: <PROJECT_NAME>
- Date: <DATE>
- Standard: WCAG 2.2 Level AA
- Pages Tested: <COUNT>
-═══════════════════════════════════════════════════════
+1. Answer first, in two or three plain sentences: can someone using only a
+   keyboard, or a screen reader, finish the main tasks? If not, where do they get
+   stuck?
+2. Findings, worst first: who is blocked and how, the WCAG criterion and level,
+   page or `file:line`, evidence (axe rule, Tab snapshot, contrast ratio), the
+   fix. Level A = P0, Level AA = P1, best practice = P2. Group repeats of one
+   cause into one row.
+3. Per page that was scanned: axe violations by impact, and whether Tab order,
+   focus visibility and focus return worked. Only pages with a problem get a
+   row; name the clean ones in one line.
+4. What was not tested, and how to test it by hand.
 
-## 1. EXECUTIVE SUMMARY
-
-| Metric | Result |
-|---------------------------|-----------------|
-| Pages tested | X |
-| Total violations | N |
-| Critical violations | N |
-| Serious violations | N |
-| Level A criteria failed / checked | N / M |
-| Level AA criteria failed / checked | N / M |
-| axe-core rules passed | N |
-| Keyboard navigable pages | X/Y |
-
-## 2. AXE-CORE SCAN RESULTS (per page)
-
-| Page | Critical | Serious | Moderate | Minor | Pass | Worst level failed (A / AA / none) |
-|------|----------|---------|----------|-------|------|------|
-| / | ... | ... | ... | ... | ... | A / AA / none |
-| /about | ... | ... | ... | ... | ... | A / AA / none |
-
-## 3. VIOLATIONS BY WCAG CRITERION
-
-| WCAG SC | Name | Level | Pages Affected | Elements | Impact | Status |
-|---------|------|-------|----------------|----------|--------|--------|
-| 1.1.1 | Non-text Content | A | ... | ... | ... | PASS/FAIL |
-| 1.3.1 | Info and Relationships | A | ... | ... | ... | PASS/FAIL |
-| 1.4.3 | Contrast (Minimum) | AA | ... | ... | ... | PASS/FAIL |
-| 2.1.1 | Keyboard | A | ... | ... | ... | PASS/FAIL |
-| 2.4.3 | Focus Order | A | ... | ... | ... | PASS/FAIL |
-| 2.4.4 | Link Purpose | A | ... | ... | ... | PASS/FAIL |
-| 2.4.7 | Focus Visible | AA | ... | ... | ... | PASS/FAIL |
-| 2.4.11 | Focus Not Obscured (Minimum) | AA | ... | ... | ... | PASS/FAIL |
-| 2.5.7 | Dragging Movements | AA | ... | ... | ... | PASS/FAIL |
-| 2.5.8 | Target Size (Minimum) | AA | ... | ... | ... | PASS/FAIL |
-| 3.1.1 | Language of Page | A | ... | ... | ... | PASS/FAIL |
-| 3.3.8 | Accessible Authentication (Minimum) | AA | ... | ... | ... | PASS/FAIL |
-| 4.1.2 | Name, Role, Value | A | ... | ... | ... | PASS/FAIL |
-
-## 4. KEYBOARD NAVIGATION
-
-| Page | Tab Order Logical | Focus Visible | No Focus Trap | Skip Link | Worst level failed |
-|------|-------------------|---------------|---------------|-----------|-------|
-| / | ... | ... | ... | ... | A / AA / none |
-
-## 5. INTERACTIVE COMPONENTS
-
-| Component | Location | ARIA Roles | Keyboard Operable | Focus Managed | Worst level failed |
-|-----------|----------|------------|-------------------|---------------|-------|
-| Modal | ... | ... | ... | ... | A / AA / none |
-| Dropdown | ... | ... | ... | ... | A / AA / none |
-
-## 6. SENTRY ASSISTIVE TECHNOLOGY ERRORS
-
-| Issue | Error Type | Events | Browser/AT | Fix Needed |
-|-------|------------|--------|------------|------------|
-| ... | ... | ... | ... | ... |
-
-## 7. STATIC CODE FINDINGS
-
-| Pattern | Files | Count | Risk |
-|---------|-------|-------|------|
-| onClick without role/tabIndex | ... | N | High |
-| Custom interactive without ARIA | ... | N | High |
-| Low-contrast text classes | ... | N | Medium |
-
-## 8. CRITICAL FINDINGS (Action Required)
-
-P0 — Level A violations (legal risk):
-1. [finding with WCAG SC, element, page, evidence]
-
-P1 — Level AA violations (compliance gap):
-1. [finding with WCAG SC, element, page, evidence]
-
-P2 — Best practice improvements:
-1. [finding with rationale]
-
-## 9. RECOMMENDATIONS
-
-| # | WCAG SC | Current | Recommended | Effort | Files to Change |
-|---|---------|---------|-------------|--------|-----------------|
-| 1 | ... | ... | ... | S/M/L | ... |
-
-═══════════════════════════════════════════════════════
-```
+Leave out empty sections and count tables. Never print a criterion as PASS that you did not check.

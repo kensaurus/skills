@@ -9,6 +9,8 @@
  *     Use a longer outer fence (````markdown) for examples that contain fences.
  * Also fails a link into the root README whose #anchor matches no heading id
  * as GitHub renders it (an icon heading's id starts with a dash).
+ * Also fails `\|` in an rg command: ripgrep reads it as a literal bar, so the search
+ * finds nothing and looks clean. Keep such commands out of tables.
  * Scans every shipped .md/.mdc file except vendored thirdparty-* skills.
  *
  * USAGE:
@@ -122,6 +124,18 @@ export function checkReadmeAnchors(rel, text, slugs) {
   return errors;
 }
 
+/** An rg command with `\\|` never matches: agents run the raw text, also from a table cell. */
+export function checkRgBars(rel, text) {
+  const errors = [];
+  text.replace(/\r\n/g, "\n").split("\n").forEach((line, i) => {
+    const spans = line.trimStart().startsWith("|") ? line.match(/`[^`]*`/g) || [] : [line];
+    if (spans.some((c) => /(?:^|[\s`(&;])rg\s[^`]*\\\|/.test(c))) {
+      errors.push(`${rel}:${i + 1}: "\\|" in an rg command matches a literal bar; use a plain | in a code block, outside a table`);
+    }
+  });
+  return errors;
+}
+
 function selfTest() {
   const fail = [];
   const slugs = headingSlugs('## <img src="i.png" alt=""> Tour\n## What\'s inside\n## FAQ\n## FAQ\n```\n## Not a heading\n```\n');
@@ -140,6 +154,9 @@ function selfTest() {
   if (!unclosed.some((e) => e.includes("never closed"))) fail.push("missed an unclosed fence");
   const front = checkFences("t.md", "---\nname: x\n---\n```\nok\n```\n");
   if (front.length) fail.push("flagged frontmatter or a balanced fence");
+  if (!checkRgBars("t.md", '| Leak | `npm run build && rg -l "a\\|b" dist` | stop |').length) fail.push("missed an escaped bar in a table command");
+  if (!checkRgBars("t.md", 'rg "a\\|b" src').length) fail.push("missed an escaped bar in a code block");
+  if (checkRgBars("t.md", 'rg "a|b" src | wc -l\n| x | `grep "a\\|b"` | rg |').length) fail.push("flagged a plain bar or a grep pattern");
   if (fail.length) {
     for (const f of fail) console.error(`✗ ${f}`);
     process.exit(1);
@@ -162,6 +179,7 @@ if (!isMain) {
     if (rel.includes("/thirdparty-")) continue;
     const text = readFileSync(file, "utf8");
     errors.push(...checkFences(rel, text));
+    errors.push(...checkRgBars(rel, text));
     errors.push(...checkReadmeAnchors(rel, text, readmeSlugs));
   }
   if (errors.length) {

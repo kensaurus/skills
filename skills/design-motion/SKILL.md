@@ -40,19 +40,19 @@ Create purposeful, performant animations that enhance UX without overwhelming us
 
 1. **Check for existing animation utilities:**
 ```bash
-cat package.json | grep -i "framer-motion\|gsap\|animat"
-rg "motion\.|animate\(|useSpring" --type ts -l | head -10
+grep -iE '"(framer-motion|motion|gsap|@react-spring/[a-z]+)"|animat' package.json
+rg "motion\.|animate\(|useSpring" --type ts -l . | head -10
 ```
 
 2. **Check for existing CSS animations:**
 ```bash
-rg "@keyframes|animation:" --type css
+rg "@keyframes|animation:" --type css .
 cat tailwind.config.* | grep -A20 "animation\|keyframes"
 ```
 
 3. **Check for animation preferences:**
 ```bash
-rg "prefers-reduced-motion" --type ts --type css
+rg -l "prefers-reduced-motion|useReducedMotion|MotionConfig|motion-reduce:" -g "*.{ts,tsx,js,jsx,css}" .
 ```
 
 **Why:** Maintain consistent animation language. Respect user motion preferences.
@@ -171,7 +171,8 @@ Catalogue by surface (buttons, forms, navigation, cards, modals): [references/mo
 
 ```tsx
 // Always respect reduced motion preference
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+// inside the component; safe on the server and follows a change of the setting
+const prefersReducedMotion = useReducedMotion() // from 'motion/react' or 'framer-motion'
 
 // Framer Motion
 <motion.div

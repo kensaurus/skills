@@ -149,9 +149,9 @@ The ratchet's starting line. Numbers only ever go down.
 | Unused files / exports / types / deps | `knip --files` etc. | |
 | Unused locals | `tsc --noEmit` | |
 | Duplication % | `jscpd` | |
-| `console.*` / `debugger` | `rg -o … \| wc -l` | |
-| `.only` / `.skip` / `.todo` / `x`-prefixed | `rg -o … \| wc -l` | |
-| Suppressions / `any` | `rg -o … \| wc -l` | |
+| `console.*` / `debugger` | `residue-greps.md` | |
+| `.only` / `.skip` / `.todo` / `x`-prefixed | `residue-greps.md` | |
+| Suppressions / `any` | `residue-greps.md` | |
 | Orphan assets | asset scan | |
 | Env drift (missing / unused) | env diff | |
 | Unused indexes / orphan tables / functions | `supabase inspect` | |

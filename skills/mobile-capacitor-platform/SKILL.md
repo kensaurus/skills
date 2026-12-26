@@ -28,7 +28,7 @@ major matching, `cap sync`, secrets, and store preflight
 Neighbors: `enhance-capacitor-ui`, `enhance-mobile-native-feel`, `plan-capacitor-hardening`, `plan-mobile-readiness`.
 
 >
-> Distilled from [cap-go/capgo-skills](https://github.com/cap-go/capgo-skills) (MIT). For deep per-task playbooks, install the full pack: `npx skills add Cap-go/capgo-skills` or `claude plugin marketplace add Cap-go/capgo-skills`.
+> Distilled from [cap-go/capgo-skills](https://github.com/cap-go/capgo-skills) (MIT).
 
 ## How to reason
 
@@ -71,7 +71,9 @@ Google Play has required `targetSdkVersion 36` for new apps and updates since
 Capacitor 9 (`capacitorjs.com/docs/updating/9-0`, Nov 2026) raises the floor to Node 24+,
 Xcode 27+, iOS 16, `minSdkVersion 26`, `compileSdkVersion`/`targetSdkVersion 37`, and boots
 iOS from a SwiftUI `App` struct. Read the installed major; to move up a major, run `npx --no cap migrate`.
-Capacitor 7 or older: migrate before any UI work below (the rows assume 8+).
+Capacitor 7 or older: do the requested fix with that major's own docs, because the
+rows below assume 8+. Recommend the upgrade in one line; run `cap migrate` or change
+package versions only when the user asks.
 
 ## Pick the right area  [HIGH freedom]
 
@@ -96,7 +98,7 @@ simulator; on a host without macOS, report iOS as `not run`.
 | **Dead bar config** | Delete `StatusBar.setBackgroundColor`, `setOverlaysWebView`, and the `overlaysWebView` / `backgroundColor` config: they have no effect on Android 15+ with `targetSdkVersion 36`. `android.adjustMarginsForEdgeToEdge` was removed in Capacitor 8 | `rg -n -e "StatusBar\.setBackgroundColor" -e setOverlaysWebView -e overlaysWebView -e adjustMarginsForEdgeToEdge -g "!node_modules" -g "!android" -g "!ios" .` | Zero hits, and `plugins.StatusBar` in `capacitor.config.*` has no `backgroundColor`; bar color comes from an element painted under the bar |
 | **Keyboard** | iOS: `plugins.Keyboard.resize` (`native` resizes the whole WebView and changes `vh`; `body` resizes `<body>` only; `ionic`; `none`). Android: the WebView resizes the visual viewport (WebView 139+); `resizeOnFullScreen: true` only for a full-screen app | Focus the lowest input on the longest form, on both platforms, with a hardware-keyboard-off emulator | Focused input and its submit button stay visible above the keyboard; nothing jumps when it closes |
 | **Splash** | `launchAutoHide: false`, then `SplashScreen.hide()` after the first meaningful paint. Android 12+ ignores `backgroundColor`, `showSpinner`, `splashFullScreen`, `splashImmersive` at launch; use `launchFadeOutDuration` | Cold-start 3 times (`adb shell am force-stop <appId>` then launch) | No white flash between splash and first screen |
-| **Android back** | `App.addListener('backButton', ({ canGoBack }) => canGoBack ? history.back() : App.minimizeApp())`; close an open sheet or dialog first. A listener replaces the default handling | `adb shell input keyevent KEYCODE_BACK` on a nested route, with a sheet open, and on the root route. Then, with gesture navigation on, swipe slowly from the left edge at the root (`adb shell input swipe 5 1200 600 1200 800`; read the screen size with `adb shell wm size`) | Nested → previous route; sheet → closes; root → app backgrounds. A key event never shows the back preview, only the gesture does: record whether the back-to-home preview appears. An app-registered back callback suppresses it on Android 16, so note it, do not guess |
+| **Android back** | On `backButton`: 1. close the open sheet or dialog; 2. if `canGoBack`, `history.back()`; 3. if not on the home route, go to the parent route with replace; 4. only on home, `App.minimizeApp()`. A listener replaces the default handling | `adb shell input keyevent KEYCODE_BACK` on a nested route, on a sub-page reached by a replace navigation or a link, with a sheet open, and on the root route. Then, with gesture navigation on, swipe slowly from the left edge at the root (`adb shell input swipe 5 1200 600 1200 800`; read the screen size with `adb shell wm size`) | Nested → previous route; sub-page without history → its parent; sheet → closes; root → app backgrounds. A key event never shows the back preview, only the gesture does: record whether the back-to-home preview appears. An app-registered back callback suppresses it on Android 16, so note it, do not guess |
 | **Haptics defaults** | `@capacitor/haptics` `impact()` defaults to `ImpactStyle.Heavy`; always pass `style`. Only `Light` / `Medium` / `Heavy` exist (no Rigid/Soft) | `rg -n "Haptics\.impact\(\s*\)" src` | Zero hits; meanings follow `enhance-mobile-native-feel` |
 | **Large screens** | Android 16 ignores orientation and resizability locks on displays ≥ 600dp for apps targeting 36; `@capacitor/screen-orientation` `lock()` has no effect there | Run the tablet or unfolded-foldable AVD in landscape | Layout reflows; nothing is a stretched portrait phone (`audit-responsive`) |
 
@@ -104,7 +106,7 @@ simulator; on a host without macOS, report iOS as `not run`.
 
 ### Live / OTA updates (the Capacitor superpower)
 - Push JS/HTML/CSS instantly without store review (Capgo or equivalent). **Native code changes still require a store build.**
-- Gate updates by channel (production / beta), run compatibility checks, and keep a rollback path. Never OTA a bundle that assumes a newer native plugin than the installed binary.
+- Gate updates by channel (production / beta), run compatibility checks, and keep a rollback path. Publish an update only when the user asks for it in this task. Never OTA a bundle that assumes a newer native plugin than the installed binary.
 
 ### Native build CI/CD
 - GitHub Actions / GitLab CI / Fastlane for signed iOS + Android artifacts. iOS signing needs certs + provisioning profiles in CI secrets (never commit `*.keystore`, `*.p12`, `local.properties`).
@@ -116,7 +118,7 @@ simulator; on a host without macOS, report iOS as `not run`.
 - Play Store: target API level current, data-safety form, 16KB page-size alignment for native libs.
 
 ### Security
-- Run a Capacitor security scan (Capsec: `npx @capgo/capgo-sec@1.2.0 scan --ci`) — catches hardcoded secrets, insecure storage, network security, auth weaknesses. Wire into CI to fail on high/critical.
+- Run a Capacitor security scan (Capsec: `npx @capgo/capgo-sec@1.2.0 scan --ci`) — catches hardcoded secrets, insecure storage, network security, auth weaknesses. Report high and critical findings. Add the scan to CI only when the user asks, as a step in an existing job.
 
 ## Migrations
 | From | To | Notes |

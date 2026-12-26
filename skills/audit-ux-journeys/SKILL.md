@@ -75,9 +75,9 @@ its rules to every step.**
 # Route inventory (framework-appropriate)
 fd -H 'page\.(tsx|jsx|vue|svelte)' app/ src/app/ 2>/dev/null; fd -H . src/routes pages 2>/dev/null -t f
 # Navigation + entry points
-rg -n -i "<nav|navbar|sidebar|menu|Link.*href|routerLink|to=\"/" -g '*.{tsx,jsx,vue,svelte}' -l
+rg -n -i "<nav|navbar|sidebar|menu|Link.*href|routerLink|to=\"/" -g '*.{tsx,jsx,vue,svelte}' -l .
 # What the product promises (CTAs, marketing verbs)
-rg -n -i "get started|sign up|buy|checkout|create|upload|invite|export|book|order|subscribe" -g '*.{tsx,jsx,vue,svelte,md}'
+rg -n -i "get started|sign up|buy|checkout|create|upload|invite|export|book|order|subscribe" -g '*.{tsx,jsx,vue,svelte,md}' .
 # Existing story sources — reuse, don't re-invent
 fd -H -i 'prd|user-stor|journey|persona' docs/ .cursor/ 2>/dev/null
 ```
@@ -122,6 +122,12 @@ Verdicts: `Pass / Fail / N-A` with `file:line` or route evidence. IA6 requires t
 
 ## Phase 2 — Story-by-story task walkthroughs (headed browser)  [LOW freedom — run exactly]
 
+If the backend is unreachable, first serve the repo's schema and seed data from a
+local stand-in (`protocol-browser-anti-stall` §4) and walk against that. Mark a story
+BLOCKED by the environment only after this fails. The stand-in must enforce the schema's
+`CHECK`, `NOT NULL` and enum rules. If it does not, compare each form's fields with them by
+hand before you write that a save works. Undo your config edits at the end.
+
 Walk **every** story from Phase 0, entry → completion signal, desktop **and**
 mobile viewport (390px — most real friction is mobile). Per story record:
 
@@ -146,7 +152,7 @@ not re-audited here.
 
 ```bash
 # What analytics exist?
-rg -n -i "gtag|googletagmanager|G-[A-Z0-9]{6,}|posthog|clarity\.ms|hotjar|amplitude|mixpanel|plausible|umami|fathom" -g '*.{ts,tsx,js,jsx,html,vue,svelte}' -l
+rg -n -i "gtag|googletagmanager|G-[A-Z0-9]{6,}|posthog|clarity\.ms|hotjar|amplitude|mixpanel|plausible|umami|fathom" -g '*.{ts,tsx,js,jsx,html,vue,svelte}' -l .
 ```
 
 - **Data available** (GA4/PostHog/Clarity/Amplitude/Mixpanel, or Sentry for error
@@ -159,31 +165,16 @@ rg -n -i "gtag|googletagmanager|G-[A-Z0-9]{6,}|posthog|clarity\.ms|hotjar|amplit
 
 ## Phase 4 — Prioritized report  [HIGH freedom]
 
-```markdown
-## UX Journey & IA Audit — [product] — [date]
-**Trigger:** [scenario] · **Stories audited:** N · **Evidence:** [analytics available? which]
-**Working well:** [1–3 genuine strengths — always present]
+1. Answer first: which of the main tasks can a user finish, which not, and the
+   first thing to fix.
+2. Task table: story, result, steps (and target), where it breaks, evidence tag.
+3. Findings, worst first: what happens to the user and at which step, severity,
+   evidence tag, the fix, effort, the skill that does it. Mark the quick wins.
+4. Navigation and structure (IA1 to IA9): only checks that fail.
+5. To validate next: each [judgment] finding and what would settle it.
+6. One line: what already works well.
 
-### Task-completion matrix
-| Story | Result | Steps | Frictions | Breakdowns | Blockers | Evidence |
-|---|---|---|---|---|---|---|
-| Reorder as returning customer | COMPLETED-WITH-FRICTION | 7 (target ≤4) | 3 | con 1, lang 2 | – | [observed] |
-| Find pricing from landing | BLOCKED (mobile) | – | – | dead 1 | menu unreachable | [observed] |
-
-### IA verdicts (IA1–IA9)
-| Check | Verdict | Evidence |
-|---|---|---|
-
-### Findings (each: severity · evidence tag · story · impact×effort quadrant)
-| # | Finding | Code | Severity | Evidence | Story/step | Impact | Effort | Repair path | Fix via |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Checkout loses cart on refresh at step 3 | con | Blocker | observed | buy §5 | High | Med | auto (restore the cart) | debug-error → enhance-web-ux |
-
-### Quick wins (high impact · low effort — do first)
-### Roadmap (high impact · high effort)
-### Deprioritized (low impact — listed, not scheduled)
-### Validate next (all [judgment] findings + the instrumentation to settle them)
-```
+Leave out empty sections and count tables.
 
 Language discipline: neutral, behavior-grounded observations ("3 of 5
 walkthrough runs backtracked at X"), never accusatory. One observation per

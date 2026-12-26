@@ -37,7 +37,7 @@ Do **not** fire for "write the referral email" alone → `design-email`.
 > **Exposure:** ~3 recipients per session view the page; "Made with …" footer.
 > **Conversion:** page has a one-tap "try it" that opens the product ungated → value before signup.
 > **Reinvest:** the recipient's first session produces another shared page.
-> **Measure:** `share_created`, `share_viewed { referrer }`, `loop_signup { loop: "share" }`; K ≈ 3 × 0.04 = 0.12 per session.
+> **Measure:** `share_created`, `share_viewed { referrer }`, `loop_signup { loop: "share" }`; K ≈ 3 × 0.04 = 0.12 per user with one session a month.
 
 ## Self-critique before reporting
 
@@ -50,7 +50,7 @@ Do **not** fire for "write the referral email" alone → `design-email`.
 
 ## Loop catalogue  [HIGH freedom — choose one or two]
 
-| Loop | Mechanism | Numbers to expect | Build notes |
+| Loop | Mechanism | Rough guess (unsourced; your own data wins) | Build notes |
 |---|---|---|---|
 | **Powered-by badge** | free plan shows "Made with X" on public output | 0.5–3% conversion, near-total exposure of every viewer | removable on paid; links to a "what this is" page with the artifact visible |
 | **Shareable artifact** | result page / export / public dashboard | exposure = recipients per share | ungated view; one-tap "try with your own"; OG image of the artifact |
@@ -59,12 +59,15 @@ Do **not** fire for "write the referral email" alone → `design-email`.
 | **Referral credit** | both sides get credit, storage, or a month | SaaS referral rate ~4.75%, referred conversion ~7.9%, top quartile 12%+ | idempotent grant on the *referred user's activation*, not signup; fraud cap per referrer |
 | **Public changelog / build in public** | releases as content | content loop, not viral | pairs with `docs-launch-kit` |
 
-Value before signup lifts referred conversion 2–5× — every loop's landing
-side shows the artifact first.
+Value comes before signup: every loop's landing side shows the artifact first.
 
 ## Procedure
 
 ### 1. Pick and size  [HIGH freedom]
+Read the project's decision records and agent notes first. If one rules out new
+features or public growth, name it in the first sentence of the report and say
+which decision the owner must change.
+
 Estimate exposure and conversion per active user from current data (or write
 **unmeasured**). A loop with K < 0.05 is a nice touch, not a channel; say so.
 
@@ -72,6 +75,9 @@ Estimate exposure and conversion per active user from current data (or write
 Public route renders the artifact without auth; OG tags carry a real
 screenshot (`enhance-web-seo` for meta); one primary "try it" action that
 lands the stranger in the product's ungated path (`enhance-onboarding`).
+Opening a shared link never changes the recipient's saved work. If "try it"
+would replace a draft, ask first, every time one exists, and test it with a
+draft already saved.
 
 ### 3. Build the ask  [LOW freedom — rules]
 - Badge: on free-plan output only; removable for paid; alt text says what the product is.
@@ -89,6 +95,9 @@ loop_signup { loop }
 ```
 
 Consent-gated; no recipient PII in properties. Reconcile with `audit-analytics`.
+Send them through the analytics the app already has. If it has none, add no
+event code and no local log: write K as **unmeasured** and list the events to
+add later. Use `loop_signup` only where a signup exists.
 
 ### 5. Verify
 - Public artifact renders logged-out; OG preview shows the artifact

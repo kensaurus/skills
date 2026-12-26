@@ -44,19 +44,22 @@ Build scalable, maintainable design systems with consistent tokens, variants, an
 ls -la src/components/ui/
 cat package.json | grep -i "shadcn\|radix\|headless"
 cat components.json 2>/dev/null # shadcn config
+rg "\.(btn|button|input|form|card)\b" -g "*.css" -g "!node_modules" .
 ```
+
+   When variants already live in CSS classes, keep those as the only definition: move values
+   into tokens and let typed helpers pick the class. Update the contributor docs.
 
 2. **Check for existing tokens:**
 ```bash
 cat tailwind.config.* | head -100
-cat src/styles/globals.css | head -50
-rg "var\(--" --type css | head -20
+rg -l "@theme|:root|--color-" -g "*.css" -g "!node_modules" .   # then read those files
 ```
 
 3. **Check for existing patterns:**
 ```bash
-rg "cva\(|variants:" --type ts --type ts | head -10
-rg "cn\(|clsx\(|twMerge" --type ts | head -5
+rg "cva\(|variants:" --type ts --type ts . | head -10
+rg "cn\(|clsx\(|twMerge" --type ts . | head -5
 ```
 
 **Why:** Don't recreate existing primitives. Extend and enhance what exists.
@@ -84,6 +87,8 @@ Face and ground are choices, not defaults: Inter/Roboto/Arial, a cream/off-white
 Full token set: [references/tokens.md](references/tokens.md) §CSS Custom Properties.
 
 ### Tailwind Config Integration
+Tailwind v4 (`@import "tailwindcss"`): put tokens in the CSS `@theme` block, keep the repo's
+theme selector and add no `tailwind.config`. For v3:
 - `darkMode: 'class'`; every color is `hsl(var(--token))` with a `DEFAULT` / `foreground` pair
 - `borderRadius`, `boxShadow`, `transitionDuration` read the CSS variables, never literals
 
@@ -141,6 +146,6 @@ After creating design system components:
 2. **Variants** → Cover all needed use cases
 3. **Accessibility** → Keyboard nav, ARIA, focus states
 4. **Dark mode** → All components work in dark mode
-5. **Responsive** → Mobile-friendly by default
+5. **Responsive** → Compare each migrated control before and after, at phone and desktop width: padding, font size, hover. Print the final `cn()` output: a later `px-*` removes an earlier `pr-*`
 6. **Documentation** → JSDoc comments, usage examples
 7. **Type safety** → Full TypeScript support with VariantProps

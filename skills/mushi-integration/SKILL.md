@@ -41,7 +41,10 @@ after a deploy, or any time you need proof that the whole loop works.
 
 ## Prerequisites  [LOW freedom — run exactly]
 
-- `mushi doctor` passes (all green) — run the `mushi-health` skill first if unsure.
+- `mushi doctor` passes (all green) — run the `mushi-health` skill first if unsure. No
+  credentials: say in three lines that it is blocked, which names are missing and the login
+  command. Then check what needs none: SDK installed, init code present, widget off without a
+  key, and the repo's own tests that touch the widget. No stage table.
 - At least one BYOK key for `anthropic` and `firecrawl` is active.
 - You have the app URL you want to map stories from.
 
@@ -92,6 +95,10 @@ Confirm `classification.severity` and `classification.category` are set.
 
 ## Stage 3 — Story mapping  [LOW freedom — run exactly]
 
+Stages 3 to 6 write to the live project, spend the owner's keys and open a PR. Run them only
+when the user asked for the full loop. A person accepts the proposal and approves the test:
+stop and ask.
+
 Map user stories from a live URL:
 
 ```bash
@@ -123,6 +130,8 @@ or via CLI when the accept command is available.
 ---
 
 ## Stage 4 — TDD test generation  [LOW freedom — run exactly]
+
+This opens a draft PR in the real repo. Close it afterwards unless the user wants it.
 
 Pick a story id from the accepted inventory and generate a Playwright test:
 
@@ -235,16 +244,19 @@ Look for:
 
 ## Pass/Fail Summary  [LOW freedom — do not skip]
 
+Status is `passed`, `failed` or `not run (reason)`. A stage after a failed one is `not run`.
+Leave out the table when no stage ran.
+
 | Stage | What ran | Status | Notes |
 |-------|----------|--------|-------|
-| 1. Bug capture | `mushi test` → `reports` row | ✅ / ❌ | |
-| 2. AI triage | `classify-report` → severity/category | ✅ / ❌ | |
-| 3. Story mapping | `story-mapper` → `inventory_proposals` | ✅ / ❌ | |
-| 4. TDD generation | Mushi edge fn `test-gen-from-story` → `qa_stories` | ✅ / ❌ | |
-| 5. Approval + run | `qa-story-runner` → `qa_story_runs` | ✅ / ❌ | |
-| 6. PDCA improve | `pdca-runner` → `qa_stories (source=pdca)` | ✅ / ❌ | |
+| 1. Bug capture | `mushi test` → `reports` row | … | |
+| 2. AI triage | `classify-report` → severity/category | … | |
+| 3. Story mapping | `story-mapper` → `inventory_proposals` | … | |
+| 4. TDD generation | Mushi edge fn `test-gen-from-story` → `qa_stories` | … | |
+| 5. Approval + run | `qa-story-runner` → `qa_story_runs` | … | |
+| 6. PDCA improve | `pdca-runner` → `qa_stories (source=pdca)` | … | |
 
-All ✅ → Mushi is fully operational end-to-end.  
+All six passed → Mushi is fully operational end-to-end.  
 Any ❌ → the relevant edge function failed. Run the mushi MCP `diagnose_setup` tool for targeted diagnosis when the Mushi MCP server is configured (the `@mushi-mushi/mcp` package; this pack does not bundle it). Without it, run `mushi doctor` and follow `debug-error` on the failing edge function.
 
 ---

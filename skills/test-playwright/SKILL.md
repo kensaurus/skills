@@ -85,8 +85,7 @@ Scope is this session's diff plus its blast radius; full-app coverage belongs to
 
 ```bash
 git status --short
-git diff --stat HEAD
-git diff HEAD --name-only
+git diff --stat "$(git merge-base origin/main HEAD)"   # committed and uncommitted
 ```
 
 2. **Map files → user-facing surfaces.**
@@ -98,7 +97,7 @@ git diff HEAD --name-only
 
 3. **Stack & dev URL** (only what you need): `scripts.dev` port; auth +
    test credentials (`.env.local`, `.env.test`, README — ask once if none);
-   backend MCPs this session: Supabase, Sentry, Firecrawl.
+   backend MCPs this session: Supabase, Sentry.
 
 4. **Write the test plan** before opening the browser:
 
@@ -109,8 +108,11 @@ SESSION SCOPE:
 - Blast radius (shared code → consumers): [list]
 - Backend paths touched (APIs/tables/RPCs): [list]
 - Dev URL: http://localhost:[port] Auth: [method / test account]
-- User journeys to drive: [ordered list of 2–6 real flows]
+- User journeys to drive: [the real flows this diff can change, up to 6]
 ```
+
+If no changed file reaches the running app (hooks, CI, tests, docs), say so,
+name the check that covers it, and stop.
 
 ---
 
@@ -123,7 +125,7 @@ before opening the browser.
 PW="npx --yes @playwright/cli@0.1.25"
 ```
 
-1. Check `terminals/` for a running dev server. If none, start it
+1. Check whether the dev URL answers. If not, start the dev server
    (`block_until_ms` sized to startup) or tell the user and stop.
 2. Name the session after the task (`-s=qa-<feature>`). Never reuse another
    agent's name.
@@ -187,9 +189,10 @@ Fix the root cause before moving on.
    - 4xx/5xx → payload + backend log; controller/service/validation.
      FE↔BE mismatch → `debug-fe-be-integration` mindset.
    - `relation does not exist` / missing column → migration not deployed.
-     **Deploy via Supabase MCP** (`apply_migration` for DDL, `execute_sql`
-     for data) AND keep the versioned file on disk. (`full-stack-ship-discipline`
-     — requested schema ships; `DELETE`/`UPDATE`/`TRUNCATE` on real rows asks.)
+     When the user asked to ship this change, deploy it with `apply_migration` on
+     the confirmed project and keep the versioned file on disk
+     (`full-stack-ship-discipline`). Otherwise write the file, say it still has to
+     be applied, and test on a local database. Changing real rows always asks.
    - RLS → verify as the client's role in one `execute_sql` call with the `select`
      last (no begin/rollback): `set local role anon;`, or `set local role
      authenticated;` plus `set local request.jwt.claims =
@@ -215,9 +218,9 @@ Don't trust the UI alone. Look up MCP schemas first.
 
 **Sentry** — new/related production errors on touched surfaces: `search_issues` with `query: "is:unresolved"`, `period: "7d"`, the project as `projectSlugOrId` and `limit: 25` (Sentry search syntax, run as written; the tools default to the user's organization).
 
-`analyze_issue_with_seer` on anything that maps to your change. Resolve
-(`update_issue`) only AFTER a verified fix; it needs the Triage skill on the
-Sentry MCP connection, so resolve in the Sentry UI if the tool is missing.
+`analyze_issue_with_seer` on anything that maps to your change. Name
+the issues your fix covers. Resolve one (`update_issue`) only when the fix is live
+and the user agreed; it needs the Triage skill on the Sentry MCP connection.
 
 **Supabase** — `list_tables`, `execute_sql`, `query_logs` (API:
 `source = 'edge_logs'`; Postgres: `source = 'postgres_logs'`), `get_advisors`.
@@ -239,7 +242,7 @@ Full-app hostile matrix → `test-red-team`. Guest wander → `test-exploratory`
 - **Question the UX:** primary action obvious in 3s? Feedback immediate?
   Would a real user get stuck? Deep polish → `enhance-web-ux` / `enhance-web-ui`.
 - **Question the design:** match existing tokens/patterns, or drift?
-- **Research when unsure:** Firecrawl `firecrawl_search` for current
+- **Research when unsure:** search the web for current
   pattern/feature best practices; map back to concrete changes.
 
 Capture **enhancement ideas** — concrete: what, why, effort. Distinguish
@@ -268,7 +271,7 @@ Capture **enhancement ideas** — concrete: what, why, effort. Distinguish
 ### Fixed this turn (Act)
 | # | Surface | Symptom | Root cause | Fix (files) | Re-tested |
 |---|---------|---------|-----------|-------------|-----------|
-| 1 | [...] | [...] | [FE/BE/DB/config] | [...] | ✅ |
+| 1 | [...] | [...] | [FE/BE/DB/config] | [...] | [what you saw, or "not run"] |
 
 ### Still broken / out of scope (needs decision)
 | # | Surface | Finding | Why not fixed | Recommendation |

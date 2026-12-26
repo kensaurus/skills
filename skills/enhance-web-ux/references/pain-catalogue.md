@@ -46,9 +46,7 @@ row in the inventory table:
 | S17 | **Hit area baked into visual chrome** | Inspect icon buttons; is the *visible* surface (background, border, padding) sized for the touch target (`w-11 h-11`) instead of the icon's optical weight? | NN/g *Visual Hierarchy*, Fitts's | A 14 px icon sits in a 44 px bordered card; the chrome is sized for the thumb, not the eye. Symptom: "icon button feels chunky" / "buttons everywhere". |
 | S18 | **Inverted responsive visibility** | List every column's `hideBelowMd`/`mobile:hidden`/className per viewport in a table; look for columns that appear at one breakpoint and disappear at the next *up* | #4 Consistency | Column tagged `hideBelowMd: true` but rendered via `sm:hidden` → appears on `sm`, hides on `md+`. Symptom: "missing column at wide viewport" / "duplicate column on mobile". |
 
-A good enhancement plan typically catches **2–4 silent pains per
-user-reported pain.** If your final pain inventory has *only* user-reported
-rows, you skipped Step 2.5.
+List only problems you saw on this page. If the catalogue finds none, say so.
 
 ## Step 4 — Heuristic map (worked table)
 

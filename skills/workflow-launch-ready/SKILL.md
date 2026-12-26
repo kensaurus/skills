@@ -34,7 +34,7 @@ Copy this checklist and tick items as you go:
 
 ## How to reason
 
-1. Scope: new app / major release, not a dirty-tree PR
+1. Scope: new app / major release, not a dirty-tree PR. First read the README status and `docs/adr/`: if the project decided not to launch (showreel, paused, private), say so in the first sentence, say what a public launch would change, and judge readiness only for the use it chose
 2. Sweep: which steps apply; which are honest skips
 3. Verdict: LAUNCH-READY / WITH CONDITIONS / NOT READY
 4. Handoff: day-1 loop scheduled; blockers named
@@ -75,7 +75,7 @@ Skip steps 2 (PWA) and 4 (i18n) if not applicable — note the skip in the check
 
 - Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
 - End each phase with one short result in plain words: what it produced, the evidence, and the next phase.
-- From the second phase on, keep `.cursor/workflow-launch-ready-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file; delete it when the run is done.
+- From the second phase on, keep `.cursor/workflow-launch-ready-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file. Delete it before the final report, also when you stop blocked; if a later session needs it, keep it and name it in the report.
 - After a compaction, or in a new session, load this skill again, read that file, check it against `git status` and the diff, and resume at the first unfinished phase. Only the user's own words are an approval: quote them in the file when they give one, and ask again when the file has no quote.
 - A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
 
@@ -122,6 +122,10 @@ locales, correct date/number/currency formatting.
 This step runs test-red-team, audit-security, audit-performance, and test-unit
 internally. A NO-GO verdict from this step blocks launch.
 
+Then check the privacy, terms, price and feature claims against the code and the
+changelog. Say whether the main flow has ever worked against the real service.
+If proving it costs money, list it as unproven; do not run it.
+
 ---
 
 ## Step 6: Deploy & smoke (read deploy-verify)  [LOW freedom — hand off]
@@ -144,10 +148,17 @@ prioritize the first fix pass.
 
 ## Launch checklist output  [LOW freedom — run exactly]
 
+Put this checklist first in the report. Copy only the gate's open findings into
+it. Write "scheduled" only when a task or reminder exists.
+
 ```markdown
 ## Launch Readiness — [App] — [Date]
 
 ### Verdict: LAUNCH-READY / LAUNCH WITH CONDITIONS / NOT READY
+[One sentence: yes or no, and why]
+
+### Conditions (required for WITH CONDITIONS)
+[list]
 
 | Step | Status | Open items |
 |------|--------|------------|

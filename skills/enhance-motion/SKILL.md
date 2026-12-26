@@ -68,12 +68,15 @@ Reuse the `audit-uiux-design-system` detection, then focus on motion:
 # Libraries already present
 cat package.json | grep -iE "motion|framer|gsap|auto-animate|tw-animate|animate.css|react-spring"
 # Existing CSS motion + Tailwind config
-rg -n "@keyframes|animation:|transition:" -g "*.css"
-rg -n "animate-|transition-|duration-|ease-" -g "*.{tsx,jsx,vue,svelte}" -c
+rg -n "@keyframes|animation:|transition:" -g "*.css" .
+rg -n "animate-|transition-|duration-|ease-" -g "*.{tsx,jsx,vue,svelte}" -c .
 # Existing JS motion
-rg -n "motion\.|useSpring|AnimatePresence|useScroll|gsap|autoAnimate" -g "*.{tsx,jsx}" -c
+rg -n "motion\.|useSpring|AnimatePresence|useScroll|gsap|autoAnimate" -g "*.{tsx,jsx}" -c .
+# Endless loops, and the rules the repo wrote about motion (ADRs, design docs)
+rg -n "Infinity|infinite" -g "*.{tsx,jsx,css}" .
+rg -il "motion|animation" -g "*.md" -g "!node_modules" .
 # Reduced-motion support (critical)
-rg -n "prefers-reduced-motion|motion-safe|motion-reduce|useReducedMotion" -g "*.{tsx,jsx,css}"
+rg -n "prefers-reduced-motion|motion-safe|motion-reduce|useReducedMotion" -g "*.{tsx,jsx,css}" .
 ```
 
 ### 0c. Record discovery
@@ -91,7 +94,7 @@ INCOHERENCE FOUND: <e.g. 4 easing curves, 3 durations for the same interaction>
 
 ### 1a. Research (current)
 
-Follow the `/research` protocol: Context7 for the chosen library's current API, Firecrawl
+Follow the `/research` protocol: Context7 for the chosen library's current API, web search
 for current patterns dated to now. Anchor to versions actually installed. Motion (formerly
 Framer Motion) is `motion` on npm.
 
@@ -144,8 +147,9 @@ use the lightest fitting tier from 1b.
   "component transitions only" scope — no heavyweight route choreography by default).
 - **Scroll narratives / hero timelines:** Tier 4 GSAP only if genuinely needed.
 
-Preserve all existing functionality and states — motion is additive. Never remove a
-handler or state to "simplify."
+Preserve all existing functionality and states. Never remove a handler or state to
+"simplify." Stop a loop that breaks a motion rule written in the repo; ask before
+removing any other motion.
 
 ---
 
@@ -153,15 +157,21 @@ handler or state to "simplify."
 
 - **Reduced motion:** every animation degrades under `prefers-reduced-motion: reduce`.
   Use `useReducedMotion()` (Motion), `motion-safe:`/`motion-reduce:` (Tailwind), or a CSS
-  media query that drops durations to ~0. Essential feedback stays (opacity), spatial
+  media query that drops durations to ~0. `MotionConfig reducedMotion="user"` covers
+  the `x`/`y`/`scale` props only: guard a `transform` string and every endless loop by
+  hand. Essential feedback stays (opacity), spatial
   movement is removed.
 - **GPU-only:** animate `transform` / `opacity` only. No animating `width/height/top/left`.
 - **No CLS:** transitions must not shift layout unexpectedly; reserve space.
 - **Interruptibility:** enter/exit must not trap state if toggled rapidly.
 
 ```bash
-rg -n "(transition|animate)-\[[^]]*(width|height|top|left|margin)" -g "*.{tsx,jsx,css}"   # flag layout-triggering
-rg -n "prefers-reduced-motion|useReducedMotion|motion-reduce" -g "*.{tsx,css}"  # confirm coverage
+# Layout-triggering: Motion props, CSS transitions, Tailwind classes. No hit is not
+# proof; say what you searched, not "none left"
+rg -nU "(animate|initial|exit|while\w+)=\{\{[^}]*\b(width|height|top|left|margin|padding)\b" -g "*.{tsx,jsx}" .
+rg -n "transition(-property)?:[^;]*\b(width|height|top|left|margin|padding)\b" -g "*.css" .
+rg -n "(transition|animate)-\[[^]]*(width|height|top|left|margin|padding)" -g "*.{tsx,jsx,css}" .
+rg -n "prefers-reduced-motion|useReducedMotion|motion-reduce" -g "*.{tsx,css}" .  # confirm coverage
 ```
 
 ---
@@ -182,7 +192,7 @@ rg -n "prefers-reduced-motion|useReducedMotion|motion-reduce" -g "*.{tsx,css}"  
 **Applied to:** buttons/cards (CSS), lists (Auto-Animate), modals/tabs/toasts (Motion), ...
 **A11y:** prefers-reduced-motion honored across [N] components (evidence)
 **Perf:** transform/opacity only; [component] verified 60fps; no CLS
-**Verification:** build ✓ · console clean ✓ · before/after screenshots [paths]
+**Verification:** build [pass / fail / not run] · console [clean / n errors] · before/after screenshots [paths]
 ```
 
 ---

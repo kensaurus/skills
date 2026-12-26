@@ -85,11 +85,11 @@ const ACTIONS = [
   { what: "read `.env` files: which variables exist, and test sign-ins kept there", re: /\.env\b/ },
   { what: "check a live deployment, and roll it back if it fails", re: /\broll(s|ed)? ?back\b|\brollback\b/i },
   { what: "look up current docs (web search and fetch, or the Context7 and Firecrawl MCP servers if you connected them)", re: /WebFetch|WebSearch|context7|firecrawl/i, mcp: ["context7", "firecrawl"] },
-  { what: "save a summary of the current conversation to your system's temp folder, when you ask for a handoff", re: /handoff (document|doc|file)[\s\S]*\btemp\b/i },
+  { what: "save a summary of the current conversation in a `handoffs` folder in your home directory, when you ask for a handoff", re: /~\/handoffs/ },
   { what: "write progress files in the repo (`.cursor/*-state.md`)", re: /\.cursor\/[a-z-]*state\.md/ },
 ];
 // The project's own tools and plain shell: running them is what any coding agent does.
-const LOCAL_COMMANDS = new Set(["cargo", "cat", "cd", "do", "done", "echo", "find", "git", "go", "grep", "head", "ls", "make", "mkdir", "mypy", "node", "npm", "pnpm", "pytest", "python", "rg", "ruff", "sort", "tail", "while", "xargs", "yarn"]);
+const LOCAL_COMMANDS = new Set(["cargo", "cat", "cd", "do", "done", "echo", "find", "for", "git", "go", "grep", "head", "ls", "make", "mkdir", "mypy", "node", "npm", "pnpm", "pytest", "python", "rg", "ruff", "sort", "tail", "while", "xargs", "yarn"]);
 const KNOWN_COMMANDS = new Set([...LOCAL_COMMANDS, ...ACTIONS.flatMap((a) => a.cmd ?? [])]);
 const KNOWN_MCP = new Set(ACTIONS.flatMap((a) => a.mcp ?? []));
 

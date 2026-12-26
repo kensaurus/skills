@@ -49,7 +49,7 @@ fails. This skill fixes all of that on real forms in the repo.
 
 ```bash
 cat package.json | grep -iE "react-hook-form|formik|@tanstack/react-form|final-form|zod|yup|valibot|superstruct"
-rg -n "<form|onSubmit|useForm|handleSubmit" -g "*.{tsx,jsx,vue,svelte}" -l
+rg -n "<form|onSubmit|useForm|handleSubmit" -g "*.{tsx,jsx,vue,svelte}" -l .
 ```
 
 Record: form library (or native), validation/schema library, UI/component library, and the
@@ -61,7 +61,7 @@ forms, bow out.
 ## Phase 1 — Research + prioritize  [HIGH freedom]
 
 Follow `/research`: Context7 for the detected form/validation library's current API;
-Firecrawl for current form UX/a11y guidance dated to now. Prioritize forms by traffic and
+Web search for current form UX/a11y guidance dated to now. Prioritize forms by traffic and
 risk (auth, payment, destructive actions first).
 
 ---
@@ -81,8 +81,8 @@ For each form, verify/fix:
   `aria-invalid="true"`; a form-level error **summary** with links to fields on submit failure.
 
 ```bash
-rg -n "placeholder=" -g "*.{tsx,jsx}"        # placeholders masquerading as labels?
-rg -n "aria-describedby|aria-invalid|htmlFor|aria-label" -g "*.{tsx,jsx}" -c
+rg -n "placeholder=" -g "*.{tsx,jsx}" .        # placeholders masquerading as labels?
+rg -n "aria-describedby|aria-invalid|htmlFor|aria-label" -g "*.{tsx,jsx}" -c .
 ```
 
 ---
@@ -109,7 +109,7 @@ Wire the full state machine for each form and submit:
 | Idle | Clean, submit enabled/disabled per validity policy |
 | Validating | Inline field feedback (see Phase 3 timing) |
 | Submitting | Submit shows spinner/label swap + `disabled` + `aria-busy`; prevent double-submit |
-| Success | Confirmation (toast/inline/redirect); reset or lock as appropriate |
+| Success | Confirmation (toast/inline/redirect); reset or lock as appropriate; the new or changed record shows in the list behind the form without a reload |
 | Error | Preserve entered values; surface the failure; keep the user's place; retry path |
 | Empty/optional | Sensible defaults; empty state for dependent selects |
 
@@ -126,8 +126,8 @@ Also handle:
 ## Phase 5 — Verify and report  [LOW freedom — do not skip]
 
 - **playwright-cli:** walk each form — tab through it, submit empty (see the error summary +
-  focus moves to first error), submit invalid, submit valid, force a server error. Check
-  `console`. Confirm screen-reader names via the accessibility snapshot.
+  focus moves to first error), submit invalid, submit valid, force a server error. Do this on
+  local or staging with test data; on production stop before submit. Check `console`. Confirm screen-reader names via the accessibility snapshot.
   Screenshots to `.playwright-mcp/`.
 - **Build/typecheck/lint:** run the repo's commands.
 
@@ -139,7 +139,7 @@ Also handle:
 **Validation:** shared schema SSOT · client↔server parity · blur+submit timing
 **States:** submitting/success/error/multi-step/unsaved-guard wired
 **A11y:** error summary + aria-describedby/aria-invalid + focus management (evidence)
-**Verification:** build ✓ · console clean ✓ · flows walked (screenshots [paths])
+**Verification:** build [pass / fail / not run] · console [clean / n errors] · flows walked: [which] (screenshots [paths])
 ```
 
 ---

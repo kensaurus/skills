@@ -1,24 +1,5 @@
 # Output Templates
 
-## Taxonomy counts (output #2)
-
-```markdown
-| Type | Confirmed | Potential | Review required |
-|------|-----------|-----------|-----------------|
-| dead-btn | … | … | … |
-| stub | … | … | … |
-| fake | … | … | … |
-| unwired-data | … | … | … |
-| dead-link | … | … | … |
-| orphan | … | … | … |
-| severed | … | … | … |
-```
-
-## Per-surface inventory checklist
-
-| Surface | dead-btn | stub | fake | unwired | dead-link | orphan | severed | Audited |
-|---------|----------|------|------|---------|-----------|--------|---------|---------|
-
 ## Burndown table
 
 | Surface | Element | Type | Classification | Intended target | Wiring gap | Severity | Effort | Risk | File:line |
@@ -28,7 +9,7 @@
 **Intended target:** backend / Supabase / Sentry / pipeline / none  
 **Quantify:** e.g. "12 dead buttons, 7 mock-data components, 3 missing RLS policies"
 
-## Linkage map (output #5)
+## Linkage map (part of the wiring plan)
 
 ```markdown
 ### [Surface / feature]

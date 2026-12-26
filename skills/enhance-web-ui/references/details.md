@@ -31,7 +31,7 @@ that's the bug.
 **Fix shape:** Move the active signal to a **micro-indicator** wrapped *inside*
 the cell, not painted *over* it:
 - Tab → underline + text-color + count-badge swap (Stripe / Vercel pattern).
-- Bottom dock → 32×16 `rounded-full` pill wrapping the **icon only**, not
+- Bottom dock → 64×32 `rounded-full` pill wrapping the **icon only**, not
  the whole button (Material 3 `SecondaryContainer` pattern).
 - Sidebar item → leading 2px brand rail + bg-muted hover only.
 - Button → solid fill is fine for primary CTAs (they SHOULD be heavy);
@@ -291,10 +291,8 @@ Fold 1 of /home @ 390×844:
 
 **Fix shape:** Pick the *most actionable* placement for each datum
 (usually next to the primary CTA, or as the largest type in the focal
-region) and delete every other instance. Replace the now-empty slots
-with *complementary* data — if you kept the daily goal, replace
-duplicates with streak count, reviews-due, or "vs last week"
-trend. Each delete is a hierarchy upgrade for what stays.
+region) and delete every other instance. Let the space close up. Fill a slot
+with other data only if the app already has it and the user needs it there. Each delete is a hierarchy upgrade for what stays.
 
 Cite NN/g #8 (Aesthetic & Minimalist) in the write-up.
 
@@ -563,7 +561,8 @@ Motion must answer at least one question:
    fake statuses, placeholder progress, decorative badges, or mock cards unless
    the user explicitly asks for a prototype.
 5. When visual feedback needs data the frontend lacks, inspect the schema/API
-   boundary and add the smallest durable field or derived helper needed.
+   boundary, use a derived helper if the data is there, and otherwise propose the
+   smallest durable field in the write-up. Change a schema or API only if asked.
 6. Add comments only for non-obvious design intent.
 7. Prefer CSS/Tailwind composition over bespoke JS. Use JS only for stateful
    scroll progress, measurement, or interaction state.
@@ -600,6 +599,7 @@ Verification:
 - 1440:
 - 1024:
 - 800:
+- 390:
 - Reduced motion:
 - Dark/light:
 ```

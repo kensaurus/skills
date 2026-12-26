@@ -47,6 +47,11 @@ CONTRIBUTING.md (code standards)
 
 ### 2. Understand the Full Change
 
+Run the repo's own lint and typecheck on the change, or say in one line why not,
+and report only new failures.
+A review leaves the tree as it found it: `git status` is the same before and
+after, lockfiles included.
+
 If reviewing a PR or commit:
 ```bash
 git log --oneline -10 # recent context
@@ -74,16 +79,11 @@ This reveals: does the code being changed have known production issues? Does thi
 
 ### 5. Research Current Best Practices (for non-trivial patterns)
 
-If the code uses a pattern you want to verify:
+Only when a finding depends on it:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> <pattern> best practice <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<framework> <pattern> best practice <current year>`
 
 ---
 
@@ -104,6 +104,9 @@ Before line-by-line review:
 - [ ] The change does what the PR / task says — a missing requirement, half-implemented path, or silently narrowed scope is a blocking finding
 - [ ] Edge cases handled (null, empty, overflow, concurrent access)
 - [ ] No obvious bugs (off-by-one, wrong operator, missing await)
+- [ ] Every save, pay or confirm runs once: list all its triggers (button, Enter, timer, effect) and check that the first one disables the others
+- [ ] New stored data or content is added to every list that must know it: delete-my-data, export, backup, cache clearing, age or permission gates. Search for where an older sibling is listed
+- [ ] Text the change makes false (ADR, privacy text, help) is named as a finding
 - [ ] Error handling is full and appropriate
 - [ ] Async code handles race conditions and cleanup (AbortController, etc.)
 
@@ -167,9 +170,6 @@ Alternative: [How to improve]
 
 ### Nitpick (optional, non-blocking)
 **[File:Line]** — [Description]
-
-### Praise (good patterns to reinforce)
-**[File:Line]** — [What's done well and why]
 ```
 
 ---
@@ -182,9 +182,9 @@ Alternative: [How to improve]
 - Breaking existing functionality
 - Missing critical error handling
 - Performance regressions (measurable)
-- Type safety violations (`any`, unchecked casts)
 
 ### Non-Blocking (suggestions)
+- `any` or an unchecked cast, unless you can show the wrong value that gets through
 - Better naming or organization
 - Missing tests for edge cases
 - Documentation gaps
@@ -248,27 +248,12 @@ SELECT * FROM users -- select only needed columns
 
 ## Review Response Template
 
-```markdown
-## Code Review: [PR Title / File]
+1. Verdict in one line: ready to merge or not, and why.
+2. Blocking, worst first: `file:line`, what goes wrong, the fix.
+3. Suggestions, the same way. Nits in one line each.
+4. Questions, only if the answer would change a finding.
 
-### Summary
-[1-2 sentence overall assessment — is this ready to merge?]
-
-### Critical (blocking)
-[List any must-fix findings]
-
-### Suggestions (recommended)
-[List recommended improvements]
-
-### Praise
-[Highlight good practices — reinforces positive patterns]
-
-### Questions
-[Clarifying questions about intent or design decisions]
-
-### Research Notes
-[If patterns were verified via Firecrawl/Context7, note what was confirmed]
-```
+Leave out any part that would be empty, and never list a finding twice.
 
 ---
 

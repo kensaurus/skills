@@ -55,8 +55,8 @@ A custom rule/axis is sound only if all hold:
 1. Observe: what does the detector actually measure? Read the
    detector, not its name — the name may over-claim (e.g. "no bordered
    cards" that really counts rounded+border without overflow-clip).
-2. Interpret: what real pattern does it catch, and what
-   *legitimate* pattern does it also reject?
+2. Interpret: which *legitimate* pattern does it also reject, and which
+   case of the bug it names does it miss? Search for one real example of each.
 3. Reference-check: do top products ship the rejected pattern?
 4. Contract-check: run the five clauses.
 5. Verdict: sound / taste-measuring / false-positive /
@@ -80,10 +80,10 @@ A custom rule/axis is sound only if all hold:
 
 Find the rule surface: custom lint/ratchet axes, the detector suite,
 the doctrine/governance doc (e.g. `MASTER.md`), baseline files,
-exception lists, and the failure-output code. Enumerate every axis
-with: what it detects, its remedy (if any), its baseline, and whether
-a named sanctioned token exists. Record the count — a long tail of
-un-remedied axes is the common state.
+exception lists, and the failure-output code. List every axis for yourself, then start
+with the two or three that fail builds or block people most: read the
+detector, run it against real code in the repo, and check the config that
+switches it on for each folder.
 
 ## Phase 1 — Separate correctness from taste  [HIGH freedom]
 
@@ -103,7 +103,8 @@ For each taste rule, check whether Tier-D products ship the pattern it
 rejects. Use `research` / official docs against Stripe, Linear,
 GitHub, Docusaurus, Radix, shadcn — fetch the live page or docs as
 written; recognizing a product is not knowing what it ships today, and a
-from-memory reference is **needs-reference**, not evidence. Where a rule
+from-memory reference is **needs-reference**, not evidence. Compare like with like (a
+phone app with phone apps). Where a rule
 bans what Tier-D
 ships, it is a false-positive *candidate* — the burden of proof is on
 the rule. Document the shipping reference for each disagreement. No
@@ -137,8 +138,9 @@ fix decays.
 - Evidence, not opinion: every "false positive" cites a specific
   Tier-D reference that ships the pattern. No reference →
   needs-reference, not a finding.
-- Right axis: content problem (this skill) vs enforcement
-  problem (`audit-gate-logic`). Do not claim a bypass finding.
+- Right axis: a rule that misses its own bug, or that later config
+  switches off, belongs here; ways to cheat a working rule go to
+  `audit-gate-logic`.
 - Remedy is real: a proposed remedy names an existing or addable
   token, not "use the right style".
 - Baseline honesty: confirm the sanctioned form actually passes
@@ -146,29 +148,21 @@ fix decays.
 
 ## Definition of Done
 
-- [ ] Every axis enumerated: detect-target, remedy, baseline,
-      sanctioned-token status
-- [ ] Each axis classified correctness vs taste
-- [ ] Taste rules reference-checked; disagreements cite a shipping
-      reference
-- [ ] Five contract clauses run per axis; remedy-coverage stated as
-      N of M
-- [ ] False-positives, folklore-tokens, missing-remedies,
-      non-teaching failures, unexpiring exceptions, regrowable
-      baselines flagged
+- [ ] Every axis read; the most-used detectors run against real code
+- [ ] Each problem rule shows one real wrong rejection or one real miss
+- [ ] Taste rules reference-checked against a comparable product
+- [ ] Rules without a remedy, folklore tokens, unexpiring exceptions and
+      regrowable baselines named
 - [ ] Freeze-test coverage confirmed or recommended
 - [ ] Self-critique applied
 - [ ] Read-only — propose, do not patch
 
 ## Output format
 
-1. Axis inventory: axis | detects | correctness/taste | remedy?
-   | reachable token? | teaches? | baseline-shrink-only?
-2. False-positive findings: axis | legitimate pattern rejected |
-   Tier-D reference | proposed remedy + token
-3. Governance gaps: remedy-coverage (N/M), folklore tokens,
-   non-teaching outputs, exception/baseline integrity
-4. Backfill burndown: un-remedied long-tail axes as tracked
-   items (→ `housekeep-backlog` `BL-` rows)
+1. Answer: which rules are wrong, worst first. For each: the rule, the
+   real code it wrongly rejects or misses (`file:line`), and the fix.
+2. Rules that are right but do not say what to do instead: one list.
+3. The sound rules, named in one line, and what you did not check.
+4. Baselines that could shrink now, with the current count.
 5. Handoffs: enforcement/bypass → `audit-gate-logic`; token
    SSOT → `housekeep-design`; justified divergence → `docs-adr`

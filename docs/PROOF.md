@@ -20,6 +20,29 @@ Most cases pass with or without the pack: current models already handle them. Th
 
 To run them yourself: `claude plugin eval . --case "task-*" --runs 3 --scaffold --allow-tools Edit Write --no-publish`, then `npm run eval:score`. Each set makes real model calls; ours cost about $4.40.
 
+## Real jobs on real repositories
+
+The evals above are short tasks. On 2026-12-26 we tested the skills on longer ones: "audit this app's security", "plan the backups", "add a filter to this page", each on a copy of one of eleven real repositories.
+
+**How it worked.** Every job ran twice in Cursor's command-line agent with a Grok model, once with `/skill-name` in front of the job and once without. The runs had no live databases, no GitHub and nobody to answer questions. Claude then read both results against the code. It was not told which result had used the skill.
+
+| | Skill better | No skill better | Tie |
+|:--|--:|--:|--:|
+| Version 2.20.0, 148 fair pairs | 55 | 89 | 4 |
+| Version 2.21.0, 112 fair pairs, mostly skills that had lost | 56 | 51 | 5 |
+
+**Why the skills lost.** Reports were longer and had empty template sections. Some skills did things nobody asked for: extra files, a commit, a package. A few had wrong or old instructions. And ten would have changed something live without asking, such as turning a feature on for real users.
+
+**What changed in 2.21.0.** 159 skills were rewritten. They answer first, leave out empty parts, say "not checked" when something was not checked, and ask before they touch anything live. In the second test both sides found about the same number of serious problems (295 with the skill, 294 without) and made about the same number of false claims (11 and 13). So a skill does not make a good model find more. It saves you typing the steps.
+
+**What this does not show.**
+
+- One run for each side of each job. The same job can go the other way next time.
+- The reviewer was not always fully blind: in about a third of the first pairs, the wording gave the skill away. The win rate was about the same in those pairs.
+- One model did the jobs. Claude Code with a Claude model may differ.
+- The second test was made mostly of skills that had lost the first one, so the two rows can't be compared directly. About eleven skills got small fixes after their second run, and those fixes were not run again.
+- We started 159 jobs, one for each skill we could test this way. Eleven gave no fair result: the run failed, or one side could see something it should not. In one of them, the run without the skill downloaded this very pack.
+
 ## Lean enough to stay whole
 
 <img src="screenshots/sizes-chart-en.svg" width="100%" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte line. mobile-rn-screen 23,448 to 16,530 bytes, enhance-web-web3d 21,868 to 16,439, enhance-capacitor-ui 21,395 to 16,380, audit-ux 18,720 to 16,226, mobile-emulator-test 18,059 to 17,673, housekeep-dead-code 18,029 to 16,856.">

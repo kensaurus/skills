@@ -72,8 +72,10 @@ Produce a requirements checklist before running anything.
 ## Phase 1 — Verify toolchain and dependencies  [LOW freedom — run exactly]
 
 1. Confirm each required runtime is present at the required version
-   (`node -v`, `python --version`, etc.). A mismatch is a blocker to surface
-   now, not at hour three.
+   (`node -v`, `python --version`, etc.). The pinned version (`.nvmrc`, CI)
+   decides, not a loose `engines` range. If it is installed or you may install
+   it, switch, run every check on it, and give the switch command in the report.
+   If not, it is a blocker to surface now, not at hour three.
 2. Confirm dependencies are installed and consistent with the lockfile
    (`npm ci` / `pnpm install --frozen-lockfile` / `pip install -r` / etc.).
    Prefer the reproducible/frozen install. Report, don't hide, install errors.
@@ -119,12 +121,16 @@ runs and reports code issues" (normal work for the task ahead).
 - env vars: <n>/<n> present (names only) — missing: <names or none>
 ### Verification commands
 - typecheck/lint/test/build: runs? <yes/no + note>
+### Changes made by this preflight
+- installed / created / deleted / rewritten: <paths or none>; servers: <stopped, or port left running>
 ### Blockers (must resolve before the long run)
 - none | <blocker + one precise ask/remedy>
 ```
 
 Only declare **READY** when the toolchain installs, required services are
-reachable, all config names are present, and each gate command executes. A
+reachable, all required config names are present (optional ones are notes), and
+each gate command executes and checks something. An exit 0 that found no input,
+or a gate that could not run here, is a note with its reason. A
 missing credential, unreachable service, or absent tool is a genuine blocker —
 ask one precise question immediately rather than starting a run that will fail.
 

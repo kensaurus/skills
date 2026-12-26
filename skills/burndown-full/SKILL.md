@@ -21,7 +21,7 @@ from-scratch re-search and the zero-hit gate `[LOW freedom — run exactly]`.
 
 ## Worked example
 
-> **Observe:** plan listed 8 files; fresh `rg Button2` finds 14 (plus a story and a re-export).
+> **Observe:** plan listed 8 files; fresh `rg Button2 .` finds 14 (plus a story and a re-export).
 > **Interpret:** the plan was a hypothesis; barrels were missed.
 > **Classify:** 6 extra call sites still-old; CHANGELOG mention is false-positive.
 > **Done:** re-search → 0 real hits; typecheck/lint/tests green.
@@ -85,7 +85,7 @@ Run an exhaustive, repo-wide search for MATCH. **Search the whole repo, not the 
 ```bash
 rg -n --hidden \
   -g '!node_modules' -g '!.git' -g '!dist' -g '!build' -g '!.next' -g '!coverage' -g '!*.lock' \
-  -e '<MATCH_PATTERN>'
+  -e '<MATCH_PATTERN>' .
 ```
 
 Deliberately hunt the categories plans habitually miss:
@@ -99,7 +99,7 @@ Deliberately hunt the categories plans habitually miss:
 
 If MATCH is multi-form (e.g. a symbol imported several ways), run a query per form and union the results. Don't trust a single grep to capture every flavor.
 
-**Write the result to a durable checklist file: `.cursor/burndown-state.md`.** This file is your working memory; it must survive context truncation. One line per (file + occurrence/role). Format:
+**Write the result to a durable checklist file: `.cursor/burndown-state.md`.** This file is your working memory; it must survive context truncation. If it already describes a different change, leave it and write `.cursor/burndown-<change>.md` instead. Keep it out of the commit, and change no docs beyond the lines the change touches. One line per (file + occurrence/role). Format:
 
 ```md
 # Burndown: <one-sentence change definition>

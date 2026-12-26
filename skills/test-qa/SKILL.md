@@ -17,7 +17,7 @@ Driver is **playwright-cli**, never Playwright MCP. Guest-vs-authed wander is
 Full QA of a live webapp as a senior QA engineer preparing a production
 release: user-story-driven coverage, CRUD, data-pipeline integrity, UX, and
 edge cases. This is **not** a page-navigation monkey test.
-Your turn ends after Phase 5 with every discovered route crawled and every CRUD entity proven after refresh — not after the crawl with CRUD still owed, and not with an auth-required page silently skipped instead of marked BLOCKED.
+Your turn ends after cleanup and the report (Phases 6–8, [references/details.md](references/details.md)) with every discovered route crawled and every CRUD entity proven after refresh — not after the crawl with CRUD still owed, and not with an auth-required page silently skipped instead of marked BLOCKED.
 
 Read `protocol-browser-anti-stall` before any browser step (Rule 0: manual &
 headed). Also `references/playwright-session-coordination.md` in that folder.
@@ -106,7 +106,7 @@ APP DISCOVERY:
 - Framework: [name + version]
 - Dev server: http://localhost:[port]
 - Auth: [provider + method]
-- Test account: [email / password, or "none found — ask user"]
+- Test account: [where it is stored, never the password; or "none found — ask user"]
 - Routes discovered: [count]
  - Public: [list]
  - Auth-required: [list]
@@ -121,8 +121,8 @@ APP DISCOVERY:
 
 ### 1a. Verify Dev Server Running
 
-Check the terminals folder for `npm run dev` / `pnpm dev` / `next dev`. If
-none, tell the user and stop.
+Check whether the dev URL answers. If not, start the project's own dev script
+in the background. If it can't start, report the error and stop.
 
 ### 1b. Load the app (own your session)
 
@@ -242,7 +242,13 @@ Stories come from the feature map, not a canned list.
 
 ## Phase 4: CRUD Testing  [LOW freedom — verify after refresh]
 
+**Non-prod only.** A local app can point at the live database, so check which one it
+uses first. On production, read only, unless the user agreed.
+
 For each CRUD-capable entity, run the lifecycle.
+
+Apps that save in the browser send no request. Then check the storage key, reload,
+close and reopen the browser, and change the same data in two tabs.
 
 ### 4a. Create
 
@@ -250,7 +256,7 @@ For each CRUD-capable entity, run the lifecycle.
 2. Fill realistic data: text `QA-TEST-[field]-[timestamp]`; domain-sane
    numbers/dates; valid select; non-default toggle
 3. `screenshot` before submit
-4. Submit; `requests` must be 2xx; `snapshot` + `screenshot` for success
+4. Submit; any `requests` must be 2xx; `snapshot` + `screenshot` for success
    feedback (toast, redirect, confirmation)
 
 **Record** the item's ID, name, and URL.

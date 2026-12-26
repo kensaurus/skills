@@ -46,8 +46,8 @@ DOC_EXT=" pdf doc docx xls xlsx xlsm ppt pptx csv txt md html htm xtx xml data z
 ARTIFACT_RE='/(node_modules|\.git|__pycache__|\.venv|\.next|\.cache)/'
 SECRET_RE='credential|keystore|\.p8$|\.p12$|\.pem$|\.key$|\.jks$|mobileprovision|\.cer$|\.der$|certsigningrequest|\.b64$|service-account|client_secret|google-services\.json|googleservice-info|oauth|private-key|backup_code|\.env$|play-publisher|apple-credentials|env-backups|recovery|2fa|mfa|totp|アクセスキー'
 
-if command -v sha256sum >/dev/null 2>&1; then sha() { sha256sum "$1" | awk '{print $1}'; }
-elif command -v shasum >/dev/null 2>&1; then sha() { shasum -a 256 "$1" | awk '{print $1}'; }
+if command -v sha256sum >/dev/null 2>&1; then sha() { sha256sum < "$1" | awk '{print $1}'; }
+elif command -v shasum >/dev/null 2>&1; then sha() { shasum -a 256 < "$1" | awk '{print $1}'; }
 else echo "need sha256sum or shasum" >&2; exit 69; fi
 if stat -f%z / >/dev/null 2>&1; then fsize() { stat -f%z "$1"; }; else fsize() { stat -c%s "$1"; }; fi
 lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
@@ -75,7 +75,7 @@ date_token() {  # $1 name, $2 parent name
 # Tab is whitespace to read(1) and collapses empty columns, so plan.tsv is re-separated with \037 first.
 expand_plan() {
   local header=1 source destination entity area project doc_type tags prefix catalog_root
-  while IFS=$'\037' read -r source destination entity area project doc_type tags prefix catalog_root exclude _rest; do
+  while IFS=$'\037' read -r source destination entity area project doc_type tags prefix catalog_root exclude date_in _rest; do
     if [ $header -eq 1 ]; then header=0; continue; fi
     [ -n "$source" ] || continue
     case "$source" in \#*) continue;; esac
@@ -105,7 +105,10 @@ expand_plan() {
       # Parent-folder date only inside a folder row; a loose file's parent is the old root.
       local parentForDate=""
       if [ -d "$source" ] && [ "$(dirname "$f")" != "$source" ]; then parentForDate="$(basename "$(dirname "$f")")"; fi
-      date="$(date_token "$name" "$parentForDate")"
+      date="$(date_token "$name" "")"
+      # A date the plan gives (read from the file's text) beats the parent folder's name, never the file's own.
+      if [ "$date" = undated ] && [[ "${date_in:-}" =~ ^20[0-9]{2}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$ ]]; then date="$date_in"; fi
+      if [ "$date" = undated ]; then date="$(date_token "$name" "$parentForDate")"; fi
       newName="$name"
       if [ "$action" = copy ] && [ "$prefix" = yes ]; then
         if ! [[ "$name" =~ ^(20[0-9]{6}|20[0-9]{2}-[0-9]{2}|20[0-9]{2}_) ]] && [[ "$name" != "${entity}_"* ]]; then

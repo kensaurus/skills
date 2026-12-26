@@ -49,6 +49,7 @@ Do **not** fire for "write the landing page" (→ `enhance-web-landing`) or
    number the founder supplied; "unmeasured" is written where no number exists
 2. decisions-are-theirs: monetization model, license, ICP, and budget came
    from the interview log in the founder's words, not from your recommendation
+   (interview skipped: the last recorded decision, marked "assumed")
 3. one-metric: the plan names one north-star and one activation event
 4. two-channels-max: no plan lists five channels; each carries its caveat
 5. plan-only: no copy, pricing, route, robots, or license edits
@@ -96,6 +97,11 @@ already answered.
 6. Geography and language: which market first (e.g. JP vs EN).
 7. Alternatives: the three things a buyer compares against.
 8. Constraints: brand, legal, store policy, team, "never do X".
+
+Interview skipped or impossible: take the last decision recorded in the repo, else
+your recommendation. When a repo decision already answers a point (a store subtitle, a price),
+read its reasons and do not list it as a fault. Mark it "assumed" in one line and build the plan on it. Do not
+list what was not given.
 
 Stop when the plan can be written. Close with the **decision log**. If the
 signup form has no "how did you hear about us" field, propose one in Phase 1
@@ -184,16 +190,11 @@ once, reverse trial / AI credits as a fix. The list with sources is in
 
 _Plan-only. Nothing changes until each phase is approved._
 
-## Decision log (founder's words)
-- Goal metric (90 d): …
-- ICP: …
-- Monetization: …
-- Budget: … h/week, … /month
-- Market/language: …
+## Short answer
+The one constraint, what to do about it, and the first task.
 
-## Inventory verdict
-| Area | Status | Worst gap | Evidence |
-|------|--------|-----------|----------|
+## This week
+3 to 5 tasks with hours that add up to the budget.
 
 ## Positioning statement
 For … who …, <product> is the … that …, unlike ….
@@ -221,11 +222,25 @@ keep / tune / switch — why, with the benchmark row it is judged against.
 - **Phase 5 — Monetize** → `plan-pricing` (approve first), `enhance-web-conversion` (pricing, upgrade prompts), `enhance-lifecycle-email` (trial expiry), `audit-payment-system`
 
 ## 30 / 60 / 90
-| Day | Metric | Target | Owner skill |
+| Day | Metric | Last known number | Target (a goal, not a forecast) | Owner skill |
+
+## Not now
+What to stop or park, and why.
 
 ## Weekly GTM review (after Phase 4)
 Funnel by source · activation cohort · top drop-off step · one experiment
 shipped · one launch or post.
+
+## Inventory (only rows with a gap)
+| Area | Status | Worst gap | Evidence |
+|------|--------|-----------|----------|
+
+## Decision log (founder's words)
+- Goal metric (90 d): …
+- ICP: …
+- Monetization: …
+- Budget: … h/week, … /month
+- Market/language: …
 
 ## Execution handoff
 Approve a phase → `workflow-gtm` runs it and re-reads the funnel table.

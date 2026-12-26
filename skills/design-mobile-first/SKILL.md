@@ -45,13 +45,14 @@ at 1440, stretched buttons). That is `audit-responsive`.
 
 1. **Check existing breakpoints:**
 ```bash
-cat tailwind.config.* | grep -A10 "screens\|breakpoints"
-rg "sm:|md:|lg:|xl:" --type ts | head -20
+cat tailwind.config.* 2>/dev/null | grep -A10 "screens\|breakpoints"   # v3
+rg "@theme|--breakpoint-" -g "*.css" -g "!node_modules" .                  # v4
+rg "sm:|md:|lg:|xl:" --type ts . | head -20
 ```
 
 2. **Check for existing mobile patterns:**
 ```bash
-rg "useMediaQuery|useBreakpoint|isMobile" --type ts --type ts
+rg "useMediaQuery|useBreakpoint|isMobile" --type ts .
 ls -la src/hooks/use*Mobile* src/hooks/use*Responsive* 2>/dev/null
 ```
 
@@ -103,6 +104,11 @@ Primary actions in a fixed bottom nav; `.safe-area-pb { padding-bottom: env(safe
 A fixed bar can hide the focused field: set `html { scroll-padding-bottom: <bar height> }`
 (and `scroll-padding-top` for a sticky header) so keyboard focus is never fully covered
 (WCAG 2.4.11, technique C43).
+
+The on-screen keyboard can also cover a fixed button. On a screen with a text field, open
+the keyboard and check that the field and the main button can still be reached. If not,
+put the button in the page flow.
+
 ```tsx
 <nav className="fixed bottom-0 left-0 right-0 border-t bg-background safe-area-pb">
  <div className="flex justify-around py-2">
@@ -151,7 +157,7 @@ Full components: [references/components.md](references/components.md) §Swipe to
 
 ## Mobile-Specific Components  [HIGH freedom]
 
-- Bottom sheet: backdrop + `y: '100%' → 0` panel, `rounded-t-xl max-h-[90dvh]` (`vh` ignores the mobile browser toolbar), drag handle via `useDragControls`; close on `velocity.y > 500` or `offset.y > 200`, plus a visible close button; `pb-safe` content
+- Bottom sheet: first reuse the repo's dialog or sheet. Only if none exists, build one on the native `<dialog>` with `showModal()`, which sits above every fixed bar, keeps focus inside and closes on Escape: `y: '100%' → 0` panel, `rounded-t-xl max-h-[90dvh]` (`vh` ignores the mobile browser toolbar), drag handle via `useDragControls`; close on `velocity.y > 500` or `offset.y > 200`, plus a visible close button; `pb-safe` content
 - Forms: stack fields, `sm:grid-cols-2` up; inputs `h-12` with `fontSize: '16px'` to prevent iOS focus-zoom; `w-full sm:w-auto h-12` submit
 
 Full components: [references/components.md](references/components.md) §Bottom Sheet, §Mobile-Optimized Forms.
@@ -165,7 +171,9 @@ Code: [references/pwa.md](references/pwa.md).
 
 ## Validation  [LOW freedom — do not skip]
 
-Run at a 390×844 viewport, then on a real phone:
+Run at a 390×844 viewport, then on a real phone, then once at 1440 wide. There, fixed
+buttons and sheets keep a sensible maximum width (for example `sm:max-w-md sm:mx-auto`),
+unless the repo's design rules say full width.
 
 | Check | Probe | Done |
 |---|---|---|
@@ -174,6 +182,7 @@ Run at a 390×844 viewport, then on a real phone:
 | Focus under fixed bars | Tab through a long form with the bottom nav visible | focused field never fully hidden |
 | Reduced motion | DevTools → Rendering → emulate `prefers-reduced-motion: reduce` | no travel; state changes still visible |
 | Safe area | iPhone with Dynamic Island + Android 16 gesture nav | nothing under the notch or home indicator |
+| Keyboard | focus each text field with the on-screen keyboard open | field and main button both reachable |
 | Inputs | focus each input on iOS Safari | font-size ≥ 16px, no focus-zoom |
 
 Also: thumb-zone CTAs · 60fps gestures · offline-graceful.

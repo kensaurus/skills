@@ -21,7 +21,7 @@ Copy this checklist and tick items as you go:
 - [ ] Step 3: Dead file cleanup: validate before deleting; fix .gitignore
 - [ ] Step 4: Dependency updates: research the changelog before a major bump
 - [ ] Step 5: Verify build, lint, and tests after updates
-- [ ] Step 6: Research-driven general cleanup; commit each phase separately
+- [ ] Step 6: Research-driven general cleanup; keep each phase apart (commit only if asked)
 - [ ] Step 7: Summary report from the Housekeep Report template
 ```
 
@@ -60,10 +60,14 @@ Works with **any project** — auto-detects tech stack, package manager, and str
 > Majors carry breaking changes; a blind upgrade turns maintenance into an outage.
 
 > **README must reflect reality, not aspiration.**
-> Only document what currently exists in the codebase.
+> Only document what currently exists in the codebase. Before you write what a
+> folder does, find the code that uses it. If nothing does, leave it out of the
+> README and report it as unused. Never explain a file from its name.
 
-> **Commit each phase separately.**
+> **Keep each phase apart.**
 > Documentation, cleanup, and dependency updates are independent concerns.
+> Commit only when the user asked for it, one commit per phase, on a branch
+> when the current one is the default. Otherwise list the files per phase.
 
 > **Parked-work register is a different skill.**
 > Unfinished plans, TODOs, skipped tests → `housekeep-backlog`. This skill
@@ -267,7 +271,7 @@ For each candidate file:
 | Build artifacts | Delete + verify in `.gitignore` |
 | `.bak` / `.old` / `.orig` files | Delete (git has history) |
 | IDE/OS artifacts | Delete + add to `.gitignore` |
-| Secret files committed | Delete + rotate secrets + add to `.gitignore` |
+| Secret files committed | Delete + add to `.gitignore`; report the key as leaked, first in the report. The user rotates it: a new key breaks every service that still uses the old one |
 | Deprecated code files | Verify unused → delete |
 
 ### 2c. Update .gitignore
@@ -300,8 +304,9 @@ becomes an outage.
 `ts-prune` is in maintenance mode; its author points to Knip. Do not add it
 to a project.
 
-What this skill still owns here: noting that the handoff is needed, and
-scheduling it. Record the finding and move on.
+What this skill still owns here: the list of what you already saw. For each
+file, export or package with no importer, give the search that shows it and "not
+deleted". Never write only "not scanned". Then name the skill that removes them.
 
 ---
 
@@ -335,19 +340,23 @@ govulncheck ./...
 
 ### 3b. Classify Updates
 
+Update only if the build and type check can run here. If they cannot, list the
+bumps and change nothing. First search for an import of each package: one that
+nothing uses is a removal candidate, not a bump.
+
 | Update Type | Risk | Action |
 |-------------|------|--------|
 | Patch (1.2.3 → 1.2.4) | Low | Auto-update |
 | Minor (1.2.3 → 1.3.0) | Low-Medium | Auto-update, verify build |
-| Major (1.2.3 → 2.0.0) | High | Research changelog first |
-| Security fix (any) | Critical | Update immediately |
+| Major (1.2.3 → 2.0.0) | High | Research, list it, apply only when the user names it |
+| Security fix, patch or minor | Critical | Update first |
+| Security fix that needs a major | Critical | Report at the top and ask |
 
 ### 3c. Update Strategy
 
 **Step 1: Fix vulnerabilities first**
 ```bash
 npm audit fix # safe fixes only
-npm audit fix --force # ONLY if safe fixes insufficient, review changes
 ```
 
 **Step 2: Update patch + minor**
@@ -365,16 +374,12 @@ npm install # install updated versions
 
 For each major version bump available:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<package-name> v<new-major> migration guide changelog breaking changes",
- "limit": 3,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
 
-Recognizing the package is not knowing this major's changes — read the fetched changelog as written rather than answering from memory. Only apply major updates if:
+Search: `<package-name> v<new-major> migration guide changelog breaking changes`
+
+Recognizing the package is not knowing this major's changes — read the fetched changelog as written rather than answering from memory. List each major
+with its breaking changes, and apply it only when the user names it. Recommend it when:
 - The migration is straightforward (no breaking API changes affecting this project)
 - The current major version is EOL or has known security issues
 - The project has tests to verify nothing breaks
@@ -400,14 +405,7 @@ npm test # if tests exist
 
 Research the recommended `.gitignore` for the detected ecosystem:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> gitignore best practices <current year>",
- "limit": 3,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `<framework> gitignore best practices <current year>`
 
 Cross-check with https://github.com/github/gitignore templates.
 

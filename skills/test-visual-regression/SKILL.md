@@ -14,7 +14,7 @@ determinism loop and 3× clean runs `[LOW freedom — run exactly]`.
 playwright-cli / project runner — never Playwright MCP.
 
 Establish a screenshot baseline for important UI states and wire diffing so
-unintended visual change fails CI.
+unintended visual change fails a check.
 
 **Functional tests prove the button works; visual tests prove it didn't move,
 shrink, lose styling, or overlap the next element.**
@@ -82,8 +82,11 @@ the harness done.
 
 ## Phase 3 — Wire the loop  [HIGH freedom]
 
-- Commit baselines after a human reviews them (a broken screen locks the bug)
-- CI required check; upload expected / actual / diff artifacts
+- Open every baseline image yourself and fix broken captures (a broken screen locks
+  the bug). Do not commit them: give the folder path and say "baselines need your review"
+- CI check only when the user asked for it: baselines made on CI's own image, expected /
+  actual / diff artifacts, within any limit the user set (such as no browser download).
+  Otherwise leave CI out and offer it in one line
 - Intentional UI changes update snapshots in the same PR (`--update-snapshots`)
 - Small anti-aliasing threshold only — never wide enough to hide real shifts
 
@@ -96,8 +99,8 @@ Save ad-hoc captures under `.playwright-mcp/`, not the repo root.
 - [ ] Tooling + snapshot config in place
 - [ ] Baseline scoped to key screens × breakpoints + critical states + DS primitives
 - [ ] Volatile regions masked; 3× local runs clean
-- [ ] Baselines human-reviewed
-- [ ] CI check + triptych artifacts
+- [ ] Every baseline opened by you; the user told they still need review
+- [ ] CI check + triptych artifacts, if CI was asked for
 - [ ] Update path documented
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
@@ -112,7 +115,7 @@ Save ad-hoc captures under `.playwright-mcp/`, not the repo root.
 
 1. Baseline plan: captured / excluded / why
 2. Determinism checklist: flakiness source → neutralization
-3. CI wiring: check, artifacts, update path
+3. Update path, and CI wiring if it was asked for
 4. Implement the harness; present artifact location
 
 ## Related

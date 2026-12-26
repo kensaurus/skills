@@ -41,25 +41,13 @@ Check what IS and IS NOT being monitored:
 
 Search for the latest Sentry recommendations for the detected framework:
 
-```json
-firecrawl:firecrawl_search
-{
-  "query": "<FRAMEWORK> sentry best practices configuration <current year>",
-  "limit": 5,
-  "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<FRAMEWORK> sentry best practices configuration <current year>`
 
 Scrape the Sentry official docs for the framework:
 
-```json
-firecrawl:firecrawl_scrape
-{
-  "url": "https://docs.sentry.io/platforms/<platform>/",
-  "formats": ["markdown"],
-  "onlyMainContent": true
-}
-```
+Read: https://docs.sentry.io/platforms/<platform>/
 
 Platform paths: `javascript/guides/nextjs`, `javascript/guides/react`, `javascript/guides/vue`, `javascript/guides/node`, `python/integrations/django`, `python/integrations/flask`, `go`, `java/guides/spring-boot`, `ruby/guides/rails`.
 
@@ -82,64 +70,24 @@ Output this report after all work is complete:
 ```markdown
 ## Sentry Monitor Report — [Project Name]
 
-### Configuration Detected
-- Organization: [org slug]
-- Project: [project slug]
-- Framework: [framework]
-- Platform: [browser/server/hybrid]
-- Sentry Config: [file path]
+### Findings, worst first
+For each: what is wrong, `file:line`, what it causes, the fix, and whether it is done.
+For a bug: what happened, why that state was possible, and the other callers checked.
 
-### Issues Addressed
+### Issues changed in Sentry
+| Issue ID | Title | Root cause | Status |
+|----------|-------|------------|--------|
 
-| Issue ID | Title | Events | Users | Bucket | Root Cause | Fix Applied | Status |
-|----------|-------|--------|-------|--------|-----------|-------------|--------|
-| XX-123 | ... | N | N | Bug | "query returns null when..." | "added explicit empty state..." | resolved |
-| XX-124 | ... | N | N | Noise | "browser extension injects..." | "added ignoreErrors pattern" | resolved |
+### Setup gaps
+Settings, blind spots, alerts (with thresholds) and source maps: only what is missing,
+with the change to make.
 
-### Seer AI Analysis
-
-| Issue ID | Seer Root Cause | Seer Suggested Fix | Used? | Notes |
-|----------|----------------|--------------------|-------|-------|
-| XX-123 | [Seer's root cause explanation] | [Seer's code fix summary] | Yes/No | [why used or why overridden] |
-
-### Root Cause Analysis Details
-
-For each Code Bug / Data Bug:
-
-**XX-123: [Title]**
-- **Seer analysis**: [summary of Seer's findings, or "N/A — below threshold"]
-- **What happened**: [runtime state that caused the crash]
-- **Why it happened**: [upstream reason — the actual root cause]
-- **Fix location**: [file(s) changed and what was changed]
-- **Why this fix is correct**: [1-2 sentences]
-- **Blast radius check**: [other callers verified unaffected]
-
-### Architecture Audit
-
-#### SDK Configuration
-- Current: [what's configured]
-- Gaps: [what's missing or suboptimal]
-- Recommended changes: [specific code changes]
-
-#### Monitoring Coverage
-- Covered: [what's being monitored]
-- Blind spots: [what's NOT being monitored but should be]
-- Recommended instrumentation: [specific additions]
-
-#### Alerting
-- Current alerts: [if any]
-- Recommended alerts: [with thresholds]
-
-#### Source Maps
-- Status: [working / broken / not configured]
-- Fix: [if needed]
-
-### Files Modified
-- [path] — [description]
-
-### Requires Manual Follow-Up
-- XX-125: [Title] — [why it cannot be fixed automatically]
+### Needs you
+- [what cannot be fixed or checked from here, and why]
 ```
+
+Leave out sections with nothing in them. Mention Seer only where its answer changed the
+fix.
 
 ---
 

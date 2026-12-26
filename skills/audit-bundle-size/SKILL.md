@@ -73,12 +73,8 @@ Identify:
 
 ### Vite / Rollup
 
-If `rollup-plugin-visualizer` is not installed:
-```bash
-npm install --save-dev rollup-plugin-visualizer
-```
-
-Add temporarily to `vite.config.ts`:
+If `rollup-plugin-visualizer` is not installed, do not add it: use `source-map-explorer`
+below. If it is, add temporarily to `vite.config.ts`:
 ```typescript
 import { visualizer } from 'rollup-plugin-visualizer';
 // in plugins array:
@@ -169,14 +165,9 @@ Below-fold widgets → `dynamic()` with a Suspense skeleton; navigation prefetch
 ## Phase 3: Research current alternatives  [HIGH freedom]
 
 For the largest offenders, check current alternatives:
-```json
-firecrawl:firecrawl_search
-{
-  "query": "replace <package-name> smaller alternative bundle size [current year]",
-  "limit": 3,
-  "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `replace <package-name> smaller alternative bundle size [current year]`
 
 Common swaps (research to confirm current state):
 - `moment` → `date-fns` or `dayjs` (much smaller, tree-shakeable)
@@ -190,7 +181,11 @@ Common swaps (research to confirm current state):
 ## Self-critique before applying  [LOW freedom — do not skip]
 
 1. Measured: First Load JS / gzip from a production build or the bundle analyzer, not "looks big"
-2. Behavior preserved: dynamic import has a loading state; do not delete a feature to save KB
+2. Behavior preserved: dynamic import has a loading state; do not delete a feature to save KB. For each piece you load later, answer:
+   - What happens before it arrives? Error reporting loaded late loses the first errors: queue them or leave it eager.
+   - What happened when nothing matched? Language files split per locale must keep the same fallback language.
+   - What state did it hold? A panel that now unmounts on close loses its text or chat.
+   - Can you open the screen it is on? If not, propose the change in the report instead of making it.
 3. Right owner: runtime slowness without payload evidence → `audit-performance`
 4. Analyzer honest: if the analyser was skipped, say what you used
 5. Remeasure after each fix class: no save claimed from inspection alone
@@ -198,6 +193,9 @@ Common swaps (research to confirm current state):
 ---
 
 ## Phase 4: Fix — ordered by size saved  [HIGH freedom]
+
+Take the few changes that give most of the saving, and stop. List the rest in the report
+with their sizes. Ten small edits for a few KB cost more in review than they save.
 
 ### Fix 1: Named imports (tree shaking)
 
@@ -242,7 +240,7 @@ const LazyPage = React.lazy(() => import('./pages/LazyPage'));
 ### Fix 3: Replace or remove over-sized dependencies
 
 Follow the research from Phase 3. For any replacement:
-1. Read the new library's docs via Context7 or Firecrawl before touching code.
+1. Read the new library's docs before touching code.
 2. Make the swap in one file, run `npm run build`, compare sizes before merging everywhere.
 
 ### Fix 4: Bundle splitting configuration
@@ -255,12 +253,16 @@ build: {
       manualChunks: {
         'react-vendor': ['react', 'react-dom'],
         'router': ['react-router-dom'],
-        'charts': ['recharts'], // or whatever charting lib
       },
     },
   },
 },
 ```
+
+Never name a group for a library that only a lazy route uses: React can end up inside
+that chunk, and then every page downloads it. On Vite 8 use `codeSplitting.groups` with
+React at the highest priority. After each change, open every lazy route: groups that
+import each other can crash a page.
 
 **Next.js** — configure `splitChunks` in `next.config.*` only if the default
 chunking is creating sub-optimal splits. Prefer `dynamic()` over manual config.
@@ -294,6 +296,16 @@ $PW -s=bundle-check console                       # no new errors
 ```
 
 ---
+
+## Report
+
+1. Answer first: what a first visit downloads, before and after, and what made
+   the difference.
+2. What you changed, biggest saving first, with sizes measured the same way.
+   For each: what a user could notice, or "nothing", and which screens you opened.
+3. What is left, biggest first, and why you left it.
+
+Leave out empty sections.
 
 ## Quick-reference: size targets
 

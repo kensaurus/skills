@@ -21,6 +21,8 @@ Where kenji is published and how users find it.
 
 Current npm version: see [npm package page](https://www.npmjs.com/package/@kensaurus/skills) or `npm view @kensaurus/skills version`.
 
+For people without a terminal: the `kenji-starter` plugin in the same marketplace (**Plugins → Add → Add marketplace → `kensaurus/skills`** in the Claude app) and `https://kensaurus.github.io/skills/kenji-starter.zip`. The `kenji` plugin can't be added in the chat app, because it has a `bin/` folder. Steps: [START-WITHOUT-A-TERMINAL.md](START-WITHOUT-A-TERMINAL.md). Why: [ADR-0026](adr/0026-a-starter-plugin-for-people-without-a-terminal.md).
+
 ## Official listings
 
 | Directory | URL | Status |

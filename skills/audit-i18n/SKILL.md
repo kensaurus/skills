@@ -55,7 +55,7 @@ These apply to every string in every locale:
 1. Observe: quote the source string or locale key (`file:line`) and the base-locale counterpart
 2. Interpret: does a native speaker get a next step, or a literal/dev-voiced phrase?
 3. Classify: hardcoded / missing key / too-literal / wrong-tone / format-mismatch / untranslated-key
-4. Severity: checkout, auth, and error strings first; `[TODO]` if you are not a native speaker
+4. Severity: checkout, auth, and error strings first; list what needs a native check in the report
 
 ## Worked example
 
@@ -112,7 +112,7 @@ Scan for:
 
 Use shell to scan (the codebase search tools may be slow on large repos):
 ```bash
-grep -rn 'placeholder="' src/ --include="*.tsx" --include="*.jsx" | head -30
+grep -rnE '(placeholder|title|alt|aria-label)="' src/ --include="*.tsx" --include="*.jsx"
 grep -rn '"en":' src/ --include="*.ts" --include="*.tsx" | head -20
 ```
 
@@ -157,7 +157,16 @@ findMissing(en, ja);
 This is the most important phase. For each locale, review every string
 against the natural-language principles at the top of this skill.
 
+Then read each main screen's file for text built in code: default names, status labels,
+toasts, prompts, server messages. List what you did not read.
+
 ### What to look for in each category
+
+**Names** — list each main feature's name in the menu, welcome, tour, page title and
+buttons; choose one.
+
+**Truth** — check in the code that every shortcut, button and feature the text names
+exists.
 
 **Error messages** — must guide, not blame, and tell the user what to do:
 ```json
@@ -244,14 +253,15 @@ Look for:
 - Numbers using the wrong decimal/thousands separator (1,234.56 vs 1.234,56)
 - Plural forms: English has singular/plural; many languages have more forms
 
-Save screenshots under `.playwright-mcp/`.
+Hide the capture folders from git first (`protocol-browser-anti-stall` §9). Before you
+report, check that `git status` shows only source and locale files.
 
 ---
 
 ## Self-critique before applying  [LOW freedom — do not skip]
 
 1. Evidenced: `file:line` + key, not "Japanese feels off"
-2. Native-or-TODO: if you are not a native speaker, mark `[TODO]`; do not ship confident wrong idiom
+2. Native check: write your best plain wording and list the key as "needs native review" in the report; never put a note in a string users see
 3. Completeness first: missing keys listed before quality nits
 4. Right owner: breakpoint overflow that is not locale-length → `audit-responsive`; WCAG → `audit-accessibility`
 5. **Do not delete copy** to "fix" i18n — extract or rewrite
@@ -291,11 +301,10 @@ Edit the translation files directly. Prioritise:
 
 ### Fix 3: Add missing locale keys
 
-For any key missing in a non-English locale, add a natural translation.
-If you don't have a native speaker for a locale, use a clearly-marked placeholder:
-```json
-"some_key": "[TODO: needs native Japanese review] {{count}} items selected"
-```
+For any key missing in a non-English locale, add a natural translation with the
+same placeholders and every plural branch the locale needs. Then render each
+plural key with 0, 1 and 2 through the app's own formatter: an empty result is
+a bug. List keys that need a native check in the report, not in the string.
 
 ### Fix 4: Fix number/date/currency formatting
 
@@ -312,30 +321,21 @@ new Intl.NumberFormat(locale, { style: 'currency', currency: 'JPY' }).format(123
 
 ---
 
-## Phase 6: i18n audit report
+## Check the edits
 
-```markdown
-## i18n Audit Report — [App] — [Date]
+Run the repo's type check and tests, repeat Phase 2, and open each changed screen in
+every language. If you cannot, say so in the first lines of the report.
 
-### Active locales
-[list with coverage % — keys present / total keys]
+---
 
-### Hardcoded strings found
-| File | Line | String | Action |
-|------|------|--------|--------|
-| src/components/Foo.tsx | 42 | "Save" | Extracted to key `buttons.save` |
+## Phase 6: Report
 
-### Translation quality issues fixed
-| Locale | Key | Before | After | Issue type |
-|--------|-----|--------|-------|-----------|
-| ja | errors.email_invalid | "無効なメールアドレス" | "メールアドレスが正しくないようです。入力内容をご確認ください。" | Too literal, not helpful |
+1. Answer first: can someone use the app fully in each language, and what still
+   shows in the wrong one?
+2. What you changed, grouped by kind (hardcoded text, missing key, wrong wording,
+   date, number or plural), with the count and the two or three most visible
+   examples, before and after.
+3. Keys that still need a native speaker, and strings you left alone and why.
+4. Coverage per language in one line: keys present / total.
 
-### Missing keys added
-[count per locale]
-
-### Formatting fixes
-[date/number/currency issues found and fixed]
-
-### Still needs native review
-[keys marked [TODO] that need a human native speaker]
-```
+Leave out empty sections and count tables. The full list of changed keys is in the diff; don't repeat it.

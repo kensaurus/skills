@@ -108,7 +108,7 @@ python -m pytest -k "test_format"
 ## Checklist
 
 - [ ] Test environment auto-detected (framework, config, patterns)
-- [ ] Research completed (Context7 docs, Firecrawl best practices)
+- [ ] Research completed (Context7 docs, web search for best practices)
 - [ ] Production errors checked (Sentry coverage gaps identified)
 - [ ] Tests follow AAA pattern (Arrange, Act, Assert)
 - [ ] Descriptive test names (`should [behavior] when [condition]`)

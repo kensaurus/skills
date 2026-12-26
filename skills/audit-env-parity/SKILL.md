@@ -34,7 +34,8 @@ Do **not** fire for "prove this laptop can run the suite" →
 1. Observe: quote the `process.env` / `import.meta.env` read and whether the name exists in each env
 2. Interpret: which runtime path breaks if that name is missing or public-prefixed?
 3. Classify: referenced-but-unset / naming drift / secret reuse / hardcoded / dead
-4. Severity: prod-missing or public-prefix secret = P0 / Critical
+4. Severity: prod-missing or public-prefix secret = P0 / Critical. A name you
+   could not look up is "unknown", goes under "Check by hand", and is never P0
 
 ## Worked example
 
@@ -62,6 +63,9 @@ Do **not** fire for "prove this laptop can run the suite" →
 **Referenced-but-unset** — Code reads it; an env that runs that path lacks it.
 P0 if prod-missing. Diff `.env.example` against real usage.
 
+**Used by only some callers** — One client reads the override, another ignores
+it, so one app talks to two backends. List every reader of each URL and key.
+
 **Set-but-unreferenced** — Dead vars. Low severity; they hide real config.
 
 **Naming drift** — `API_URL` vs `NEXT_PUBLIC_API_URL` vs `VITE_API_URL`.
@@ -72,6 +76,16 @@ make staging a different app than prod.
 
 **Hardcoded-should-be-config** — URLs, regions, magic values in code. Prod
 pointing at a dev resource (or reverse).
+
+**Scripts that write to an environment** — Read every script in the manifest, `scripts/`
+and CI that pushes config, schema, seeds or secrets. For each: which project it writes to,
+who picks that project, what it would send from a developer's machine (localhost URLs, test
+keys), and whether it asks first. A script that can overwrite production with local values
+is a P0, even when a README warns against it.
+
+**Behaviour drift** — Which branches and triggers can deploy to prod, dev-only
+routes served in prod, and allowed origins and sign-in URLs against the ports the
+app really uses.
 
 **Secret reuse** — Same secret across dev/staging/prod (a dev leak is prod).
 Prod secrets reachable from a dev context.
@@ -111,10 +125,13 @@ review flag.
 
 ## Output format
 
-1. Parity matrix: key × env (present/absent/unknown) + demanded-by-code
-2. Findings: missing/dead/misnamed/leaked-prefix/hardcoded/drift
-3. Secret handoff: `plan-secrets-audit`
-4. Fix plan: prod-missing first, then leaks, then drift
+1. The answer in three lines: which environments exist, and the worst gaps.
+2. Findings, worst first: what breaks and where, the name, the fix. Kinds:
+   missing, dead, misnamed, leaked prefix, hardcoded, drift.
+3. Check by hand: names you could not look up, in one list.
+4. Matrix, last: only names that differ between environments or are missing.
+5. Fix order: prod-missing first, then leaks, then drift. Secrets →
+   `plan-secrets-audit`.
 
 ## Related
 

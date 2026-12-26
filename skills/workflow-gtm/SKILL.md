@@ -88,15 +88,22 @@ Steps 3–6 run only for phases the founder approved. Mobile store products add
 
 - Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.
 - End each phase with one short result in plain words: what it produced, the evidence, and the next phase.
-- From the second phase on, keep `.cursor/workflow-gtm-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file; delete it when the run is done.
+- From the second phase on, keep `.cursor/workflow-gtm-state.md` current under six headings: Objective and approved scope; Decisions and why; Done, with the command and its result; Tried and failed, with the reason; Next action; Waiting for approval. Write facts, not your reasoning, and no secrets. Never commit the file. Delete it before the final report, also when you stop blocked; if a later session needs it, keep it and name it in the report.
 - After a compaction, or in a new session, load this skill again, read that file, check it against `git status` and the diff, and resume at the first unfinished phase. Only the user's own words are an approval: quote them in the file when they give one, and ask again when the file has no quote.
 - A phase that reads a lot (an audit, a crawl, a long log) may run in a subagent where the host has one. Brief it with the phase's inputs and take back only the findings. Phases that act on this session's diff, browser or working tree run inline.
 
 ## Step 1: Plan (read plan-gtm)  [LOW freedom — hand off, then stop]
 
+First walk the product once as a stranger, in each language it offers, and read
+its privacy and terms pages against the code. List what must be fixed before
+strangers arrive, with file and line, in the plan.
+
 > Load the `plan-gtm` skill now and follow it.
 
-Ends the turn with `plan-gtm.md`. Wait for phase approval.
+Ends the turn with `plan-gtm.md`. Wait for phase approval. If a recorded
+decision blocks the launch, offer two choices: keep it, or reverse it. For
+"reverse it", still write the first two weeks of tasks in order, with the skill
+for each, so a yes starts work.
 
 ## Step 2: Measure (read audit-analytics)  [HIGH freedom]
 

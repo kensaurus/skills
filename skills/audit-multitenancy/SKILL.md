@@ -160,7 +160,7 @@ Guards: jobs meant to span all tenants (billing roll-ups, retention sweeps) are 
 ### T5. Offboarding
 
 ```bash
-rg -n "(delete|remove|close|purge)\w{0,20}(Tenant|Org|Organization|Account|Workspace|Company)\b|offboard|(data|tenant|account)[_-]?export|export[_-]?(job|data|tenant|account)" -i -t ts -t js -t sql -g '!*.test.*' -g '!__tests__' . | head -100
+rg -n "(delete|remove|close|purge|leave|kick|revoke)\w{0,20}(Tenant|Org|Organization|Account|Workspace|Company|Team|Household|Project|Member|Membership|Seat)\b|offboard|(data|tenant|account)[_-]?export|export[_-]?(job|data|tenant|account)" -i -t ts -t js -t sql -g '!*.test.*' -g '!__tests__' . | head -100
 ```
 
 Passes: deleting a tenant deletes or anonymizes every tenant table (a foreign
@@ -168,7 +168,16 @@ key with ON DELETE CASCADE, or an explicit list), deletes its files by
 prefix, purges its cache and search entries, and exports first when the app
 promises an export.
 
+Then check that **one member can leave**: list every table, token claim, sync rule
+and cache that grants access. Remove, leave and delete-group must each clear all
+of them.
+
 Findings:
+- A former member keeps access through any of these: Critical.
+- First read what the app promises: the privacy text, the ADRs and the comment on
+  the migration. If keeping access is stated, it is not a leak. Report it as a
+  decision for the owner, quote the text, and name what still surprises, such as
+  a former member who can delete or hide shared items.
 - No tenant deletion path: Medium; High when the privacy policy promises deletion.
 - Deletion that misses files, search or cache: Medium.
 - An export that queries without the tenant scope: Critical (T2 on the most sensitive path).
@@ -230,10 +239,13 @@ Learned on live catalogs, where each of these was filed by mistake first:
 
 ## Output format
 
-A short summary in plain sentences (model, server paths, counts), then
-exactly one fenced `json` block, last. Put no other fenced block anywhere in
-the answer: a reader takes the first fence as the findings, so quoted code
-goes only in each finding's `code` field.
+Answer the question first in plain sentences: can one customer see another's
+data? Then the findings, worst first: what happens, who is affected, `file:line`,
+the fix. End with what was checked and what was not judged.
+
+Only when the caller asked for machine-readable output, end with exactly one
+fenced `json` block and put no other fence in the answer (a program takes the
+first one; quoted code goes in each finding's `code` field):
 
 ```json
 {

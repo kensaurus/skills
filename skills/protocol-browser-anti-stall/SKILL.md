@@ -133,6 +133,10 @@ SPAs (React, Next.js, Vue) fire `load` before hydration completes — never trus
 
 - Wait for a **specific UI landmark** that proves the app rendered (`run-code` + `waitFor`, or `find`).
 - If a spinner is showing, wait for it to reach `state: 'hidden'` rather than sleeping.
+- **Backend unreachable** (blank app, login that cannot finish): serve the repo's
+  own demo, schema or seed data from a small local stand-in kept outside the repo,
+  and point the dev server at it. Never point it at production. Only if that fails,
+  report the rest as not checked.
 
 ## 5. Anti-loop: max 4 attempts per goal  [LOW freedom — run exactly]
 
@@ -145,9 +149,8 @@ SPAs (React, Next.js, Vue) fire `load` before hydration completes — never trus
 
 Never repeat the exact same failing action without new evidence.
 
-**Fresh refs after every state change.** Refs from a stale `snapshot` are invalid after any
-navigate/click/fill/hover/key press. Re-`snapshot` before the next interaction. `click` also accepts
-a unique CSS selector, which survives state changes better than a ref.
+**Fresh refs.** Re-`snapshot` after a navigation, or when a ref is reported not found. `click` also
+accepts a unique CSS selector, which survives state changes better than a ref.
 
 ## 6. Evidence before retry  [LOW freedom — run exactly]
 
@@ -187,10 +190,16 @@ Actionable information beats a silent freeze.
 
 ## 9. Artifacts  [LOW freedom — run exactly]
 
-- Screenshots, snapshots, and logs go under **`.playwright-mcp/`** (gitignored):
+- Before the first capture, hide both folders from git. This changes nothing in the repo:
+
+  ```bash
+  for d in .playwright-mcp .playwright-cli; do git check-ignore -q "$d/x" || echo "$d/" >> "$(git rev-parse --git-path info/exclude)"; done
+  ```
+
+- Screenshots, snapshots, and logs go under **`.playwright-mcp/`**:
   `screenshot --filename .playwright-mcp/home-390.png`. Name by route + viewport/step.
-- The CLI also auto-writes snapshot `.yml` files to `.playwright-cli/` in the working directory —
-  also gitignored, never committed.
+- The CLI also auto-writes snapshot `.yml` files to `.playwright-cli/` in the working directory;
+  never commit them.
 - Sweep any stray root-level `*.png` / `*.log` into `.playwright-mcp/` before ending the session.
 
 ## 10. Parallel agents  [LOW freedom — run exactly]

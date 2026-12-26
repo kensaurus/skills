@@ -17,8 +17,8 @@ five-line review, the single-experiment rule, and the scorecard update
 `[LOW freedom — run exactly]`.
 
 The loop after `workflow-gtm`. Thirty minutes a week: read what the funnel
-did, name the one step that lost the most, ship one experiment against it,
-publish one thing, write it down. `iterate-post-launch` owns production
+did, name the one step that lost the most, draft one experiment against it
+and one post, write it down. Ship or publish only on the user's yes. `iterate-post-launch` owns production
 defects; this owns growth.
 
 Neighbors: `workflow-gtm`, `audit-analytics`, `docs-launch-kit`, `workflow-feedback-to-closure`.

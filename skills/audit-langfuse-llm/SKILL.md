@@ -20,22 +20,22 @@ CLI traces and playwright `[LOW freedom — run exactly]`. Read
 1. Observe: quote the trace, prompt version, token/cost, or live output
 2. Interpret: is quality, cost, or the pipeline actually broken?
 3. Classify: missing-trace / prompt / cost / eval / grounding / correct
-4. Severity: pipeline break or untraced prod feature = P0; cost/eval gap = P1
+4. Severity: wrong, empty or ungrounded output = P0; untraced feature, cost or eval gap = P1
 
 ## Worked example
 
-> **Observe:** after Playwright chat, `npx @langfuse/cli@1.4.0 api traces list` shows no new
+> **Observe:** after Playwright chat, `api observations list` shows no new
 > row; `app/api/chat/route.ts` calls `openai.chat` with no Langfuse wrap.
 > **Interpret:** the live path is uninstrumented — the static map was wrong.
 > **Classify:** missing instrumentation (pipeline break).
-> **Severity:** P0 — prod chat is invisible.
-> **Finding:** chat | P0 | no trace after live send | wrap the SDK call.
+> **Severity:** P1 — nobody can see prod chat quality.
+> **Finding:** chat | P1 | no trace after live send | wrap the SDK call.
 
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
 1. Concrete numbers: model + $/call or tokens, not "costs seem high"
-2. Live, not static: trigger the feature; missing post-trigger trace = P0
-3. Severity justified: P0 = pipeline break or untraced user-facing call
+2. Live where a local or staging build allows; never send test messages to production unless the user named it
+3. Severity justified: P0 = users get wrong, empty or ungrounded output; a missing trace is P1 unless billing or safety needs it
 4. Right owner: jailbreak/OWASP → `audit-llm-security`; token caps → `plan-llm-cost-guardrails`
 5. Keys stay in env: report host + presence, never secret values
 
@@ -90,84 +90,29 @@ Record: prompt source (Langfuse vs hardcoded vs config), eval setup, version/lab
 
 ---
 
-## Phase 1: Research LLM Best Practices
+## Phase 1: Follow the words first
 
-### 1a. Firecrawl Research
+For the two or three features people use most, trace one request from the
+screen to the model and back, in the code: the exact text the model receives
+(is it the content, or only a file name or title?), how much earlier
+conversation goes with it, output caps on every caller, how a stream is split
+and parsed, and what the user sees on an error or a fallback. Compare each
+prompt with what the feature promises. Wrong, empty or cut-off answers found
+here lead the report, above any tracing gap.
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "LLM observability best practices production monitoring [current year]",
- "limit": 5
-}
-```
-
-```json
-firecrawl:firecrawl_search
-{
- "query": "prompt engineering evaluation scoring hallucination detection [current year]",
- "limit": 5
-}
-```
-
-```json
-firecrawl:firecrawl_search
-{
- "query": "LLM cost optimization token usage model selection production [current year]",
- "limit": 5
-}
-```
-
-Scrape the top 2–3 results:
-
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<BEST_RESULT_URL>",
- "formats": ["markdown"]
-}
-```
-
-### 1b. Langfuse Documentation
-
-Langfuse docs for the detected setup:
-
-```json
-firecrawl:firecrawl_search
-{
- "query": "site:langfuse.com docs tracing prompts evaluation scores",
- "limit": 5
-}
-```
-
-### 1c. Context7 for LLM Framework Docs
-
-```json
-context7:resolve-library-id
-{
- "libraryName": "<DETECTED_FRAMEWORK e.g. langchain or vercel-ai>",
- "query": "Langfuse integration tracing observability"
-}
-```
-
-```json
-context7:query-docs
-{
- "libraryId": "<RESOLVED_ID>",
- "query": "Langfuse integration tracing observability"
-}
-```
+Check a framework or Langfuse API fact in its docs (Context7 or
+langfuse.com/docs) when a finding depends on it.
 
 ---
 
 ## Phase 2: Audit via Langfuse CLI
 
-Shell + Langfuse CLI. Require `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` in the env.
+Shell + Langfuse CLI, with `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` in the env. No keys: say so once, skip Phases 2 and 3b, and finish from code. The CLI has no trace or session list; `observations list` returns both ids.
 
 ### 2a. Trace Completeness
 
 ```bash
-npx @langfuse/cli@1.4.0 api traces list --limit 50
+npx @langfuse/cli@1.4.0 api observations list --is-root-observation --fields core,basic,io,metrics,trace_context --limit 50
 ```
 
 For each AI feature identified in Phase 0c, verify:
@@ -216,7 +161,7 @@ Flag hardcoded prompts as a finding — they should be migrated to Langfuse for 
 From trace data, analyze:
 
 ```bash
-npx @langfuse/cli@1.4.0 api traces list --limit 50
+npx @langfuse/cli@1.4.0 api observations list --fields core,basic,model,usage,metrics --limit 50
 ```
 
 Build a cost table from generation details (model, tokens, latency, cost):
@@ -251,11 +196,7 @@ Evaluate:
 
 ### 2e. Session and User Attribution
 
-```bash
-npx @langfuse/cli@1.4.0 api sessions list --limit 20
-```
-
-Verify:
+From the `userId` and `sessionId` fields in 2a, verify:
 - [ ] Sessions group related interactions (multi-turn conversations have one session ID)
 - [ ] User IDs are attributed (not all anonymous)
 - [ ] Session metadata is useful (page, feature, user segment)
@@ -295,7 +236,7 @@ Navigate to the feature, interact with it (fill form, click button, send message
 After triggering each feature, wait 5-10 seconds, then verify the trace landed:
 
 ```bash
-npx @langfuse/cli@1.4.0 api traces list --limit 5
+npx @langfuse/cli@1.4.0 api observations list --is-root-observation --limit 5
 ```
 
 Check:
@@ -356,100 +297,16 @@ For features where the AI should reference source data (RAG, summarization, data
 
 ## Phase 4: Report
 
-Generate a structured report with the following sections.
+1. Answer first, in two or three plain sentences: do users get good answers,
+   and what hurts most?
+2. Findings, worst first: what the user sees, evidence (`file:line`, trace id
+   or observed output), the fix.
+3. Cost, only from measured numbers: feature, model, tokens in and out, cost
+   per call, and the cheaper choice.
+4. Tracing, prompt and eval gaps in a short list.
+5. One line: what is fine, and what you could not check and why.
 
-```
-═══════════════════════════════════════════════════════
- LANGFUSE LLM QUALITY AUDIT REPORT
- Project: <PROJECT_NAME>
- Date: <DATE>
- Langfuse Host: <HOST_URL>
-═══════════════════════════════════════════════════════
-
-## 1. TRACE COVERAGE
-
-| Feature | Traced? | Generations? | Input/Output? | Metadata? | Status |
-|---------|---------|-------------|---------------|-----------|--------|
-| ... | ... | ... | ... | ... | ✅/❌ |
-
-Coverage: X/Y features traced (Z%)
-Missing instrumentation: [list features with no traces]
-
-## 2. PROMPT QUALITY
-
-| Prompt | Version | Label | System Msg | Few-Shot | Guardrails | Variables | Score |
-|--------|---------|-------|------------|----------|------------|-----------|-------|
-| ... | ... | ... | ... | ... | ... | ... | A-F |
-
-Hardcoded prompts found: [list files with inline prompts]
-Recommendations: [specific improvements per prompt]
-
-## 3. COST EFFICIENCY
-
-| Feature | Model | Avg Tokens (in/out) | Avg Latency | Est. Cost/Call | Recommendation |
-|---------|-------|---------------------|-------------|----------------|----------------|
-| ... | ... | ... | ... | ... | ... |
-
-Monthly estimate: $X (at current usage rate)
-Savings opportunity: $Y (by implementing recommendations)
-
-## 4. EVAL HEALTH
-
-| Metric | Status | Details |
-|------------------|-----------|----------------------------------|
-| Automated evals | ✅/❌ | [count and types] |
-| Manual reviews | ✅/❌ | [annotation queue status] |
-| Score distribution| ✅/❌ | [healthy spread vs clustered] |
-| Datasets | ✅/❌ | [count, freshness, coverage] |
-| Regression tests | ✅/❌ | [dataset run frequency] |
-
-## 5. PIPELINE INTEGRITY
-
-| Step | Status | Evidence |
-|-------------------------|--------|-------------------------------------|
-| FE triggers AI feature | ✅/❌ | [Playwright observation] |
-| API receives request | ✅/❌ | [network request captured] |
-| LLM call executes | ✅/❌ | [trace generation exists] |
-| Trace lands in Langfuse | ✅/❌ | [CLI verification] |
-| Result stored in DB | ✅/❌ | [Supabase query result] |
-| Result displayed in FE | ✅/❌ | [Playwright snapshot] |
-| Eval score recorded | ✅/❌ | [score attached to trace] |
-
-## 6. GROUNDING & HALLUCINATION
-
-| Feature | Source Data | AI Output Match | Hallucinations | Score |
-|---------|-------------|-----------------|----------------|-------|
-| ... | ... | ... | ... | A-F |
-
-## 7. SENTRY LLM ERRORS
-
-| Issue | Error Type | Events | Impact | Fix Needed |
-|-------|------------|--------|--------|------------|
-| ... | ... | ... | ... | ... |
-
-## 8. CRITICAL FINDINGS (Action Required)
-
-P0 — Must fix immediately:
-1. [finding with evidence]
-
-P1 — Should fix this sprint:
-1. [finding with evidence]
-
-P2 — Improvement opportunity:
-1. [finding with evidence]
-
-## 9. RECOMMENDATIONS
-
-| # | Category | Current State | Recommended State | Effort | Impact |
-|---|----------|---------------|-------------------|--------|--------|
-| 1 | ... | ... | ... | S/M/L | S/M/L |
-
-## 10. PDCA IMPROVEMENT RESULTS
-
-| Prompt | Baseline Score | Iter 1 Score | Iter 2 Score | Iter 3 Score | Final Score | Action Taken |
-|--------|---------------|-------------|-------------|-------------|-------------|--------------|
-| ... | ... | ... | ... | ... | ... | Promoted / Rolled back / Needs manual |
-```
+Leave out empty sections.
 
 ## Further reading
 

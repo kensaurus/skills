@@ -60,7 +60,7 @@ Before the full audit, scan for the highest-signal "AI-generated look" fingerpri
 - [ ] **Italic accent word** in every headline
 - [ ] **"01 / 02 / 03" numbered or monospace eyebrow labels** above every section
 
-Kill these first, then run the full audit.
+Kill these first, then run the full audit. Exception: a tell that the repo's README, design docs or tokens name as its style is identity, not slop. Keep it, refine it, and say so in the report. This also applies to the font swap in Fix Priority.
 
 ## Design Audit  [HIGH freedom]
 

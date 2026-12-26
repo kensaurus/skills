@@ -186,7 +186,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | Skill | What it does |
 |:------|:-------------|
 | `housekeep-backlog` | Inventory parked work — unfinished plans, deferred phases, TODO/FIXME, skipped tests, open findings — into a living BACKLOG.md that diffs… |
-| `housekeep-dead-code` | Remove dead code by category — one commit each, typecheck and tests between, bisect on red — then add a Knip ratchet |
+| `housekeep-dead-code` | Remove dead code one category at a time, typecheck and tests between, bisect on red |
 | `housekeep-design` | Consolidate a drifted design system into one token and component source of truth |
 | `housekeep-files` | Copy-not-move organizer for document trees: hash inventory, dry run, labeled copies, a catalog, every source verified |
 | `housekeep-gates` | Consolidate accreted CI gates, ratchets, and hooks into one required aggregator check |
@@ -288,7 +288,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 |:------|:-------------|
 | `burndown-full` | Drive a planned mechanical change to 100% repo coverage after a run stopped early |
 | `complete-everything` | Closure mode for one approved plan: finish every open item and connected deferral, verify each acceptance criterion, require… |
-| `handoff` | Compact the current conversation into a handoff document for a fresh agent: state, next steps, suggested skills, gotchas, saved to the OS… — `/handoff` only |
+| `handoff` | Compact the current conversation into a handoff document for a fresh agent: state, next steps, suggested skills, gotchas, saved to… — `/handoff` only |
 | `kenji` | Pick and start the right kenji playbook from a plain request — `/kenji` only |
 | `research` | Research current practice in official docs and on the web before a non-trivial change: gap analysis and a file-mapped plan, then the change… |
 

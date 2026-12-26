@@ -15,8 +15,7 @@ effort: high
 fact verification, per-page uniqueness, and the freshness contract
 `[LOW freedom — run exactly]`.
 
-Apply-now. In one 162-page programmatic test, comparison pages were 28% of
-the pages and took 78% of the clicks and six of seven leads. They also sit
+Apply-now. Buyers read comparison pages just before they choose. They also sit
 squarely inside Google's scaled-content-abuse policy when generated in bulk.
 This skill writes a few pages that survive both a buyer and a reviewer.
 
@@ -59,7 +58,7 @@ real query; skip alternatives nobody compares against.
 
 ### 2. Verify facts  [LOW freedom — run exactly]
 
-For each alternative: fetch its pricing page, feature/limits page, and docs this session (Firecrawl or WebFetch) — recognizing the product's name is not knowing its current prices or limits, so fetch even for products you know well. Record `URL · fetched date · quote` in a source
+For each alternative: fetch its pricing page, feature/limits page, and docs this session (any search or fetch tool) — recognizing the product's name is not knowing its current prices or limits, so fetch even for products you know well. Record `URL · fetched date · quote` in a source
 block at the bottom of the page. Product-side facts come from the repo
 (`pricing`, limits, feature flags) with file references. Anything
 unverifiable is omitted, not softened.
@@ -73,7 +72,7 @@ Shape per page (order may vary, sections may not be skipped):
 3. Where the alternative wins: honest, specific.
 4. Where this product wins: with a screenshot or a real artifact.
 5. **Migration** (migrate-from pages) — steps, code, data export/import, what does not carry over.
-6. FAQ: 3–5 real objections (→ FAQ JSON-LD via `enhance-web-seo`).
+6. FAQ: 3–5 real objections. Add FAQ JSON-LD (`enhance-web-seo`) only when a site serves the page as HTML; never in a plain Markdown file.
 7. Sources: the dated block from step 2.
 
 Voice: first person plural, plain claims, no superlatives, no mannered prose (throat-clearing openers, stacked hedges, triplets for rhythm, a closing line that restates the paragraph). If a paragraph
@@ -82,8 +81,8 @@ could sit on another vendor's page, rewrite it.
 ### 4. Freshness contract  [LOW freedom — run exactly]
 
 Frontmatter `lastVerified: YYYY-MM-DD`, `reviewEvery: 90d`; visible line
-"Prices and limits checked on …". Add a repo reminder (issue, cron, or
-`docs/launch` calendar row) for the next review. A page past its review date
+"Prices and limits checked on …". Suggest a reminder for the next review; add an
+issue, cron or `docs/launch` calendar row only if asked. A page past its review date
 gets re-verified or unpublished — never left stale.
 
 ### 5. Hand off

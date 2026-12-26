@@ -101,31 +101,19 @@ PROJECT CONTEXT:
 
 ## Step 1: Research Before Writing  [HIGH freedom]
 
-### 1a. Competitive Research (Firecrawl)
+### 1a. Competitive Research
 
 When the user describes a feature, research how others have solved it:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<FEATURE_TYPE> UX patterns best practices [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<FEATURE_TYPE> UX patterns best practices [current year]`
 
 Feature-type search queries (CRUD, dashboard, onboarding, e-commerce, social, CMS, search, settings): [references/research-and-questions.md](references/research-and-questions.md) §Feature-type search queries.
 
 Scrape the most relevant result for detailed patterns. Competitor rows in section 7 come from fetched pages, not memory — recognizing a product name is not knowing its current feature set; search the name as written:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<BEST_RESULT_URL>",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: <BEST_RESULT_URL>
 
 ### 1b. Technical Feasibility (Context7)
 
@@ -198,7 +186,7 @@ If similar functionality already exists, the PRD should extend it rather than du
 
 ### Rules
 
-1. Ask only what is truly unclear: usually a handful; if nothing is, say so and proceed
+1. Ask only what is truly unclear: five at most; if nothing is, say so and proceed
 2. **Number all questions** (1, 2, 3...)
 3. **Provide lettered options** (A, B, C, D) for easy response
 4. Make responding easy: user can reply "1A, 2C, 3B"
@@ -223,7 +211,7 @@ Numbered questions, lettered A–D options, closing with `Reply with selections 
 
 ### Template
 
-Ten sections, in order: Overview (problem, proposed solution) → Goals table with success metrics → User Stories (primary + edge case) → Functional Requirements as P0/P1/P2 checkboxes → Non-Goals → Technical Feasibility (existing vs new infrastructure, complexity table) → Competitive Analysis table from the Firecrawl research → UI/UX Considerations (screens, borrowed patterns, accessibility) → Data Model (tables used, SQL for new tables, RLS policies) → Open Questions.
+Eleven sections, in order: Overview (problem, proposed solution) → Goals table with success metrics → User Stories (primary + edge case) → Functional Requirements as P0/P1/P2 checkboxes → Non-Goals → Technical Feasibility (existing vs new infrastructure, complexity table) → Competitive Analysis table from the research → UI/UX Considerations (screens, borrowed patterns, accessibility) → Data Model (tables used, new data to store, who may read it; no SQL) → Acceptance criteria, including who is left out of each success metric → Open Questions, each with the default used until answered.
 
 Full template: [references/prd-template.md](references/prd-template.md).
 
@@ -235,13 +223,13 @@ List the feature's key user actions (usually one to five). For each, hand off to
 
 ## Step 5: Iterate  [HIGH freedom]
 
-Present the PRD, take the user's edits, resolve the open questions, and confirm it is ready to save before writing the file.
+Save the PRD as a draft with a default for each open question. Then present it, take the user's edits and update the file.
 
 ---
 
 ## Step 6: Save  [LOW freedom — run exactly]
 
-**Location:** `tasks/prd-[feature-name].md`
+**Location:** where the repo already keeps PRDs, specs or plans (often `docs/`). Only when there is no such folder: `tasks/prd-[feature-name].md`
 
 **Naming:**
 - All lowercase

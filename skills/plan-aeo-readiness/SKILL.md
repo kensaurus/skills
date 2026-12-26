@@ -33,7 +33,7 @@ only — no robots.txt, schema, or copy edits until approved.**
 
 ## Worked example
 
-> **Propose:** allow GPTBot/PerplexityBot in robots.txt; add an FAQ JSON-LD block on `/pricing`.
+> **Propose:** allow OAI-SearchBot/PerplexityBot in robots.txt; add an FAQ JSON-LD block on `/pricing`.
 > **Risk:** Cloudflare default blocks AI bots — citation frequency is zero until access exists.
 > **Keep-working:** `/docs` is SSR and already direct-answer-first.
 > **Phase:** Phase 1 — Unblock & expose.
@@ -41,9 +41,8 @@ only — no robots.txt, schema, or copy edits until approved.**
 
 ---
 
-Ranking #1 on Google no longer buys an AI citation. Overlap between top Google links
-and AI-cited sources has **dropped from ~70% to below 20%**. LLM-referred visitors
-convert markedly better than classic search traffic (~4.4x in one 2026 analysis).
+Ranking #1 on Google does not by itself buy an AI citation: the engines pick their own
+sources.
 
 This skill targets *LLM citation* — distinct from SERP rank (`enhance-web-seo`).
 
@@ -64,7 +63,9 @@ prerequisite — note and hand that layer to `enhance-web-seo`.
 ## The audit  [HIGH freedom]
 
 ### A · Can AI even read the site?
-- robots.txt: GPTBot, ClaudeBot, PerplexityBot, Google-Extended, and each engine's other current crawler tokens allowed? Check the engines' published token lists; the set changes.
+- robots.txt, in two groups. Check each engine's published token list; the set changes.
+  - **Search and answers:** OAI-SearchBot, Claude-SearchBot, Claude-User, PerplexityBot, Googlebot. Only a block here is finding #1. OpenAI says robots.txt may not apply to ChatGPT-User.
+  - **Training:** GPTBot, ClaudeBot, CCBot, Google-Extended. The owner's choice, so report it and do not call it a fault. Google-Extended also controls grounding in Gemini apps, but not Google Search.
 - CDN / Cloudflare: AI-bot blocking can be on by default; if the site sits behind a CDN, confirm bot access with a live fetch.
 - SSR vs JS-hidden: content behind client JS/login/paywall can't be cited.
 - llms.txt: present? Recommend describing site structure for AI systems.
@@ -75,23 +76,25 @@ prerequisite — note and hand that layer to `enhance-web-seo`.
 - Schema markup: FAQ, HowTo, Product, Review, Speakable JSON-LD valid.
 - Sub-query coverage: answers likely fan-out sub-questions.
 
-### C · Citable / authoritative? (Princeton GEO levers)
-- **Expert quotes / attribution** (~+41% citation probability).
-- **Statistics & data** (~+30%).
-- **Inline citations** to authoritative sources (~+30%).
-- **No keyword stuffing** (~-9%); hand AI-slop copy to `plan-antislop`.
+### C · Citable / authoritative?
+- **Expert quotes / attribution**, **statistics & data**, and **inline citations** to
+  authoritative sources: real ones the site can stand behind.
+- Never put a figure in the plan without its source, date and what was measured.
+- **No keyword stuffing**; hand AI-slop copy to `plan-antislop`.
 
 ### D · Entity & consensus (advisory)
 - Brand consistency across crawled sources; platform presence gaps. Note only.
 
 ### E · Measurability
-- Baseline citation monitoring across engines recommended.
+- Baseline citation monitoring across engines recommended. Not measured yet: say `not checked`.
 
 ---
 
 ## Procedure  [HIGH freedom — plan only]
 
-1. **Crawl-access first** (A) — blocked bots = finding #1.
+1. **Crawl-access first** (A) — a blocked search or answer bot = finding #1. Read the
+   repo's own decisions on bots first and keep to them. If access is already open, say so in one
+   line and lead with the pages engines would quote: out-of-date facts, passed deadlines, mismatched names.
 2. **Audit content shape & authority** (B, C) per key page.
 3. **Note entity/measurability** (D, E).
 4. **Score** by impact × effort.
@@ -111,13 +114,19 @@ prerequisite — note and hand that layer to `enhance-web-seo`.
 
 1. evidenced-not-assumed: robots/CDN/SSR checked on real URLs, not assumed open
 2. plan-only: no robots.txt, schema, or copy edits
-3. severity/phase justified: blocked bots are finding #1, not buried under schema polish
+3. severity/phase justified: blocked search or answer bots are finding #1, not buried under schema polish
 4. right-owner: classic meta/sitemap/OG → `enhance-web-seo`; slop copy → `plan-antislop`
 5. no-false-safety: do not promise rankings; citation frequency only; no manufactured quote-stuffing
 
 ---
 
 ## Report template — `plan-aeo-readiness.md`
+
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
 
 ```markdown
 # Answer-Engine Readiness Audit — <site>
@@ -130,9 +139,9 @@ _Audit-only. Nothing changes until each phase is approved._
 ## Verdict
 | Area | Status | Worst gap |
 |------|--------|-----------|
-| AI crawler access | ❌ | GPTBot blocked |
-| Content extractability | partial | answers buried |
-| Authority levers | weak | no stats/quotes |
+| AI crawler access | <ok, partial or blocked> | <what you saw, with URL or file:line, or not checked> |
+| Content extractability | <good, partial or poor> | <same> |
+| Authority levers | <good, partial or weak> | <same> |
 
 ## Findings
 | # | Page | Gap | Lever | Sev | Direction |

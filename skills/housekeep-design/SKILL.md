@@ -58,6 +58,9 @@ Neighbors: `design-system`.
 
 ## Phase 0 — Detect and scope  [HIGH freedom]
 
+Do only the part the user named. For one component, skip the 3-layer tokens and the icon and
+colour sweeps, and list other drift in the report.
+
 ### 0a. Consume an existing plan
 
 If a `plan-uiux-unification` plan exists (in `.cursor/plans/` or provided), read it fully —
@@ -90,19 +93,20 @@ canonical token file as the SSOT and note where duplicate/parallel token sets li
 ## Phase 2 — Detect every conflict (the drift inventory)  [LOW freedom — run the searches exactly]
 
 Search the whole repo (use Shell/`rg`, not the plan's file list) and build a durable
-checklist at `.cursor/housekeep-design-state.md`. Hunt each conflict class:
+checklist at `.cursor/housekeep-design-state.md`. Put the final decisions in the components
+README or the token file, because `.cursor/` is often git-ignored. Hunt each conflict class:
 
 ```bash
 # Raw values that should be tokens
-rg -n "#[0-9a-fA-F]{3,8}|rgb\(|hsl\([^v]" -g "*.{tsx,jsx,css,vue}"
-rg -n "(text|p|m|gap|rounded|w|h)-\[" -g "*.{tsx,jsx}"      # arbitrary values
+rg -n "#[0-9a-fA-F]{3,8}|rgb\(|hsl\([^v]" -g "*.{tsx,jsx,css,vue}" .
+rg -n "(text|p|m|gap|rounded|w|h)-\[" -g "*.{tsx,jsx}" .      # arbitrary values
 # Duplicate / near-duplicate tokens (same value, different name)
-rg -n "^\s*--" -g "*.css"                                    # then group by value
+rg -n "^\s*--" -g "*.css" .                                    # then group by value
 # Competing component implementations
-rg -n "function (Button|Card|Modal|Dialog|Input|Badge|Tabs)\b" -g "*.{tsx,jsx}" -l
-rg -n "<button |<input |<select |<a " -g "*.{tsx,jsx}"       # raw elements outside ui/
+rg -n "function (Button|Card|Modal|Dialog|Input|Badge|Tabs)\b" -g "*.{tsx,jsx}" -l .
+rg -n "<button |<input |<select |<a " -g "*.{tsx,jsx}" .       # raw elements outside ui/
 # Mixed icon libraries
-rg -n "from '(lucide-react|@heroicons|react-icons|@phosphor)" -g "*.{tsx,jsx}" -c
+rg -n "from '(lucide-react|@heroicons|react-icons|@phosphor)" -g "*.{tsx,jsx}" -c .
 ```
 
 Conflict classes to record:
@@ -158,9 +162,10 @@ completeness. Append any newly discovered occurrences and burn them down too.
 
 ---
 
-## Phase 5 — Install guardrails so drift can't recur  [LOW freedom — run exactly]
+## Phase 5 — Offer guardrails so drift can't recur  [LOW freedom — run exactly]
 
-Consolidation without guardrails regresses in a week. Add:
+New lint rules can fail everyone's build. Offer them in one line, and add them, or a
+plugin, only if the user or the approved plan asked:
 
 - **Lint-as-policy:** rules that block off-system styles — no raw hex/`rgb`/`hsl` in
   components, no arbitrary Tailwind values (`no-restricted-syntax` / a Tailwind lint
@@ -181,16 +186,16 @@ For a deeper guardrail install (hooks + CI gates), hand off to `enhance-agent-gu
   exceptions). Any hit → back to Phase 4.
 - **Visual equivalence:** playwright-cli before/after screenshots of key pages in light + dark;
   confirm no unintended visual change. Save to `.playwright-mcp/`.
-- **Build/typecheck/lint:** run the repo's commands; the new lint rules must pass.
+- **Build/typecheck/lint:** run the repo's commands; new lint rules must pass if you added them.
 
 ```markdown
 ## Design Housekeep — report
 **SSOT:** [token file] · 3-layer taxonomy established
 **Conflicts resolved:** tokens [N→M] · components [N→M] · icons [→1 lib] · arbitrary values [N→0]
 **Decision log:** [N] canonical choices recorded (.cursor/housekeep-design-state.md)
-**Migration:** [M] files updated · deprecated-form search → 0 hits
-**Guardrails:** lint-as-policy added (raw color/arbitrary/icon rules) · escape hatch documented
-**Verification:** build ✓ · lint ✓ · visual before/after equivalent (screenshots [paths])
+**Migration:** [M] files updated · deprecated-form search → [N] hits
+**Guardrails:** [added (which rules) / offered, not added] · escape hatch [documented / not]
+**Verification:** build [pass / fail / not run] · lint [pass / fail / not run] · before/after [same / different / not checked] (screenshots [paths])
 ```
 
 Leave `.cursor/housekeep-design-state.md` as an audit trail unless asked to delete it.

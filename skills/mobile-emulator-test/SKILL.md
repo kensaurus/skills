@@ -331,10 +331,10 @@ If the count is 0, Metro served a cached bundle. Restart Metro with a
 hard cache wipe:
 
 ```bash
-# Kill the Metro process holding port 8081
-lsof -i :8081 -t | xargs -r kill -9 # macOS / Linux
-# Windows / Git-Bash:
-netstat -ano | grep :8081 | awk '{print $5}' | sort -u | xargs -r -I{} taskkill //F //PID {}
+# Find who listens on 8081. Stop it only if you started it; otherwise use another port.
+lsof -tiTCP:8081 -sTCP:LISTEN # macOS / Linux, then: kill <that pid>
+# Windows / Git-Bash, then: taskkill //F //PID <that pid>
+netstat -ano | grep LISTENING | grep :8081
 
 # Restart with cache wipe (Expo example; adapt for bare RN / Capacitor)
 ( cd apps/<mobile-app> && npx --no expo start --clear --port 8081 ) &

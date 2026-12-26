@@ -1,32 +1,48 @@
-# Getting Started with kenji
+# Getting started with kenji skills
 
-A short guide for people who have never used agent skills. The playbooks are the same in Claude Code, Cursor, Codex CLI, Gemini CLI, and Antigravity CLI; only how you start one differs a little (see Step 4).
+For people who have never used an agent skill. You don't need to be a programmer to read this page. You do need an AI coding agent on your computer, because that is what does the work. If you only have a chat app, or you never open a terminal, use [Start without a terminal](START-WITHOUT-A-TERMINAL.md) instead.
 
----
+## What a skill is
 
-## What is this?
+An AI coding agent is a program that can read and change the files of an app when you ask it to. Claude Code and Cursor are two of them. Ask one to "fix the login page", and it decides by itself how careful to be: it may test the fix, or it may not.
 
-**kenji** is not a prompt library. It is a set of installed playbooks for [Cursor](https://cursor.com), Claude Code, Codex CLI, and Gemini CLI. You describe the job in chat — "audit my security", "grill me before I build", "fix this and ship it" — and a named workflow runs: look first, change, prove it, then go live.
+A **skill** is a recipe for that agent. Somebody has written down what to check first, what to do in which order, what to test, and when to stop and ask you. **kenji skills** is a pack of 165 recipes, and `/kenji` finds the right one for you.
 
----
+<img src="screenshots/how-it-works.gif" width="100%" alt="A short film in four steps. 1, you type /kenji the login page is broken. 2, kenji finds the written steps for that job among many, here Fix a bug. 3, your AI agent does them in order: make the bug happen, find the cause, fix it, test it again. 4, you see an example report and decide whether it goes live. A skill is a recipe for your AI agent.">
 
-## The idea in one picture
+| | You | Your agent |
+|:--|:--|:--|
+| **1** | Say the job in your own words: `/kenji the login page is broken` | |
+| **2** | | Finds the recipe for it and says in one line what you will get |
+| **3** | Answer if it asks you something | Does the steps in order |
+| **4** | Read the report, and decide what goes live | Tells you what changed, what it checked and what it did not check |
 
-<img src="screenshots/capture-kenji.svg" width="100%" alt="Animated capture of real output. The command /kenji with no job prints: What do you want to do? Say the job in your own words and I will pick the playbook and run it. Then a table of jobs and the skill for each, such as fix a bug and ship the fix: workflow-fix-and-ship.">
+[The same story as one picture](screenshots/how-it-works.png), if you want to print it or send it to somebody.
 
-Three things happen every time:
+## What is written in one
 
-1. **You say the job** in your own words.
-2. **Your agent follows a skill.** A skill is a written procedure: what to check first, what to test, what to prove.
-3. **You get a result you can check**: a test that passes, a finding with a file and line, a pull request.
+<img src="screenshots/skill-anatomy.png" width="100%" alt="What is written in a skill, in five rows: when to use it, the steps in order, what to prove, when to stop and ask, and what to tell you.">
 
-You only need to remember one command, `/kenji`. Everything else is optional.
+It is a text file, so you can read it before you use it. This is the one for a bug you want fixed and shipped: [workflow-fix-and-ship](../skills/workflow-fix-and-ship/SKILL.md).
+
+A recipe can't force the cook. Your agent can still skip a step or get something wrong, so read its report, above all the part about what was not checked.
+
+## Words you will meet
+
+| Word | What it means |
+|:--|:--|
+| **Terminal** | The window where you type commands. On Windows it is called PowerShell or Terminal, on a Mac it is Terminal. |
+| **Repo** | The folder with all the files of an app, and their history |
+| **Test** | A small program that checks whether a part of the app still works |
+| **CI** | A service that runs all the tests each time somebody changes the app. "CI is red" means that something failed. |
+| **Pull request** | A proposed change that somebody can read before it becomes part of the app |
+| **Deploy, ship, go live** | Put the change where real users see it |
 
 ---
 
 ## Step 1: Have an AI coding agent
 
-Any of these works: [Claude Code](https://code.claude.com), [Cursor](https://cursor.com), Codex CLI, Gemini CLI, or Antigravity CLI. You also need [Node.js](https://nodejs.org) 18 or newer for the install command.
+You need one of these: [Claude Code](https://code.claude.com), [Cursor](https://cursor.com), Codex CLI, Gemini CLI, or Antigravity CLI. You also need [Node.js](https://nodejs.org) 18 or newer for the install command.
 
 ---
 
@@ -69,7 +85,7 @@ From a clone you can also run `node bin/install.mjs --all`. That writes to all f
 
 ## Step 3: Restart your agent
 
-Close and reopen it. The playbooks are now active.
+Close it and open it again. It reads the skills when it starts.
 
 ---
 
@@ -79,7 +95,15 @@ Close and reopen it. The playbooks are now active.
 /kenji I want to add a way for users to invite friends
 ```
 
-`/kenji` names the one playbook that fits, says in a line what you will get, and runs it. If two playbooks fit, it asks you one question first. With no job after it, `/kenji` shows a short menu.
+`/kenji` names the one skill that fits, says in a line what you will get, and runs it. If two fit, it asks you one question first. With no job after it, `/kenji` shows a short menu.
+
+Some first jobs that change nothing, so you can see how it feels:
+
+```
+/kenji I'm new to this repo, orient me
+/kenji check my app for security problems, only report
+/kenji is the README still right? only report
+```
 
 How to type it in each agent:
 
@@ -90,7 +114,7 @@ How to type it in each agent:
 | Codex CLI | `$kenji` and the job, or pick it from `/skills` |
 | Gemini CLI | Say "use the kenji skill" and the job |
 
-That is the whole product. The rest of this page shows what a longer session looks like.
+That is all you need. The rest of this page shows a longer session, for people who build apps.
 
 ---
 
@@ -135,7 +159,7 @@ When you ask it to finish a whole plan (`complete everything`), a gate checks th
 /handoff finish the referral UI tomorrow
 ```
 
-You get a compact handoff document saved to your OS temp directory (never inside the repo), and the command prints its path. Tomorrow, paste that path into a fresh chat.
+You get a compact handoff document saved in `~/handoffs` (never inside the repo), and the command prints its path. Tomorrow, paste that path into a fresh chat.
 
 **The rhythm: orient → grill → build → prove → hand off.**
 

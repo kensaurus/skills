@@ -200,9 +200,9 @@ lib/
 | Boolean props | `is/has/should` | `loading` vs `isLoading` |
 
 ```bash
-rg "export (function|const|class) [a-z]" --type ts # lowercase component exports
-rg "use[A-Z]" --type ts # hook patterns
-rg "export default" --type ts -l | head -20 # mixed default/named exports
+rg "export (function|const|class) [a-z]" --type ts . # lowercase component exports
+rg "use[A-Z]" --type ts . # hook patterns
+rg "export default" --type ts -l . | head -20 # mixed default/named exports
 ```
 
 ### File organisation (feature-sliced)
@@ -226,9 +226,9 @@ Red flags:
 - Zod schemas inline in components
 
 ```bash
-rg "z\.object" --glob "*/components/*" # inline schemas
-rg "'use server'" --glob "*/components/*" # actions in wrong place
-rg "from '\.\." --type ts | head -20 # relative imports instead of @/
+rg "z\.object" --glob "*/components/*" . # inline schemas
+rg "'use server'" --glob "*/components/*" . # actions in wrong place
+rg "from '\.\." --type ts . | head -20 # relative imports instead of @/
 ```
 
 ### Pattern consistency
@@ -243,39 +243,15 @@ rg "from '\.\." --type ts | head -20 # relative imports instead of @/
 
 ---
 
-## Coherency report template
+## Report
 
-```markdown
-# Code Quality Audit
+1. One line: what blocks, and what is only drift.
+2. What you changed and how you checked it, if you changed anything.
+3. Findings, worst first: what goes wrong for the user or the next developer,
+   the files, the fix. Give one row to each pattern, with the number of files.
+4. Conventions to decide or write down, at most three.
 
-## Summary
-- Verdict: [one line — what blocks, what is drift]
-- Critical findings: X
-
-## Anti-patterns found
-| Pattern | Files | Severity |
-|---------|-------|----------|
-| useEffect for data | 3 files | High |
-| Index as key | 2 files | Medium |
-
-## Naming convention findings
-| Element | Expected | Actual | Files |
-|---------|----------|--------|-------|
-| Components | PascalCase | Mixed | 4 |
-
-## Organisation findings
-- Server actions found in: components/PaymentForm.tsx
-- Types scattered in: 6 component files
-
-## Priority fixes
-1. Move server actions to features/*/server/
-2. Replace useEffect data fetching with TanStack Query
-3. Standardise component naming to PascalCase
-
-## Conventions to document
-1. Decision on default vs named exports
-2. Where Zod schemas live
-```
+Leave out empty sections and count tables. Naming or folder style is a finding only when the repo mixes two ways.
 
 ---
 

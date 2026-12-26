@@ -14,7 +14,8 @@ license: MIT
 and CI floor `[LOW freedom — measure, then ratchet]`. Never start with the
 whole repo.
 
-Install and run the gate coverage cannot close. **Coverage proves the test
+Run the gate coverage cannot close. For a single run, use a temporary install and leave
+`package.json` as it was; add the tool and the CI floor only if asked. **Coverage proves the test
 *ran* the code; mutation testing proves the test would *notice* if the
 code were wrong.** The tool makes hundreds of small deliberate bugs
 (mutants) — flip `>` to `>=`, delete a statement, replace a return — and
@@ -50,7 +51,9 @@ Neighbors: `plan-test-coverage`, `test-unit`, `audit-gate-logic`, `housekeep-gat
 
 Identify the runner and pick the tool: **StrykerJS** (Jest / Vitest /
 Mocha, TS-aware), **mutmut** / cosmic-ray (Python), or the ecosystem
-built-in. Then scope — this step decides whether mutation testing
+built-in. `node:test` works through `@stryker-mutator/tap-runner`; if every mutant shows
+NoCoverage, add `--test-isolation=none` to its `tap.nodeArgs` and keep `-r`,
+`{{hookFile}}` and `{{testFile}}` there. Then scope — this step decides whether mutation testing
 *survives* in the repo:
 
 **Never start with the whole repo.** Each mutant is a test run. A 6-hour
@@ -106,7 +109,11 @@ fifty in a formatting helper.
 
 ---
 
-## Phase 3 — Wire into CI (sustainably)  [HIGH freedom; floor from measured score = LOW]
+## Phase 3 — Wire into CI, only when asked  [HIGH freedom; floor from measured score = LOW]
+
+Only when the user asked to add mutation testing to the repo. For a single run, stop
+after Phase 2: leave CI, agent rules and docs alone, skip the wiring items below, and
+offer the wiring in one line with its cost in CI minutes.
 
 - **Per-PR:** incremental mutation on changed files only, as a job wired
   into the aggregator gate (`housekeep-gates`).
@@ -128,6 +135,9 @@ fifty in a formatting helper.
 - [ ] Incremental mode on; timeouts and reporters configured
 - [ ] First run complete; baseline mutation score recorded
 - [ ] Every survivor triaged into missing-assertion / untested-branch / dead-code / equivalent, with fixes filed by class
+
+Only when CI wiring was asked for:
+
 - [ ] `break` threshold set from the measured score and wired to auto-tighten; resets require a separate reviewed PR
 - [ ] Per-PR incremental job in the aggregator gate; scheduled full run publishing the score
 - [ ] Agent-rule hook added: generated tests validated by mutation before done
@@ -143,10 +153,10 @@ fifty in a formatting helper.
 
 ## Output format
 
-1. Scope & config: mutated paths | exclusions | tool + modes
-2. Score report: baseline mutation score | per-module breakdown | coverage-vs-mutation gap (high coverage + low mutation score = assertion theater)
-3. Survivor triage: mutant | file:line | class | fix filed
-4. CI wiring: PR job, scheduled run, ratchet policy
+1. The score, and the survivors worth fixing, worst first: `file:line`, what a bug could do there, the missing check
+2. Other survivors by class, one line each class
+3. Scope and settings in one line: paths, exclusions, tool, run time
+4. CI wiring, if asked for: PR job, scheduled run, ratchet policy
 
 Implement the harness and triage. Strengthen tests only on approval —
 each fix is a reviewable change.

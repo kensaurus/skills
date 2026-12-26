@@ -107,7 +107,7 @@ Read the actual code being documented to ensure accuracy:
 - Confirm database schema matches any data documentation
 
 ### 4. Verification statement — so the docs rest on files you read, not assumptions
-Before writing docs, state:
+Before writing docs, state this in your working notes. In the final report, say only what you could not check:
 ```
 "Pre-documentation check:
 - Existing docs read: [list]
@@ -152,6 +152,8 @@ Guidelines:
 ## Documentation Types  [HIGH freedom]
 
 ### 1. API Documentation
+
+Before the functions, say in a few lines which server answers, who pays, and how a call flows from start to result. If a real call costs money or changes data, add mock code the reader can copy.
 
 Per function: one-line purpose → `### Signature` → `### Parameters` table (Name / Type / Required / Description) → `### Returns` → `### Example` → `### Errors` table (Error / Cause).
 Template: [references/templates.md](references/templates.md) §API Documentation.

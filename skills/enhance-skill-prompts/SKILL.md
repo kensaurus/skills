@@ -38,6 +38,10 @@ Read the target SKILL.md and determine:
 - **Existing example:** is the `## Worked example` a real few-shot (chain plus output shape on a concrete case) or a placeholder?
 - **Effort tier (T7):** which family the skill belongs to, and therefore which `effort:` it declares.
 
+- **Commands that work:** read each exact command as an agent would run it
+  (placeholders, paging, missing tools). One that cannot work is its own finding; fix
+  it only if the result stays what the skill already promises.
+
 State the classification before editing. It decides which techniques apply.
 
 ## Phase 1 — Apply T1–T8 (only where they fit)  [HIGH freedom]
@@ -149,12 +153,13 @@ If any invariant would break, revert that change and note it.
 
 Do not silently rewrite. Present, per skill:
 
-1. Classification: family | register | judgment points | fragile steps | has-example?
-2. Technique table: technique | applied? | where | why-skipped-if-not
-3. Section diffs: before/after for each change
-4. Invariant check: each invariant | holds?
+1. What changed and why, in plain words, most important first, with before/after
+2. Commands that could not work, and what you did about each
+3. Invariants: all hold, or which one is at risk
+4. One line: techniques skipped and why
 
-Apply on approval. For a batch, finish one skill as reference, get
+If the user asked for the change, apply it and report the diff. Ask first only when an
+invariant might break. For a batch, finish one skill as reference, get
 sign-off, then proceed.
 
 ## Phase 4 — Optional: tune against evals  [author-side]

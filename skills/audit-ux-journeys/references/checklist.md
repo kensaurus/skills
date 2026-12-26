@@ -25,7 +25,7 @@ fd -H 'page\.(tsx|jsx)' app/ src/app/ | sed 's|/page\..*||' | sort
 # Next.js Pages Router / Nuxt / SvelteKit / Remix
 fd -H . pages/ src/pages/ src/routes/ -t f -e tsx -e jsx -e vue -e svelte 2>/dev/null
 # SPA route config
-rg -n "path:\s*['\"]|createBrowserRouter|<Route" -g '*.{ts,tsx,js,jsx}'
+rg -n "path:\s*['\"]|createBrowserRouter|<Route" -g '*.{ts,tsx,js,jsx}' .
 ```
 
 ### Story quality bar
@@ -60,7 +60,7 @@ destination. Browser-verify the top 3 stories (menus can hide links that exist i
 ### IA2 — Orphan pages
 ```bash
 # All internal link targets
-rg -oN "href=[\"']/([^\"'#?]*)" -g '*.{tsx,jsx,vue,svelte,html}' -r '/$1' | sort -u > /tmp/linked.txt
+rg -oN "href=[\"']/([^\"'#?]*)" -g '*.{tsx,jsx,vue,svelte,html}' -r '/$1' . | sort -u > /tmp/linked.txt
 # Compare against route inventory — routes never linked are orphans
 ```
 - **Pass:** every route reachable via nav/link chain (or intentionally unlisted: legal, deep-links
@@ -70,7 +70,7 @@ rg -oN "href=[\"']/([^\"'#?]*)" -g '*.{tsx,jsx,vue,svelte,html}' -r '/$1' | sort
 ### IA3 — Dead ends
 Method: for each route, check for forward affordances (primary CTA, related links, next-step).
 ```bash
-rg -L -n "success|thank|complete|done" -g '*{page,Success,Confirmation}*' # then inspect for next-step CTA
+rg -L -n "success|thank|complete|done" -g '*{page,Success,Confirmation}*' . # then inspect for next-step CTA
 ```
 - **Red flag:** success/confirmation pages with no "what's next"; empty states with no action
   (also hand to `audit-ux` H9); 404 without a route home.
@@ -78,7 +78,7 @@ rg -L -n "success|thank|complete|done" -g '*{page,Success,Confirmation}*' # then
 ### IA4 — Label consistency
 ```bash
 # Nav labels vs page titles vs H1s — extract and diff
-rg -n "<(title|h1)|title:|headline" -g '*.{tsx,jsx,vue,svelte}' | rg -i "[A-Z]"
+rg -n "<(title|h1)|title:|headline" -g '*.{tsx,jsx,vue,svelte}' . | rg -i "[A-Z]"
 ```
 - **Pass:** nav label, page `<title>`, and H1 agree (± minor casing); one concept = one word
   product-wide (pick "Billing" *or* "Payments", never both).
@@ -101,7 +101,7 @@ predictor of task success in tree-testing literature.
 - Breadcrumbs on hierarchies ≥3 deep; current nav item highlighted (`aria-current="page"` or
   active state); page titles update per route (`document.title`).
 ```bash
-rg -n -i "breadcrumb|aria-current" -g '*.{tsx,jsx,vue,svelte}' -l
+rg -n -i "breadcrumb|aria-current" -g '*.{tsx,jsx,vue,svelte}' -l .
 ```
 
 ### IA8 — Search & filtering
@@ -120,9 +120,9 @@ rg -n -i "breadcrumb|aria-current" -g '*.{tsx,jsx,vue,svelte}' -l
 
 ```bash
 # Tab destinations and how the bar is drawn
-rg -n "NativeTabs|createBottomTabNavigator|<Tabs|ion-tab-button|position: ?'absolute'.*bottom: ?0" -g "*.{tsx,ts,html}"
+rg -n "NativeTabs|createBottomTabNavigator|<Tabs|ion-tab-button|position: ?'absolute'.*bottom: ?0" -g "*.{tsx,ts,html}" .
 # Long pages and sheets
-rg -n "<ScrollView|<FlatList|<FlashList|BottomSheet|ion-modal|presentation: ?'formSheet'" -g "*.{tsx,ts,html}" -c
+rg -n "<ScrollView|<FlatList|<FlashList|BottomSheet|ion-modal|presentation: ?'formSheet'" -g "*.{tsx,ts,html}" -c .
 ```
 
 - IA10: count destinations; 3–5 passes, a "More" tab or 6+ fails. Bar visible on every

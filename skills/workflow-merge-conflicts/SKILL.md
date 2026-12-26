@@ -21,7 +21,7 @@ Copy this checklist and tick items as you go:
 - [ ] Step 2: Find the primary sources for each conflict; read the intent
 - [ ] Step 3: Resolve each hunk; keep both intents; never --abort unasked
 - [ ] Step 4: Run the project's automated checks: typecheck, tests, lint
-- [ ] Step 5: Finish the operation; tree clean and checks green
+- [ ] Step 5: Finish the operation; no unmerged files or markers left, checks green
 ```
 
 ## How to reason
@@ -58,15 +58,19 @@ Copy this checklist and tick items as you go:
 3. **Resolve each hunk.** `[HIGH freedom]` Preserve both intents where possible. Where they are
    incompatible, pick the one matching the merge's stated goal and note the
    trade-off. Do **not** invent new behavior. Always resolve; never `--abort`
-   without the user's explicit instruction.
+   without the user's explicit instruction. Then read each resolved part once as
+   a whole. Keep the blank lines, commas and imports each side needs: in
+   Markdown, two notes with no blank line between them become one paragraph.
 
 4. **Run the project's automated checks** `[LOW freedom — run exactly]` — typecheck, then tests, then
    format/lint, using the repo's real scripts. Fix anything the merge broke;
    conflicts that merge cleanly at the text level can still conflict
    semantically.
 
-5. **Finish the operation.** `[LOW freedom — run exactly]` Stage everything and commit (or `git rebase
-   --continue` until all commits are replayed). Confirm the tree is clean and
-   checks are green before reporting done.
+5. **Finish the operation.** `[LOW freedom — run exactly]` Stage only the files you resolved;
+   Git has already staged the rest of the merge. Leave unrelated changes alone
+   and name them. Then commit (or `git rebase --continue` until all commits are
+   replayed). Confirm no unmerged files or conflict markers remain and checks are
+   green before reporting done.
 
 **Related:** `workflow-git-commit`, `workflow-pr`, `verification-before-completion`.

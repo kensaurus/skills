@@ -56,7 +56,9 @@ skill converts a single failure into a durable guard plus a regression check.
      wrong target, or a phase transition dropped work
    - context loss: forgot earlier state after compaction
 3. Pull evidence from the agent transcript, `.cursor/*-state.md` files,
-   `git diff`, and CI logs. Link the concrete artifacts.
+   `git diff`, and CI logs. Link the concrete artifacts. No transcript or log?
+   Rebuild the failure from the user's words, name the file and the report line
+   "reconstructed", and never call it captured.
 
 ## Phase 1 — Locate the harness gap  [HIGH freedom]
 
@@ -85,7 +87,10 @@ Before fixing, add something that fails on the captured failure:
 For premature-stop and false-completion classes, two guards are mechanical: (1) transcript audit — every claimed action maps to a tool result; (2) turn-ending check — the last paragraph of a turn lists done vs owed, and an owed item with no named blocker means the turn should not have ended. Encode those as the guard rather than a wording tweak.
 
 Confirm the guard actually fails against the current (unfixed) behavior — a
-guard that passes before the fix proves nothing.
+guard that passes before the fix proves nothing. Then try to get past it: the same
+failure in a second session after a good run, with the real check run but failing,
+and in other words. Each must be caught, and one honest run must pass. Keep these
+as tests.
 
 ## Phase 3 — Make the smallest durable fix  [HIGH freedom]
 
@@ -114,9 +119,11 @@ public behavior of unrelated skills unchanged.
 ## Harness Iteration — <date>
 Failure mode: <class> — <one-sentence description>
 Root gap: <missing/weak guard or conflicting rule>
-Guard added: <script/test/rule> — failed before, passes after
+Guard added: <script/test/rule> — <result before> / <result after>
 Durable fix: <smallest change>
-Validation: <check suite> → green
+Validation: <command> → <result as printed, red included>
+Not proven: <e.g. never run in the live host; known ways past it>
+Existing rules or guards changed: <file, before → after, or none>
 Lesson recorded: <where>
 ```
 

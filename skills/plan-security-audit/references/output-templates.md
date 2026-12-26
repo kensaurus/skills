@@ -1,18 +1,5 @@
 # Output Templates
 
-## Stack fingerprint
-
-```markdown
-- DB: Supabase / Postgres / other
-- Auth: …
-- Hosting: …
-- Client: web / RN / both
-```
-
-## Finding inventory checklist
-
-| Area | RLS | Secrets | Auth | Injection | Deps | Headers | Audited |
-
 ## Burndown
 
 | Area | Finding | OWASP | Evidence (path:line/config/dep@ver) | Severity | Effort | Risk-of-fix | Remediation |

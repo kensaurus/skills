@@ -127,6 +127,9 @@ Navigate the app's 3–5 most-used flows as a real user. Look for:
 - Empty/error states that have no message
 - Console errors and network failures during normal use
 
+Reading is always fine. Submit a form, create data or start an AI call on production
+only with a test account or the user's yes; otherwise stop before that click and say so.
+
 ```bash
 PW="npx --yes @playwright/cli@0.1.25"
 $PW -s=post-launch open --headed "<app-url>"     # then `goto` each primary page
@@ -138,14 +141,9 @@ $PW -s=post-launch screenshot --filename ".playwright-mcp/post-launch-<page>.png
 ### 1d. Research best practices for flagged areas
 
 For each signal category that surfaced issues:
-```json
-firecrawl:firecrawl_search
-{
-  "query": "<framework> <issue-type> fix best practices <current year>",
-  "limit": 3,
-  "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<framework> <issue-type> fix best practices <current year>`
 
 ---
 
@@ -183,7 +181,9 @@ Verify: [how to confirm it is fixed]
 Risk: [low / medium — explain if medium+]
 ```
 
-Present the plan to the user. Get confirmation before making changes.
+If the user asked you to run the round or fix things, show the list and go on with the
+code fixes. Ask first for a schema change, live data, or a visible redesign. If they
+asked only what to improve, stop here.
 
 ---
 
@@ -196,7 +196,8 @@ Work through the approved list one by one, following
 2. Make the surgical change. No refactoring unrelated code.
 3. Run the repo's lint/typecheck after each edit (Cursor: `ReadLints`). Fix introduced errors.
 4. For Supabase schema fixes (missing index, RLS policy):
-   - Deploy via MCP: `apply_migration` for DDL, `execute_sql` for data fixes
+   - Deploy only what the approved list names, on the confirmed project:
+     `apply_migration` for DDL. Changing or deleting real rows needs its own yes
    - Write the matching versioned migration file under `supabase/migrations/`
    - Verify the object exists: query `information_schema` / `pg_indexes` / `pg_policies`
 
@@ -209,7 +210,7 @@ After each fix, drive the specific flow that was broken:
 ```bash
 $PW -s=post-launch goto "<affected-page>"
 $PW -s=post-launch snapshot                       # confirm page renders correctly
-# … reproduce the original scenario as a real user …
+# … reproduce the original scenario as a real user (same rule for writes as 1c) …
 $PW -s=post-launch console                        # green (no new errors)
 $PW -s=post-launch requests                       # 2xx where it was failing
 $PW -s=post-launch screenshot --filename ".playwright-mcp/fixed-<flow>.png"
@@ -218,9 +219,10 @@ $PW -s=post-launch screenshot --filename ".playwright-mcp/fixed-<flow>.png"
 For Supabase fixes, re-run the failing query with `execute_sql` and confirm
 the performance improvement or policy correction.
 
-For Sentry issues: mark as resolved only after live verification confirms the
-fix, not before: call `update_issue` with the issue short ID and status
-`resolved` (or `resolvedInNextRelease` when the fix is not deployed yet).
+For Sentry issues: say which ones are ready to resolve. Resolve one only when the user
+asked for it or the approved list names it, and only after the fix is live and checked:
+call `update_issue` with the issue short ID and status
+`resolved`.
 
 `update_issue` needs the Triage skill on the Sentry MCP connection; if the tool
 is missing, resolve the issue in the Sentry UI instead.
@@ -235,13 +237,13 @@ is missing, resolve the issue in the Sentry UI instead.
 ### Signal sources checked
 - Sentry: [issue count, date range]
 - Supabase logs: [service, date range]
-- Supabase advisors: [ERROR count / WARN count]
+- Supabase advisors: [ERROR count / WARN count, or "not read: reason". Never write 0 for a source you could not read]
 - Live walkthrough: [pages tested]
 
 ### Improvements implemented
 | # | Source | Finding | Fix (file) | Verified |
 |---|--------|---------|-----------|---------|
-| 1 | Sentry | [error] | [file:line] | ✅ |
+| 1 | Sentry | [error] | [file:line] | [check and result, or "not run"] |
 
 ### Deferred (needs more investigation or is out of scope)
 | # | Finding | Why deferred | Recommendation |

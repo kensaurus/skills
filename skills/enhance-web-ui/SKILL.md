@@ -12,7 +12,7 @@ license: MIT
 
 # Enhance Page UI
 
-**Degree of freedom: MIXED.** Composition and tier judgment `[HIGH freedom]`; live read, DOM rects, three-viewport verify `[LOW freedom — run exactly]`.
+**Degree of freedom: MIXED.** Composition and tier judgment `[HIGH freedom]`; live read, DOM rects, four-viewport verify `[LOW freedom — run exactly]`.
 
 Turn an existing screen into a composed interface: calmer hierarchy, smarter
 content placement, expressive but purposeful motion, and artful transitions that
@@ -33,7 +33,7 @@ Neighbors: `enhance-web-redesign`, `design-frontend`, `plan-antislop`.
 1. Recon: primitives, tokens, real data contracts
 2. Rank: primary / secondary / metadata / actions / ambient
 3. Compose: subtract → group → pin → stage before decorating
-4. Verify: 1440/1024/800 + two squints + rect uniformity
+4. Verify: 1440/1024/800/390 + two squints + rect uniformity
 
 ## Worked example
 
@@ -46,7 +46,9 @@ Neighbors: `enhance-web-redesign`, `design-frontend`, `plan-antislop`.
 
 - Compose first: decoration was not the first edit
 - Real data: no mocked status/count; primitive patched if the bug repeats
-- Three viewports: no wrapped CTAs; dead slots collapse when empty
+- Four viewports: no wrapped CTAs; dead slots collapse when empty
+- Pressed twice: every button placed or moved was clicked twice, and does no harm the second time
+- Nothing orphaned: a component the change stopped using is deleted; keyboard focus still shows
 - Right owner: flow/IA → `enhance-web-ux`; breakpoints-only → `audit-responsive`
 
 ---
@@ -77,8 +79,9 @@ Neighbors: `enhance-web-redesign`, `design-frontend`, `plan-antislop`.
 > domain helpers. If the UI needs better visual feedback, first look for the real
 > status, timestamp, count, owner, error, progress, permission, or lifecycle data
 > that should drive it. If that data does not exist but is necessary for a solid
-> user experience, propose or implement the smallest backend/schema/API extension
-> instead of faking the state in the component.
+> user experience, name the missing field and propose the smallest backend change in
+> the write-up. Do not change a schema, API or live service unless the user asked for
+> it; never fake the state in the component.
 
 > **Respect density by viewport.** Desktop can hold layered metadata. Tablet
 > needs tighter grouping. Narrow screens need progressive disclosure and no
@@ -105,12 +108,12 @@ UI ENHANCE /<route-or-component>
 - [ ] 0. DOMAIN: product class -> colour-tier + density-tier (see Domain Colour Tier)
 - [ ] 1. RECON: route, component tree, data fields, tokens, primitives, wrappers
 - [ ] 2. CONTENT RANK: primary, secondary, metadata, actions, ambient
-- [ ] 3. LIVE READ: 1440 / 1024 / 800 screenshots + DOM rect measurements
+- [ ] 3. LIVE READ: 1440 / 1024 / 800 / 390 screenshots + DOM rect measurements
 - [ ] 4. PAIN MAP: crowding, dead space, weak hierarchy, dup info, wrapper collapse,
  conditional-slot zero-state, monochromatic surfaces, hard cuts, bland motion
 - [ ] 5. COMPOSITION PLAN: move, group, pin, crop, reveal, fade, animate
 - [ ] 6. IMPLEMENT: primitive-level fixes first, smallest site-level diffs after
-- [ ] 7. VERIFY: three viewports + DOM uniformity + squint-for-colour-distinction
+- [ ] 7. VERIFY: four viewports + DOM uniformity + squint-for-colour-distinction
  + reduced motion + dark/light if supported
 - [ ] 8. WRITE-UP: before pain -> design principle -> after behavior
 ```
@@ -209,12 +212,15 @@ Rules:
 
 ## Step 3 - Live Read  [LOW freedom — run exactly]
 
-Inspect the page at:
+First list the page's states: signed out, signed in, empty, loading, error, full
+list. Polish each one, from the code if you cannot open it. In the write-up, name
+every state you left unchanged or did not see. Then inspect the page at:
 
 ```
 1440 x 900 desktop composition
 1024 x 700 tablet / split-screen stress
 800 x 700 narrow desktop / large mobile stress
+390 x 844 phone
 ```
 
 For each viewport, note:

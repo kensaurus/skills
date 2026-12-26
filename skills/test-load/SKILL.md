@@ -43,7 +43,7 @@ Load against production only with explicit sign-off and rate caps — an uncappe
 
 ## Phase 0 — Detect stack and set targets  [HIGH freedom]
 
-- Tool: **k6** preferred (scriptable, CI-friendly); Artillery as fallback
+- Tool: what is installed, k6 first, else Artillery through npx. Write one script, for the tool you can run here, and check that the rate cap really limits requests
 - Target env + auth method
 - **Goal first** (without it the test is noise):
   - Expected peak concurrency (ads / launch)
@@ -108,6 +108,9 @@ Keep the reusable script in the repo as a reviewable change (commit only when as
 2. Results: profile | VUs | throughput | p50/p95/p99 | errors | vs SLO
 3. Breaking point: where, why, graceful vs cascade
 4. Handoff: `backend-db-performance`, `backend-patterns`, `audit-resilience`, `audit-infra-cost`
+
+Only a design was asked for, or no safe target exists: give the design, the smoke
+result, and one line on what has not been measured. Leave out 2 to 4.
 
 ## Related
 

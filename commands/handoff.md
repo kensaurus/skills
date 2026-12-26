@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Follow the **`handoff`** skill: write a handoff document summarizing the current
 conversation — state, ordered next steps, suggested skills, gotchas — so a fresh
-agent can continue the work. Save to the OS temp directory (not the workspace),
+agent can continue the work. Save to `~/handoffs` (not the workspace),
 redact secrets, reference existing artifacts by path instead of copying them,
 and report verification state honestly per `verification-before-completion`.
 

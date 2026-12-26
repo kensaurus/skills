@@ -31,6 +31,7 @@ Neighbors: `workflow-quality-gate`.
 2. Interpret: can untrusted input reach a query, HTML, or object-id?
 3. Classify: injection / IDOR / secret / header / dep-CVE / hand-off
 4. Severity: exploitable data access or hardcoded secret = Critical
+5. Disprove: before you report it, read the guard on that path to its last line and name the input that still gets through. If no input does, drop it. Say what you ran and what you only read
 
 ## Worked example
 
@@ -56,7 +57,12 @@ Before auditing, discover the tech stack and attack surface:
  - Where tokens are stored (cookies, localStorage, headers)
  - How permissions/roles are enforced
 
-3. Identify the data flow:
+3. List who can get a session and what that costs the owner:
+ - Guest or anonymous sign-in with no CAPTCHA resets every per-user limit
+ - What stays in the browser after logout (keys, tokens, drafts)
+ - What makes a user an admin, and whether the server checks it too
+
+4. Identify the data flow:
  - Where user input enters the system
  - How data is validated and sanitized
  - How data reaches the database
@@ -67,36 +73,18 @@ Before auditing, discover the tech stack and attack surface:
 
 Fetch current OWASP and security best practices for the detected stack:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> security best practices OWASP <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<framework> security best practices OWASP <current year>`
 
 Scrape the OWASP Top 10 for the relevant platform:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "https://owasp.org/Top10/",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: https://owasp.org/Top10/
 
 Also check for known CVEs in dependencies:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<package-name> CVE vulnerability <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Run the package manager's own audit (`npm audit`, `pip-audit`), then for anything it
+flags, search: `<package-name> CVE vulnerability <current year>`
 
 ---
 
@@ -115,6 +103,11 @@ Patterns that indicate security findings:
 ---
 
 ## Step 3: Automated Code Scan  [HIGH freedom]
+
+Follow the app's most valuable secret or record first: where it is stored, every
+request that carries it, who picks the address, who can call the code that reads
+it. That trace leads the report. The lists below only catch what it missed; a
+missing header or ignore pattern is Low unless it opens a hole you can name.
 
 ### Authentication Audit
 
@@ -243,41 +236,15 @@ const env = envSchema.parse(process.env);
 4. Right owner: session/route×gate/`getSession` → `audit-auth-flows`; RLS → `plan-rls-audit`; LLM → `audit-llm-security`
 5. No-false-safety: headers or middleware alone ≠ authorization
 
-## Output: Security Audit Report
+## Output
 
-```markdown
-## Security Audit: [Project Name]
+1. Verdict in one line: can someone read, change or spend what isn't theirs
+   today?
+2. One table, worst first: severity, what an attacker gains, `file:line`, the
+   fix. An advisory counts only if the vulnerable code is reachable here.
+3. One line each: what you checked and found sound, what you could not check.
 
-### Tech Stack
-- Framework: [name + version]
-- Auth: [library + pattern]
-- Database: [ORM + provider]
-- Security packages: [list]
-
-### Critical Issues (must fix)
-| # | Category | Finding | File | Recommendation |
-|---|----------|---------|------|----------------|
-| 1 | Auth | JWT secret hardcoded | config.ts:12 | Move to env var |
-
-### High Risk (should fix soon)
-| # | Category | Finding | File | Recommendation |
-|---|----------|---------|------|----------------|
-
-### Medium Risk (improve when possible)
-| # | Category | Finding | File | Recommendation |
-|---|----------|---------|------|----------------|
-
-### Passed Checks
-- [list of security areas that are properly implemented]
-
-### Dependencies
-- Critical CVEs: [count] — [details]
-- High CVEs: [count]
-- Outdated packages: [count]
-
-### Research Sources
-- [URL] — [what it confirmed or revealed]
-```
+Leave out empty sections and count tables.
 
 Session / route×gate / `getSession()` findings belong on `audit-auth-flows`,
 not in this OWASP checklist.

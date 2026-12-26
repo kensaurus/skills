@@ -61,17 +61,17 @@ Do not add a second navigation, sheet, list, or haptics library when one is inst
 # Stack + versions (the recipes in references/ are version-gated)
 grep -E '"(expo|react-native|react-native-reanimated|@shopify/flash-list|@legendapp/list|@gorhom/bottom-sheet|expo-haptics|expo-symbols|react-native-safe-area-context|@capacitor/core|@capacitor/haptics)"' package.json
 # Navigation model
-rg -n "NativeTabs|unstable-native-tabs|createBottomTabNavigator|<Tabs" -g "*.{tsx,ts}" | head
+rg -n "NativeTabs|unstable-native-tabs|createBottomTabNavigator|<Tabs" -g "*.{tsx,ts}" . | head
 # Chrome drawn in JS
-rg -n "position: ?'absolute'.*bottom: ?0|tabBarStyle|headerShown" -g "*.{tsx,ts}" -c
+rg -n "position: ?'absolute'.*bottom: ?0|tabBarStyle|headerShown" -g "*.{tsx,ts}" -c .
 # Feedback today
-rg -n "TouchableOpacity|TouchableHighlight|Pressable|Haptics\.|impactAsync|selectionAsync" -g "*.{tsx,ts}" -c
+rg -n "TouchableOpacity|TouchableHighlight|Pressable|Haptics\.|impactAsync|selectionAsync" -g "*.{tsx,ts}" -c .
 # Long pages and lists
-rg -n "<ScrollView|<FlatList|<FlashList|<LegendList|<SectionList" -g "*.{tsx,ts}" -c
+rg -n "<ScrollView|<FlatList|<FlashList|<LegendList|<SectionList" -g "*.{tsx,ts}" -c .
 # Capacitor edge-to-edge state
-rg -n "viewport-fit=cover|safe-area-inset|SystemBars|StatusBar\.setBackgroundColor" -g "*.{html,css,ts,tsx}"
+rg -n "viewport-fit=cover|safe-area-inset|SystemBars|StatusBar\.setBackgroundColor" -g "*.{html,css,ts,tsx}" .
 # Android back handling
-rg -n "predictiveBackGestureEnabled|addListener\('backButton'|BackHandler" -g "*.{ts,tsx,json}"
+rg -n "predictiveBackGestureEnabled|addListener\('backButton'|BackHandler" -g "*.{ts,tsx,json}" .
 ```
 
 Record `STACK · NAV · LISTS · FEEDBACK · CHROME · BACK` in six lines before any edit.
@@ -138,10 +138,10 @@ Report format:
 **Stack:** [Expo SDK n / RN n / Reanimated n | Capacitor n] · **Score:** [before]/10 → [after]/10
 **Chrome:** [NativeTabs | native stack | sheets] replaced [JS tab bar, header]
 **IA:** home [14 → 4] cards; [n] flows moved to sheets; primary action in thumb zone
-**Lists:** [screen] → [FlashList v2 | LegendList] · fling clean ✓
-**Motion:** one spring set · reduced motion ✓ · **Haptics:** [events] · setting ✓
-**Type/icon/color:** body [16sp] · [symbol set] · accents [6 → 2] · contrast ✓
-**Verification:** before/after screenshots [paths] · typecheck ✓ · tests ✓
+**Lists:** [screen] → [FlashList v2 | LegendList] · fling [clean / drops frames / not tested]
+**Motion:** [n] spring sets · reduced motion [works / not tested] · **Haptics:** [events] · setting [yes / no]
+**Type/icon/color:** body [16sp] · [symbol set] · accents [6 → 2] · contrast [lowest ratio]
+**Verification:** before/after screenshots [paths] · typecheck [pass / fail / not run] · tests [pass / fail / not run]
 **Open:** [what is still failing on the card and why]
 ```
 

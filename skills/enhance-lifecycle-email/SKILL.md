@@ -61,6 +61,7 @@ Do **not** fire for "design the welcome email" alone → `design-email`.
 | **Trial expiry** | `trial_ends_at − 3d`, `−1d`, `0`, `+3d` | `checkout_completed` | **split by `activated`**: activated → what you built and what happens to it, price, one CTA; stalled → help to value, no discount |
 | **Limit reached** | `limit_reached { resource }` | `checkout_completed` | what unlocks, price, one-click; mirrors the in-app prompt |
 | **Win-back** | no session for 30 d (activated users only) | any session | one email, then stop; new-feature framing |
+| **Regular summary** | a fixed day, and only when there is something new | turned off by the user | the user's own numbers, through the app's own privacy filter; ask the owner before it is on by default |
 | **Dunning** | `payment_failed` | `payment_succeeded` | day 0 / 3 / 7; transactional |
 
 Behavior-triggered sequences report roughly 3× the click-through and
@@ -78,14 +79,18 @@ Confirm the product emits `signup_completed`, `setup_completed`, `activated`,
 disguise.
 
 ### 2. Design the tracks  [HIGH freedom]
-Pick sequences from the table; write trigger, exit, audience, message goal,
-and CTA for each step. Cadence from the measured TTV. Hand the copy brief to
+Count who could get each email today: has an address, may be mailed, fits the
+trigger. Build the one that helps the most people, and put the count in the
+report. The worked example is not the answer. Then write trigger, exit,
+audience, message goal, and CTA for each step. Cadence from the measured TTV. Hand the copy brief to
 `design-email`.
 
 ### 3. Wire  [LOW freedom — rules]
 - Provider: the one already in the repo (Resend, Postmark, SES, Customer.io, Loops); no second ESP.
 - Each send keyed by `(user_id, sequence, step)` — idempotent; retries cannot double-send.
 - Classification per email: transactional (dunning, expiry-day facts) vs marketing (nudges, win-back); marketing carries one-click unsubscribe and honors the suppression list; consent basis recorded (`plan-privacy-compliance` if unclear).
+- Only a POST unsubscribes (RFC 8058): mail scanners open links. A GET shows a page with a confirm button. Check that the page renders; Supabase functions on the default domain send HTML as plain text, so use a page of the site.
+- One failed address never stops the run; it is retried next time.
 - Exits evaluated at send time, not enqueue time.
 - Quiet hours and per-user daily cap (≤ 1 marketing email per day).
 
@@ -99,6 +104,7 @@ email_unsubscribed { sequence }
 ```
 
 ### 5. Verify
+- Run the real send job, not only its helpers. No database? Use a fake mail API and three users, the second failing: the third still gets mail. If you did not run it, write "send job not run"
 - Test user: trigger → email within the window; performing the exit event stops the next step (observe no send)
 - Retry the job: exactly one send per `(user, sequence, step)`
 - Unsubscribe → no further marketing mail; transactional still delivered
@@ -106,7 +112,7 @@ email_unsubscribed { sequence }
 
 ## Guardrails
 
-- **No timers as the default.** A calendar drip is the fallback for silence.
+- **No timers as the default.** A calendar drip is the fallback for silence. A summary the user wants is not a drip.
 - **No discount for an empty account.** Stalled users get help, not a coupon.
 - **Consent and classification stated per email.** Marketing without an unsubscribe does not ship.
 - **One ESP.** Do not add a second provider to get a feature.

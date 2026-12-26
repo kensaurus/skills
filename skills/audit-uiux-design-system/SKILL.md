@@ -38,6 +38,10 @@ playwright captures `[LOW freedom — run exactly]`. Read
 3. Severity justified: P0 = core primitive off-token or unusable contrast
 4. Right owner: linearized desktop → `audit-responsive`; WCAG keyboard → `audit-accessibility`
 5. Hand-crafted: no recommendation that increases template sameness
+6. A blank or stuck page was opened a second way (direct address, then a link from
+   another page) and its first console error traced to a file before you call it broken
+7. Contrast measured in light and dark on the sign-in page too, not only inside the app
+8. No config, screenshot or helper file left in the repo
 
 ## Anti-template
 
@@ -131,16 +135,11 @@ context7:resolve-library-id
 
 Then fetch docs with the resolved ID. Also fetch CSS framework docs.
 
-### 1b. Firecrawl — Design System Standards
+### 1b. Design System Standards
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<COMPONENT_LIBRARY> design system audit token compliance best practices [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<COMPONENT_LIBRARY> design system audit token compliance best practices [current year]`
 
 Additional queries:
 
@@ -150,25 +149,11 @@ Additional queries:
 | Component patterns | `<FRAMEWORK> component modularity composition patterns` |
 | Dark mode | `<CSS_FRAMEWORK> dark mode implementation best practices` |
 
-### 1c. Firecrawl — Award-Winning Reference Sites
+### 1c. Award-Winning Reference Sites
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<PRODUCT_TYPE> website design award Awwwards Muzli [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `<PRODUCT_TYPE> website design award Awwwards Muzli [current year]`
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<PRODUCT_TYPE> SaaS UI design inspiration unique not generic [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `<PRODUCT_TYPE> SaaS UI design inspiration unique not generic [current year]`
 
 Scrape 2–3 standout sites for grid breaks, signature motion, type voice, and accent logic.
 
@@ -413,63 +398,13 @@ Grep: "(bg-white|bg-black|text-white|text-black)" glob "*.tsx" output_mode "coun
 
 ---
 
-## Output Template
+## Output
 
-```markdown
-## UI Design System Audit Report
+1. Answer first: does the UI look like one product, and what breaks that most?
+2. Findings, worst first: what a user notices, the count and the main files, the
+   token or component to use instead. Kinds: raw values, duplicate components,
+   missing states or feedback, contrast and focus.
+3. The few places to fix first that remove the most drift.
+4. One line: what is consistent already.
 
-**Date:** [date]
-**Framework:** [detected]
-**CSS:** [Tailwind v3/v4 / CSS Modules / etc.]
-**Component library:** [shadcn / Radix / MUI / custom]
-**Pages Audited:** [count]
-**Issues Found:** [count]
-
----
-
-### Design Token Compliance
-
-| Token Category | Defined | Violations | Status |
-|----------------|---------|------------|--------|
-| Colors | [count] | [count] raw hex/rgb | [pass/warn/fail] |
-| Typography | [count] | [count] arbitrary sizes | [pass/warn/fail] |
-| Spacing | [count] | [count] arbitrary values | [pass/warn/fail] |
-| Radii | [count] | [count] arbitrary radii | [pass/warn/fail] |
-| Shadows | [count] | [count] inconsistent | [pass/warn/fail] |
-
----
-
-### Component Health
-
-| Component | Used In | Variants | Issues |
-|-----------|---------|----------|--------|
-| Button | [N] files | [N] | [notes] |
-| Input | [N] files | [N] | [notes] |
-| Card | [N] files | [N] | [notes] |
-
----
-
-### Duplicate / Redundant Components
-
-| Pattern | Locations | Recommendation |
-|---------|-----------|----------------|
-| Raw `<button>` | [files] | Use `<Button>` from `components/ui` |
-| Custom modal | [file] | Use `<Dialog>` from `components/ui` |
-
----
-
-### Visual Accessibility
-
-| Criteria | Status | Issues |
-|----------|--------|--------|
-| Color contrast | [pass/warn/fail] | [details] |
-| Focus indicators | [pass/warn/fail] | [details] |
-| Alt text | [pass/warn/fail] | [details] |
-| Semantic HTML | [pass/warn/fail] | [details] |
-```
-
----
-
-## Further reading
-
-- [Microinteraction Coverage and more](references/details.md)
+Leave out empty sections and count tables.

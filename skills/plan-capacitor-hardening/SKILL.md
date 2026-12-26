@@ -20,14 +20,14 @@ Neighbors: `enhance-capacitor-ui`.
 1. Propose: config, storage, deep-link, or WebView change
 2. Risk: what an extracted APK or hijacked scheme actually exposes
 3. Keep-working: native controls that already hold in production
-4. Phase: prod-config leaks → tokens → auth → WebView → OTA (do not execute)
+4. Phase: highest real severity first (do not execute)
 
 ## Worked example
 
 > **Propose:** `server.cleartext` and `webContentsDebuggingEnabled` false in prod; move auth tokens off Preferences onto Keychain/Keystore.
 > **Risk:** release APK allows remote WebView inspect + plaintext token backup exfil.
 > **Keep-working:** iOS ATS already blocks cleartext.
-> **Phase:** Phase 1 — strip dev config from prod.
+> **Phase:** Phase 1 — both are live in the release build, so both are High.
 
 ---
 
@@ -59,6 +59,10 @@ safe"*, *"pre-store Capacitor hardening"*.
 Do **not** fire for: UI polish (`enhance-capacitor-ui`), RN perf (`mobile-rn-performance`),
 or store paperwork (`plan-mobile-readiness` — pairs with this). This owns the *native-layer
 security surface*.
+
+If the request is wider than security ("solid", "stable", "ready"), start the recap
+with: "This covers security only. Not checked: crashes, builds, store rules, phone
+tests." List any such open problem you saw in the repo docs.
 
 ---
 
@@ -118,7 +122,8 @@ Severity aligned with Capsec (`@capgo/capgo-sec`) rules where applicable: CAP001
 AND001–010, and the SEC, STO, NET, IOS, AUTH, WEB, CRY, LOG and DBG families.
 `npx @capgo/capgo-sec@1.2.0 rules` lists the current set.
 
-For each finding: location, gap, exposure, severity, remediation *direction*.
+For each finding: location, gap, exposure, severity, remediation *direction*. List
+only what needs a change; put the rest under Keep-working.
 
 ---
 
@@ -131,7 +136,9 @@ For each finding: location, gap, exposure, severity, remediation *direction*.
    `allowNavigation`, exported component, custom-scheme OAuth w/o PKCE, plaintext tokens),
    **Med** (debug flags, allowBackup, weak CSP), **Low** (logging nits).
 3. Config-vs-production table: dev-only settings live in prod build.
-4. **Phase** burndown. Production-config leaks and token storage first.
+4. **Phase** burndown by severity: the highest real finding is Phase 1. If the
+   production config is already clean, say so in one line and move its CI check to a
+   later phase.
 5. **Emit `plan-capacitor-hardening.md`, then end the turn** with a standalone recap in chat: the two or three highest-impact findings and the first phase to approve. The file is the deliverable — write it before the recap.
 
 ---
@@ -143,7 +150,11 @@ For each finding: location, gap, exposure, severity, remediation *direction*.
 - **Dev config is a production vulnerability.** `cleartext`, `webContentsDebuggingEnabled`,
   broad `allowNavigation` must not ship.
 - **In-memory or hardware-backed only** for tokens/keys — not `Preferences`/`localStorage`.
-- **Universal/App Links + PKCE** for sensitive OAuth; custom scheme = High even if "works".
+  Secure storage protects against backups and file dumps, not XSS: script in the WebView
+  can call the same plugin and read the key. Pair it with a CSP, and never list "XSS
+  cannot read it" as a check.
+- **Universal/App Links + PKCE** for sensitive OAuth; custom scheme without PKCE = High
+  even if "works"; with PKCE = Medium, still move it.
 - **Cross-hand:** bundle secrets → `plan-secrets-audit`; deep-link validation →
   `plan-input-validation`; submission → `plan-mobile-readiness`.
 - **Minimal quoting** of config/manifest.
@@ -152,13 +163,19 @@ For each finding: location, gap, exposure, severity, remediation *direction*.
 
 1. evidenced-not-assumed: config/manifest path or storage API, not "hybrid apps are risky"
 2. plan-only: no config, manifest, or storage migration this pass
-3. phase justified: prod-config leaks and plaintext tokens before OTA polish
+3. phase justified: the highest real severity is Phase 1, a clean config is not
 4. right-owner: bundle secrets → `plan-secrets-audit`; store paperwork → `plan-mobile-readiness`
-5. no-false-safety: "works in the browser" hides this surface; custom-scheme OAuth is High even if it works
+5. no-false-safety: "works in the browser" hides this surface; custom-scheme OAuth without PKCE is High even if it works
 
 ---
 
 ## Report template — `plan-capacitor-hardening.md`
+
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
 
 ```markdown
 # Capacitor Native-Layer Hardening Audit — <app>
@@ -173,29 +190,30 @@ _These findings are invisible to web-only review._
 ## Dev-config-in-production
 | Setting | Prod value | Risk | Direction |
 |---------|------------|------|-----------|
-| server.cleartext | true | plaintext HTTP | false |
-| webContentsDebuggingEnabled | true | remote inspection | dev-only |
-| server.allowNavigation | ["*"] | bridge on untrusted origin | scope to API |
+| server.cleartext | <value found, file:line> | plaintext HTTP | false |
+| webContentsDebuggingEnabled | <value found, file:line> | remote inspection | dev-only |
+| server.allowNavigation | <value found, file:line> | bridge on untrusted origin | scope to API |
 
 ## Verdict
 | Pillar | Crit | High | Med | Worst item |
 |--------|------|------|-----|-----------|
-| Data | n | n | n | tokens in localStorage |
-| Auth/Deep-link | n | n | n | custom-scheme OAuth, no PKCE |
-| Network | n | n | n | cleartext enabled |
-| WebView | n | n | n | bridge exposed |
-| OTA | n | n | n | unsigned channel |
+| Data | n | n | n | <worst item, or none found, or not checked> |
+| Auth/Deep-link | n | n | n | … |
+| Network | n | n | n | … |
+| WebView | n | n | n | … |
+| OTA | n | n | n | … |
 
 ## Findings
 | # | Pillar | Location | Gap | Sev | Direction |
 |---|--------|----------|-----|-----|-----------|
 
 ## Phased burndown
-- **Phase 1 — Strip dev config from prod** → `mobile-capacitor-platform`
-- **Phase 2 — Secure token storage** → `mobile-capacitor-platform` / `plan-secrets-audit`
-- **Phase 3 — Auth & deep-link** → PKCE, App/Universal Links, exported review
-- **Phase 4 — WebView & network** → CSP, network_security_config, bridge exposure
-- **Phase 5 — OTA governance** → sign channel, store-policy, rollback
+Order these by the severity you found; leave out a group with nothing to do.
+- **Dev config in prod** → `mobile-capacitor-platform`
+- **Token storage** → `mobile-capacitor-platform` / `plan-secrets-audit`
+- **Auth & deep-link** → PKCE, App/Universal Links, exported review
+- **WebView & network** → CSP, network_security_config, bridge exposure
+- **OTA governance** → sign channel, store-policy, rollback
 
 ## Execution handoff
 Re-audit native files after each phase; verify secure storage + deep-links on real devices.

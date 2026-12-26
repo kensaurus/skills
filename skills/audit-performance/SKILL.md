@@ -59,18 +59,16 @@ only if a tool asks for `organizationSlug`.
 
 Fetch current performance targets:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "web vitals thresholds good score <current year>",
- "limit": 3,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `web vitals thresholds good score <current year>`
 
 ### Field Data (source of truth)  [LOW freedom — run exactly]
 
-Lab (Lighthouse) is for diagnosis; **field** decides pass/fail.
+Lab (Lighthouse) is for diagnosis; **field** decides pass/fail. Lighthouse
+mobile timings are simulated: before you name a cause, confirm it in a trace
+with real CPU and network throttling, and open the markup and CSS of the LCP
+element.
 
 1. CrUX / PageSpeed Insights field tab for the origin and top 5 URLs by
    traffic — record p75 LCP / INP / CLS (mobile first).
@@ -110,6 +108,8 @@ Judged at the 75th percentile of page loads, mobile and desktop separately (web.
 
 ### Other Key Metrics
 
+- Time until usable: when the main controls respond (app mounted), and which
+  chunks hold that back. "Feels slow" is often this gap, not LCP
 - TTFB: <800ms field p75 (Google threshold); aim <200ms at the edge
 - FCP: <1.8s
 - Long tasks: none >50ms on the critical interaction path (INP driver)
@@ -161,7 +161,7 @@ Deep syntax: `references/loading-priority-2026.md`. Instant-nav implementation �
 - [ ] Non-critical images: `loading="lazy" decoding="async"`; `<picture>` AVIF → WebP → JPEG fallback
 
 **Fonts**
-- [ ] `font-display: swap` (or `optional` for non-brand text); fallback metrics set (`size-adjust`, `ascent-override`) so swap causes no CLS — `next/font` does this automatically, verify it's actually used
+- [ ] `font-display: swap` (or `optional` for non-brand text); fallback metrics set (`size-adjust`, `ascent-override`) so swap causes no CLS — `next/font` does this automatically, verify it's actually used. A documented `block` with a preloaded font stays, unless a trace shows text waiting for it
 - [ ] Preload only the above-fold weight(s); subset to used unicode ranges; self-host
 
 **Early Hints (103)**
@@ -272,25 +272,11 @@ EXPLAIN ANALYZE SELECT * FROM orders WHERE user_id = '123';
 
 For specific performance bottlenecks, research current solutions:
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<framework> <specific bottleneck> performance optimization <current year>",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `<framework> <specific bottleneck> performance optimization <current year>`
 
 Then deep-read the best result:
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "<best-result-url>",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: <best-result-url>
 
 Check official framework docs via Context7:
 
@@ -332,33 +318,15 @@ context7:resolve-library-id
 5. No-false-safety: no `memo`/`useMemo` without a measured re-render; measure again after the fix
 6. LCP named: prove which element is LCP before recommending image fixes (no attribution data = guess, not audit)
 
-## Output: Performance Audit Report
+## Output
 
-```markdown
-## Performance Audit: [Project Name]
+1. Answer first, in plain words: what the user waits for, how long, and the one
+   cause that matters most.
+2. Measurements in one small table: LCP, INP, CLS and time until usable, each
+   with its source (field, or lab with the throttling used). Leave out what you
+   could not measure.
+3. Findings, worst first: cause with its proof (trace, chunk size, query time),
+   `file:line`, the fix, the expected gain, the effort.
+4. One line: what is already fast.
 
-### Production Metrics (from Sentry)
-- LCP: [value] — [good/needs work/poor]
-- INP: [value] — [good/needs work/poor]
-- CLS: [value] — [good/needs work/poor]
-- Slowest transactions: [list with p95 times]
-
-### Critical Issues (fix immediately)
-| # | Area | Issue | Impact | Fix |
-|---|------|-------|--------|-----|
-| 1 | DB | N+1 on /users endpoint | p95 = 2.3s | Eager load orders relation |
-
-### Optimizations (prioritized)
-| # | Area | Issue | Impact | Effort | Fix |
-|---|------|-------|--------|--------|-----|
-| 1 | FE | Bundle 450KB gzipped | High | Low | Code split routes |
-
-### Already Optimized
-- [list of performance areas that are well-implemented]
-
-### Monitoring Recommendations
-- [what to add to track performance over time]
-
-### Research Sources
-- [URL] — [what optimization pattern it provided]
-```
+Leave out empty sections and count tables.

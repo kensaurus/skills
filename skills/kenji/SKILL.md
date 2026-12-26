@@ -37,12 +37,14 @@ job. You name the one playbook that fits, say why in one line, and run it.
 5. **Run it.** Load that skill and carry out the job with it in this turn.
    Routing is not the result; the playbook's output is.
 
-A few playbooks are rituals only the user can start: `handoff`, `deploy-npm`,
-`iterate-gtm-weekly`, `mushi-health`, and `mushi-integration`. You cannot load
+A few playbooks are rituals only the user can start: `audit-agent-safety`, `handoff`,
+`deploy-npm`, `iterate-gtm-weekly`, `mushi-health`, and `mushi-integration`. You cannot load
 those. Name the one that fits and tell the user to type `/<name>`.
 
 A playbook that changes code after an audit (`plan-*` and most `audit-*`)
 stops for approval on its own. Do not add a second approval step in front.
+Some audits, such as `audit-security`, fix as they go. If the user asked only to
+check, review or report, run them report-only: no edits, findings first, then ask.
 
 ## The menu
 
@@ -55,7 +57,7 @@ stops for approval on its own. Do not add a second approval step in front.
 | Fix a bug and ship the fix | `workflow-fix-and-ship` | Root cause, fix with a test, PR, deploy check |
 | Find out why something errors | `debug-error` | The cause with evidence, then the fix |
 | Get a diff or PR reviewed | `audit-code-review` | Findings with file and line |
-| Check security | `audit-security` | OWASP-style findings, then fixes |
+| Check security | `audit-security` | OWASP-style findings; fixes if you ask |
 | Make a page look and read better | `enhance-web-ui` | One polished page: hierarchy, spacing, type |
 | Fix how a page works for users | `enhance-web-ux` | Flow and density fixes on one page |
 | Make a mobile app feel native | `enhance-mobile-native-feel` | Native tabs, sheets, haptics, motion |

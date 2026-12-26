@@ -46,6 +46,7 @@ Neighbors: `design-frontend`, `enhance-web-conversion`.
 
 Before touching code or tweaking dials, **infer what the user actually wants**: page kind, vibe words, reference signals, audience, brand assets that already exist, quiet constraints (accessibility-first, public-sector, regulated, kids). Constraints override aesthetic preference.
 Before any code, state in one line: **"Reading this as: \<page kind> for \<audience>, with a \<vibe> language, leaning toward \<design system or aesthetic family>."**
+Then write the visitor's first three questions and the section that answers each. Show the finished result right after the hero, before how it works. Say each fact once.
 If the design read genuinely diverges, ask exactly **one** clarifying question; if you can infer from context, do not ask.
 **Anti-Default Discipline:** do not default to AI-purple gradients, centered hero over dark mesh, three equal feature cards, generic glassmorphism, infinite micro-animations, Inter / Roboto + slate-900, a cream page background, an italic accent word in every headline, "01 / 02 / 03" labels, mono eyebrows, pill buttons on every control. After a first pass, add whatever default the result reached for to this list.
 Signal list, example reads, and the full anti-default list: [references/brief-dials-stack.md](references/brief-dials-stack.md) §0.
@@ -53,6 +54,7 @@ Signal list, example reads, and the full anti-default list: [references/brief-di
 ## 1. THE THREE DIALS (Core Configuration)  [HIGH freedom]
 
 After the design read, set `DESIGN_VARIANCE` (1 symmetry → 10 chaos), `MOTION_INTENSITY` (1 static → 10 cinematic), `VISUAL_DENSITY` (1 airy → 10 cockpit). **Baseline `8 / 6 / 4`** unless the read overrides; overrides happen conversationally, never by editing this file.
+The read and the dials are working notes; leave them out of the final report.
 Use these exact variable names throughout; never invent aliases like `LAYOUT_VARIANCE` or `ANIM_LEVEL`.
 Dial-inference table (signal → values) and use-case presets: [references/brief-dials-stack.md](references/brief-dials-stack.md) §1.
 
@@ -75,14 +77,14 @@ Full stack, state, icon, emoji, and layout rules: [references/brief-dials-stack.
 ## 4. DESIGN ENGINEERING DIRECTIVES (Bias Correction)  [HIGH freedom]
 
 Override LLM clichés proactively; every rule has a context-aware override path. Covered: typography (sans display by default; serif only when the brand names one or the aesthetic is genuinely editorial / luxury / heritage; `Fraunces` and `Instrument_Serif` banned as defaults; italic descender clearance), color (max 1 accent, saturation < 80%, the lila rule, premium-consumer beige + brass + espresso ban, color consistency lock), layout (no centered hero when `DESIGN_VARIANCE > 4`), materiality and shape consistency lock, interactive states, forms (label above, never placeholder-as-label), image strategy (image-gen tool → real photos → labelled placeholder slots; div-based fake screenshots banned; real SVG logos), content density (headline ≤ 8 words, sub ≤ 25 words; no data-dump sections; copy self-audit; fake-precise numbers flagged), quotes (max 3 lines, no em-dashes), page theme lock.
-**4.7 Layout Discipline [LOW freedom — run exactly]:** hero fits the initial viewport (headline ≤ 2 lines, subtext ≤ 20 words, max 4 text elements, top padding ≤ `pt-24`); logo wall under the hero, never inside; single-line nav ≤ 80px; bento rhythm and exact cell count; each layout family at most once per page, ≥ 4 families per 8 sections; max 2 consecutive image+text zigzags; max 1 eyebrow per 3 sections (mechanical check: `uppercase tracking` count > ceil(sections / 3) fails); split-header banned as default; bento needs 2–3 visually varied cells; explicit `< 768px` collapse per section.
+**4.7 Layout Discipline [LOW freedom — run exactly]:** hero fits the initial viewport (headline ≤ 2 lines, subtext ≤ 20 words, max 4 text elements, top padding ≤ `pt-24`). The limits never remove meaning: the hero still says what the product is, who it is for, and the main reason to try it; if that does not fit, shrink spacing or type before cutting it; logo wall under the hero, never inside; single-line nav ≤ 80px; bento rhythm and exact cell count; each layout family at most once per page, ≥ 4 families per 8 sections; max 2 consecutive image+text zigzags; max 1 eyebrow per 3 sections (mechanical check: `uppercase tracking` count > ceil(sections / 3) fails); split-header banned as default; bento needs 2–3 visually varied cells; explicit `< 768px` collapse per section.
 Pre-Flight Fails: button or form contrast below WCAG AA, CTA label wrapping at desktop, two CTAs with the same intent.
 Full directives 4.1–4.11 verbatim: [references/design-directives.md](references/design-directives.md).
 
 ## 5. CONTEXT-AWARE PROACTIVITY  [HIGH freedom]
 
 Tools, not defaults. **None fire automatically.** Liquid Glass only for premium consumer / Apple-adjacent / luxury, with inner border, inner shadow, and a `prefers-reduced-transparency` fallback. Magnetic micro-physics and perpetual micro-interactions only when `MOTION_INTENSITY > 5` and the section benefits; spring physics (`type: "spring", stiffness: 100, damping: 20`), no linear easing.
-**Motion claimed, motion shown:** if `MOTION_INTENSITY > 4` the page must actually move (hero entry, scroll-reveal, CTA hover physics); if you cannot ship working motion, drop the dial to 3 and ship static. Every animation needs a one-sentence reason. **Marquee: max one per page.**
+**Motion claimed, motion shown:** if `MOTION_INTENSITY > 4` the page must actually move (hero entry, scroll-reveal, CTA hover physics); if you cannot ship working motion, drop the dial to 3 and ship static. Never start the headline, main button or hero image at opacity 0: on a prerendered page the visitor sees them vanish and come back. Every animation needs a one-sentence reason. **Marquee: max one per page.**
 Sticky-stack and horizontal-pan must be real pins: `start: "top top"`, pin the wrapper, scrub the inner track.
 Full bullet list and canonical GSAP skeletons (5.A Sticky-Stack, 5.B Horizontal-Pan, 5.C Scroll-Reveal Stagger, 5.D forbidden patterns): [references/details.md](references/details.md) §5.
 

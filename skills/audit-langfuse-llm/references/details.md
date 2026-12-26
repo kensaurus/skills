@@ -8,7 +8,7 @@
   - 5b DO: improve the prompt
   - 5c CHECK: trigger and verify via Playwright
   - 5d CHECK: score comparison
-  - 5e ACT: promote or rollback
+  - 5e ACT: propose promotion or rollback
   - 5f Iteration log
 
 ```
@@ -65,13 +65,9 @@ For each flagged prompt, create an improved version based on the audit findings.
 
 **Step 1: Research the specific improvement needed**
 
-```json
-firecrawl:firecrawl_search
-{
-  "query": "<WEAKNESS_TYPE> prompt engineering best practices [current year]",
-  "limit": 5
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<WEAKNESS_TYPE> prompt engineering best practices [current year]`
 
 Example queries by weakness type:
 - Missing guardrails: `"LLM safety guardrails system prompt best practices [current year]"`
@@ -81,14 +77,7 @@ Example queries by weakness type:
 
 Scrape the top 1-2 results for concrete patterns:
 
-```json
-firecrawl:firecrawl_scrape
-{
-  "url": "<BEST_RESULT_URL>",
-  "formats": ["markdown"],
-  "onlyMainContent": true
-}
-```
+Read: <BEST_RESULT_URL>
 
 **Step 2: Draft the improved prompt**
 
@@ -103,7 +92,9 @@ Apply the researched improvements. Common enhancement patterns:
 
 **Step 3: Create the new version**
 
-If prompts are managed in Langfuse:
+If prompts are managed in Langfuse, show the new prompt text and ask before you create
+it: the version lands in the live project, and an app that reads the newest version
+(`latest`) would use it at once. Without a yes, leave the text in the report.
 
 ```bash
 npx @langfuse/cli@1.4.0 api prompts create --name "<PROMPT_NAME>" --prompt "<IMPROVED_PROMPT_TEXT>" --labels experiment
@@ -150,7 +141,7 @@ test with an off-topic input).
 Wait 5-10 seconds after each trigger, then:
 
 ```bash
-npx @langfuse/cli@1.4.0 api traces list --limit 10
+npx @langfuse/cli@1.4.0 api observations list --is-root-observation --limit 10
 ```
 
 For each new trace, verify:
@@ -194,17 +185,19 @@ From the N=3+ triggers in Step 5c, compare the new traces against baseline:
 | Est. cost/call | $... | $... | +/-% | Better / Worse / Same |
 | Grounding accuracy | ... | ... | +/-% | Better / Worse / Same |
 
-### 5e. ACT: Promote or Rollback
+### 5e. ACT: Propose promotion or rollback
 
 Based on the score comparison:
 
 **Score improved (any eval metric improved, no metric degraded):**
-- If Langfuse-managed: promote the new version to `production` label
-- If hardcoded: keep the source code change, commit it
+- If Langfuse-managed: show the scores and the sample size, then ask. Moving the
+  `production` label changes what real users get at once, so do it only on the
+  user's yes. Until then the new version stays on `experiment`
+- If hardcoded: keep the source code change; commit it only if the user asked
 - Log the improvement in the report
 
 **Score unchanged (no significant difference):**
-- Keep the new version as `staging` for further observation
+- Leave the new version on `experiment`; moving any label needs a yes
 - Document why the improvement didn't move the needle
 - Try a different improvement strategy in the next iteration
 
@@ -239,5 +232,5 @@ Strategy: [different approach based on Iteration 1 results]
 --- Iteration 3 (final) ---
 ...
 
-FINAL OUTCOME: [Promoted vN+K to production / No improvement — needs manual engineering]
+FINAL OUTCOME: [vN+K scored better, waiting for a yes / Promoted vN+K on the user's yes / No improvement — needs manual engineering]
 ```

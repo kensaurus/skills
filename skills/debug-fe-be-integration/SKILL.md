@@ -109,18 +109,13 @@ STACK DISCOVERY:
 
 ## Step 1: Research Debugging Patterns
 
-### 1a. Firecrawl — Integration Debugging
+### 1a. Integration Debugging
 
 Search the framework and validation library as written — recognizing the name is not knowing its current API or error shape.
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<FE_FRAMEWORK> <BE_FRAMEWORK> API integration debugging best practices [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `<FE_FRAMEWORK> <BE_FRAMEWORK> API integration debugging best practices [current year]`
 
 Additional targeted searches:
 
@@ -255,7 +250,7 @@ For each error, provide:
 
 ### 4b. Backend Enhancements
 
-For each error, consider backend improvements — as recommendations in the report. Apply the fix for the contract failure at hand; the robustness enhancements ship only when the user asks, and every edit is surgical.
+For each error, consider backend improvements — as recommendations in the report. Apply the fix for the contract failure only when the user asked for a fix; asked to trace, find or explain, change no source file and name the cause and the fix with `file:line`. The robustness enhancements ship only when the user asks, and every edit is surgical.
 
 ```markdown
 ### Backend Enhancement: [Endpoint]
@@ -316,73 +311,17 @@ const schema = z.object({
 ```markdown
 ## Frontend-Backend Integration Debug Report
 
-**Analyzed:** [timestamp range]
-**Frontend:** [framework]
-**Backend:** [framework]
-**API style:** [REST/GraphQL/tRPC]
+[Two or three sentences: the cause, the proof, the fix.]
 
----
+### The request, step by step
+[UI → client call → route → handler → database → back to the screen, each with
+`file:line`; mark where it breaks]
 
-### Production Errors (Sentry)
+### Other problems on this path, worst first
+- [what the user sees, the cause, the frontend or backend fix, files]
 
-| Endpoint | Error | Events (7d) | Root Cause |
-|----------|-------|-------------|------------|
-| [endpoint] | [error msg] | [count] | [FE/BE/Data] |
-
----
-
-### Backend Log Errors
-
-| Endpoint | Method | Status | Error Type | Root Cause |
-|----------|--------|--------|------------|------------|
-| `/api/...` | GET | 500 | ZodError | Missing `year` param |
-| `/api/...` | GET | 404 | Not Found | Endpoint not implemented |
-
----
-
-### Critical Issues (Must Fix)
-
-#### 1. [Endpoint] — [Status Code]
-- **Error:** [error message]
-- **Root Cause:** [explanation]
-- **Frontend Fix:** [what FE needs to change, with code]
-- **Backend Enhancement:** [optional BE improvement, with code]
-- **Files:** FE: [path], BE: [path]
-
----
-
-### Warnings (Should Fix)
-
-#### 1. [Issue description]
-- **Impact:** [what happens if not fixed]
-- **Recommendation:** [how to fix]
-
----
-
-### Backend Enhancements (Robustness)
-
-#### 1. [Enhancement description]
-- **Current:** [current behavior]
-- **Recommended:** [better approach]
-- **Benefit:** [why this helps]
-
----
-
-### Research Findings Applied
-- [Pattern from research]: [how it applies]
-- [Best practice]: [gap identified]
-
----
-
-### Summary Table
-
-| Endpoint | Issue | Fix Required | Priority |
-|----------|-------|--------------|----------|
-| `/api/...` | Missing param | Frontend | HIGH |
-| `/api/...` | No error handling | Both | MEDIUM |
-| `/api/...` | Endpoint 404 | Remove or implement | LOW |
-
----
+### Seen in production
+[Sentry and log errors for these endpoints, with counts]
 
 ### Next Steps
 
@@ -391,6 +330,8 @@ const schema = z.object({
 3. [ ] Re-test: [verification steps]
 4. [ ] Monitor: Check Sentry after deploy for regression
 ```
+
+Leave out every section with nothing in it.
 
 ---
 

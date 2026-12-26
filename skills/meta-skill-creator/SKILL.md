@@ -163,7 +163,7 @@ Every SKILL.md consists of:
 
 Executable code (Python/Bash/etc.) for tasks that require deterministic reliability or are repeatedly rewritten.
 
-- When to include: When the same code is being rewritten repeatedly or deterministic reliability is needed
+- When to include: the same code is rewritten repeatedly, or a few plain commands cannot do it reliably. Test every field the script returns, including the empty case, before shipping it
 - Example: `scripts/rotate_pdf.py` for PDF rotation tasks
 - Benefits: Token efficient, deterministic, may be executed without loading into context
 - Note: Scripts may still need to be read by Claude for patching or environment-specific adjustments
@@ -216,7 +216,8 @@ Skill creation involves these steps:
 2. Plan reusable skill contents (scripts, references, assets)
 3. Initialize the skill
 4. Edit the skill (implement resources and write SKILL.md)
-5. Iterate based on real usage
+5. Register it where the repo keeps its skill lists: search for a neighbouring skill's name, add the new one to each list and index, and put the changelog line under Unreleased
+6. Iterate based on real usage
 
 ### Step 1: Understanding the Skill with Concrete Examples
 
@@ -287,7 +288,12 @@ Other fields, all optional and ignored by hosts that do not know them:
 
 Write using the skill and its bundled resources.
 
-### Step 5: Iterate
+### Step 5: Register the Skill
+
+A skill missing from the repo's lists is often not installed or not found. Run the
+repo's own checks after adding it.
+
+### Step 6: Iterate
 
 After testing the skill, users may request improvements. Often this happens right after using the skill, with fresh context of how the skill performed.
 

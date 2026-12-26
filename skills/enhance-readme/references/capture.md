@@ -112,7 +112,7 @@ Paste the GIF block **directly under the static hero `<picture>` block** so the 
 
 See the "Tour GIF" template in the Output Templates section below.
 
-### 7d. Commit the GIF separately
+### 7d. If a commit was asked for, commit the GIF separately
 
 GIFs are large binary blobs — commit them in their own commit so reviewers don't have to load 5 MB to look at a one-line code change later:
 

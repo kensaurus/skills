@@ -172,11 +172,15 @@ const USER_ONLY = new Set(
     return existsSync(file) && fmScalar(frontmatterOf(readFileSync(file, "utf8")) ?? "", "disable-model-invocation") === "true";
   }),
 );
+const ROUTER_USER_ONLY = readFileSync(join(repoRoot, "skills", "kenji", "SKILL.md"), "utf8").match(/only the user can start:[\s\S]*?You cannot load/)?.[0] ?? "";
 // Codex CLI decides on its own unless agents/openai.yaml says otherwise
 // (learn.chatgpt.com/docs/build-skills, read 2026-12-20).
 for (const dir of SKILL_DIRS) {
   const file = join(repoRoot, "skills", dir, "agents", "openai.yaml");
   const blocked = existsSync(file) && /^policy:[ \t]*\r?\n(?:[ \t]+.*\r?\n)*?[ \t]+allow_implicit_invocation:[ \t]*false[ \t]*$/m.test(readFileSync(file, "utf8"));
+  // The router names the skills it cannot load; a missing one would send the
+  // user to a skill the model then fails to start.
+  if (USER_ONLY.has(dir) && dir !== "kenji" && !ROUTER_USER_ONLY.includes(`\`${dir}\``)) errors.push(`skills/kenji: the list of rituals only the user can start leaves out \`${dir}\``);
   if (USER_ONLY.has(dir) && !blocked) errors.push(`skills/${dir}: user-only, but agents/openai.yaml does not set policy.allow_implicit_invocation: false, so Codex CLI may start it on its own`);
   if (!USER_ONLY.has(dir) && blocked) errors.push(`skills/${dir}: agents/openai.yaml blocks implicit invocation but SKILL.md has no disable-model-invocation: true`);
 }

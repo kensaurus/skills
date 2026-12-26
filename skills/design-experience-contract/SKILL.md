@@ -108,6 +108,9 @@ The codes, recovery types and repair order are in
   experience code and evidence (`file:line`), in the finding format of
   [references/lenses-quick.md](references/lenses-quick.md)
 
+In the reply, list gaps worst first, two sentences each: what the person sees, and the
+fix with `file:line`. The full field list stays in the contract or plan file.
+
 ## Rules
 
 - Plain words in the contract. No jargon the user would not say.
@@ -125,7 +128,10 @@ The codes, recovery types and repair order are in
   It checks that intent, expectation, continuity, reality, failures, absence,
   language, others, seams and repair are all present, and that each
   `reality.displays` row names a displayed value and its source of truth.
-  It needs only Node, no install.
+  It also fails on unfilled `<...>` values, on choices left open (`a | b`), on a missing
+  absence state and on empty obligations.
+  It needs only Node, no install. Do not write this path into the repo: it exists only on
+  this machine.
 - Every obligation traces to a contract line
 - Every failure case has a recovery type and a next step
 - All four absence states are defined

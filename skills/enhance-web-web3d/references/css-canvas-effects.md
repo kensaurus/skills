@@ -103,8 +103,13 @@ export function ParticleBackground({ count = 100 }: { count?: number }) {
 
   useEffect(() => {
     const canvas = canvasRef.current!
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx    = canvas.getContext('2d')!
     let animId:  number
+    // Without this the canvas stays 300 x 150 and is stretched, so particles blur.
+    const fit = () => { canvas.width = innerWidth; canvas.height = innerHeight }
+    fit()
+    addEventListener('resize', fit)
 
     const particles: Particle[] = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
@@ -141,7 +146,7 @@ export function ParticleBackground({ count = 100 }: { count?: number }) {
       animId = requestAnimationFrame(animate)
     }
     animate()
-    return () => cancelAnimationFrame(animId)
+    return () => { cancelAnimationFrame(animId); removeEventListener('resize', fit) }
   }, [count])
 
   return (

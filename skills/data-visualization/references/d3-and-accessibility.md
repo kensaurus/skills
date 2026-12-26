@@ -74,21 +74,21 @@ export function CustomD3Chart({ data }: { data: { label: string; value: number }
  {/* Chart content */}
  </LineChart>
  </ResponsiveContainer>
-
- {/* Screen reader alternative */}
- <table className="sr-only">
- <caption>Monthly Revenue Data</caption>
- <thead>
- <tr><th>Month</th><th>Revenue</th></tr>
- </thead>
- <tbody>
- {data.map((d) => (
- <tr key={d.month}>
- <td>{d.month}</td>
- <td>${d.revenue}</td>
- </tr>
- ))}
- </tbody>
- </table>
 </div>
+
+{/* Screen reader alternative: beside the img div, never inside it */}
+<table className="sr-only">
+<caption>Monthly Revenue Data</caption>
+<thead>
+<tr><th>Month</th><th>Revenue</th></tr>
+</thead>
+<tbody>
+{data.map((d) => (
+<tr key={d.month}>
+<td>{d.month}</td>
+<td>${d.revenue}</td>
+</tr>
+))}
+</tbody>
+</table>
 ```

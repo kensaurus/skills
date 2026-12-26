@@ -94,6 +94,9 @@ restricts transfers outside Japan without consent/adequacy.
 
 ## Phase 2 — Phased plan (approve before executing)  [HIGH freedom — plan only]
 
+Rank by what real users reach today. A gap in code that is not deployed is one gate
+item: do not deploy until these are fixed.
+
 - P0: undisclosed collection, absent deletion, consent after fire, PII in logs
 - P1: incomplete deletion, missing export, no retention job, wrong store form
 - P2: consent granularity, policy wording, processor docs
@@ -123,11 +126,20 @@ policy/text change).
 
 ## Output format
 
-1. Data inventory: item | where | stored | shared | retention | basis
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
+
+1. Answer: does it meet the law today (yes, no, partly), the top 3 gaps, and the
+   first fix for each
 2. Findings: issue | GDPR/APPI/store | severity | evidence
-3. Store-label diff: claimed vs actual
+3. Store-label diff: claimed vs actual, only rows that differ
 4. Phased plan: P0/P1/P2 → executing skill
-5. Recap and await approval: end the turn with a standalone recap in chat: the two or three highest-impact findings (collected-but-undisclosed first) and the first phase to approve. `plan-privacy-compliance.md` is the deliverable; write it before the recap.
+5. Data inventory: item | where | stored | shared | retention | basis; one row for
+   stores that hold the same data
+6. Recap and await approval: end the turn with a standalone recap in chat: the two or three highest-impact findings (collected-but-undisclosed first) and the first phase to approve. `plan-privacy-compliance.md` is the deliverable; write it before the recap.
 
 ## Related
 

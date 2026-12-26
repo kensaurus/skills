@@ -70,7 +70,8 @@ Read the dependency manifest and source before comparing anything (reuse the
 
 ### 0b. Applicability gate
 
-Decide the mode — state which one and why, out loud:
+Start the report with one plain sentence: does this app follow the RealWorld
+spec, yes or no, and does that matter for this app? Then state the mode and why:
 
 | Condition | Mode |
 |---|---|
@@ -115,7 +116,7 @@ RealWorld reference chosen: <stack impl> (spec-compliant? maintained?)
 ### 1c. Research current best practices
 
 Follow the `/research` protocol for the detected stack (Context7 for library
-docs; Firecrawl for current patterns, dated to now). Anchor recommendations to
+docs; web search for current patterns, dated to now). Anchor recommendations to
 the versions actually installed in the repo.
 
 ---
@@ -184,7 +185,8 @@ Audit all three layers, not just whichever is easiest to read:
 - **Data layer:** schema covers the entities and relations; migrations exist and
   are current; indexes on foreign keys and hot query paths; constraints
   (unique, not-null, FK) enforce integrity. Verify live via Supabase MCP when
-  applicable.
+  applicable. On a hosted backend, reads only: no insert, update, delete, sign-up
+  or function call. Test writes go to a local database.
 - **Tests:** unit coverage on core logic, plus the RealWorld contract suite (or
   the repo's equivalent E2E harness).
 - **Build/config:** app builds; env contract documented (names only).
@@ -228,6 +230,7 @@ parity means production-ready:
 ```markdown
 ## RealWorld Full-Stack Audit — [repo] — [date]
 
+**Verdict:** conformant | not conformant (N of 19 endpoints) | not a RealWorld app, compared on patterns only. The three gaps worth fixing: …
 **Mode:** Conformance | Benchmark
 **Stack:** FE [..] · BE [..] · DB/ORM [..] · tests [..]
 **Reference:** [closest-stack impl] (spec-compliant: yes/no)

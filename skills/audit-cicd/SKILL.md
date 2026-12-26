@@ -51,9 +51,12 @@ gh api "repos/<owner>/<repo>/actions/workflows" --jq '.workflows[]|select(.state
 gh run list --repo <owner>/<repo> --created ">=YYYY-MM-DD" --limit 200 --json databaseId --jq 'length'
 
 # Storage (the other half of the bill)
-gh api "repos/<owner>/<repo>/actions/artifacts" --paginate --jq '[.artifacts[]|select(.expired==false)|.size_in_bytes]|add'
+gh api "repos/<owner>/<repo>/actions/artifacts" --paginate --jq '.artifacts[]|select(.expired==false)|.size_in_bytes' | awk '{s+=$1} END {print s+0}'
 gh api "repos/<owner>/<repo>/actions/cache/usage" --jq '.active_caches_size_in_bytes'
 ```
+
+`gh` not signed in: say so in one line, skip the money figures, and audit the
+YAML files.
 
 Rank repos by `runs × runner-multiplier`. A `macos-*` job counts ~10x a
 `ubuntu` job; `*-large`/bigger runners cost more than standard.
@@ -71,10 +74,20 @@ For each `.github/workflows/*.yml`, check for the recurring cost drivers:
 - [ ] **Expensive runners on ordinary pushes** — `macos-*` / `*-large` firing
       on every push instead of `workflow_dispatch` or version tags only.
 - [ ] **No path filters** — docs/config-only changes run the full heavy suite
-      (add `paths:` / `paths-ignore:`).
+      (add `paths:` / `paths-ignore:`, but never on a workflow that holds a
+      required check: a skipped one stays pending and blocks the merge; decide
+      inside the job with a changed-files step).
 - [ ] **Doomed jobs** — a costly job (visual/e2e/Lighthouse) runs in parallel
       with a cheap gate and keeps burning minutes after the gate fails
       (gate it with `needs: [...]`).
+- [ ] **Deploys from any branch** — list every job in every workflow that deploys,
+      publishes or uploads to a store. For each: its triggers (`workflow_dispatch` runs
+      on any branch), its branch or environment guard, its permissions, and which steps
+      see its secrets. A secret set for the whole workflow reaches every job. One row
+      per job, so none is skipped.
+- [ ] **Unsafe defaults** — no `permissions:` block or write-all; third-party
+      actions not pinned to a commit; `pull_request_target` that checks out PR
+      code; secrets reachable from fork PRs; a job without `timeout-minutes`.
 - [ ] **Long/default artifact retention** — `upload-artifact` without
       `retention-days` keeps outputs 90 days; heavy reports uploaded on
       success (`if: always()`) instead of `if: failure()`.
@@ -184,32 +197,17 @@ them before telling the user it is manual.
 4. Right owner: silent bypass / ratchet → `audit-gate-logic`; hosting bill → `audit-infra-cost`
 5. No-false-safety: no test deleted or skipped to save minutes; storage delete confirmed
 
-## Output: CI/CD Cost Audit Report
+## Output
 
-```markdown
-## CI/CD Audit: [owner]
+1. Answer first: the one or two things that cost or risk the most, and what
+   fixing them saves (a figure only when you measured it).
+2. Findings, worst first, safety and cost in one table: repo, workflow and line,
+   what goes wrong, the fix, the effect.
+3. Steps only the owner can do: retention default, spending limit and alerts,
+   rotating a leaked secret.
+4. One line: what is already healthy.
 
-### Spend snapshot
-- Actions billable: ~$X/mo (private repos exhaust the included minutes)
-- Top spenders: [repo — ~$Y, driver], ...
-- Storage: [X GB artifacts / Y GB caches]
-
-### Findings (prioritized)
-| # | Repo | Workflow | Anti-pattern | Fix | Impact |
-|---|------|----------|--------------|-----|--------|
-| 1 | repo | build-mobile.yml | macOS on every push | dispatch/tag-only | ~10x |
-
-### Already healthy
-- [repos/workflows already using concurrency, gated runners, path filters]
-
-### Manual actions (user-only)
-- [ ] Default artifact/log retention → 14 days
-- [ ] Actions spending budget + alerts
-- [ ] Rotate leaked secret(s), if any
-
-### Expected outcome
-~$A → ~$B/mo, no loss of test coverage or deploy safety.
-```
+Leave out empty sections and count tables. No measured spend: leave the money figures out.
 
 ## Related
 
@@ -217,4 +215,3 @@ them before telling the user it is manual.
 - `audit-infra-cost` — hosting / DB / egress (not Actions minutes)
 - `test-visual-regression` — screenshot CI artifact retention
 - `audit-security` / `deploy-verify` / `workflow-pr` / `create-hook`
-

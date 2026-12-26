@@ -133,57 +133,40 @@ throw new Error(
 
 ### Basic Tool Structure
 
-```typescript
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { z } from 'zod';
-
-const server = new McpServer({
- name: 'my-service',
- version: '1.0.0',
-});
-
-// Define tool
-server.tool(
- 'service_action',
- 'Description of what this tool does and when to use it',
- {
- param1: z.string().describe('What this param is for'),
- param2: z.number().optional().describe('Optional param'),
- },
- async ({ param1, param2 }) => {
- // Implementation
- const result = await performAction(param1, param2);
-
- return {
- content: [
- {
- type: 'text',
- text: JSON.stringify(result, null, 2),
- },
- ],
- };
- }
-);
-```
-
-### Tool Annotations
+SDK v2 (`@modelcontextprotocol/server`, checked on 2.6.0). In a repo on v1
+(`@modelcontextprotocol/sdk`), keep v1: import from `@modelcontextprotocol/sdk/server/mcp.js`
+and `.../server/stdio.js`; `registerTool` has the same shape. `server.tool()` is
+deprecated in v1. Check the signature in the installed SDK's types.
 
 ```typescript
-server.tool(
- 'delete_item',
- 'Delete an item permanently',
- { id: z.string() },
- async ({ id }) => { /* ... */ },
+import { McpServer } from '@modelcontextprotocol/server';
+import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
+import * as z from 'zod/v4';
+
+const server = new McpServer({ name: 'my-service', version: '1.0.0' });
+
+server.registerTool(
+ 'item_delete',
  {
+ description: 'Delete an item permanently. For hiding an item use item_archive.',
+ inputSchema: z.object({ id: z.string().describe('Item id') }),
  annotations: {
  readOnlyHint: false, // Modifies data
  destructiveHint: true, // Cannot be undone
  idempotentHint: true, // Safe to retry
  openWorldHint: false, // Closed set of operations
  },
+ },
+ async ({ id }) => {
+ const result = await deleteItem(id);
+ return { content: [{ type: 'text', text: JSON.stringify(result) }] };
  }
 );
+
+await server.connect(new StdioServerTransport());
 ```
+
+On stdio, stdout carries the protocol: log to stderr only.
 
 ---
 
@@ -238,15 +221,21 @@ return {
 npm run build # Must pass without errors
 ```
 
+In an existing repo, follow its folder, lint and test layout. Never exclude the new
+code from a check. If a check cannot cover it, say so in the report. Commit one test
+that starts the server over stdio and calls each tool.
+
 ### 2. Test with Inspector
 ```bash
-npx @modelcontextprotocol/inspector@2.18.0
+npx @modelcontextprotocol/inspector@2.18.0 node dist/index.js                            # browser
+npx @modelcontextprotocol/inspector@2.18.0 --cli node dist/index.js --method tools/list  # no browser
 ```
 
 ### 3. Test Each Tool
 - Valid inputs → expected output
 - Invalid inputs → helpful error
 - Edge cases → graceful handling
+- A broad search → a short result, not the whole data set
 
 ---
 

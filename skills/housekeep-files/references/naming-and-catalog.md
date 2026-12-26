@@ -15,7 +15,7 @@ entity token. The original name is kept after `__`.
 | entity | short ASCII per legal entity or person, e.g. `acme-uk`, `acme-sg`, `personal` |
 | area | `company`, `finance`, `product`, `client`, `site`, `tax`, `identity`, `job`, `family`, `inbox` |
 | doc-type | `invoice`, `receipt`, `tax-return`, `payroll`, `contract`, `insurance`, `registration`, `lease`, `cv`, `seal`, `brand`, `plan`, `correspondence`, `statement`, `other` |
-| date | from the filename, else the parent folder name, else `undated` |
+| date | from the filename, else the text of the file (the plan's `date` column), else the parent folder name, else `undated` |
 
 Skip the prefix when the new full path would exceed the length cap
 (default 200 characters). Windows tools misbehave near 260; a synced drive

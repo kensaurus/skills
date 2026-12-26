@@ -87,49 +87,23 @@ auth pattern, locale/i18n, and known latency or error-prone points.
 
 ### 1a. NN/g — Usability Heuristics and Methods
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "site:nngroup.com heuristic evaluation checklist [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
+
+Search: `site:nngroup.com heuristic evaluation checklist [current year]`
 
 ### 1b. Intuit Content Design — Microcopy Principles
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "site:contentdesign.intuit.com UX writing principles",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `site:contentdesign.intuit.com UX writing principles`
 
 Scrape the most relevant result for detailed writing guidelines.
 
 ### 1c. Laws of UX — Interaction Psychology
 
-```json
-firecrawl:firecrawl_scrape
-{
- "url": "https://lawsofux.com",
- "formats": ["markdown"],
- "onlyMainContent": true
-}
-```
+Read: https://lawsofux.com
 
 ### 1d. Domain-Specific UX Research
 
-```json
-firecrawl:firecrawl_search
-{
- "query": "<PRODUCT_TYPE> UX best practices usability patterns [current year]",
- "limit": 5,
- "sources": [{ "type": "web" }]
-}
-```
+Search: `<PRODUCT_TYPE> UX best practices usability patterns [current year]`
 
 Scrape the best result for domain-specific UX patterns.
 
@@ -151,6 +125,7 @@ Search `*.tsx` for feedback patterns: `loading|isLoading|isPending|skeleton|Skel
 
 | Signal | Pass | Fail |
 |--------|------|------|
+| Controls during a slow or paid action | Leaving, editing or starting again is blocked, or keeps the result | One tap on another control loses what the user paid for |
 | Loading states | Skeleton/spinner visible during data fetch | Blank screen or frozen UI |
 | Form submission | Button shows loading, success/error feedback | No feedback, user clicks again |
 | Progress indication | Multi-step flows show step count | User doesn't know where they are |
@@ -302,7 +277,7 @@ Search `*.tsx` for in-app help: `Tooltip|tooltip|HelpCircle|InfoIcon|help.*text|
 
 | Law | Principle | What to Check | How to Fix Violations |
 |-----|-----------|---------------|----------------------|
-| **Jakob's Law** | Users expect your site to work like other sites | Navigation, form patterns, checkout flows follow platform conventions | Research 3 competitors via Firecrawl, adopt their common patterns |
+| **Jakob's Law** | Users expect your site to work like other sites | Navigation, form patterns, checkout flows follow platform conventions | Research 3 competitors, adopt their common patterns |
 | **Fitts's Law** | Larger, closer targets are faster to click | Primary CTAs large enough, not in corners. Touch targets ≥44px | Increase CTA size, move primary actions to natural thumb zones on mobile |
 | **Hick's Law** | More options to *weigh* = longer decisions | Choice sets the user must evaluate (plans, actions, filters) are grouped, staged, or have a default. Not known-item lookups (countries, prefectures): that is search | Group options, preselect one with a true reason, hide the long tail behind "More", typeahead for lookups |
 | **Miller's Law** | Working memory holds ~4–7 chunks | Nothing must be carried in memory between screens; codes shown grouped with Copy; fields keep visible labels. Not a cap on visible menu items: a visible menu is read, not memorised | Persistent labels, summaries of earlier choices, chunked codes, labelled field groups |
@@ -337,6 +312,17 @@ Navigate to the landing/home page. In the first 5 seconds of the screenshot:
 | Do you trust it? | [visual polish, credibility signals, brand presence] |
 | Do you know what to do first? | [clear CTA, obvious starting point] |
 | Does it feel like a real product or a template? | [personality, craft, vs generic bootstrap] |
+
+## Output
+
+1. Answer first: what does this page or flow make hard for its user, and which
+   one thing would help most?
+2. Findings, worst first: what happens to the user, where (`file:line` or
+   screenshot), the fix, and which heuristic or law it rests on. At most 12;
+   group small ones.
+3. One line: what already works well.
+
+Leave out empty sections, scores and heuristics without a finding.
 
 ## Further reading
 

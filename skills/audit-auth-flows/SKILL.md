@@ -94,6 +94,8 @@ Hunt the gaps this exposes:
 
 **Supabase (check first on this stack):**
 
+- Anonymous sign-in on? Then a session is not a member: check that gates,
+  functions and policies test `is_anonymous`.
 - **[LOW freedom — run exactly]** `grep -rn "getSession(" <server-code-paths>`.
   Treat every server-side hit as a finding until proven client-side-only.
   Official JS docs: cookie/storage values *may not be authentic*;
@@ -181,6 +183,10 @@ lives in. `plan-rls-audit` owns the data-layer half.
 
 ## Phase 5 — Live probes  [LOW freedom — run each, in order, non-prod]
 
+No test auth server or no two accounts: run only the logged-out and
+forged-cookie probes, name the others in one line as not run, and make no
+finding of them.
+
 Force the failures rather than only reading code. Log each as
 `P5-x | expected | actual | evidence`:
 
@@ -243,14 +249,14 @@ Challenge every finding against this rubric; drop or downgrade any that fail:
 
 ## Output format
 
-1. Route × gate matrix: the table, gaps highlighted
-2. Findings: issue | layer (edge/route/data) | severity (critical =
-   unauth access / auth bypass) | file:line or probe | fix shape — each
-   finding in the worked-example shape
-3. Provider-trap list: exact call to change (`getSession` →
-   `getUser`, etc.)
-4. Probe log: P5-x | expected | actual | evidence
-5. Fix plan: auth-bypass and getSession-authz first, then session
-   lifecycle, then enumeration/OAuth. Handoffs: `plan-rls-audit`,
-   `plan-secrets-audit`, `plan-security-audit`, `backend-patterns`.
-   Present and stop.
+1. The answer in three lines: who can reach what, and the worst gap.
+2. Findings, worst first, one row each: what someone can do, layer (edge, route,
+   data), severity (critical = access without sign-in), `file:line` or probe, the
+   exact fix (such as `getSession` → `getUser`).
+3. Route × gate matrix: rows with a gap; name the sound routes in one line.
+4. Probes: only those that failed. Name the ones not run in one line.
+5. Fix order: auth bypass first, then session lifecycle, then enumeration and
+   OAuth. Handoffs: `plan-rls-audit`, `plan-secrets-audit`,
+   `plan-security-audit`, `backend-patterns`. Present and stop.
+
+Keep your reasoning steps out of the report.

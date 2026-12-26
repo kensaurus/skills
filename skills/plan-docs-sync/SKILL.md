@@ -22,7 +22,7 @@ architecture notes, `.env.example`, CLI `--help`, changelogs. **Audit & plan onl
 
 Neighbors: `docs-writer`, `workflow-housekeep`, `plan-stub-checker`.
 
-**Loop position:** run **last** in the six-skill plan loop. See `docs/PLAN-LOOPS.md`.
+**Loop position:** run **last** in the six-skill plan loop.
 
 ## How to reason (every plan item)
 
@@ -42,7 +42,7 @@ Neighbors: `docs-writer`, `workflow-housekeep`, `plan-stub-checker`.
 
 ## ⛔ Preservation Contract  [LOW freedom — run exactly]
 
-Read `references/preservation-contract.md`. Acknowledge in output #1.
+Read `references/preservation-contract.md`. Follow it; do not restate it.
 
 Core guardrail: **docs describe real, current behavior — never aspirational or invented.**
 
@@ -66,7 +66,6 @@ Core guardrail: **docs describe real, current behavior — never aspirational or
 4. Onboarding replay (.env.example + CLI help)
 5. Signature + cross-doc consistency + links
 6. Burndown + phased sync plan
-7. Research + guardrails (docs-as-code, CI drift checks)
 ```
 
 ---
@@ -94,13 +93,9 @@ Every drift: **doc claim** + **code truth** (path:line). Can't verify → `[NEED
 
 ## Phase 6 — Burndown + sync plan  [HIGH freedom — plan only]
 
-Template: `references/output-templates.md`
-
-Quantify: e.g. "9 phantom env vars, 14 undocumented endpoints, 6 onboarding steps that fail".
+Follow the output section below: `Doc line | What the code does (file:line) | Fix`, worst first.
 
 Per drift: before/after correction + "what's still accurate here". **Plan only — no rewrites until approval.**
-
-**Industry enhancements** (Firecrawl, current year): docs-as-code, doc-in-same-PR, CI drift vs `.env.example` + CLI help, generated API refs, `llms.txt`.
 
 ## Self-critique before the burndown  [LOW freedom — do not skip]
 
@@ -114,14 +109,14 @@ Per drift: before/after correction + "what's still accurate here". **Plan only �
 
 ## Required output (in order)
 
-1. Preservation-contract acknowledgment
-2. Drift taxonomy results (counts per type)
-3. Per-doc drift inventory (checklist)
-4. Burndown table (code-truth + risk)
-5. Sync + enhancement plan, phased
-6. Guardrails/tooling
-7. Research notes + citations
-8. Open questions / `[NEEDS VERIFICATION]` list
+1. The drifts that mislead most, worst first: what the doc says, what the code does
+   (`file:line`), the fix. Setup and security docs lead
+2. Sync plan, phased (one line: "Plan only, nothing changed")
+3. Smaller drifts in one table
+4. Guardrail: the one check that would have caught most of these
+5. Checked and still true, one line. Not checked, one line
+
+Leave out counts, per-doc checklists and empty sections.
 
 End the turn with a standalone recap in chat: the two or three highest-impact drifts and the first sync slice to approve. The report is the deliverable — write it before the recap.
 

@@ -27,7 +27,7 @@ Do **not** fire for "add a product tour" as stated — tours are a last resort h
 
 1. Define: the activation event is the first outcome the user came for, not signup or tour-end
 2. Measure: current steps and drop-off from landing to that event (instrument first if blind)
-3. Cut: every field, screen, or decision before the event that can wait
+3. Cut: every field, screen, decision, countdown, confirm dialog, minimum length and permission screen before the event that can wait. Relax a limit for the first use only; leave returning users' settings alone. Move a sign-in or upload prompt to later; do not delete it
 4. Guide: what remains gets a template, sample data, a ≤5-item checklist, or one contextual hint
 5. Verify: a fresh user reaches the event in fewer steps; events fire; nothing else regressed
 
@@ -45,7 +45,7 @@ Do **not** fire for "add a product tour" as stated — tours are a last resort h
 
 ## Self-critique before reporting
 
-- Event is value: `activated` fires on an outcome, never on `signup_completed` or tour end
+- Event is value: `activated` fires on an outcome, never on `signup_completed` or tour end, and only in the success branch: a failed save must not fire it (test this)
 - Steps counted: before/after step counts are in the report from a real walkthrough
 - Nothing removed: every auth provider, setting, and route still exists; fields were deferred, not deleted
 - Consent-gated: no event fires before the consent state the app already uses
@@ -98,7 +98,9 @@ Deferred fields move to settings or a later prompt; nothing is deleted.
 
 ### 4. Instrument  [LOW freedom — names]
 
-Use the app's existing analytics SDK and consent gate. Canonical events:
+Use the app's existing analytics SDK and consent gate. If the app has none, add
+no event code: count the steps from the walkthrough, write "unmeasured", and name
+the events as a follow-up. Canonical events:
 
 ```
 signup_started · signup_completed { method, source }

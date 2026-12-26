@@ -38,7 +38,8 @@ Do **not** fire for "is this migration safe / agent might delete prod" →
 > **Propose:** run one isolated restore drill of the primary DB; write the
 > runbook from what you actually did.
 > **Risk:** daily snapshot exists, never restored — RPO 24h is a hope, RTO unbounded.
-> **Keep-working:** object-storage versioning already on.
+> **Keep-working:** none proven. Object-storage versioning is on, but nobody has
+> restored a file from it, so it is not listed here.
 > **Phase:** P0 — no proven restore.
 > **Target:** drill into an isolated env, never over prod.
 
@@ -53,19 +54,25 @@ For each stateful thing, find backup *and* restore:
 - **Secrets & config:** reconstructable if the account vanished?
 - **Auth users:** identities recoverable, or only app rows?
 - **External state:** Stripe, third-party subs, DNS, domain
-- **Code & IaC:** reproducible from repo, or dashboard-only?
+- **Code & IaC:** reproducible from repo, or dashboard-only? Read the deploy workflow
+  itself; a README table about it may be out of date
+- **Users' own exports:** does the app's import read the file its export writes?
 
 ---
 
 ## Phase 1 — Audit recovery reality  [HIGH freedom]
 
 **RPO** — Real gap between backups. Daily snapshot = up to 24h gone. PITR =
-seconds. State the number, not the aspiration.
+the vendor's stated figure. State the number, not the aspiration.
 
 **RTO** — Walk the actual restore runbook. No runbook → RTO is unbounded.
 
-**Restore drill** — Evidence a restore *succeeded* and was verified. None →
-P0 is "run one end-to-end drill" (into an isolated env, never over prod).
+**Restore drill** — Evidence that a named backup file or snapshot was loaded and
+checked. Name the backup, the date and the source line. A copy from a database that
+was still running, or a few rows put back, is not a drill. None → P0 is "run one
+end-to-end drill" (into an isolated env, never over prod). Before the clone starts,
+stop its cron jobs, outgoing webhooks and emails. It holds real user data, so limit
+access and delete it after the drill.
 
 **SPOF** — One provider/region/account. Billing/ToS/compromise suspends
 everything? Off-provider export?
@@ -97,16 +104,22 @@ uploads"), target RPO/RTO, concrete change.
 
 ## Definition of Done
 
-- [ ] Every stateful store has backup AND restore method
+- [ ] Every stateful store is listed with its backup and restore method, or `none`
 - [ ] RPO stated as a real number per store
 - [ ] RTO estimated from the actual (or absent) runbook
 - [ ] Restore-drill evidence found — or absence flagged P0
-- [ ] Secrets/config reconstructable
+- [ ] Secrets/config: `yes`, `no` or `not checked`, with the evidence
 - [ ] SPOF + off-provider export status known
 - [ ] Recovery-access bus-factor assessed
 - [ ] Plan approved before infra change
 
 ## Output format
+
+Write it for a busy reader, worst first. The first lines answer the question that was asked.
+Each finding: what a person sees, loses or pays; the evidence (`file:line`); the fix, with a
+number where one is needed. If the request names one thing, plan that thing and give other
+risks one line each. Leave out tables, phases and rows with nothing in them. End with one line
+on what is fine and one on what you did not check.
 
 1. Recovery surface: store | backup | restore | RPO | RTO | last drill
 2. Findings: issue | worst-case | severity | evidence

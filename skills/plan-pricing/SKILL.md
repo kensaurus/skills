@@ -58,6 +58,7 @@ Do **not** fire for "fix the pricing page" → `enhance-web-conversion`.
 | Plans & gates | `plan`, `tier`, `isPro`, `entitlement`, feature flags keyed on plan; Stripe/Paddle/Lemon product IDs | current tiers, what each gates |
 | Metering | `usage`, `credits`, `quota`, `limit`, counters, metered prices, `usage_metered` events | what is counted today, what is billed |
 | Price points | pricing route, Stripe dashboard export, `prices` table | monthly / annual / currency per tier |
+| Drift | README, docs, store copy and labels against the code or catalog price | every place that states an old price, limit or rule: a change that needs no research |
 | Trial & free | `trial_ends_at`, downgrade jobs, free-plan limits | model in force |
 | Cost | per-action cost (LLM tokens, storage, compute) | floor for any usage price |
 | Customers | plan distribution, upgrade/downgrade events, churn reasons, "too expensive" in support | willingness-to-pay evidence already owned |
@@ -114,6 +115,10 @@ reduce friction" attracts the curious, not the committed (one indie raise
 
 _Plan-only. Nothing changes until approved._
 
+## Verdict
+Keep or change the price, and the reason in one line. Then at most 5 changes:
+file or system, owner, order. Changes that need no research come first.
+
 ## Current model (evidence)
 | Tier | Price | Gates | Metered | Source |
 
@@ -122,8 +127,9 @@ _Plan-only. Nothing changes until approved._
 | Candidate | Value | Fair | Predictable | Scales | Billable | Verdict |
 
 ## Proposed packaging
-| Tier | For whom | Includes | Limit | Monthly | Annual (months free) |
-Enterprise: from … · Free boundary: …
+| Tier or pack | For whom | Includes | Limit | Price |
+Free boundary: … (add Annual or Enterprise only when the product has subscriptions
+or team plans)
 
 ## Price corridor
 | Tier | Floor (cost) | Alternatives | VW range | Proposed | Confidence |
@@ -141,6 +147,9 @@ Enterprise: from … · Free boundary: …
 - **Phase 3 — Billing** → `audit-payment-system`, Stripe products, proration, grandfathering
 - **Phase 4 — Measure** → `audit-analytics` (`pricing_viewed`, `plan_selected`, `checkout_*`), 60-day review
 ```
+
+Leave out rows and sections that do not fit the product. If a table would be mostly
+"unmeasured", replace it with one sentence that names the missing number.
 
 End the turn with a standalone recap in chat: the proposed metric in one sentence, the price corridor, and the first research step to approve. The file is the deliverable — write it before the recap.
 

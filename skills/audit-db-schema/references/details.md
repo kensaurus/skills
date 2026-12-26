@@ -3,7 +3,6 @@
 
 - Step 5: Prisma Schema Audit
 - Output Template
-- Database Schema Audit Report
 
 ## Step 5: Prisma Schema Audit
 
@@ -32,86 +31,13 @@ Grep: "String" fields without @unique that should be unique (email, slug)
 
 ## Output Template
 
-````markdown
-## Database Schema Audit Report
+1. Answer first, in two or three plain sentences: can data leak, get lost or
+   stop adding up today?
+2. Findings, worst first: what goes wrong for people, the table or
+   `file:line`, and the exact SQL that fixes it.
+3. Advisor results, only if you could run them, with their remediation links.
+4. Naming and style points in one short list, or not at all.
+5. One line: what is sound, and what you could not check and why.
 
-**Date:** [date]
-**Database:** [Supabase Postgres / etc.]
-**ORM:** [Prisma / Drizzle / none]
-**Schema:** public
-**Tables Audited:** [count]
-**Issues Found:** [count]
+Leave out empty sections, status grids and counts.
 
----
-
-### Supabase Advisor Findings
-
-#### Security Advisors
-[List each advisory with description and remediation URL]
-
-#### Performance Advisors
-[List each advisory with description and remediation URL]
-
----
-
-### Audit Summary
-
-| Category | Status | Issues |
-|----------|--------|--------|
-| Naming Conventions | [pass/warn/fail] | [count] |
-| Data Types | [pass/warn/fail] | [count] |
-| Timestamps | [pass/warn/fail] | [count] |
-| Constraints | [pass/warn/fail] | [count] |
-| Indexes | [pass/warn/fail] | [count] |
-| RLS Policies | [pass/warn/fail] | [count] |
-| Relationships | [pass/warn/fail] | [count] |
-| Migrations | [pass/warn/fail] | [count] |
-| Security | [pass/warn/fail] | [count] |
-
----
-
-### Research Findings Applied
-
-- [Pattern from Firecrawl/Context7]: [how it applies to this schema]
-- [Best practice]: [gap identified in current schema]
-
----
-
-### Critical Issues (Must Fix)
-
-#### 1. [Table] — [Issue]
-- **Problem:** [description]
-- **Risk:** [data loss / security / performance]
-- **Fix:**
-```sql
--- migration SQL
-```
-
----
-
-### Warnings (Should Fix)
-
-#### 1. [Description]
-- **Table:** [table]
-- **Impact:** [description]
-- **Recommendation:** [fix]
-
----
-
-### Table-by-Table Summary
-
-| Table | PK | Timestamps | RLS | Indexes | FK Constraints | Status |
-|-------|----|------------|-----|---------|----------------|--------|
-| users | uuid | both | enabled | 3 | 0 | pass |
-| posts | uuid | created only | disabled | 1 | 1 missing | fail |
-
----
-
-### Next Steps
-
-1. [ ] Fix critical issues: [list]
-2. [ ] Enable RLS on: [tables]
-3. [ ] Add missing indexes: [list]
-4. [ ] Add updated_at triggers: [tables]
-5. [ ] Re-run `get_advisors` after fixes to verify
-````

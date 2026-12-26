@@ -4,46 +4,38 @@
 
 **Say the job. Your AI agent follows the written steps for it.**
 
-kenji skills is a free pack of 165 skills for AI coding agents such as Claude Code and Cursor. A skill is a written procedure: what to check first, what to test, and what to prove before saying "done". Your agent reads the skill that fits your job and follows it. Text alone can't force an agent to obey. The one part that does enforce something is a stop check for long plans: while checklist items are open, it sends the agent back to work.
-
-Try it on one agent first, and look before it writes anything:
-
-```bash
-npx @kensaurus/skills@latest --claude --dry-run   # lists every file it would write, changes nothing
-npx @kensaurus/skills@latest --claude             # installs for Claude Code only
-```
-
-- **Where it writes:** only in your home folder, here `~/.claude/`. Use `--cursor`, `--codex` or `--gemini` for another agent, or `--auto` for every agent it finds.
-- **It doesn't ask first**, so run the dry run. Files with the same name are replaced, and your own skills stay. In `settings.json` it backs the file up, then adds the stop check, a desktop-notification hook and a status line (only if you have none).
-- **Uninstall:** `npx @kensaurus/skills@latest --uninstall` lists what it will remove and asks first. It puts back the files you had, such as `settings.json`, exactly as they were. [Details](docs/INSTALL.md#verify-update-uninstall).
-
-Then restart your agent, and type `/kenji` and the job. `/kenji` picks the skill that fits:
-
-```
-/kenji the login page is broken
-```
-
-<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/before-after.gif" width="100%" alt="Before and after. Your tests fail. Without a skill, you type the steps, every time, and on a long plan you check it all yourself. With kenji skills, you type /kenji CI is red, the steps are already written, and on a long plan a stop check sends the agent back while items are open.">
-
-Why not paste those steps into your own rules file? A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 165 of them. The pack is named after its author, Kenji.
-
-165 agent skills · 63 slash commands · 6 subagents. Written on React, Next.js and Supabase projects; most of it works on any stack.
-
 [![npm version](https://img.shields.io/npm/v/@kensaurus/skills?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/@kensaurus/skills) [![License: MIT](https://img.shields.io/github/license/kensaurus/skills?style=flat-square&color=444)](LICENSE)
 
-## Before and after
+## TL;DR
 
-| | Without the pack | With the pack |
-|:--|:--|:--|
-| **Start a job** | You write the steps into each prompt | You say the job, and `/kenji` picks the skill |
-| **An unclear idea** | The agent may start coding on a guess | Say "grill me": it asks one question at a time and writes down what you decided |
-| **"Done"** | You check the agent's word yourself | Fix and build skills end with a fresh run of your checks |
-| **A long plan** | The agent can stop with items still open | Say "complete everything": a check runs each time it tries to stop, and [sends it back](#the-check-that-does-not-take-done-for-an-answer) |
-| **A second AI tool** | You copy your prompts over | The same skills install into each tool |
+- **What it is:** 165 free recipes, called skills, for AI coding agents such as Claude Code and Cursor. A recipe says what to check, what to test, and when to stop and ask you.
+- **How you use it:** run one command, restart your agent, then type `/kenji` and the job in your own words.
+- **Start here:** `npx @kensaurus/skills@latest --claude` (or `--cursor`, `--codex`, `--gemini`). It writes only to your home folder, and `--uninstall` puts everything back.
+- **Does it help?** On long plans it stops the agent from quitting early. On many ordinary jobs a good agent does as well without it. [The numbers](#-does-it-help) say where.
+- **New to code, or no terminal?** [Start here instead](docs/START-WITHOUT-A-TERMINAL.md). You only click.
+
+## How it works
+
+<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/how-it-works.gif" width="100%" alt="A short film in four steps. 1, you type /kenji the login page is broken. 2, kenji finds the written steps for that job among many, here Fix a bug. 3, your AI agent does them in order: make the bug happen, find the cause, fix it, test it again. 4, you see an example report and decide whether it goes live. A skill is a recipe for your AI agent.">
+
+1. **You say the job.** `/kenji the login page is broken`
+2. **It finds the recipe.** `/kenji` names the skill that fits, and says in one line what you will get.
+3. **Your agent does the steps in order.** For a bug: make it happen, find the cause, fix it, test it again.
+4. **You decide.** You get a short report. The skills ask before they touch a live site, real users' data, money or keys.
+
+[The same as one picture](docs/screenshots/how-it-works.png) · [The same in more words, for beginners](docs/GETTING-STARTED.md)
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/install.png" width="28" height="28" alt="" align="absmiddle"> Install
 
-You need [Node.js](https://nodejs.org) 18 or newer. Which one are you?
+You need [Node.js](https://nodejs.org) 18 or newer.
+
+**1. Look first.** This lists every file it would write, and changes nothing:
+
+```bash
+npx @kensaurus/skills@latest --claude --dry-run
+```
+
+**2. Install.** Run the line for your agent, then close the agent and open it again:
 
 | You use | Run this | Then type |
 |:--|:--|:--|
@@ -55,21 +47,19 @@ You need [Node.js](https://nodejs.org) 18 or newer. Which one are you?
 | **GitHub Copilot, OpenCode, others** | `npx skills add kensaurus/skills` | the job, in your own words |
 | **Several of these** | `npx @kensaurus/skills@latest --auto` | as above |
 
-**See it before you run it.** Add `--dry-run` to list every file it would write and change nothing. The installer opens no network connection after the download, and it keeps your own skills. For Claude Code and Cursor it also adds [a stop check](docs/INSTALL.md#the-stop-hook), and for Claude Code [desktop notifications and a status line](docs/INSTALL.md#notifications-and-the-status-line). To leave those out, add `--only skills,commands,agents,rules`.
+**3. Try a job that changes nothing:**
 
-**What you get.** A first install gets `core`, the 32 skills for everyday work. Add `--profile all` for every skill, or pick sets: `--profile web,mobile`. A computer that already has the full pack keeps getting all of it. Not sure which sets? `npx @kensaurus/skills@latest --recommend "fix flaky tests; speed up the landing page"` names a skill for each job and the smallest set that has them all, and writes nothing.
+```
+/kenji I'm new to this repo, orient me
+```
 
-| Profile | Skills | Installed, with `core` | What it covers |
-|:--------|-------:|----------------------:|:---------------|
-| `core` | 32 | 32 | Orient, grill, build, fix, review, test, ship. Part of every profile. |
-| `web` | 48 | 77 | Design, polish, and audit web front ends |
-| `backend` | 36 | 67 | APIs, databases, auth, resilience, LLM features |
-| `mobile` | 17 | 49 | React Native, Capacitor, emulators, store readiness |
-| `growth` | 24 | 56 | Go to market, onboarding, SEO, pricing, launch copy |
-| `maintain` | 29 | 61 | CI gates, dead code, docs sync, agent setup, pack authoring |
-| `all` | 165 | 165 | Everything |
+**Good to know**
 
-[Every flag, every path, update and uninstall →](docs/INSTALL.md) · [A first session, step by step →](docs/GETTING-STARTED.md)
+- **You get the 32 everyday skills first.** Add `--profile all` for all 165, or [pick a set](#skill-sets).
+- **Your own files stay.** Only files with the same name are replaced. For Claude Code it also adds [a stop check](docs/INSTALL.md#the-stop-hook), [notifications and a status line](docs/INSTALL.md#notifications-and-the-status-line). To leave those out, add `--only skills,commands,agents,rules`.
+- **To remove it,** run `npx @kensaurus/skills@latest --uninstall`. It lists what goes, asks first, and puts back the files you had.
+
+[Every option, update and uninstall →](docs/INSTALL.md)
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/say.png" width="28" height="28" alt="" align="absmiddle"> What you can ask for
 
@@ -84,49 +74,55 @@ You need [Node.js](https://nodejs.org) 18 or newer. Which one are you?
 | "This looks stretched on desktop" | [`audit-responsive`](skills/audit-responsive/SKILL.md) | The layout checked and fixed at each screen size |
 | "Complete everything in this plan" | [`complete-everything`](skills/complete-everything/SKILL.md) | Every item closed, and a second agent that checks the result |
 
-Here is the first one as a real run, on a [small demo project](docs/examples/cart-demo/README.md) with two failing tests: 21 seconds, $0.30, with some lines left out to fit. It went from 1 of 3 tests passing to 3 of 3. It changed the code, not the tests, and left committing and pushing (the step that runs CI again) to you. A run of the same task without the skill also fixed both bugs, because current models handle most short jobs alone. What the pack saves you is typing the steps, and its stop check matters most on long plans.
+More phrases: [cheat sheet](docs/TRIGGER-CHEATSHEET.md). Every skill: [catalog](docs/CATALOG.md).
+
+**A real run of the first one,** on a [small demo project](docs/examples/cart-demo/README.md): 21 seconds, $0.30, from 1 of 3 tests passing to 3 of 3. It fixed the code and left the tests alone. Some lines are cut to fit.
 
 <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-fix.gif" width="100%" alt="Terminal capture of a real run. The user types /kenji CI is red, get the tests passing. The agent picks workflow-green-repo. npm test shows 1 pass and 2 fail. The agent says both failures are real bugs in src/cart.js and that it is fixing the code and leaving the tests alone. One of the two changed lines turns the discount into a percentage. npm test now shows 3 pass and 0 fail.">
 
-More phrases that work: [trigger cheat sheet](docs/TRIGGER-CHEATSHEET.md). Every skill: [catalog](docs/CATALOG.md).
-
 ## The check that does not take "done" for an answer
 
-When you say "complete everything", the agent keeps its checklist in a file. Each time it tries to stop, a small script reads that file. If items are open, the agent goes back to work. It gives up after three tries with no progress, so it can't loop forever. This works in Claude Code and Cursor, and does nothing outside such a run.
+Say "complete everything", and the agent keeps its checklist in a file. Each time it tries to stop, a small script reads that file. While items are open, it sends the agent back to work. After three tries with no progress it lets go, so it can't loop forever. It works in Claude Code and Cursor.
 
 <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-gate.gif" width="100%" alt="Terminal capture of real output. The checklist file has two open items and the agent says it is done. The stop check answers decision: block and lists the two items. Once both are checked, it returns an empty object and the agent may stop.">
 
-The capture is real output; only the `agent` line was added. [How it works](docs/articles/completion-gate.md) ([日本語](docs/articles/completion-gate.ja.md)).
+This is real output; only the `agent` line was added. [How it works](docs/articles/completion-gate.md) ([日本語](docs/articles/completion-gate.ja.md)).
 
-## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/shield.png" width="28" height="28" alt="" align="absmiddle"> Proof, not promises
+## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/shield.png" width="28" height="28" alt="" align="absmiddle"> Does it help?
 
-We send the same request with the pack and without it, and a judge model grades each reply. Three runs per case: the server action on 2.16.0 (2026-12-20), the rest on 2.10.0 (2026-12-06):
+Sometimes. We gave agents the same job with a skill and without it, and compared the results.
 
-| Case | With the pack | Without it |
-|:--|:--|:--|
-| Debug a crash after signup | 3 of 3 | 2 of 3 |
-| Write a secure server action | 3 of 3 | 0 of 3 |
-| Auth audit, direct coding, database access rules, React Native list | 3 of 3 each | 3 of 3 each |
+| What we tested | With the skill | Without it | Tie |
+|:--|--:|--:|--:|
+| Version 2.20.0: 148 jobs on real repositories | 55 | 89 | 4 |
+| Version 2.21.0: 112 of those jobs again, mostly ones the skill had lost | 56 | 51 | 5 |
+| Answers for beginners, with the [starter](docs/START-WITHOUT-A-TERMINAL.md): 24 questions | 19 | 5 | 0 |
 
-Current models already handle most of these short tasks alone, and three runs is a small sample. Since 2.17.0 the results are scored by outcome, not by how often a skill loads: over every stored result the pack rescued one of 10 paired task cases and broke none, at $0.30 a success against $0.13 without it. Six cases ask for "cause only", "fix but don't commit", and the same in Japanese; they pass with and without the pack. [All the numbers, and how to run them yourself](docs/PROOF.md).
+- **Why 2.20.0 lost:** long reports, and extra work that nobody asked for. Version 2.21.0 rewrites 159 skills because of that, and is now about even with a good agent on its own.
+- **What a skill always saves you** is typing the steps, every time.
+- **You may not need this pack** if your agent already does the job well when you just ask, or if your jobs are mostly one-line edits.
 
-**You may not need this pack** if your jobs are mostly one-line edits, or if you already keep your own written steps and your agent follows them.
-
-**Known gaps:**
-
-- The server-action skill was fixed after reading that case's failed replies, so its 3 of 3 says little about other forms.
-- `debug-error` and `workflow-onboard` rarely load from a plain request: the agent does the job itself. To be sure of the playbook, type `/kenji` and the job ([known misses](evals/README.md#known-misses)).
-- The pack is not on the Cursor Marketplace. We applied on 2026-09-09 and are waiting for review.
+The first two rows ran in Cursor with a Grok model, one run each way. [How we tested, the older tests, and what this doesn't show →](docs/PROOF.md)
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/inside.png" width="28" height="28" alt="" align="absmiddle"> What's inside
 
-- **Skills** are written procedures, one for each kind of job. They start from a plain request.
-- **Slash commands** start with `/`.
-- **Subagents** take one task in a separate context.
-- **Rules** are standing instructions your agent loads.
-- **MCP templates** are ready-made settings for connecting tools such as Supabase.
+<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/skill-anatomy.png" width="100%" alt="What is written in a skill, in five rows. When to use it: fix this bug, it is broken; this one line is all your agent reads until the job comes up. The steps, in order: make the bug happen, find the cause, fix it, test it again. What to prove: the bug is gone and the checks were run again after the last change. When to stop and ask: before it touches your live site, real users' data, money or keys. What to tell you: what changed, what was checked, and what was not.">
 
-[Commands, subagents, rules and MCP templates →](docs/REFERENCE.md)
+Besides the 165 skills there are 63 slash commands, 6 subagents, rules, and settings for connecting tools such as Supabase. The skills come from React, Next.js and Supabase projects; most work on any stack. [Reference →](docs/REFERENCE.md)
+
+### Skill sets
+
+Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @kensaurus/skills@latest --recommend "fix flaky tests; speed up the landing page"` names a skill for each job, and writes nothing.
+
+| Profile | Skills | Installed, with `core` | What it covers |
+|:--------|-------:|----------------------:|:---------------|
+| `core` | 32 | 32 | Orient, grill, build, fix, review, test, ship. Part of every profile. |
+| `web` | 48 | 77 | Design, polish, and audit web front ends |
+| `backend` | 36 | 67 | APIs, databases, auth, resilience, LLM features |
+| `mobile` | 17 | 49 | React Native, Capacitor, emulators, store readiness |
+| `growth` | 24 | 56 | Go to market, onboarding, SEO, pricing, launch copy |
+| `maintain` | 29 | 61 | CI gates, dead code, docs sync, agent setup, pack authoring |
+| `all` | 165 | 165 | Everything |
 
 <details>
 <summary><b>Skill families, with counts</b></summary>
@@ -199,6 +195,22 @@ No. See [The stack-specific parts](docs/INSTALL.md#the-stack-specific-parts-and-
 <summary><b>Where do MCP API keys go? Is there an llms.txt?</b></summary>
 
 Copy `mcp/mcp.json.template` to `~/.cursor/mcp.json` and set the environment variables. Never commit real keys ([SECURITY.md](SECURITY.md), [mcp/README.md](mcp/README.md)). Machine-readable docs: [llms.txt](llms.txt).
+
+</details>
+
+<details>
+<summary><b>Why not put the steps in my own rules file?</b></summary>
+
+A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 165 of them.
+
+</details>
+
+<details>
+<summary><b>What are the known gaps?</b></summary>
+
+- `debug-error` and `workflow-onboard` rarely load from a plain request: the agent does the job itself. To be sure of the skill, type `/kenji` and the job ([known misses](evals/README.md#known-misses)).
+- The pack is not on the Cursor Marketplace. We applied on 2026-09-09 and are waiting for review.
+- The Claude chat app can't install the full pack. It can install the [starter](docs/START-WITHOUT-A-TERMINAL.md).
 
 </details>
 
