@@ -141,7 +141,7 @@ Next.js cache calls and the Redis helper: [references/data-and-jobs.md](referenc
 
 ## Background Jobs  [HIGH freedom]
 
-- Default: **Inngest**. `inngest.createFunction({ id, triggers: [{ event }] }, async ({ event, step }) => ...)` (SDK v4; v3 took the trigger as a separate second argument); each side effect in its own `step.run` so retries resume, not restart.
+- Use the queue or scheduler the repo already has (pg_cron, SQS, BullMQ). Only when there is none, default to **Inngest**. `inngest.createFunction({ id, triggers: [{ event }] }, async ({ event, step }) => ...)` (SDK v4; v3 took the trigger as a separate second argument); each side effect in its own `step.run` so retries resume, not restart.
 - Trigger with `inngest.send({ name: 'order/created', data })` from the Server Action after the write commits.
 - Early exit (out of stock) is a `step.run` + `return { status: 'cancelled' }`, not a throw.
 
@@ -180,6 +180,6 @@ After implementing backend patterns:
 2. **Auth checks** → Every mutation verifies authentication
 3. **Input validation** → Zod schema on all inputs
 4. **Rate limiting** → Sensitive endpoints protected
-5. **Idempotency** → Critical operations handle retries
+5. **Idempotency** → Critical operations handle retries. A crash between an external send and marking it sent repeats the send: pass an idempotency key or collapse id, tell the user about this gap, and never call it exactly-once
 6. **Logging** → Structured logs without sensitive data
 7. **Testing** → Unit tests for business logic, integration for APIs
