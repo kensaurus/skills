@@ -63,7 +63,7 @@ If user declines, work freeform. If user accepts, proceed to Stage 1.
 
 ### Initial Questions
 
-Start by asking the user for meta-context about the document:
+Take type, audience, goal and length from the request, and facts from the repo. Ask only what is still missing, at most three questions. If nobody can answer, write the draft and list your assumptions. What to know:
 
 1. What type of document is this? (e.g., technical spec, decision doc, proposal)
 2. Who's the primary audience?
@@ -266,19 +266,11 @@ Generate 5-10 questions that readers would realistically ask.
 
 Announce that these questions will be tested with a fresh Claude instance (no context from this conversation).
 
-For each question, invoke a sub-agent with just the document content and the question. The questions are independent — launch all the sub-agents in one message so they run in parallel, and brief each once, precisely.
+Give one fresh sub-agent the document and all the questions, and ask it to answer from the document only. In the same brief, ask for ambiguity, false assumptions and contradictions. After the fixes, run one more. Two rounds are enough; report what is still unclear.
 
 Summarize what Reader Claude got right/wrong for each question.
 
-### Step 3: Run Additional Checks
-
-Announce additional checks will be performed.
-
-Invoke sub-agent to check for ambiguity, false assumptions, contradictions.
-
-Summarize any issues found.
-
-### Step 4: Report and Fix
+### Step 3: Report and Fix
 
 If issues found:
 Report that Reader Claude struggled with specific issues.
@@ -287,7 +279,7 @@ List the specific issues.
 
 Indicate intention to fix these gaps.
 
-Loop back to refinement for problematic sections.
+Loop back to refinement for problematic sections, but keep the length the user asked for (one page is about 500 words). Close a gap by rewording or replacing text, and cut repeats before the final version.
 
 ---
 
