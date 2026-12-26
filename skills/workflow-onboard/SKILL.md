@@ -93,10 +93,10 @@ Produce a structured briefing covering:
 
 1. What it is: one sentence on the product's purpose
 2. Tech stack: framework + DB + auth + mobile targets
-3. Feature map: top-level routes grouped by capability
+3. Feature map: top-level routes grouped by capability; plus a folder map, one line per top folder
 4. Data model: the entities and relationships the feature map depends on, not the whole schema
 5. Auth pattern: how sessions work and who the roles are
-6. How to run: exact commands from `package.json` scripts
+6. How to run: exact commands from `package.json` scripts; then which mode that starts (demo, guest, signed in), the values to fill first, and what does not work or is not saved in it
 7. Environment: required env vars (names only) and where to find values
 8. Top 3 to understand first: the areas with the most business logic or complexity
 9. Before your first change: the house rules (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `CONTRIBUTING.md`), the checks to run, what a push to the main branch deploys (`.github/workflows/`), and the commands the docs forbid
@@ -109,4 +109,4 @@ Format as a scannable briefing, not a wall of text. Use short tables where helpf
 
 - Never print `.env` values — names only
 - If the codebase is a monorepo, scope the briefing to the specific app/package the user is working in (ask if unclear)
-- If something a newcomer needs is missing (README, schema, setup steps), say so in one line. Skip table rows that do not fit this stack, and do not mention this skill or its steps
+- If something a newcomer needs is missing (README, schema, setup steps), say so in one line. Skip table rows that do not fit this stack, and in the briefing itself do not mention this skill or its steps
