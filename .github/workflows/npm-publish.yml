@@ -34,7 +34,7 @@ jobs:
         run: node scripts/validate-skills.mjs
 
       - name: Install smoke test
-        run: node scripts/test-install.mjs
+        run: node scripts/test-install.mjs && node scripts/test-uninstall.mjs && node scripts/test-user-files.mjs
 
       - name: Secret scanner self-test
         run: node scripts/scan-secrets.mjs --self-test

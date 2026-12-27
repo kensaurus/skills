@@ -608,6 +608,7 @@ try {
     "  fs[name] = function (...args) {",
     '    if (!String(args[destArg]).replace(/\\\\/g, "/").endsWith(target)) return real.apply(this, args);',
     '    if (when === "half") {',
+    "      if (fs.statSync(args[0]).isFile()) { fs.writeSync(fs.openSync(args[1], \"w\"), fs.readFileSync(args[0]).subarray(0, 9)); die(); }",
     "      fs.mkdirSync(args[1], { recursive: true });",
     '      const text = fs.readFileSync(path.join(args[0], "SKILL.md"));',
     '      fs.writeSync(fs.openSync(path.join(args[1], "SKILL.md"), "w"), text.subarray(0, text.length >> 1));',
@@ -637,7 +638,13 @@ try {
   ];
   for (const [i, kill] of [
     `half|.claude/skills/${midSkill}`,
+    // Files are copied one by one to keep the user's, whole folders to install the pack's.
+    `before|.claude/skills/${ownSkill}/SKILL.md`,
+    `half|.claude/skills/${ownSkill}/SKILL.md`,
+    `after|.claude/skills/${ownSkill}/SKILL.md`,
     `before|.claude/skills/${ownSkill}`,
+    `half|.claude/skills/${ownSkill}`,
+    `after|.claude/skills/${ownSkill}`,
     "before|.claude/settings.json",
     "after|.claude/settings.json",
     "before|.codex/AGENTS.md",
@@ -647,8 +654,7 @@ try {
     const home = join(sandbox, `killed-${i}`);
     const put = (rel, text) => { mkdirSync(dirname(join(home, rel)), { recursive: true }); writeFileSync(join(home, rel), text); };
     put(".claude/skills/mine/SKILL.md", "my own skill\n");
-    // Once its copy has run, the pack's text replaces it, as in a finished install.
-    if (i < 2) put(`.claude/skills/${ownSkill}/SKILL.md`, "the user's skill of the same name\n");
+    put(`.claude/skills/${ownSkill}/SKILL.md`, "the user's skill of the same name\n");
     put(".claude/settings.json", '{"theme":"dark"}\n');
     put(".codex/AGENTS.md", "# My own rules\n");
     const run = (args, env = {}, node = []) => spawnSync(process.execPath, [...node, installer, ...args], {
@@ -770,9 +776,19 @@ try {
 
   // Renamed-skill leftovers must be pruned on Cursor, agents mirror, and Claude.
   const oldName = "kenji-rename-probe-old";
+  // An old name goes only where this pack put it: the record says so, or, for an
+  // install older than the record, the hooks folder beside it does.
+  const recordInstalled = (home, path) => {
+    const at = join(home, ".kenji", "install-ledger.json");
+    if (!existsSync(at)) return;
+    const l = JSON.parse(readFileSync(at, "utf8"));
+    l.paths[path] = { kind: "item", existed: false };
+    writeFileSync(at, JSON.stringify(l));
+  };
   const plantOld = (skillsDir) => {
     mkdirSync(join(skillsDir, oldName), { recursive: true });
     writeFileSync(join(skillsDir, oldName, "SKILL.md"), marker);
+    recordInstalled(dirname(dirname(skillsDir)), join(skillsDir, oldName));
   };
   plantOld(join(cur, "skills"));
   plantOld(join(sandbox, ".agents", "skills"));
@@ -886,6 +902,7 @@ try {
     mkdirSync(join(skillsDir, name), { recursive: true });
     writeFileSync(join(skillsDir, name, "SKILL.md"), marker);
   };
+  rmSync(join(sandbox, ".kenji"), { recursive: true }); // these were renamed before the record existed
   plantNamed(join(cur, "skills"), "domain-modeling");
   plantNamed(join(cur, "skills"), "grilling");
   plantNamed(join(sandbox, ".agents", "skills"), "domain-modeling");

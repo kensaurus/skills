@@ -6,20 +6,53 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [2.22.1] — 2026-12-27
 
-One day of field tests of the 2.22.0 skills on 15 real apps, and a fix for an
-installer fault that could delete your own files.
+One day of field tests of the 2.22.0 skills on 15 real apps, and fixes for
+installer faults that could delete your own files.
 
 ### Fixed
 
-- **A stopped install no longer puts your own files at risk.** If an install was
-  killed halfway and you then ran `--uninstall`, the uninstall could delete a
-  skill of your own that had the same name as one of ours, and your `AGENTS.md`.
-  The installer now records each item before it writes it, and removes an
-  unfinished item only when its content is the pack's. `--verify` says when an
-  install did not finish, and the next install completes it.
+- **A skill of your own under one of our names comes back on `--uninstall`.**
+  The install used to write over it with no copy, and the uninstall then removed
+  the folder with everything in it. The first install now copies it to
+  `~/.kenji/kept/`, says so, and the uninstall puts it back. The same goes for
+  subagents, rules, commands and links of yours.
+- **A stopped install can be undone.** If an install was killed halfway and you
+  then ran `--uninstall`, the uninstall could delete your skill of the same name
+  and your `AGENTS.md`. The installer now records each item before it writes it.
+  `--verify` says when an install did not finish, and the next install completes it.
+- **An install record that cannot be read stops the uninstall.** It used to count
+  as no record, and the uninstall then removed files by name. With no record at
+  all, only files with this pack's content go. What differs is copied to
+  `~/.kenji/kept/` first where an older release was installed, and stays
+  otherwise. So a second `--uninstall` takes nothing of yours.
+- **Settings you changed between two installs stay.** After an update,
+  `--uninstall` put `settings.json` and `hooks.json` back to how they were before
+  the first install, or deleted them, with your later changes. It now takes out
+  only the pack's entries.
+- **Files you add to an installed skill stay, and edits are copied.** The record
+  now holds a hash of every file installed. A file that is not the pack's is left
+  in place, and one of the pack's files that you edited is copied to
+  `~/.kenji/kept/` before an update or an uninstall replaces it. The first update
+  from an older release copies each file that changed once, because that release
+  did not record what it wrote.
+- An install no longer deletes a skill of your own called `grilling` or
+  `domain-modeling`, two names this pack once used.
+- Skills folders that are links to each other: your skill of the same name comes
+  back, and removing one agent leaves the skills another one still uses.
+- `--uninstall` after `--clean` and `--restore` keeps the skills of yours that
+  `--restore` put back. `--restore` copies newer items before it replaces a
+  folder, and ignores a backup that was cut short.
+- A link inside a skill of yours is no longer written through, and a
+  `settings.json` that is a link is put back too.
+- `--clean` works where the skills folder is a link: it removes the link, not
+  what is in the folder it points to.
+- Two installers at once could spoil the record. The second now stops and
+  changes nothing.
+- Rules you added to the generated `AGENTS.md` or `GEMINI.md` are kept as a copy
+  on `--uninstall`.
 - The install test accepted a killed process as the failure it expected. It now
   needs the real exit code and the installer's own message, and it kills the
-  installer at seven points.
+  installer at twelve points. A new test, `test:user-files`, covers each case above.
 - `enhance-web-redesign` linked a repository that no longer exists. The award
   page said the iF page could not be read: it can, and the row is corrected. The
   Good Design row now links the pages its facts come from.
