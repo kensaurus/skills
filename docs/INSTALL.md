@@ -92,7 +92,7 @@ The installer is one Node script, [`bin/install.mjs`](../bin/install.mjs). It ha
 
 | Path | What | When it exists already |
 |:-----|:-----|:-----------------------|
-| `~/.claude/skills/<name>/` | One folder per skill | Same-named files are overwritten. Your other skills stay. |
+| `~/.claude/skills/<name>/` | One folder per skill | Same-named files are overwritten; the first install keeps a copy of yours (below). Your other skills stay. |
 | `~/.agents/skills/<name>/` | Skills for Cursor (Grok Build), Codex and Gemini: one shared copy of this pack's skills | Same as above. `--no-agents-mirror` writes nothing here: Cursor's skills go to `~/.cursor/skills/` instead, and Codex and Gemini get none. |
 | `~/.cursor/skills/<name>/` | Only with `--no-agents-mirror`. Otherwise an install moves this pack's folders out of it (backed up); a link left by `--link` is unlinked and what it points to stays | Your own skills there stay, `--clean` included. |
 | `~/.cursor/commands/`, `~/.claude/commands/` | Slash commands (`.md`). Claude Code does not get a command whose name is also a skill, because the skill wins there. | Same-named files are overwritten. |
@@ -105,10 +105,11 @@ The installer is one Node script, [`bin/install.mjs`](../bin/install.mjs). It ha
 | `~/.claude/kenji-hooks/`, `~/.cursor/kenji-hooks/` | `completion-gate.mjs`, the Stop hook script; for Claude Code also `notify.mjs` and `statusline.mjs` | Overwritten. |
 | `~/.claude/settings.json`, `~/.cursor/hooks.json` | One Stop hook entry. For Claude Code also one Notification hook entry, `statusLine` (only if you have none) and `skillListingBudgetFraction` (only if unset) | Merged in one write. Your other settings and hooks are kept. A backup is written when the file changes. If the file is not valid JSON, the merge is skipped with a warning. |
 | `~/.cursor/mcp.json` | MCP server template | Written only if missing. Never overwritten. |
+| `~/.kenji/` | The install record, and `kept/`: copies of your own items that had the same name as this pack's | `--uninstall` puts the copies back and removes them. |
 
 A normal run **merges**: it adds or overwrites this pack's files and does not delete your own. It also removes leftovers that this pack itself renamed or stopped installing, and, for Cursor, the copies described above: duplicates it made itself, and folders named like Cursor's own skills, which it copies aside first. After every write, the installer hash-checks each copied file and checks that the hooks are registered.
 
-**`--clean` is different.** It deletes the whole `skills/`, `commands/`, `agents/`, and `rules/` folders under each targeted `~/.cursor` and `~/.claude`, **your own files in them included**, and then installs fresh. The exception is `~/.cursor/skills/`: it holds only your own skills now, so `--clean` leaves it alone unless you also pass `--no-agents-mirror`. It first copies those folders to `<base>/.kenji-backups/<timestamp>/`, unless you pass `--no-backup`. It does not touch `AGENTS.md`, `GEMINI.md`, or the Codex and Gemini command files. In `~/.agents/skills/` it removes only this pack's skill folders, copying them to `~/.agents/.kenji-pruned/<timestamp>/clean-skills/` first.
+**`--clean` is different.** It deletes the whole `skills/`, `commands/`, `agents/`, and `rules/` folders under each targeted `~/.cursor` and `~/.claude`, **your own files in them included**, and then installs fresh. The exception is `~/.cursor/skills/`: it holds only your own skills now, so `--clean` leaves it alone unless you also pass `--no-agents-mirror`. It first copies those folders to `<base>/.kenji-backups/<timestamp>/`, unless you pass `--no-backup`. If one of them is a link, `--clean` stops and changes nothing. It does not touch `AGENTS.md`, `GEMINI.md`, or the Codex and Gemini command files. In `~/.agents/skills/` it removes only this pack's skill folders, copying them to `~/.agents/.kenji-pruned/<timestamp>/clean-skills/` first.
 
 <details>
 <summary><b>All installer flags</b></summary>
@@ -182,7 +183,7 @@ To install without the global rules: `npx @kensaurus/skills --all --only skills,
 **Roll back.**
 - `--clean` runs keep a backup. Restore it with `npx @kensaurus/skills --restore` (Cursor) or `--restore --claude`, plus a stamp from `.kenji-backups/` to pick an older one. The pack folders `--clean` removes from `~/.agents/skills/` are copied to `~/.agents/.kenji-pruned/<timestamp>/clean-skills/`, which `--restore` does not read; a normal install writes them again. When the skills folder being restored is also `~/.agents/skills/` (one linked to the other), `--restore` merges the backup into it instead of replacing it, so skills that are not in the backup stay.
 - `AGENTS.md`, `GEMINI.md`, `settings.json`, `hooks.json`, and the Codex/Gemini command files keep `.bak-<timestamp>` copies next to them. Copy one back by hand.
-- A normal merge does **not** back up skill, command, agent, or rule files it overwrites. If you edited one of this pack's files in place, copy it somewhere first.
+- **Your own skill, command, subagent or rule under one of this pack's names:** the first install copies it to `~/.kenji/kept/<timestamp>/`, prints that it did, and `--uninstall` puts it back. An update replaces this pack's files. If you edited one of them in place, your version is copied there first. The first update from 2.22.0 or older copies every file that changed, because those releases did not record what they wrote; delete the copies if you never edited any.
 
 **Uninstall.** Run the same command with `--uninstall`:
 
@@ -196,10 +197,15 @@ It prints its plan, then asks before it changes anything. Outside a terminal, ad
 
 - **This pack's files and folders** are removed: skills, commands, subagents, rules and the `kenji-hooks` scripts.
 - **Files you had before** (`settings.json`, `hooks.json`, `AGENTS.md`, `GEMINI.md`, `mcp.json`) come back byte for byte, and the `.bak-` copies the installer made are removed. If you changed one of those files after the install, only this pack's entries are taken out, and the backups stay.
+- **Items of yours that had the same name as this pack's** come back from the copy the first install made. Installs up to 2.22.0 made no copy; there, your other files in such a folder stay, or are copied to `~/.kenji/kept/<timestamp>/` if you have updated since.
+- **Files you added to one of this pack's skills** stay where they are. A file of this pack's that you edited is copied to `~/.kenji/kept/<timestamp>/` and removed.
+- **Rules you added** to the generated `AGENTS.md` or `GEMINI.md` are copied to `~/.kenji/kept/<timestamp>/` before the file goes.
 - **Folders the install created** are removed if they are empty afterwards.
 - **One agent at a time:** `~/.agents/skills` is shared by Cursor, Codex and Gemini, so it is cleared only when every one of them that is installed is being uninstalled.
 
-From 2.11.0 the installer keeps a record of what it wrote in `~/.kenji/install-ledger.json`, and `--uninstall` deletes it at the end. An install made before 2.11.0 has no record. Then `--uninstall` removes this pack's files by name and takes its entries out of `settings.json` and `hooks.json`, but it can't put back files exactly. Installing 2.11.0 or later once over it starts the record.
+From 2.11.0 the installer keeps a record of what it wrote in `~/.kenji/install-ledger.json`, and `--uninstall` deletes it at the end. An install made before 2.11.0 has no record. Then `--uninstall` removes the files that have this pack's name and content, and takes its entries out of `settings.json` and `hooks.json`, but it can't put back files exactly. A file with our name and other content is copied to `~/.kenji/kept/<timestamp>/` and removed if an older release was installed there, and left alone if not. Installing 2.11.0 or later once over it starts the record.
+
+If the record is there but can't be read, `--uninstall` stops and changes nothing. Run the install again to start a new record, then uninstall. Only one install or uninstall runs at a time; a second one stops.
 
 <details>
 <summary><b>By hand, without npx</b></summary>

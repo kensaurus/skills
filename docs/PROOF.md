@@ -58,6 +58,19 @@ On 26 and 27 December 2026 we tried the new design skills on copies of real apps
 
 **What this does not show.** Nine pairs of one run each are too few to prove a difference. The newcomers were agents looking at screenshots, not people using the app.
 
+### Second round (2.22.1)
+
+On 27 December 2026 the same skills went to 15 apps: 24 runs of one skill on one app, to find faults in the skill text, not to score it. The agents read code and could not open a browser.
+
+| Check | Result |
+|:--|:--|
+| Same job with and without `enhance-self-explaining-ui`, judged blind | Skill's version better, slight margin |
+| Same job with and without `audit-ui-states`, judged blind | Skill's version better, slight margin |
+| Faults in the skill text, each with a file and line from the app | Written into 2.22.1 |
+| Revised text on six apps it had not met | Small changes asked for, made, not run again |
+
+Two pairs of one run each prove little. Nothing in this round was seen on a screen.
+
 ## Lean enough to stay whole
 
 <img src="screenshots/sizes-chart-en.svg" width="100%" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte line. mobile-rn-screen 23,448 to 16,530 bytes, enhance-web-web3d 21,868 to 16,439, enhance-capacitor-ui 21,395 to 16,380, audit-ux 18,720 to 16,226, mobile-emulator-test 18,059 to 17,673, housekeep-dead-code 18,029 to 16,856.">

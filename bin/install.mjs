@@ -75,10 +75,11 @@
 import {
   existsSync, mkdirSync, cpSync as cpSyncOnce, rmSync as rmSyncOnce, symlinkSync,
   readdirSync, statSync, lstatSync, realpathSync, rmdirSync, readFileSync, writeFileSync as writeFileSyncOnce,
+  renameSync, chmodSync, readlinkSync,
 } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { createHash } from 'node:crypto';
-import { join, resolve, dirname, sep } from 'node:path';
+import { join, resolve, dirname, basename, relative, sep } from 'node:path';
 import { homedir, platform } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { bm25, readSkills, representation } from './skill-router.mjs';
@@ -115,6 +116,27 @@ function retryLocked(fn) {
 const cpSync = retryLocked(cpSyncOnce);
 const rmSync = retryLocked(rmSyncOnce);
 const writeFileSync = retryLocked(writeFileSyncOnce);
+const renameDir = retryLocked(renameSync);
+
+// Write beside the file, then rename over it: a run killed in the middle leaves
+// the old file or the new one, never half of one. A link keeps pointing where it
+// did. If something holds the file so it cannot be replaced, write it in place.
+const TMP_SUFFIX = '.kenji-tmp';
+function writeAtomic(p, data) {
+  const st = existsSync(p) ? statSync(p) : null;
+  const real = st ? realpathSync(p) : p;
+  const tmp = real + TMP_SUFFIX;
+  writeFileSync(tmp, data, { flush: true });
+  if (st) chmodSync(tmp, st.mode);
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try { renameSync(tmp, real); return; } catch (err) {
+      if (!LOCK_CODES.has(err.code)) throw err;
+      sleepSync(25 * attempt);
+    }
+  }
+  writeFileSync(real, data);
+  rmSync(tmp, { force: true });
+}
 
 const lstatOrNull = (p) => { try { return lstatSync(p); } catch { return null; } };
 // Two paths to one folder (a link anywhere on the way) are one copy. Compare
@@ -286,7 +308,8 @@ Flags:
                       when they are empty. It prints the plan and asks first;
                       outside a terminal, add --yes. With target flags, only
                       those agents. Installs before 2.11.0 have no record, so
-                      it removes this pack's files by name.
+                      it goes by name and content. Text it did not write is
+                      copied to ~/.kenji/kept before it is removed.
   --yes               Apply --uninstall without asking.
   --verbose           With --uninstall, list every path in the plan.
   --quiet             Suppress install logs (errors still print).
@@ -452,36 +475,375 @@ const verifyFailures = [];
 // kinds: 'item'   named after something this pack ships: removed on uninstall
 //        'merged' a file the user may own too: restored, or stripped of ours
 //        'dir'    a folder the install had to create: removed if empty
-//        'backup' a .bak-<stamp> copy the installer made of a 'merged' file
+//        'backup' a .bak-<stamp> copy the installer made of a file it changed
+// Each new entry is on disk before the write it describes, so a run killed at
+// any point leaves a ledger that covers everything it wrote. `pending` marks an
+// entry whose write had not finished: what is there may still be the user's.
+// `unfinished` names the targets of a run that has not reached its end.
+// An 'item' that was already there is copied to ~/.kenji/kept first (`kept`), or,
+// if it was a link, its target is noted (`linkTo`): --uninstall puts it back.
+// `files` are the hashes of what was installed: a file with another hash holds an
+// edit of the user's, and a file not listed is one they added. Neither is
+// overwritten or removed without a copy in ~/.kenji/kept.
+// `older` marks one found where a release without a ledger had been installed:
+// that is most likely this pack's own old copy, so the copy is kept, not put back.
+// `unsure` marks one installed before `files` was recorded.
 const HOME = resolve(homedir());
 const LEDGER_DIR = join(HOME, '.kenji');
 const LEDGER_PATH = join(LEDGER_DIR, 'install-ledger.json');
+const LOCK_PATH = join(LEDGER_DIR, 'install.lock');
+const KEPT_ROOT = join(LEDGER_DIR, 'kept', new Date().toISOString().replace(/[:.]/g, '-'));
 const inHome = (p) => p.startsWith(HOME + sep);
+/** Where a copy of `p` is kept. */
+const keptPath = (p) => join(KEPT_ROOT, relative(HOME, resolve(p)));
+// Text files are hashed with line endings normalized: a Windows checkout with
+// core.autocrlf=true carries CRLF while the npm tarball (built on Linux) is
+// LF, and --verify must not report identical content as a mismatch.
+const TEXT_EXT = /\.(md|mdc|mjs|js|cjs|ts|tsx|json|jsonc|txt|toml|ya?ml|sh|cmd|svg|css|html)$/i;
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 let ledger = null;
 
 function readLedger() {
   try {
     const l = JSON.parse(readFileSync(LEDGER_PATH, 'utf8'));
-    if (l && l.version === 1 && l.paths && typeof l.paths === 'object') return l;
-  } catch { /* no ledger yet, or a damaged one: start a new one */ }
+    if (l && l.version === 1 && l.paths && typeof l.paths === 'object' && !Array.isArray(l.paths)) return l;
+  } catch { /* no ledger yet, or a damaged one */ }
   return null;
 }
+/** A ledger is there and cannot be used. That is not the same as none: it means
+ *  nothing says any more which files are the user's. */
+const ledgerDamaged = () => lstatOrNull(LEDGER_PATH) !== null && !readLedger();
 
-function track(p, kind, backupOf) {
-  if (isDryRun || isVerifyOnly) return;
+/** One run at a time writes the ledger. The lock names its process, so one left
+ *  by a killed run is taken over. */
+let lockHeld = false;
+function takeLock() {
+  if (lockHeld) return;
+  const mine = `${process.pid} ${new Date().toISOString()}`;
+  const holder = () => { try { return readFileSync(LOCK_PATH, 'utf8'); } catch { return ''; } };
+  const running = (text) => {
+    const pid = Number.parseInt(text, 10);
+    if (!(pid > 0) || pid === process.pid) return false;
+    try { process.kill(pid, 0); return true; } catch (err) { return err.code === 'EPERM'; }
+  };
+  const busy = () => {
+    console.error(`✗ Another run of this installer is working in this home folder (process ${Number.parseInt(holder(), 10) || 'unknown'}). Nothing was changed.`);
+    console.error(`  Wait for it to end, then try again. If none is running, delete ${LOCK_PATH}.`);
+    process.exit(1);
+  };
+  mkdirSync(LEDGER_DIR, { recursive: true });
+  for (let attempt = 0; ; attempt++) {
+    try { writeFileSyncOnce(LOCK_PATH, mine, { flag: 'wx' }); break; } catch (err) {
+      if (err.code !== 'EEXIST' && !LOCK_CODES.has(err.code)) throw err;
+      // An empty lock is one another run is writing at this moment.
+      if (!holder()) sleepSync(100);
+      if (attempt >= 5 || running(holder())) busy();
+      rmSync(LOCK_PATH, { force: true });
+    }
+  }
+  // Two runs can take over the same old lock: the one whose text stays has it.
+  sleepSync(30);
+  if (holder() !== mine) busy();
+  lockHeld = true;
+  process.on('exit', () => {
+    try {
+      if (holder() === mine) rmSyncOnce(LOCK_PATH, { force: true });
+      if (!readdirSync(LEDGER_DIR).length) rmdirSync(LEDGER_DIR);
+    } catch { /* the next run takes it over */ }
+  });
+}
+
+/** Folders where a release that kept no ledger left its mark. Cursor, Codex and
+ *  Gemini share ~/.agents, so a mark of any of them counts there. */
+function olderInstallBases() {
+  const hooks = (base) => [HOOK_DIR, LEGACY_HOOK_DIR].some((d) => existsSync(join(base, d)));
+  // An install of the skills alone left no hooks. Nobody has ten skills of
+  // their own under this pack's names.
+  const skills = (dir) => existsSync(dir) && [...packSkillNames()].filter((n) => existsSync(join(dir, n))).length >= 10;
+  const rules = (p) => existsSync(p) && statSync(p).isFile() && isGeneratedRules(readFileSync(p));
+  const found = [
+    (hooks(claudeBase) || skills(join(claudeBase, 'skills'))) && claudeBase,
+    (hooks(cursorBase) || skills(join(cursorBase, 'skills'))) && cursorBase,
+    skills(join(agentsBase, 'skills')) && agentsBase,
+    rules(join(codexBase, 'AGENTS.md')) && codexBase,
+    rules(join(geminiBase, 'GEMINI.md')) && geminiBase,
+  ].filter(Boolean);
+  return found.length ? [...found, agentsBase, antigravitySkillsDir].map((b) => resolve(b)) : [];
+}
+const underAny = (p, bases) => (bases ?? []).some((b) => p === b || p.startsWith(b + sep));
+
+function flushLedger() {
+  mkdirSync(LEDGER_DIR, { recursive: true });
+  writeAtomic(LEDGER_PATH, JSON.stringify(ledger, null, 2) + '\n');
+}
+
+const union = (a, b) => [...new Set([...(a ?? []), ...b])].sort();
+
+/** Say on disk that a run has begun, before it changes anything. */
+function startLedger() {
+  if (ledger) return;
+  takeLock();
+  if (ledgerDamaged()) {
+    const aside = join(LEDGER_DIR, `install-ledger.damaged-${basename(KEPT_ROOT)}.json`);
+    renameSync(LEDGER_PATH, aside);
+    console.warn(`  [!] The install record could not be read. It is now ${aside}, and a new one starts here.`);
+    console.warn(`      Copies of items of yours that an earlier install replaced, if any, are still in ${dirname(KEPT_ROOT)}.`);
+    // The record was there, so there was an install, wherever it was.
+    ledger = { version: 1, targets: [], paths: {}, older: [claudeBase, cursorBase, codexBase, geminiBase, agentsBase].map((b) => resolve(b)) };
+  }
+  ledger ??= readLedger();
+  if (!ledger) {
+    ledger = { version: 1, targets: [], paths: {} };
+    const older = olderInstallBases();
+    if (older.length) ledger.older = older;
+  }
+  if (ledger.unfinished) console.log(`  An earlier install (${ledger.unfinished.join(', ')}) did not finish; what it left is recorded.`);
+  ledger.targets = union(ledger.targets, targets);
+  ledger.unfinished = union(ledger.unfinished, targets);
+  flushLedger();
+}
+
+const isGeneratedRules = (buf) => /^<!-- Generated by (cursor-)?kenji/.test(buf.toString('utf8'));
+
+/** `src`: what an 'item' is copied from, kept only while the copy is pending. */
+function track(p, kind, { backupOf, edited, src } = {}) {
+  // --typecheck-hook writes to one repo and is not part of the install.
+  if (isDryRun || isVerifyOnly || has('typecheck-hook')) return;
   const key = resolve(p);
   if (!inHome(key)) return;
-  ledger ??= readLedger() ?? { version: 1, targets: [], paths: {} };
-  if (ledger.paths[key]) return;
+  startLedger();
+  const known = ledger.paths[key];
+  if (known) {
+    // A run was killed before it wrote this file, and the user may have edited
+    // it since: what is there now is the original to give back.
+    if (kind === 'item') {
+      // Likewise for a new item: something else is there now, so it is the user's.
+      // One that is gone starts over, unless the entry holds an original.
+      const gone = !lstatOrNull(key);
+      if (known.kept || known.linkTo) return;
+      if (!gone && (!known.pending || known.existed || onlyFromPack(key, known))) return;
+    } else {
+      const cur = known.pending && kind === 'merged' && existsSync(key) ? readFileSync(key) : null;
+      if (!cur || sha(cur) === known.wrote || isGeneratedRules(cur)) return;
+    }
+  }
   const entry = { kind, existed: false };
+  if (kind === 'item' || kind === 'merged') entry.pending = true;
+  if (src) entry.src = relative(__dir, src).replace(/\\/g, '/');
   try {
-    const st = lstatSync(key);
+    lstatSync(key);
     entry.existed = true;
-    if (kind === 'merged' && st.isFile()) entry.original = readFileSync(key).toString('base64');
+    // Through a link too: the write goes to the file it points to.
+    if (kind === 'merged' && statOrNull(key)?.isFile()) entry.original = readFileSync(key).toString('base64');
   } catch { /* not there yet */ }
+  // Only this installer makes a folder of this name, so it is never the user's.
+  if (kind === 'dir' && basename(key) === HOOK_DIR) entry.existed = false;
   if (backupOf) entry.backupOf = resolve(backupOf);
+  if (backupOf) entry.edited = Boolean(edited);
+  if (kind === 'item' && entry.existed && underAny(key, ledger.older)) entry.older = true;
   ledger.paths[key] = entry;
+  flushLedger();
+}
+
+/** The ledger's items directly in `dir`, also when they are recorded under
+ *  another name for the same folder. */
+function itemsIn(l, dir) {
+  const at = resolve(dir);
+  const isIt = new Map();
+  return Object.keys(l.paths).filter((k) => {
+    if (l.paths[k].kind !== 'item') return false;
+    const d = dirname(k);
+    if (!isIt.has(d)) isIt.set(d, d === at || sameFolder(d, at));
+    return isIt.get(d);
+  });
+}
+
+const sameTree = (a, b) => treesMatch(a, b).ok && treesMatch(b, a).ok;
+
+/** What is at `root` itself, links not followed: relative paths, '' for a file. */
+function walkOwn(root) {
+  const out = { files: [], dirs: [], links: [] };
+  const walk = (rel) => {
+    const st = lstatOrNull(rel ? join(root, rel) : root);
+    if (!st) return;
+    if (st.isSymbolicLink()) { out.links.push(rel); return; }
+    if (!st.isDirectory()) { out.files.push(rel); return; }
+    out.dirs.push(rel);
+    for (const name of readdirSync(join(root, rel)).sort()) walk(rel ? `${rel}/${name}` : name);
+  };
+  walk('');
+  return out;
+}
+
+/** What this version ships under the name of `p`: paths inside it ('' for a file) to where they come from. */
+function shippedAt(p) {
+  const name = basename(p);
+  const group = basename(dirname(p));
+  const from = name === HOOK_DIR || name === LEGACY_HOOK_DIR ? ['hooks']
+    : group === 'skills' ? [`skills/${name}`, `skills-cursor/${name}`]
+      : group === 'rules' ? [`rules/${name}`, `rules/${name.replace(/\.md$/, '.mdc')}`]
+        : [`${group}/${name}`, `hooks/${name}`];
+  const out = new Map();
+  for (const f of from.map((x) => resolve(__dir, x)).filter((x) => existsSync(x))) {
+    for (const rel of walkRelFiles(f)) if (!out.has(rel)) out.set(rel, rel ? join(f, rel) : f);
+  }
+  return out;
+}
+
+const inside = (p, rel) => (rel ? join(p, rel) : p);
+
+/** Files at `p` that are neither what was installed, nor what this version
+ *  ships (whole or cut off), nor as they were before the install. */
+function foreignFiles(p, e) {
+  const ships = shippedAt(p);
+  return walkOwn(p).files.filter((rel) => {
+    const at = inside(p, rel);
+    const hash = fileHash(at);
+    if (e?.files?.[rel] === hash) return false;
+    if (e?.wrote && !rel && sha(readFileSync(at)) === e.wrote) return false;
+    const from = ships.get(rel);
+    if (from && (fileHash(from) === hash || cutShort(readFileSync(at), readFileSync(from)))) return false;
+    const before = e?.kept && inside(e.keepAt, rel);
+    return !(before && lstatOrNull(before)?.isFile() && fileHash(before) === hash);
+  });
+}
+
+/** Copy these files of `p` to ~/.kenji/kept. Returns where they are. */
+const setAsideNow = [];
+function setAside(p, rels) {
+  if (!rels.length) return null;
+  let to = keptPath(p);
+  for (let n = 2; lstatOrNull(to); n++) to = `${keptPath(p)}.${n}`;
+  for (const rel of rels) {
+    mkdirSync(dirname(inside(to, rel)), { recursive: true });
+    // The text, also when `p` is a link: the write goes through it.
+    cpSync(realpathSync(inside(p, rel)), inside(to, rel));
+  }
+  setAsideNow.push(p);
+  return to;
+}
+
+/** Remove a copy in ~/.kenji/kept, and the folders that held only it. */
+function dropKept(at) {
+  rmSync(at, { recursive: true, force: true });
+  for (let d = dirname(at); d.startsWith(LEDGER_DIR + sep); d = dirname(d)) try { rmdirSync(d); } catch { break; }
+}
+
+/** Other entries for the same item, under another name for its folder. */
+const twinsOf = (l, key) => Object.keys(l.paths).filter((other) => other !== key && basename(other) === basename(key)
+  && l.paths[other].kind === 'item' && sameFolder(dirname(other), dirname(key)));
+
+/** Before an item is written over something that was already there: keep a copy
+ *  of that outside the folders the agents read, so --uninstall can put it back.
+ *  Until the copy is whole and recorded, nothing at `p` has been touched. */
+function keepOriginal(p) {
+  const key = resolve(p);
+  const e = ledger?.paths[key];
+  if (!e?.pending || !e.existed || e.kept || e.linkTo) return;
+  const st = lstatOrNull(key);
+  if (!st) return;
+  if (st.isSymbolicLink()) {
+    e.linkTo = readlinkSync(key);
+    flushLedger();
+    return;
+  }
+  // This pack's own copy: written a moment ago under another name for the same
+  // folder, or the same content as now, left by a release that kept no ledger.
+  const alias = twinsOf(ledger, key).some((other) => !(ledger.paths[other].pending && ledger.paths[other].existed && !ledger.paths[other].kept));
+  const src = e.src && resolve(__dir, e.src);
+  if (alias || (e.older && src && existsSync(src) && sameTree(src, key))) {
+    e.existed = false;
+    delete e.older;
+    flushLedger();
+    return;
+  }
+  if (e.keepAt) dropKept(e.keepAt);
+  e.keepAt = keptPath(key);
+  flushLedger();
+  try {
+    // Links in it are noted, not copied: what they point to is not in this folder.
+    const own = walkOwn(key);
+    for (const rel of own.dirs) mkdirSync(inside(e.keepAt, rel), { recursive: true });
+    mkdirSync(dirname(e.keepAt), { recursive: true });
+    for (const rel of own.files) cpSync(inside(key, rel), inside(e.keepAt, rel));
+    if (own.links.length) e.links = own.links.map((rel) => ({ rel, to: readlinkSync(join(key, rel)) }));
+  } catch (err) {
+    console.error(`✗ Could not copy ${key} to ${e.keepAt} before replacing it (${err.code ?? err.message}). It was not changed.`);
+    console.error('  The install stops here. Move it away yourself and run the install again, or run --uninstall to undo what was written.');
+    process.exit(1);
+  }
+  e.kept = true;
+  flushLedger();
+  keptNow.push({ key, older: Boolean(e.older) });
+}
+const keptNow = [];
+
+/** Make a link as it was. On Windows a folder link is made as a junction, which needs no privilege. */
+function relink(to, at) {
+  const isDir = statOrNull(resolve(dirname(at), to))?.isDirectory();
+  try {
+    symlinkSync(to, at, platform() === 'win32' ? (isDir === false ? 'file' : 'junction') : undefined);
+  } catch (err) {
+    console.warn(`  [!] Could not make the link ${at} → ${to} again (${err.code}). Make it yourself.`);
+  }
+}
+
+/** The item at `p` was removed by the installer. An entry that holds the
+ *  user's original stays, so --uninstall still puts that back. */
+function forgetItem(p) {
+  const key = resolve(p);
+  const e = ledger?.paths[key];
+  if (!e) return;
+  if ((e.kept || e.linkTo) && !e.older) { delete e.pending; delete e.src; e.files = {}; } else delete ledger.paths[key];
+  flushLedger();
+}
+
+/** Remove an item that carries one of this pack's names. What is not this
+ *  pack's is recorded and copied first, like one that an install replaces. */
+function takeOut(p) {
+  const src = [`skills/${basename(p)}`, `skills-cursor/${basename(p)}`].map((x) => resolve(__dir, x)).find((x) => existsSync(x));
+  track(p, 'item', { src });
+  keepOriginal(p);
+  const link = lstatOrNull(p)?.isSymbolicLink();
+  if (!link) setAside(p, foreignFiles(p, ledger?.paths[resolve(p)]));
+  rmSync(p, link ? { force: true } : { recursive: true, force: true });
+  forgetItem(p);
+}
+
+/** The write of `p` is complete. `files`: the hashes of what was written. */
+function settle(p, files) {
+  const e = ledger?.paths[resolve(p)];
+  if (!e) return;
+  if (files) {
+    if (!e.files && !e.pending) e.unsure = true;
+    e.files = { ...e.files, ...files };
+  }
+  delete e.pending;
+  delete e.src;
+}
+
+/** Is `got` the first part of `want`? Windows sets a file's length first, so a
+ *  copy that was cut off can end in zeros. */
+function cutShort(got, want) {
+  let n = got.length;
+  while (n && got[n - 1] === 0) n--;
+  return n > 0 && got.length <= want.length && got.subarray(0, n).equals(want.subarray(0, n));
+}
+
+/** Is what is at `p`, where nothing was before and whose copy was cut short,
+ *  only this pack's? Every file must be one of the pack's, whole, cut off or
+ *  still empty. Anything else is the user's. */
+function onlyFromPack(p, e) {
+  if (e.wrote) return sha(readFileSync(p)) === e.wrote;
+  const src = e.src && resolve(__dir, e.src);
+  if (!src || !existsSync(src) || !existsSync(p) || statSync(src).isDirectory() !== statSync(p).isDirectory()) return false;
+  return walkRelFiles(p).every((rel) => {
+    const from = join(src, rel);
+    if (!existsSync(from) || !statSync(from).isFile()) return false;
+    const want = readFileSync(from);
+    const got = readFileSync(join(p, rel));
+    return got.equals(want) || cutShort(got, want) || (got.length <= want.length && got.every((b) => b === 0));
+  });
 }
 
 /** Track every folder from home down to `dir` that the install is about to create. */
@@ -492,16 +854,27 @@ function trackParents(dir) {
   for (const d of chain.reverse()) track(d, 'dir');
 }
 
-function noteWrote(p) {
+/** Record what `p` is about to hold, before it is written. */
+function willWrite(p, content) {
   const e = ledger?.paths[resolve(p)];
-  if (e) e.wrote = sha(readFileSync(p));
+  const hash = sha(content);
+  if (!e || e.wrote === hash) return;
+  e.wrote = hash;
+  flushLedger();
 }
 
-function saveLedger(newTargets) {
+/** The run for these targets reached its end (or, on --uninstall, is undone). */
+function clearUnfinished(l, done) {
+  const left = (l.unfinished ?? []).filter((t) => !done.has(t));
+  if (left.length) l.unfinished = left;
+  else delete l.unfinished;
+}
+
+function finishLedger() {
   if (!ledger) return;
-  ledger.targets = [...new Set([...(ledger.targets ?? []), ...newTargets])].sort();
-  mkdirSync(LEDGER_DIR, { recursive: true });
-  writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2) + '\n');
+  clearUnfinished(ledger, targets);
+  if (!ledger.unfinished) delete ledger.older;
+  flushLedger();
 }
 
 
@@ -557,7 +930,12 @@ function pruneRenamedSkills(skillsDest, label) {
       console.log(`  [dry-run] prune renamed ${label} skill ${oldName} → ${newName}`);
       continue;
     }
-    rmSync(stale, { recursive: true, force: true });
+    // The old name alone does not make it this pack's.
+    if (ledger && !ledger.paths[resolve(stale)] && !underAny(resolve(stale), ledger.older)) {
+      console.log(`  ${stale} was not installed by this pack, so it stays. (This pack once had a skill of that name, now ${newName}.)`);
+      continue;
+    }
+    takeOut(stale);
   }
 }
 
@@ -574,7 +952,9 @@ function pruneRenamedRules(rulesDest, label, { renameMdc = false } = {}) {
     const stale = join(rulesDest, file);
     if (!existsSync(stale)) continue;
     if (isDryRun) { console.log(`  [dry-run] prune renamed ${label} rule ${file} → ${newName}`); continue; }
+    setAside(stale, foreignFiles(stale, ledger?.paths[resolve(stale)]));
     rmSync(stale, { force: true });
+    forgetItem(stale);
   }
   // Per-project rule bundles that older installers copied into the global rules
   // dir, where their always/glob rules fire in every project. Only files this
@@ -589,6 +969,7 @@ function pruneRenamedRules(rulesDest, label, { renameMdc = false } = {}) {
         const p = join(dest, name);
         if (!existsSync(p)) continue;
         if (isDryRun) { console.log(`  [dry-run] prune per-project ${label} rule ${bundle}/${name}`); continue; }
+        if (fileHash(p) !== fileHash(join(src, f))) setAside(p, ['']);
         rmSync(p, { force: true });
       }
     }
@@ -630,6 +1011,7 @@ function pruneStaleCommands(commandsDest, label) {
       const p = join(dest, f);
       if (!existsSync(p)) continue;
       if (isDryRun) { console.log(`  [dry-run] prune per-project ${label} command ${bundle}/${f}`); continue; }
+      if (fileHash(p) !== fileHash(join(src, f))) setAside(p, ['']);
       rmSync(p, { force: true });
     }
     if (!isDryRun && readdirSync(dest).length === 0) rmSync(dest, { recursive: true, force: true });
@@ -708,6 +1090,7 @@ const PROJECT_RULE_BUNDLES = new Set(['native-rn-monorepo', 'project-starter']);
 const HOOK_DIR = 'kenji-hooks';
 const LEGACY_HOOK_DIR = 'cursor-kenji-hooks';
 const BACKUPS_DIR = '.kenji-backups';
+const PARTIAL = '.partial'; // a backup whose copy has not finished
 const LEGACY_BACKUPS_DIR = '.cursor-kenji-backups';
 // Matches the managed completion-gate entry under either folder name.
 const MANAGED_GATE = /(?:cursor-)?kenji-hooks[\\/]completion-gate\.mjs/;
@@ -788,11 +1171,46 @@ if (has('restore')) {
   const stamp = typeof opts.restore === 'string'
     ? opts.restore
     : (existsSync(backupsRoot)
-        ? readdirSync(backupsRoot).filter((n) => statSync(join(backupsRoot, n)).isDirectory()).sort().pop()
+        ? readdirSync(backupsRoot).filter((n) => !n.endsWith(PARTIAL) && statSync(join(backupsRoot, n)).isDirectory()).sort().pop()
         : null);
   if (!stamp) { console.error('No backups found under ' + backupsRoot); process.exit(1); }
   const snap = join(backupsRoot, stamp);
   if (!existsSync(snap)) { console.error('Backup not found: ' + snap); process.exit(1); }
+  if (!isDryRun) takeLock();
+  const saved = isDryRun ? null : readLedger();
+  // The ledger's entries for the items that --clean moved into this backup.
+  // Backups made up to 2.22.0 have none.
+  const then = saved?.cleaned?.[resolve(snap)];
+  const beforeRestore = (from, to, merge) => {
+    if (!statSync(from).isDirectory()) return;
+    const back = new Set(readdirSync(from));
+    // What is there now and not in the backup gets a copy: it is about to go.
+    for (const name of lstatOrNull(to) ? readdirSync(to) : []) {
+      const cur = join(to, name);
+      if (merge && !back.has(name)) continue;
+      const lost = foreignFiles(cur, saved?.paths[resolve(cur)]).filter((rel) => {
+        const kept = inside(join(from, name), rel);
+        return !lstatOrNull(kept)?.isFile() ? !merge : fileHash(kept) !== fileHash(inside(cur, rel));
+      });
+      setAside(cur, lost);
+      for (const rel of walkOwn(cur).links) {
+        if (!lstatOrNull(inside(join(from, name), rel))) console.log(`  [!] The link ${inside(cur, rel)} → ${readlinkSync(inside(cur, rel))} is not in the backup, so it goes. What it points to stays.`);
+      }
+    }
+    if (!saved) return;
+    // An entry made after the backup would have --uninstall delete what is put
+    // back here, or a later item of the user's under a name that is now gone.
+    for (const key of itemsIn(saved, to)) {
+      const e = saved.paths[key];
+      const name = basename(key);
+      if (merge && !back.has(name)) continue;
+      if (back.has(name) && !then) { delete e.files; e.unsure = true; } else if (!(e.kept || e.linkTo)) delete saved.paths[key];
+    }
+    for (const [name, { key, entry }] of Object.entries(then ?? {})) {
+      if (dirname(name) === basename(to) && back.has(basename(name))) saved.paths[key] = entry;
+    }
+    writeAtomic(LEDGER_PATH, JSON.stringify(saved, null, 2) + '\n');
+  };
 
   let restored = 0;
   for (const dest of readdirSync(snap)) {
@@ -805,6 +1223,7 @@ if (has('restore')) {
       if (isDryRun) {
         console.log(`  [dry-run] merge ${from} → ${to} (shared with ${join(agentsBase, 'skills')}: nothing removed)`);
       } else {
+        beforeRestore(from, to, true);
         for (const entry of readdirSync(from)) {
           const target = join(to, entry);
           if (lstatOrNull(target)?.isSymbolicLink()) rmSync(target, { force: true });
@@ -818,12 +1237,14 @@ if (has('restore')) {
     if (isDryRun) {
       console.log(`  [dry-run] restore ${from} → ${to}`);
     } else {
-      rmSync(to, { recursive: true, force: true });
+      beforeRestore(from, to, false);
+      rmSync(to, lstatOrNull(to)?.isSymbolicLink() ? { force: true } : { recursive: true, force: true });
       cpSync(from, to, { recursive: true });
     }
     restored++;
   }
   console.log(`${isDryRun ? '[dry-run] ' : '✓ '}Restored ${restored} dir(s) from ${snap}`);
+  if (setAsideNow.length) console.log(`  ${setAsideNow.length} item(s) held files or edits of yours that are not in the backup. Copies are in ${KEPT_ROOT}.`);
   process.exit(0);
 }
 
@@ -939,12 +1360,11 @@ function pruneOutsideProfile(skillsDest, label) {
     if (!isDryRun) {
       // A link (from --link) is unlinked; what it points to is not this
       // install's to back up or remove.
-      if (st.isSymbolicLink()) { rmSync(stale, { force: true }); removed++; continue; }
-      if (!noBackup) {
+      if (!st.isSymbolicLink() && !noBackup) {
         mkdirSync(backupDir, { recursive: true });
         cpSync(stale, join(backupDir, name), { recursive: true });
       }
-      rmSync(stale, { recursive: true, force: true });
+      takeOut(stale);
     }
     removed++;
   }
@@ -972,6 +1392,7 @@ function pruneCommandsOutsideProfile(commandsDest, label) {
         cpSync(stale, join(backupDir, f));
       }
       rmSync(stale, { force: true });
+      forgetItem(stale);
     }
     removed++;
   }
@@ -979,10 +1400,6 @@ function pruneCommandsOutsideProfile(commandsDest, label) {
 }
 const managedDests = [...new Set(DIRS.map((d) => d.dest))];
 
-// Text files are hashed with line endings normalized: a Windows checkout with
-// core.autocrlf=true carries CRLF while the npm tarball (built on Linux) is
-// LF, and --verify must not report identical content as a mismatch.
-const TEXT_EXT = /\.(md|mdc|mjs|js|cjs|ts|tsx|json|jsonc|txt|toml|ya?ml|sh|cmd|svg|css|html)$/i;
 function fileHash(p) {
   const buf = readFileSync(p);
   const data = TEXT_EXT.test(p) ? buf.toString('utf8').replace(/\r\n/g, '\n') : buf;
@@ -1103,13 +1520,12 @@ function removeCursorBuiltinCopies(skillsDir, label) {
     const stale = join(skillsDir, name);
     const st = lstatOrNull(stale);
     if (!st) continue;
-    if (st.isSymbolicLink()) { rmSync(stale, { force: true }); continue; }
-    if (!noBackup) {
+    if (!st.isSymbolicLink() && !noBackup && foreignFiles(stale, ledger?.paths[resolve(stale)]).length) {
       const backupDir = join(dirname(skillsDir), PRUNED_DIR, pruneStamp, `${label.toLowerCase()}-cursor-builtins`);
       mkdirSync(backupDir, { recursive: true });
       cpSync(stale, join(backupDir, name), { recursive: true });
     }
-    rmSync(stale, { recursive: true, force: true });
+    takeOut(stale);
   }
 }
 
@@ -1257,7 +1673,13 @@ function checkHookRegistration() {
 let linkFallbacks = 0;
 function place(src, dest, isDir) {
   if (isDryRun) { console.log(`  [dry-run] ${useLink ? 'link' : 'copy'} ${src} → ${dest}`); return; }
-  track(dest, 'item');
+  track(dest, 'item', { src });
+  keepOriginal(dest);
+  const e = ledger?.paths[resolve(dest)];
+  if (!lstatOrNull(dest)?.isSymbolicLink() && !(e?.pending && !e.existed)) {
+    const goes = new Set(walkRelFiles(src));
+    setAside(dest, foreignFiles(dest, e).filter((rel) => useLink || goes.has(rel)));
+  }
   if (useLink) {
     rmSync(dest, { recursive: true, force: true });
     try {
@@ -1271,31 +1693,55 @@ function place(src, dest, isDir) {
     // A link at the destination (an earlier --link install, or a user's
     // junction) is replaced by a copy; what it points to is left alone.
     if (lstatOrNull(dest)?.isSymbolicLink()) rmSync(dest, { force: true });
+    // So is a link inside it, or the copy would be written to where it points.
+    for (const rel of isDir ? walkRelFiles(src) : []) {
+      for (let at = join(dest, rel); at !== dest; at = dirname(at)) {
+        if (!lstatOrNull(at)?.isSymbolicLink()) continue;
+        if (!e?.links?.some((l) => join(dest, l.rel) === at)) console.log(`  [!] Your link ${at} → ${readlinkSync(at)} was replaced by this pack's files.`);
+        rmSync(at, { force: true });
+      }
+    }
     cpSync(src, dest, { recursive: true });
   }
+  settle(dest, Object.fromEntries(lstatOrNull(dest)?.isSymbolicLink() ? [] : walkRelFiles(src).map((rel) => [rel, fileHash(inside(src, rel))])));
   recordVerify(src, dest, dest);
 }
 
 // ---- mirror mode: back up, then wipe managed dirs under a target base ------
 function backupAndWipe(base, keep = []) {
-  let wiped = 0;
-  let backupRoot = null;
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-  backupRoot = join(base, BACKUPS_DIR, stamp);
-  for (const dest of managedDests) {
-    if (keep.includes(dest)) continue;
-    const p = join(base, dest);
-    if (!existsSync(p)) continue;
-    if (isDryRun) {
-      console.log(`  [dry-run] backup ${p} → ${join(backupRoot, dest)}`);
-      console.log(`  [dry-run] wipe   ${p}`);
-    } else {
-      if (!noBackup) { mkdirSync(backupRoot, { recursive: true }); cpSync(p, join(backupRoot, dest), { recursive: true }); }
-      rmSync(p, { recursive: true, force: true });
+  const backupRoot = join(base, BACKUPS_DIR, stamp);
+  const dests = managedDests.filter((dest) => !keep.includes(dest) && existsSync(join(base, dest)));
+  if (isDryRun) {
+    for (const dest of dests) {
+      console.log(`  [dry-run] backup ${join(base, dest)} → ${join(backupRoot, dest)}`);
+      console.log(`  [dry-run] wipe   ${join(base, dest)}`);
     }
-    wiped++;
+    return { wiped: dests.length, backupRoot };
   }
-  return { wiped, backupRoot };
+  if (!dests.length) return { wiped: 0, backupRoot };
+  startLedger();
+  if (!noBackup) {
+    // Under another name until all of it is there: --restore takes the newest,
+    // and half a backup would replace whole folders.
+    for (const dest of dests) {
+      mkdirSync(backupRoot + PARTIAL, { recursive: true });
+      cpSync(join(base, dest), join(backupRoot + PARTIAL, dest), { recursive: true });
+    }
+    renameDir(backupRoot + PARTIAL, backupRoot);
+    // Which of it is this pack's, for a later --restore.
+    const cleaned = Object.entries(ledger.cleaned ?? {}).filter(([snap]) => existsSync(snap));
+    const ours = dests.flatMap((dest) => itemsIn(ledger, join(base, dest)).map((key) => [`${dest}/${basename(key)}`, { key, entry: { ...ledger.paths[key] } }]));
+    ledger.cleaned = Object.fromEntries([...cleaned, [resolve(backupRoot), Object.fromEntries(ours)]]);
+    flushLedger();
+  }
+  for (const dest of dests) {
+    const p = join(base, dest);
+    const ours = itemsIn(ledger, p);
+    rmSync(p, { recursive: true, force: true });
+    for (const key of ours) if (!lstatOrNull(key)) forgetItem(key);
+  }
+  return { wiped: dests.length, backupRoot };
 }
 
 // ---- copy / link one target base -------------------------------------------
@@ -1433,21 +1879,25 @@ function writeManagedFile(destPath, content, kind = 'merged') {
   trackParents(dirname(destPath));
   mkdirSync(dirname(destPath), { recursive: true });
   track(destPath, kind);
-  if (existsSync(destPath)) {
-    if (readFileSync(destPath, 'utf8') === content) { noteWrote(destPath); return 'unchanged'; }
-    if (!noBackup) {
-      const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-      const bak = `${destPath}.bak-${stamp}`;
-      track(bak, 'backup', destPath);
-      cpSync(destPath, bak);
-    }
-    writeFileSync(destPath, content);
-    noteWrote(destPath);
-    return 'updated';
+  if (kind === 'item') keepOriginal(destPath);
+  const status = !existsSync(destPath) ? 'created'
+    : readFileSync(destPath, 'utf8') === content ? 'unchanged' : 'updated';
+  // Neither what the last install wrote nor what was there before it: the
+  // user's own edits are in it.
+  const e = ledger?.paths[resolve(destPath)];
+  const cur = status === 'updated' ? readFileSync(destPath) : null;
+  const edited = Boolean(cur) && !destPath.endsWith('.json') && Boolean(e?.wrote) && sha(cur) !== e.wrote && !(e.original != null && cur.equals(Buffer.from(e.original, 'base64')));
+  if (edited && noBackup) setAside(destPath, ['']);
+  if (status === 'updated' && !noBackup) {
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    const bak = `${destPath}.bak-${stamp}`;
+    track(bak, 'backup', { backupOf: destPath, edited });
+    cpSync(realpathSync(destPath), bak); // the text, not a link to the file that is about to change
   }
-  writeFileSync(destPath, content);
-  noteWrote(destPath);
-  return 'created';
+  willWrite(destPath, content);
+  if (status !== 'unchanged') writeAtomic(destPath, content);
+  settle(destPath);
+  return status;
 }
 
 // Install the opt-in completion gate as a user hook. The hook itself is inert
@@ -1742,17 +2192,12 @@ function moveCursorSkillsOut() {
     if (sameFolder(old, join(agentsSkillsDir, name))) continue;
     // A --link install left a link (a junction on Windows): remove the link
     // only. Its target, usually a clone of this repo, keeps every file.
-    if (st.isSymbolicLink()) {
-      if (!isDryRun) rmSync(old, { force: true });
-      moved++;
-      continue;
-    }
     if (!isDryRun) {
-      if (!noBackup) {
+      if (!noBackup && !st.isSymbolicLink()) {
         mkdirSync(backupDir, { recursive: true });
         cpSync(old, join(backupDir, name), { recursive: true });
       }
-      rmSync(old, { recursive: true, force: true });
+      takeOut(old);
     }
     moved++;
   }
@@ -1833,6 +2278,12 @@ if ((wantCodex || wantGemini) && skillsSelected && noAgentsMirror) {
 if (has('uninstall')) {
   const everything = !has('all') && !has('auto') && explicitTargets.length === 0;
   const chosen = everything ? new Set(['cursor', 'claude', 'codex', 'gemini', 'antigravity']) : targets;
+  if (!isDryRun) takeLock();
+  if (ledgerDamaged()) {
+    console.error(`✗ The install record ${LEDGER_PATH} cannot be read, so nothing says which files are yours. Nothing was changed.`);
+    console.error('  Run the install again with the same options: it sets that record aside, starts a new one, and keeps a copy of what it replaces. Then run --uninstall.');
+    process.exit(1);
+  }
   const saved = readLedger();
   const installed = new Set(saved?.targets ?? [...detectTools()]);
   const under = (p, base) => p === base || p.startsWith(base + sep);
@@ -1856,7 +2307,6 @@ if (has('uninstall')) {
   const exists = (p) => { try { lstatSync(p); return true; } catch { return false; } };
   const tilde = (p) => (p.startsWith(HOME) ? '~' + p.slice(HOME.length).replace(/\\/g, '/') : p);
   const jsonOf = (buf) => { try { return JSON.parse(buf.toString('utf8')); } catch { return undefined; } };
-  const isGeneratedRules = (buf) => /^<!-- Generated by (cursor-)?kenji/.test(buf.toString('utf8'));
   const claudeSettingsPath = join(claudeBase, 'settings.json');
   const cursorHooksPath = join(cursorBase, 'hooks.json');
 
@@ -1895,7 +2345,10 @@ if (has('uninstall')) {
   const isJsonManaged = (p) => p === claudeSettingsPath || p === cursorHooksPath;
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-  /** @type {{ path: string, op: 'remove'|'restore'|'write'|'keep'|'rmdir'|'forget', bytes?: Buffer|string, why?: string }[]} */
+  // `aside`: what is about to go may hold the user's own text; a copy is kept.
+  // 'putback' returns the original kept before the install; 'strip' removes this
+  // pack's files from a folder that has others in it.
+  /** @type {{ path: string, op: 'remove'|'restore'|'write'|'keep'|'rmdir'|'forget'|'putback'|'strip', bytes?: Buffer|string, why?: string, aside?: string|Buffer, files?: string[] }[]} */
   const plan = [];
   const decided = new Map(); // merged path -> op, so its backups follow it
 
@@ -1903,26 +2356,87 @@ if (has('uninstall')) {
     const cur = readFileSync(p);
     const unchanged = Boolean(e.wrote) && sha(cur) === e.wrote;
     const orig = e.original != null ? Buffer.from(e.original, 'base64') : null;
-    const before = orig ? jsonOf(orig) : undefined;
-    if (orig && isGeneratedRules(orig)) return { path: p, op: 'remove', why: 'it held only this pack’s rules' };
-    if (unchanged && orig) {
-      if (!isJsonManaged(p)) return { path: p, op: 'restore', bytes: orig, why: 'as it was before the install' };
-      const clean = stripOurs(p, before, undefined);
-      return same(clean, before)
-        ? { path: p, op: 'restore', bytes: orig, why: 'as it was before the install' }
-        : { path: p, op: 'write', bytes: JSON.stringify(clean, null, 2) + '\n', why: 'as it was, minus entries an older install left' };
-    }
-    if (unchanged && !e.existed) return { path: p, op: 'remove', why: 'the install created it' };
     if (isJsonManaged(p)) {
+      // Decided on content, not on `wrote`: an update merges into the file, so
+      // what the installer wrote last can hold settings the user added.
+      const before = orig ? jsonOf(orig) : undefined;
       const json = jsonOf(cur);
+      if (orig?.equals(cur) && before === undefined) return { path: p, op: 'restore', bytes: orig, why: 'as it was before the install' };
       if (json === undefined) return { path: p, op: 'keep', why: 'not valid JSON, so left alone' };
       const clean = stripOurs(p, json, before);
+      if (before !== undefined && same(clean, stripOurs(p, before, before))) {
+        const target = stripOurs(p, before, undefined);
+        return same(target, before)
+          ? { path: p, op: 'restore', bytes: orig, why: 'as it was before the install' }
+          : { path: p, op: 'write', bytes: JSON.stringify(target, null, 2) + '\n', why: 'as it was, minus entries an older install left' };
+      }
+      if (!e.existed && clean && typeof clean === 'object' && !Object.keys(clean).length) return { path: p, op: 'remove', why: 'only this pack’s entries were in it' };
       if (same(clean, json)) return { path: p, op: 'keep', why: 'none of this pack’s entries are in it' };
-      if (!e.existed && !Object.keys(clean).length) return { path: p, op: 'remove', why: 'only this pack’s entries were in it' };
-      return { path: p, op: 'write', bytes: JSON.stringify(clean, null, 2) + '\n', why: 'this pack’s entries taken out; you changed the file since the install' };
+      return { path: p, op: 'write', bytes: JSON.stringify(clean, null, 2) + '\n', why: 'this pack’s entries taken out; you changed the file since the first install' };
     }
-    if (isGeneratedRules(cur)) return { path: p, op: 'remove', why: 'it holds only this pack’s rules' };
+    // An older release's rules file: its text is not known here, so if it differs
+    // from today's, whatever was added to it may be the user's.
+    if (orig && isGeneratedRules(orig)) return { path: p, op: 'remove', why: 'it held only this pack’s rules', aside: !unchanged ? cur : pureRules(p, orig) ? undefined : orig };
+    // The same bytes as before the install: it was stopped before this write.
+    if (orig && (unchanged || orig.equals(cur))) return { path: p, op: 'restore', bytes: orig, why: 'as it was before the install' };
+    if (unchanged && !e.existed) return { path: p, op: 'remove', why: 'the install created it' };
+    if (isGeneratedRules(cur)) {
+      const aside = pureRules(p, cur) ? undefined : cur;
+      return orig
+        ? { path: p, op: 'restore', bytes: orig, why: 'as it was before the install', aside }
+        : { path: p, op: 'remove', why: 'it holds this pack’s rules', aside };
+    }
     return { path: p, op: 'keep', why: 'you changed it since the install, so check it yourself' };
+  }
+
+  /** Is this rules file exactly what this version writes? */
+  function pureRules(p, buf) {
+    const spec = [CODEX_SPEC, GEMINI_SPEC].find((x) => resolve(join(x.base, x.rulesFile)) === resolve(p));
+    return Boolean(spec) && buf.toString('utf8') === buildMergedRules(spec.label, spec.rulesLoadPath);
+  }
+
+  /** Everything at `p` is a file this version ships, unchanged. */
+  function isShipped(p) {
+    const ships = shippedAt(p);
+    return ships.size > 0 && walkRelFiles(p).every((rel) => ships.has(rel) && fileHash(join(p, rel)) === fileHash(ships.get(rel)));
+  }
+
+  function planItem(p, e) {
+    const link = lstatOrNull(p)?.isSymbolicLink();
+    const ships = shippedAt(p);
+    const isOurs = (rel) => !rel || Boolean(e.files?.[rel]) || ships.has(rel);
+    const hasOriginal = Boolean(e.linkTo) || (e.kept && existsSync(e.keepAt));
+    if (hasOriginal && !e.older) {
+      const foreign = link || !exists(p) ? [] : foreignFiles(p, e);
+      return {
+        path: p, op: 'putback', why: e.linkTo ? `your link to ${e.linkTo}, as before the install` : 'your own, as before the install',
+        // Your later files in a folder of yours go back with it; an edit to a file of this pack's is copied.
+        asideFiles: foreign.filter((rel) => e.linkTo || isOurs(rel)),
+        carry: e.linkTo ? [] : foreign.filter((rel) => !isOurs(rel)),
+        carryLinks: link || !exists(p) ? [] : walkOwn(p).links.filter((rel) => !e.links?.some((l) => l.rel === rel)).map((rel) => ({ rel, to: readlinkSync(join(p, rel)) })),
+      };
+    }
+    if (!exists(p)) return { path: p, op: 'forget' };
+    if (e.pending) {
+      if (e.existed && !hasOriginal) return { path: p, op: 'keep', why: 'the install stopped before it replaced this' };
+      if (!e.existed && !onlyFromPack(p, e)) return { path: p, op: 'keep', why: 'the install stopped while it wrote this, and it is not only this pack’s' };
+      if (!e.existed) return { path: p, op: 'remove' };
+    }
+    const why = !hasOriginal ? undefined : e.linkTo ? `before the install it was a link to ${e.linkTo}`
+      : `what was there before stays in ${tilde(e.keepAt)}: found where an older release was installed, so most likely that release’s`;
+    if (link) return { path: p, op: 'remove', why };
+    const own = walkOwn(p);
+    const foreign = foreignFiles(p, e);
+    // Without `files` it is not known what an earlier version put there, so a
+    // file this version does not ship is copied instead of left. A folder that
+    // was there before the install is the exception: it stays, with the rest.
+    const known = e.files ? !e.unsure : e.existed;
+    // What an older release left there and nobody changed is this pack's too.
+    const goes = (rel) => isOurs(rel) || (e.older && hasOriginal && !foreign.includes(rel));
+    if (own.links.length || (known && own.files.some((rel) => !goes(rel)))) {
+      return { path: p, op: 'strip', files: own.files.filter(goes), asideFiles: foreign.filter(isOurs), why: 'only this pack’s files; the others in this folder stay' };
+    }
+    return { path: p, op: 'remove', asideFiles: foreign, why };
   }
 
   if (saved) {
@@ -1932,7 +2446,7 @@ if (has('uninstall')) {
       if (e.kind === 'backup') continue;
       if (e.kind === 'dir') { if (e.existed) { if (selected(p)) plan.push({ path: p, op: 'forget' }); } else plan.push({ path: p, op: 'rmdir' }); continue; }
       if (!selected(p)) continue;
-      if (!exists(p)) { plan.push({ path: p, op: 'forget' }); continue; }
+      if (e.kind !== 'item' && !exists(p)) { plan.push({ path: p, op: 'forget' }); continue; }
       // A copy the old mirror made of a user's skill, when the two skills
       // folders are one: removing "the copy" would remove the skill itself.
       if (e.kind === 'item' && dirname(p) === resolve(agentsSkillsDir) && !packSkillNames().has(p.slice(dirname(p).length + 1))
@@ -1940,7 +2454,16 @@ if (has('uninstall')) {
         plan.push({ path: p, op: 'forget' });
         continue;
       }
-      const step = e.kind === 'item' ? { path: p, op: 'remove' } : planMerged(p, e);
+      // One item under two names, its folder being linked: it is handled once,
+      // under the name that holds the user's original, and not at all while an
+      // agent that keeps its install still uses it.
+      if (e.kind === 'item') {
+        const twins = twinsOf(saved, p);
+        const stays = twins.find((k) => !selected(k));
+        const first = [p, ...twins].sort().sort((a, b) => Number(Boolean(saved.paths[b].kept || saved.paths[b].linkTo)) - Number(Boolean(saved.paths[a].kept || saved.paths[a].linkTo)))[0];
+        if (stays || first !== p) { plan.push({ path: p, op: 'forget', handTo: stays }); continue; }
+      }
+      const step = e.kind === 'item' ? planItem(p, e) : planMerged(p, e);
       plan.push(step);
       decided.set(p, step.op);
     }
@@ -1949,7 +2472,14 @@ if (has('uninstall')) {
       if (e.kind !== 'backup' || !selected(p)) continue;
       if (!exists(p)) { plan.push({ path: p, op: 'forget' }); continue; }
       const op = decided.get(e.backupOf);
-      plan.push(op === 'remove' || op === 'restore' || op === 'write' && saved.paths[e.backupOf]?.existed === false
+      const mayBeEdited = e.edited ?? (() => {
+        // Made up to 2.22.0, which did not note it.
+        if (jsonOf(readFileSync(p)) !== undefined) return false;
+        const was = saved.paths[e.backupOf]?.original;
+        return !pureRules(e.backupOf, readFileSync(p)) && !(was != null && readFileSync(p).equals(Buffer.from(was, 'base64')));
+      })();
+      if (mayBeEdited) { plan.push({ path: p, op: 'keep', why: `it may hold your edits to ${tilde(e.backupOf)}, from before an update replaced it` }); continue; }
+      plan.push(op === 'remove' || op === 'putback' || op === 'restore' || op === 'write' && saved.paths[e.backupOf]?.existed === false
         ? { path: p, op: 'remove', why: 'a backup the installer made' }
         : { path: p, op: 'keep', why: `a backup of ${tilde(e.backupOf)}, kept because that file was not restored exactly` });
     }
@@ -1965,7 +2495,21 @@ if (has('uninstall')) {
     const agents = new Set(names('agents', (f, n) => isFile(f) && n.endsWith('.md')));
     const rules = new Set();
     for (const n of [...names('rules', (f) => isFile(f)), ...Object.keys(RENAMED_RULES)]) { rules.add(n); rules.add(n.replace(/\.mdc$/, '.md')); }
-    const add = (p) => { if (exists(p) && selected(p)) plan.push({ path: p, op: 'remove' }); };
+    // A name alone does not make it this pack's. What differs from what this
+    // version ships is an older release's or the user's own: with a mark of an
+    // older release beside it, it goes and a copy is kept; with none, it stays.
+    const older = olderInstallBases();
+    const add = (p, shipped = isShipped) => {
+      if (!exists(p) || !selected(p)) return;
+      if (lstatOrNull(p).isSymbolicLink()) {
+        // A --link install points into a copy of this pack.
+        const at = nativeReal(p);
+        if (at && existsSync(join(dirname(dirname(at)), 'bin', 'install.mjs')) && existsSync(join(dirname(dirname(at)), 'profiles.json'))) plan.push({ path: p, op: 'remove' });
+        else plan.push({ path: p, op: 'keep', why: 'a link to something that is not this pack' });
+      } else if (shipped(p)) plan.push({ path: p, op: 'remove' });
+      else if (underAny(resolve(p), older)) plan.push({ path: p, op: 'remove', aside: p });
+      else plan.push({ path: p, op: 'keep', why: 'the same name as this pack’s, but not its content' });
+    };
     for (const base of [cursorBase, claudeBase]) {
       for (const n of skills) add(join(base, 'skills', n));
       for (const n of commands) add(join(base, 'commands', n));
@@ -1986,12 +2530,12 @@ if (has('uninstall')) {
     if (exists(mcpDest) && selected(mcpDest) && existsSync(mcpTemplate) && fileHash(mcpDest) === fileHash(mcpTemplate)) plan.push({ path: mcpDest, op: 'remove', why: 'the unedited template' });
     for (const spec of [CODEX_SPEC, GEMINI_SPEC]) {
       const rulesPath = join(spec.base, spec.rulesFile);
-      if (exists(rulesPath) && selected(rulesPath) && isGeneratedRules(readFileSync(rulesPath))) plan.push({ path: rulesPath, op: 'remove', why: 'it holds only this pack’s rules' });
-      for (const cmd of portableCommands()) add(join(spec.base, spec.commandsDir, `${cmd.name}${spec.commandExt}`));
+      if (exists(rulesPath) && selected(rulesPath) && isGeneratedRules(readFileSync(rulesPath))) plan.push({ path: rulesPath, op: 'remove', why: 'it holds this pack’s rules', aside: pureRules(rulesPath, readFileSync(rulesPath)) ? undefined : rulesPath });
+      for (const cmd of portableCommands()) add(join(spec.base, spec.commandsDir, `${cmd.name}${spec.commandExt}`), (p) => readFileSync(p, 'utf8') === spec.render(cmd));
     }
   }
 
-  const removals = plan.filter((s) => s.op === 'remove');
+  const removals = plan.filter((s) => s.op === 'remove' || s.op === 'strip');
   const label = everything ? 'every agent' : [...chosen].join(', ');
   console.log(`kenji uninstall (${label})${saved ? '' : ' — no install ledger (installed before 2.11.0): removing this pack’s files by name'}`);
   const verbose = has('verbose');
@@ -2001,12 +2545,17 @@ if (has('uninstall')) {
     if (steps.length > list.length) console.log(`  ${''.padEnd(7)} …and ${steps.length - list.length} more (add --verbose to list them)`);
   };
   show(removals, 'remove');
-  show(plan.filter((s) => s.op === 'restore'), 'restore');
+  show(plan.filter((s) => s.op === 'restore' || s.op === 'putback'), 'restore');
   show(plan.filter((s) => s.op === 'write'), 'edit');
   show(plan.filter((s) => s.op === 'keep'), 'keep');
   const emptyDirs = plan.filter((s) => s.op === 'rmdir' && exists(s.path));
   if (emptyDirs.length) console.log(`  Folders the install created are removed too, if they are empty afterwards (${emptyDirs.length}).`);
-  const work = plan.filter((s) => ['remove', 'restore', 'write'].includes(s.op));
+  const asides = plan.filter((s) => s.aside !== undefined || s.asideFiles?.length);
+  if (asides.length) {
+    console.log(`  ${asides.length} of these hold text that this pack did not write, so it may be yours. Copies are kept in ${tilde(KEPT_ROOT)}:`);
+    for (const s of asides.slice(0, verbose ? undefined : 8)) console.log(`          ${tilde(s.path)}`);
+  }
+  const work = plan.filter((s) => ['remove', 'strip', 'restore', 'putback', 'write'].includes(s.op));
   if (!work.length) {
     console.log('Nothing of this pack’s was found to remove.');
   }
@@ -2022,9 +2571,53 @@ if (has('uninstall')) {
     if (answer !== 'y' && answer !== 'yes') { console.log('Nothing changed.'); process.exit(0); }
   }
 
-  const done = new Set();
   for (const s of plan) {
-    if (s.op === 'remove') {
+    if (s.asideFiles?.length) setAside(s.path, s.asideFiles);
+    if (s.carry?.length) s.carried = setAside(s.path, s.carry);
+    if (s.aside === undefined) continue;
+    const to = keptPath(s.path);
+    mkdirSync(dirname(to), { recursive: true });
+    if (s.aside === s.path) cpSync(realpathSync(s.path), to, { recursive: true, verbatimSymlinks: true });
+    else writeFileSync(to, s.aside, { flush: true });
+  }
+  const done = new Set();
+  // Originals go back last: one folder can be in the plan under two linked
+  // names, and a removal under the other name would take what was put back.
+  const copiesUsed = [];
+  for (const s of [...plan.filter((x) => x.op !== 'putback'), ...plan.filter((x) => x.op === 'putback')]) {
+    // What a write killed before its rename left beside the file, or beside the
+    // file it links to.
+    const kind = saved?.paths[s.path]?.kind;
+    if (kind && kind !== 'dir') {
+      for (const at of new Set([s.path, existsSync(s.path) ? realpathSync(s.path) : s.path])) rmSync(at + TMP_SUFFIX, { force: true });
+    }
+    const entry = saved?.paths[s.path];
+    if (s.handTo && (entry.kept || entry.linkTo)) {
+      const { kept, keepAt, links, linkTo, older } = entry;
+      if (!saved.paths[s.handTo].kept) Object.assign(saved.paths[s.handTo], { existed: true, kept, keepAt, links, linkTo, older });
+    } else if (kind === 'item' && entry.kept && s.op === 'forget') {
+      // Its folder became a link to another one after the install, and there
+      // the other name's original goes back. This one has no place left.
+      console.log(`  ${tilde(s.path)} is now the same folder as another one, so your own copy of it stays in ${tilde(entry.keepAt)}.`);
+    } else if (kind === 'item' && entry.keepAt && !(entry.kept && entry.older)) copiesUsed.push(entry.keepAt);
+    if (s.op === 'putback') {
+      const st = lstatOrNull(s.path);
+      if (st) rmSync(s.path, st.isSymbolicLink() ? { force: true } : { recursive: true, force: true });
+      mkdirSync(dirname(s.path), { recursive: true });
+      if (entry.linkTo) relink(entry.linkTo, s.path);
+      else {
+        cpSync(entry.keepAt, s.path, { recursive: true });
+        for (const l of entry.links ?? []) relink(l.to, join(s.path, l.rel));
+        for (const l of s.carryLinks) if (!lstatOrNull(join(s.path, l.rel))) { mkdirSync(dirname(join(s.path, l.rel)), { recursive: true }); relink(l.to, join(s.path, l.rel)); }
+        if (s.carried) { cpSync(s.carried, s.path, { recursive: true }); dropKept(s.carried); }
+      }
+      done.add(s.path);
+    } else if (s.op === 'strip') {
+      for (const rel of s.files) rmSync(join(s.path, rel), { force: true });
+      const dirs = [...new Set(s.files.flatMap((rel) => { const up = []; for (let d = dirname(rel); d !== '.'; d = dirname(d)) up.push(d); return up; }))];
+      for (const d of dirs.sort((a, b) => b.length - a.length)) try { rmdirSync(join(s.path, d)); } catch { /* not empty */ }
+      done.add(s.path);
+    } else if (s.op === 'remove') {
       // One folder can be in the plan twice, under two linked names; the
       // second is already gone.
       const st = lstatOrNull(s.path);
@@ -2033,7 +2626,7 @@ if (has('uninstall')) {
       else rmSync(s.path, { recursive: true, force: true });
       done.add(s.path);
     } else if (s.op === 'restore' || s.op === 'write') {
-      writeFileSync(s.path, s.bytes);
+      writeAtomic(s.path, s.bytes);
       done.add(s.path);
     } else if (s.op === 'forget' || s.op === 'keep') {
       done.add(s.path);
@@ -2050,13 +2643,16 @@ if (has('uninstall')) {
   if (saved) {
     for (const p of done) delete saved.paths[p];
     saved.targets = (saved.targets ?? []).filter((t) => !chosen.has(t));
-    if (Object.keys(saved.paths).length) writeFileSync(LEDGER_PATH, JSON.stringify(saved, null, 2) + '\n');
+    clearUnfinished(saved, chosen);
+    if (Object.keys(saved.paths).length) writeAtomic(LEDGER_PATH, JSON.stringify(saved, null, 2) + '\n');
     else {
-      rmSync(LEDGER_PATH, { force: true });
-      try { if (readdirSync(LEDGER_DIR).length === 0) rmdirSync(LEDGER_DIR); } catch { /* keep it */ }
+      for (const p of [LEDGER_PATH, LEDGER_PATH + TMP_SUFFIX]) rmSync(p, { force: true });
     }
+    // Only now that the ledger no longer needs them: a run stopped before this
+    // can start over.
+    for (const at of copiesUsed) dropKept(at);
   }
-  const restored = plan.filter((s) => s.op === 'restore').length;
+  const restored = plan.filter((s) => s.op === 'restore' || s.op === 'putback').length;
   const edited = plan.filter((s) => s.op === 'write').length;
   const kept = plan.filter((s) => s.op === 'keep').length;
   console.log(`✓ Removed ${removals.length} item(s) and ${removedDirs} empty folder(s); restored ${restored} file(s); edited ${edited}.${kept ? ` Kept ${kept} you changed (listed above).` : ''}`);
@@ -2065,6 +2661,9 @@ if (has('uninstall')) {
 }
 
 if (isVerifyOnly) {
+  if (ledgerDamaged()) verifyFailures.push(`the install record ${LEDGER_PATH} cannot be read; run the install again to start a new one`);
+  const cut = (readLedger()?.unfinished ?? []).filter((t) => targets.has(t));
+  if (cut.length) verifyFailures.push(`the last install (${cut.join(', ')}) did not finish; run the install again to complete it, or --uninstall to undo it`);
   if (wantAgentsSkills && !cursorMirrorRuns) {
     for (const it of agentsSkillItems()) {
       recordVerify(it.itemSrc, join(agentsSkillsDir, it.outName), `Agents ${it.outName}`);
@@ -2118,6 +2717,19 @@ if (isVerifyOnly) {
   process.exit(0);
 }
 
+// --clean empties whole folders. One that is a link belongs to another place
+// too (a dotfiles folder, another agent), so that is the user's to decide.
+if (isClean) {
+  const linked = [wantCursor && cursorBase, wantClaude && claudeBase].filter(Boolean)
+    .flatMap((base) => managedDests.filter((d) => !(base === cursorBase && cursorMirrorRuns && d === 'skills')).map((d) => join(base, d)))
+    .filter((p) => lstatOrNull(p)?.isSymbolicLink());
+  if (linked.length) {
+    for (const p of linked) console.error(`✗ --clean: ${p} is a link to ${readlinkSync(p)}. Nothing was changed.`);
+    console.error('  Run the install without --clean, which updates this pack’s files there, or remove the link first.');
+    process.exit(1);
+  }
+}
+
 const results = [];
 
 // ---- Cursor ----------------------------------------------------------------
@@ -2134,15 +2746,15 @@ if (wantCursor) {
       const st = lstatOrNull(p);
       if (!st) continue;
       if (isDryRun) { console.log(`  [dry-run] wipe   ${p}`); continue; }
-      if (st.isSymbolicLink()) { rmSync(p, { force: true }); continue; }
-      if (!noBackup) {
+      startLedger();
+      if (!noBackup && !st.isSymbolicLink()) {
         // Outside .kenji-backups on purpose: --restore replaces whole folders
         // from there, and these are only the pack's folders.
         const to = join(agentsBase, PRUNED_DIR, stamp, 'clean-skills', name);
         mkdirSync(dirname(to), { recursive: true });
         cpSync(p, to, { recursive: true });
       }
-      rmSync(p, { recursive: true, force: true });
+      takeOut(p);
     }
   }
   const counts = installDirs(cursorBase, { skipCursorBuiltins: true, skipSkills: cursorMirrorRuns });
@@ -2176,7 +2788,7 @@ if (wantCursor) {
   let mcpInstalled = false;
   if (!onlyGroups && existsSync(mcpTemplate) && !existsSync(mcpDest)) {
     if (isDryRun) console.log(`  [dry-run] ${mcpTemplate} → ${mcpDest}`);
-    else { trackParents(cursorBase); mkdirSync(cursorBase, { recursive: true }); track(mcpDest, 'merged'); cpSync(mcpTemplate, mcpDest); noteWrote(mcpDest); }
+    else writeManagedFile(mcpDest, readFileSync(mcpTemplate, 'utf8'));
     mcpInstalled = true;
   }
 
@@ -2289,9 +2901,19 @@ const verb = useLink ? 'linked' : 'copied';
 // The ledger is saved before the check can exit: the files are on disk either
 // way, and --uninstall can only remove what the ledger records.
 if (!isDryRun) {
-  saveLedger([...targets]);
+  finishLedger();
   checkHookRegistration();
   failIfUnverified('post-install verify');
+}
+
+if (keptNow.length) {
+  const own = keptNow.filter((k) => !k.older).map((k) => k.key);
+  if (own.length) console.log(`\n  [!] ${own.length} item(s) of yours had the same name as this pack's and were replaced: ${own.slice(0, 5).map((k) => basename(k)).join(', ')}${own.length > 5 ? ', …' : ''}. Copies are in ${KEPT_ROOT}; --uninstall puts them back.`);
+  if (own.length < keptNow.length) console.log(`  What an older release had installed was replaced; ${keptNow.length - own.length} item(s) that differed are kept in ${KEPT_ROOT}.`);
+}
+
+if (setAsideNow.length) {
+  console.log(`\n  [!] ${setAsideNow.length} item(s) held text this pack did not write, or came from a release that did not record it: ${setAsideNow.slice(0, 5).map((k) => basename(k)).join(', ')}${setAsideNow.length > 5 ? ', …' : ''}. Copies of what was replaced are in ${KEPT_ROOT}.`);
 }
 
 if (isDryRun) {

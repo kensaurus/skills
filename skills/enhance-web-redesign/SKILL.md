@@ -49,7 +49,7 @@ When applied to an existing project, follow this sequence:
 
 ## Phase 0: 60-Second AI-Tell Triage  [HIGH freedom]
 
-Before the full audit, scan for the highest-signal "AI-generated look" fingerprints. If you spot 3+, the page reads as slop and these are the fastest wins. (Distilled from anti-slop research — see [anti-slop-ui](https://github.com/awaken7050dev/anti-slop-ui) and [taste-skill](https://github.com/Leonxlnx/taste-skill).)
+Before the full audit, scan for the highest-signal "AI-generated look" fingerprints. If you spot 3+, the page reads as slop and these are the fastest wins. (Distilled from anti-slop research — see [taste-skill](https://github.com/Leonxlnx/taste-skill).)
 
 - [ ] **Inter / Roboto** as the only typeface
 - [ ] **Purple→blue gradient** on hero, buttons, or icons

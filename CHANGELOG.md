@@ -4,6 +4,101 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
+## [2.22.1] — 2026-12-27
+
+One day of field tests of the 2.22.0 skills on 15 real apps, and fixes for
+installer faults that could delete your own files.
+
+### Fixed
+
+- **A skill of your own under one of our names comes back on `--uninstall`.**
+  The install used to write over it with no copy, and the uninstall then removed
+  the folder with everything in it. The first install now copies it to
+  `~/.kenji/kept/`, says so, and the uninstall puts it back. The same goes for
+  subagents, rules, commands and links of yours.
+- **A stopped install can be undone.** If an install was killed halfway and you
+  then ran `--uninstall`, the uninstall could delete your skill of the same name
+  and your `AGENTS.md`. The installer now records each item before it writes it.
+  `--verify` says when an install did not finish, and the next install completes it.
+- **An install record that cannot be read stops the uninstall.** It used to count
+  as no record, and the uninstall then removed files by name. With no record at
+  all, only files with this pack's content go. What differs is copied to
+  `~/.kenji/kept/` first where an older release was installed, and stays
+  otherwise. So a second `--uninstall` takes nothing of yours.
+- **Settings you changed between two installs stay.** After an update,
+  `--uninstall` put `settings.json` and `hooks.json` back to how they were before
+  the first install, or deleted them, with your later changes. It now takes out
+  only the pack's entries.
+- **Files you add to an installed skill stay, and edits are copied.** The record
+  now holds a hash of every file installed. A file that is not the pack's is left
+  in place, and one of the pack's files that you edited is copied to
+  `~/.kenji/kept/` before an update or an uninstall replaces it. The first update
+  from an older release copies each file that changed once, because that release
+  did not record what it wrote.
+- An install no longer deletes a skill of your own called `grilling` or
+  `domain-modeling`, two names this pack once used.
+- Skills folders that are links to each other: your skill of the same name comes
+  back, and removing one agent leaves the skills another one still uses.
+- `--uninstall` after `--clean` and `--restore` keeps the skills of yours that
+  `--restore` put back. `--restore` copies newer items before it replaces a
+  folder, and ignores a backup that was cut short.
+- A link inside a skill of yours is no longer written through. A
+  `settings.json` or `AGENTS.md` that is a link is put back too, and its backup
+  holds the text instead of a second link.
+- `--clean` stops, and changes nothing, where a folder it would empty is a link.
+- Two installers at once could spoil the record. The second now stops and
+  changes nothing.
+- Rules you added to the generated `AGENTS.md` or `GEMINI.md` are kept as a copy
+  on `--uninstall`.
+- The install test accepted a killed process as the failure it expected. It now
+  needs the real exit code and the installer's own message, and it kills the
+  installer at twelve points. A new test, `test:user-files`, covers each case above.
+- `enhance-web-redesign` linked a repository that no longer exists. The award
+  page said the iF page could not be read: it can, and the row is corrected. The
+  Good Design row now links the pages its facts come from.
+
+### Changed
+
+- **`enhance-self-explaining-ui`**: the newcomer test works without screenshots
+  (copy each screen's words from the code that draws it), counts a right guess
+  as a miss, and uses a new agent for each run. New checks: recorded decisions
+  and tests win, count what is drawn and not what is written, apps with more
+  than about 25 pages, apps with tabs or no menu, names that differ between
+  languages, pages opened from a sent link, and what a button says after a press.
+- **`enhance-immersive-ui`**: read the app's own design rules first; where the
+  art comes from; what to do in an app that already has scenes or is too big
+  to finish; reading wins over the scene; text and button sizes; a path for an
+  agent with no browser. An endless animation in an Android web view is not
+  moved by `transform`.
+- **`audit-ui-states`**: a screen that says "saved" when nothing was saved is
+  the worst fault and comes first. New checks for a save that worked followed
+  by a reload that failed, undo, stopped answers, sound and recording, coming
+  back online, and work lost at a time limit. A request that says "fix" is the
+  approval to fix.
+- **`enhance-web-conversion`**, pages that take money: tests run in the vendor's
+  test mode, never with a real card. New checks for usage billing, one offer
+  worded the same on every screen, buying while signed out, and store
+  purchases that are waiting or already owned. Checks that do not apply to a
+  business tool or a store-only app are named.
+- **`research`** hands over more complaints (upgrade, paywall, no answer), and
+  says its documentation rules cover only what the chosen skill leaves open.
+- **Many repos in one pass**: a live page that only forwards proves nothing, and
+  a red run on the default branch after a merge is part of the release.
+
+### Tested
+
+- 24 runs of one skill on one app, 15 apps in all, each by an agent that read
+  the code and could not open a browser. Every change above comes from a fault
+  one of those runs showed, with the file and line.
+- Two blind pairs, the same job with and without the skill: the skill's version
+  won both, each by a slight margin (`enhance-self-explaining-ui` on a video
+  tool, `audit-ui-states` on a project tracker). One run each side.
+- Six of the 24 runs used the revised text on apps it had not met. They asked
+  for the small changes that are in this release; those were not run again.
+- Nothing in this round was seen on a screen.
+
+---
+
 ## [2.22.0] — 2026-12-27
 
 Two new skills for design complaints people type often: "what is this page for?"

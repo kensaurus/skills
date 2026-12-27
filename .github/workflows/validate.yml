@@ -71,6 +71,8 @@ jobs:
         run: node scripts/test-install.mjs
       - name: Uninstall round trips (byte-identical home for every target)
         run: node scripts/test-uninstall.mjs
+      - name: The user's own files survive install, restore and uninstall
+        run: node scripts/test-user-files.mjs
       - name: npx calls are pinned, and the docs list what the skills run
         run: node scripts/check-launchers.mjs
       - name: Claude directory plugin passes its checks
