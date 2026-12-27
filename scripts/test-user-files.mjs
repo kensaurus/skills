@@ -273,10 +273,28 @@ test("--clean where the skills folder is a link", async (h, expect) => {
   h.put("shared/mine/SKILL.md", "mine\n");
   mkdirSync(h.at(".claude"));
   symlinkSync(h.at("shared"), h.at(".claude/skills"), process.platform === "win32" ? "junction" : "dir");
-  await h.run("--claude", "--clean", ...CORE);
-  expect(h.text("shared/mine/SKILL.md") === "mine\n", "--clean emptied the folder the link points to");
-  expect(Object.keys(h.tree()).some((k) => k.startsWith(".claude/.kenji-backups/") && k.endsWith("skills/mine/SKILL.md")), "the backup does not hold the skills");
+  await h.run("--claude", ...CORE);
+  const before = h.tree();
+  const r = await h.start(["--claude", "--clean", ...CORE]);
+  expect(r.status === 1 && r.stderr.includes("is a link to"), `--clean went on over a linked folder (exit ${r.status}): ${r.stderr}`);
+  h.same(before, "a refused --clean changed files");
+  await h.run("--uninstall", "--yes");
+  expect(Object.keys(treeOf(h.at("shared"))).join() === "mine/,mine/SKILL.md", "uninstall left the pack in the linked folder");
 });
+
+for (const extra of [[], ["--no-backup"]]) {
+  test(`AGENTS.md is a link, edited between installs ${extra.join("")}`, async (h, expect) => {
+    h.put("dotfiles/AGENTS.md", "# first rules\n");
+    mkdirSync(h.at(".codex"));
+    try { symlinkSync(h.at("dotfiles/AGENTS.md"), h.at(".codex/AGENTS.md"), "file"); } catch { console.log("  (not run: a file link needs a privilege on this Windows)"); return; }
+    await h.run("--codex", ...extra, ...CORE);
+    h.put("dotfiles/AGENTS.md", `${h.text("dotfiles/AGENTS.md")}\nmy later rule\n`);
+    await h.run("--codex", ...extra, ...CORE);
+    await h.run("--uninstall", "--yes");
+    expect(h.text("dotfiles/AGENTS.md") === "# first rules\n" && lstatSync(h.at(".codex/AGENTS.md")).isSymbolicLink(), "the first rules, or the link, did not come back");
+    expect(Object.values(h.tree()).some((t) => t.includes("my later rule")), "the edit is nowhere");
+  });
+}
 
 test("an older install of the skills alone, without a record", async (h, expect) => {
   await h.run("--claude", "--only", "skills", ...CORE);

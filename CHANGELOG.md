@@ -42,10 +42,10 @@ installer faults that could delete your own files.
 - `--uninstall` after `--clean` and `--restore` keeps the skills of yours that
   `--restore` put back. `--restore` copies newer items before it replaces a
   folder, and ignores a backup that was cut short.
-- A link inside a skill of yours is no longer written through, and a
-  `settings.json` that is a link is put back too.
-- `--clean` works where the skills folder is a link: it removes the link, not
-  what is in the folder it points to.
+- A link inside a skill of yours is no longer written through. A
+  `settings.json` or `AGENTS.md` that is a link is put back too, and its backup
+  holds the text instead of a second link.
+- `--clean` stops, and changes nothing, where a folder it would empty is a link.
 - Two installers at once could spoil the record. The second now stops and
   changes nothing.
 - Rules you added to the generated `AGENTS.md` or `GEMINI.md` are kept as a copy

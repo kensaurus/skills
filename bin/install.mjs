@@ -716,7 +716,8 @@ function setAside(p, rels) {
   for (let n = 2; lstatOrNull(to); n++) to = `${keptPath(p)}.${n}`;
   for (const rel of rels) {
     mkdirSync(dirname(inside(to, rel)), { recursive: true });
-    cpSync(inside(p, rel), inside(to, rel));
+    // The text, also when `p` is a link: the write goes through it.
+    cpSync(realpathSync(inside(p, rel)), inside(to, rel));
   }
   setAsideNow.push(p);
   return to;
@@ -1725,8 +1726,7 @@ function backupAndWipe(base, keep = []) {
     // and half a backup would replace whole folders.
     for (const dest of dests) {
       mkdirSync(backupRoot + PARTIAL, { recursive: true });
-      // The files, also when the folder is a link: only the link is removed below.
-      cpSync(realpathSync(join(base, dest)), join(backupRoot + PARTIAL, dest), { recursive: true });
+      cpSync(join(base, dest), join(backupRoot + PARTIAL, dest), { recursive: true });
     }
     renameDir(backupRoot + PARTIAL, backupRoot);
     // Which of it is this pack's, for a later --restore.
@@ -1738,7 +1738,7 @@ function backupAndWipe(base, keep = []) {
   for (const dest of dests) {
     const p = join(base, dest);
     const ours = itemsIn(ledger, p);
-    rmSync(p, lstatOrNull(p).isSymbolicLink() ? { force: true } : { recursive: true, force: true });
+    rmSync(p, { recursive: true, force: true });
     for (const key of ours) if (!lstatOrNull(key)) forgetItem(key);
   }
   return { wiped: dests.length, backupRoot };
@@ -1892,7 +1892,7 @@ function writeManagedFile(destPath, content, kind = 'merged') {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     const bak = `${destPath}.bak-${stamp}`;
     track(bak, 'backup', { backupOf: destPath, edited });
-    cpSync(destPath, bak);
+    cpSync(realpathSync(destPath), bak); // the text, not a link to the file that is about to change
   }
   willWrite(destPath, content);
   if (status !== 'unchanged') writeAtomic(destPath, content);
@@ -2577,7 +2577,7 @@ if (has('uninstall')) {
     if (s.aside === undefined) continue;
     const to = keptPath(s.path);
     mkdirSync(dirname(to), { recursive: true });
-    if (s.aside === s.path) cpSync(s.path, to, { recursive: true, verbatimSymlinks: true });
+    if (s.aside === s.path) cpSync(realpathSync(s.path), to, { recursive: true, verbatimSymlinks: true });
     else writeFileSync(to, s.aside, { flush: true });
   }
   const done = new Set();
@@ -2715,6 +2715,19 @@ if (isVerifyOnly) {
   failIfUnverified('install verify');
   console.log(`✓ install verify passed — every packaged file matches the destination${hooksChecked ? ' and the hooks are registered' : ''}.`);
   process.exit(0);
+}
+
+// --clean empties whole folders. One that is a link belongs to another place
+// too (a dotfiles folder, another agent), so that is the user's to decide.
+if (isClean) {
+  const linked = [wantCursor && cursorBase, wantClaude && claudeBase].filter(Boolean)
+    .flatMap((base) => managedDests.filter((d) => !(base === cursorBase && cursorMirrorRuns && d === 'skills')).map((d) => join(base, d)))
+    .filter((p) => lstatOrNull(p)?.isSymbolicLink());
+  if (linked.length) {
+    for (const p of linked) console.error(`✗ --clean: ${p} is a link to ${readlinkSync(p)}. Nothing was changed.`);
+    console.error('  Run the install without --clean, which updates this pack’s files there, or remove the link first.');
+    process.exit(1);
+  }
 }
 
 const results = [];
