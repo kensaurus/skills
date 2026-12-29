@@ -1,6 +1,15 @@
 # Install, update, uninstall
 
-The short version is in the [README](../README.md). This page has every flag, every path the installer writes, and how to undo it.
+The short version is in the [README](../README.md#-install). This page has every option, every folder the installer writes to, and how to undo it.
+
+| You want to… | Go to |
+|:--|:--|
+| Choose how many skills you get | [Install a profile](#install-a-profile) |
+| See what works in your agent, and where the files go | [Which agents are supported](#which-agents-are-supported) |
+| Know what changes on your computer before you run it | [What the installer writes](#what-the-installer-writes) |
+| Leave out the hooks, the status line or the rules | [The Stop hook](#the-stop-hook), [Notifications](#notifications-and-the-status-line), [Stack-specific parts](#the-stack-specific-parts-and-how-to-skip-them) |
+| Check an install, update it or remove it | [Verify, update, uninstall](#verify-update-uninstall) |
+| Fix something that went wrong | [Troubleshooting](#troubleshooting) |
 
 ## Install a profile
 
@@ -30,59 +39,66 @@ A profile install is a merge: skills you installed earlier stay. Add `--prune` t
 |:------|:-------------|:-------|:---------------|:----------|:------|:----------|
 | **Claude Code** | `--claude` | `~/.claude/skills/` | `~/.claude/commands/` | `~/.claude/agents/` | `~/.claude/rules/` (`.md`) | yes, plus a Notification hook and a status line, in `~/.claude/settings.json` |
 | **Cursor (Grok Build)** | bare command or `--cursor` | `~/.agents/skills/` (see below) | `~/.cursor/commands/` | `~/.cursor/agents/` | `~/.cursor/rules/` (`.mdc`; see below) | yes, in `~/.cursor/hooks.json` |
-| **Codex CLI** | `--codex` | `~/.agents/skills/` | no; type `# Install, update, uninstall
-
-The short version is in the [README](../README.md). This page has every flag, every path the installer writes, and how to undo it.
-
-## Install a profile
-
-The full pack is 167 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick a near-miss. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
-
-```bash
-npx @kensaurus/skills --list-profiles           # show the profiles
-npx @kensaurus/skills --auto --profile core     # the 32 skills of the daily loop
-npx @kensaurus/skills --auto --profile web,mobile   # core plus two more sets
-npx @kensaurus/skills --auto --profile all      # every skill
-npx @kensaurus/skills --recommend "fix flaky tests; speed up the landing page"   # smallest set for your jobs, no writes
-```
-
-`--recommend` matches each job to a skill by the words in the descriptions (or takes a skill name as written), then tries every combination of profiles and prints the smallest one that holds them all, with its install command. Check the matches it prints: it is a keyword match, and a job in Japanese or in words the descriptions do not use matches nothing.
-
-The profiles and their sizes are in the [README](../README.md#-install).
-
-A profile installs every skill its workflows need, and a slash command only when the skill it runs is included. `/test` and `/uiux` choose between several skills, so they stay when at least one is there.
-
-A profile install is a merge: skills you installed earlier stay. Add `--prune` to remove this pack's skills that are outside the profile. It removes by folder name and first copies each removed folder to `.kenji-pruned/<timestamp>/` beside the skills folder, so an edit you made in place is not lost. Folders this pack does not ship are never touched. Commands that only point at skills outside the profile are skipped, and `--prune` removes the ones an earlier install left. The lists live in [`profiles.json`](../profiles.json).
-
-> **Note:** the default install also adds an opt-in **Stop hook** to Claude Code and Cursor. It does nothing until you start a `complete-everything` or `burndown-full` run. For Claude Code it also adds a desktop **Notification hook**, a **status line** (only if you have none) and a skill-listing budget. To skip the hooks and the status line, add `--only skills,commands,agents,rules`. Details: [The Stop hook](#the-stop-hook) and [Notifications and the status line](#notifications-and-the-status-line).
-
-## Which agents are supported
-
-| Agent | Install with | Skills | Slash commands | Subagents | Rules | Stop hook |
-|:------|:-------------|:-------|:---------------|:----------|:------|:----------|
-| **Claude Code** | `--claude` | `~/.claude/skills/` | `~/.claude/commands/` | `~/.claude/agents/` | `~/.claude/rules/` (`.md`) | yes, plus a Notification hook and a status line, in `~/.claude/settings.json` |
-| **Cursor (Grok Build)** | bare command or `--cursor` | `~/.agents/skills/` (see below) | `~/.cursor/commands/` | `~/.cursor/agents/` | `~/.cursor/rules/` (`.mdc`; see below) | yes, in `~/.cursor/hooks.json` |
- or `/skills` to pick a skill (see below) | no | merged into `~/.codex/AGENTS.md` | not yet: Codex has Stop hooks, but the pack does not register one until it is tested there |
+| **Codex CLI** | `--codex` | `~/.agents/skills/` | no; type `$` or `/skills` to pick a skill (see below) | no | merged into `~/.codex/AGENTS.md` | not yet: Codex has Stop hooks, but the pack does not register one until it is tested there |
 | **Antigravity CLI** | `--antigravity` | `~/.gemini/config/skills/` | each skill is a `/name` command | no | no | no |
 | **Gemini CLI** | `--gemini` | `~/.agents/skills/` | portable commands in `~/.gemini/commands/` | no | merged into `~/.gemini/GEMINI.md` | no |
 | **Any agent that reads `SKILL.md`** | `npx skills add kensaurus/skills` | that agent's skills folder | no | no | no | no |
 
-How each path was chosen:
+**Why those folders.** Open the part for your agent. Each one links to that agent's own documentation.
+
+<details>
+<summary><b>Claude Code</b></summary>
+
+- **Claude Code** loads every file in `~/.claude/rules/` in every project, except rules with a `paths:` field, which load only when matching files are open ([Claude Code memory docs](https://code.claude.com/docs/en/memory)).
+- **Claude Code plugin.** Instead of the installer, you can run `/plugin marketplace add kensaurus/skills` and then `/plugin install kenji@kenji`.
+
+</details>
+
+<details>
+<summary><b>Cursor (Grok Build)</b></summary>
+
+- **Cursor is now Grok Build**, and its docs moved to docs.grok.com. Its Agents Window reads user skills from `~/.agents/skills/` and `~/.cursor/skills/`, and "for compatibility" also from `~/.claude/skills/` and `~/.codex/skills/`; its Terminal UI reads `~/.agents/skills/` and `~/.grok/skills/` ([skills docs](https://docs.grok.com/build/agents-window/skills)). Cursor 3.35 already reads the same folders. So the installer puts Cursor's copy of the pack in `~/.agents/skills/`, the one folder both surfaces read, and nowhere else (ADR-0023).
+- **Coming from a release before 2.18.0.** Those releases also wrote `~/.cursor/skills/`; an install moves those pack folders out, copying each to `~/.cursor/.kenji-pruned/<timestamp>/cursor-skills-moved/` first, and leaves your own skills there alone.
+- **Copies of your own skills.** The old layout also copied your own Cursor skills into `~/.agents/skills/`, where Cursor now sees them twice. An install removes such a copy (keeping it in `~/.agents/.kenji-pruned/<timestamp>/mirror-copies/`) only when the install record shows it made the copy, the original in `~/.cursor/skills/` is identical, and neither Codex nor Gemini is set up on the computer (they read only `~/.agents/skills/`, so for them the copy is the only one).
+- **Linked folders.** If you linked one of the two folders to the other to get rid of the duplicates, they are one folder, and the install moves and removes nothing there; folders are compared by what they are, not how a path is spelled. A link where the installer writes a skill is replaced by a real copy, and what the link pointed to is left alone.
+- **Names Cursor uses itself.** A folder in `~/.agents/skills/` named like a skill Cursor ships itself (`canvas`, `shell`, `babysit`, and so on) is copied to `~/.agents/.kenji-pruned/<timestamp>/` and removed, because Cursor would show it twice.
+- **Seeing a skill twice?** With Claude Code installed too, Grok Build also reads the pack from `~/.claude/skills/`. Its docs do not say how it treats two skills with one name. If you see duplicates, turn off **Include Third-Party Plugins, Skills, and Other Configs** under Settings → Agents → Third-Party Imports. That also stops Grok Build from running Claude Code hooks; the Cursor completion gate in `~/.cursor/hooks.json` keeps working.
+- **Cloud Agents.** Only `~/.cursor/skills/` syncs to Cloud Agents, and shared (multiplayer) agents load no personal skills. The pack in `~/.agents/skills/` stays on your machine. For a team, commit the skills you need to the repo's `.agents/skills/` or `.cursor/skills/`. `--no-agents-mirror` puts the pack back in `~/.cursor/skills/` (the old layout); turning sync on then moves it into cloud storage, and `--verify` will report it missing.
+- **Rules.** The [rules docs](https://docs.grok.com/build/agents-window/rules) describe project rules in a repo's `.cursor/rules/` and user rules in Customize → Rules. They do not mention `~/.cursor/rules/`, where the installer puts the global rules. If a rule does not seem to apply, copy the `.mdc` file into your project's `.cursor/rules/`.
+
+</details>
+
+<details>
+<summary><b>Codex CLI</b></summary>
 
 - **Codex CLI** reads user skills from `$HOME/.agents/skills` ([Codex skills docs](https://developers.openai.com/codex/skills), "Where Codex loads local skills"). It reads global instructions from `~/.codex/AGENTS.md` ([AGENTS.md docs](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). Codex has deprecated custom prompts ([custom prompts page](https://learn.chatgpt.com/docs/custom-prompts)), and a Codex maintainer says they were removed in codex-cli 0.117.0 ([openai/codex#15941](https://github.com/openai/codex/issues/15941)). So the installer no longer writes them. On current Codex, use the skills. For a Codex release older than 0.117.0, add `--codex-prompts`. Codex 0.176.0 and later show the model skill names without descriptions; to let it choose by description, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart Codex ([build skills](https://learn.chatgpt.com/docs/build-skills)). The installer prints this hint and does not edit the file.
-- **Antigravity CLI** replaced Gemini CLI for most users in June 2026. It reads user skills from `~/.gemini/config/skills/` ([Antigravity skills docs](https://antigravity.google/docs/skills)) and turns each skill into a `/name` command. `--auto` installs for it when `~/.gemini/config` exists. It is not part of `--all`.
+
+</details>
+
+<details>
+<summary><b>Gemini CLI and Antigravity CLI</b></summary>
+
 - **Gemini CLI** reads user skills from `~/.gemini/skills/` or the `~/.agents/skills/` alias. Within the user tier, the alias takes precedence ([Gemini CLI skills docs](https://geminicli.com/docs/cli/skills/), "Discovery tiers"). It reads global context from `~/.gemini/GEMINI.md` ([GEMINI.md docs](https://geminicli.com/docs/cli/gemini-md)).
+- **Antigravity CLI** replaced Gemini CLI for most users in June 2026. It reads user skills from `~/.gemini/config/skills/` ([Antigravity skills docs](https://antigravity.google/docs/skills)) and turns each skill into a `/name` command. `--auto` installs for it when `~/.gemini/config` exists. It is not part of `--all`.
+
+</details>
+
+<details>
+<summary><b>The folder that Cursor, Codex and Gemini share</b></summary>
+
 - **Codex and Gemini share one copy in `~/.agents/skills/`.** It is written once per run, and other skills already in that folder are left alone, even by `--clean`.
   - With only `--codex` or `--gemini`, the installer writes just this pack's skill folders.
   - Cursor (Grok Build) reads the same folder, so with Cursor as a target it is still one copy. Only this pack's skill folders are written there; your own Cursor skills are not copied.
-- **Cursor is now Grok Build**, and its docs moved to docs.grok.com. Its Agents Window reads user skills from `~/.agents/skills/` and `~/.cursor/skills/`, and "for compatibility" also from `~/.claude/skills/` and `~/.codex/skills/`; its Terminal UI reads `~/.agents/skills/` and `~/.grok/skills/` ([skills docs](https://docs.grok.com/build/agents-window/skills)). Cursor 3.35 already reads the same folders. So the installer puts Cursor's copy of the pack in `~/.agents/skills/`, the one folder both surfaces read, and nowhere else (ADR-0023). Releases before 2.18.0 also wrote `~/.cursor/skills/`; an install moves those pack folders out, copying each to `~/.cursor/.kenji-pruned/<timestamp>/cursor-skills-moved/` first, and leaves your own skills there alone. The old layout also copied your own Cursor skills into `~/.agents/skills/`, where Cursor now sees them twice. An install removes such a copy (keeping it in `~/.agents/.kenji-pruned/<timestamp>/mirror-copies/`) only when the install record shows it made the copy, the original in `~/.cursor/skills/` is identical, and neither Codex nor Gemini is set up on the computer (they read only `~/.agents/skills/`, so for them the copy is the only one). If you linked one of the two folders to the other to get rid of the duplicates, they are one folder, and the install moves and removes nothing there; folders are compared by what they are, not how a path is spelled. A link where the installer writes a skill is replaced by a real copy, and what the link pointed to is left alone. A folder in `~/.agents/skills/` named like a skill Cursor ships itself (`canvas`, `shell`, `babysit`, and so on) is copied to `~/.agents/.kenji-pruned/<timestamp>/` and removed, because Cursor would show it twice.
-  - **Seeing a skill twice?** With Claude Code installed too, Grok Build also reads the pack from `~/.claude/skills/`. Its docs do not say how it treats two skills with one name. If you see duplicates, turn off **Include Third-Party Plugins, Skills, and Other Configs** under Settings → Agents → Third-Party Imports. That also stops Grok Build from running Claude Code hooks; the Cursor completion gate in `~/.cursor/hooks.json` keeps working.
-  - **Cloud Agents.** Only `~/.cursor/skills/` syncs to Cloud Agents, and shared (multiplayer) agents load no personal skills. The pack in `~/.agents/skills/` stays on your machine. For a team, commit the skills you need to the repo's `.agents/skills/` or `.cursor/skills/`. `--no-agents-mirror` puts the pack back in `~/.cursor/skills/` (the old layout); turning sync on then moves it into cloud storage, and `--verify` will report it missing.
-  - **Rules.** The [rules docs](https://docs.grok.com/build/agents-window/rules) describe project rules in a repo's `.cursor/rules/` and user rules in Customize → Rules. They do not mention `~/.cursor/rules/`, where the installer puts the global rules. If a rule does not seem to apply, copy the `.mdc` file into your project's `.cursor/rules/`.
-- **Claude Code** loads every file in `~/.claude/rules/` in every project, except rules with a `paths:` field, which load only when matching files are open ([Claude Code memory docs](https://code.claude.com/docs/en/memory)).
-- **Other agents.** The [skills CLI](https://github.com/vercel-labs/skills) copies `SKILL.md` folders into the folder each agent reads, for example GitHub Copilot, OpenCode, or Antigravity CLI. Pass `-g` for your user folder and `-a <agent-id>` for the agent. The IDs are in the skills CLI README under "Supported Agents". Example: `npx skills add kensaurus/skills -g -a github-copilot`. You get the skills in `skills/` only, without commands, subagents, rules, or the hook.
-- **Claude Code plugin.** Instead of the installer, you can run `/plugin marketplace add kensaurus/skills` and then `/plugin install kenji@kenji`.
+
+</details>
+
+<details>
+<summary><b>VS Code, GitHub Copilot, OpenCode and others</b></summary>
+
 - **VS Code and GitHub Copilot.** The root [`plugin.json`](../plugin.json) follows Agent Plugins 1.0.0, so Copilot can add this repo as a plugin marketplace. In VS Code, open `vscode://chat-plugin/add-marketplace?ref=kensaurus%2Fskills`. You get the skills in `skills/`, without commands, subagents, rules, or the hook.
+- **Other agents.** The [skills CLI](https://github.com/vercel-labs/skills) copies `SKILL.md` folders into the folder each agent reads, for example GitHub Copilot, OpenCode, or Antigravity CLI. Pass `-g` for your user folder and `-a <agent-id>` for the agent. The IDs are in the skills CLI README under "Supported Agents". Example: `npx skills add kensaurus/skills -g -a github-copilot`. You get the skills in `skills/` only, without commands, subagents, rules, or the hook.
+
+</details>
 
 <img src="screenshots/architecture-light.png" width="100%" alt="Diagram: skills, commands, subagents, rules, and MCP templates go through npx @kensaurus/skills --all into ~/.cursor and ~/.claude (skills, commands, agents, rules), ~/.codex (AGENTS.md, plus skills in ~/.agents) and ~/.gemini (GEMINI.md and commands, plus skills in ~/.agents).">
 

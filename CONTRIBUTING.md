@@ -1,6 +1,6 @@
 # Contributing to kenji
 
-Thanks for wanting to improve this toolkit. Every contribution — a better skill description, a new command, a bug fix, or a new MCP config — helps everyone who uses Cursor.
+Thanks for helping. A clearer skill description, a new command, a bug fix or a new MCP config are all welcome.
 
 ---
 
