@@ -6,8 +6,9 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [2.23.0] — 2026-12-29
 
-Finding the tests a change can break, and a completion judge that stops sending
-finished work back over its notes. The decision is in ADR-0028.
+Skills look for what a change can break before they edit, the completion judge
+lists stale notes apart from open work, and a review needs proof to block. The
+decision is in ADR-0028.
 
 ### Changed
 
