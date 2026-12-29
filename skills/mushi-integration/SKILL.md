@@ -261,7 +261,7 @@ Any ❌ → the relevant edge function failed. Run the mushi MCP `diagnose_setup
 
 This pack does not bundle the Mushi server. If it is missing, give the user the line for their editor; both sign in through the browser, with no key to paste:
 
-- Claude Code: `/plugin marketplace add kensaurus/mushi-mushi`, then `/plugin install mushi-debugger@mushi-mushi`
+- Claude Code: `/plugin marketplace add kensaurus/mushi-mushi`, then `/plugin install mushi-debugger@mushi-mushi`. Then `/mcp`, pick `mushi` and sign in
 - Cursor: [add Mushi in one click](https://cursor.com/en/install-mcp?name=mushi&config=eyJ1cmwiOiJodHRwczovL2tlbnNhdXIudXMvbXVzaGktbXVzaGkvaG9zdGVkLW1jcC8ifQ%3D%3D)
 - Another editor: pick it on [Mushi's Connect page](https://kensaur.us/mushi-mushi/docs/connect)
 

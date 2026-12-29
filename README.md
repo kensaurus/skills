@@ -99,8 +99,8 @@ Sometimes. We gave agents the same job with a skill and without it, and compared
 | Answers for beginners, with the [starter](docs/START-WITHOUT-A-TERMINAL.md): 24 questions | 19 | 5 | 0 |
 
 - **Why 2.20.0 lost:** long reports, and extra work that nobody asked for. Version 2.21.0 rewrites 159 skills because of that, and is now about even with a good agent on its own.
-- **Where it helped:** answers for beginners (the last row), and one job on a small model. In 2.23.0 `research` looks for what else uses the code before it changes it. That kept a nearby feature working in 9 of 9 runs, up from 2 of 8. A larger model got it right with both versions.
-- **Where it did not:** the design skills from 2.22.0 are about even. One for design awards lost all four of its tests, so we left it out.
+- **Where it helped:** answers for beginners (the last row), and one job on a small model. In 2.23.0 `research` looks for what else uses the code before it changes it. That kept a nearby feature working in 10 of 15 runs, up from 4 of 15 with the version before. In the runs where the skill loaded, it was 9 of 9, up from 2 of 8. A larger model got it right with both versions.
+- **Where it did not:** the design skills from 2.22.0 are about even, and one payment page came out worse. One for design awards lost all four of its tests, so we left it out.
 - **What a skill always saves you** is typing the steps, every time.
 - **You may not need this pack** if your agent already does the job well when you just ask, or if your jobs are mostly one-line edits.
 

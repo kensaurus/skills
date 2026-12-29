@@ -13,7 +13,7 @@ The short version is in the [README](../README.md#-install). This page has every
 
 ## Install a profile
 
-The full pack is 167 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick a near-miss. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
+The full pack is 167 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick the wrong one. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
 
 ```bash
 npx @kensaurus/skills --list-profiles           # show the profiles
@@ -31,7 +31,7 @@ A profile installs every skill its workflows need, and a slash command only when
 
 A profile install is a merge: skills you installed earlier stay. Add `--prune` to remove this pack's skills that are outside the profile. It removes by folder name and first copies each removed folder to `.kenji-pruned/<timestamp>/` beside the skills folder, so an edit you made in place is not lost. Folders this pack does not ship are never touched. Commands that only point at skills outside the profile are skipped, and `--prune` removes the ones an earlier install left. The lists live in [`profiles.json`](../profiles.json).
 
-> **Note:** the default install also adds an opt-in **Stop hook** to Claude Code and Cursor. It does nothing until you start a `complete-everything` or `burndown-full` run. For Claude Code it also adds a desktop **Notification hook**, a **status line** (only if you have none) and a skill-listing budget. To skip the hooks and the status line, add `--only skills,commands,agents,rules`. Details: [The Stop hook](#the-stop-hook) and [Notifications and the status line](#notifications-and-the-status-line).
+> **Note:** the default install also adds a **Stop hook** to Claude Code and Cursor: a small script that runs when the agent tries to stop. It does nothing until you start a `complete-everything` or `burndown-full` run. For Claude Code it also adds a desktop **Notification hook**, a **status line** (only if you have none) and a skill-listing budget. To skip the hooks and the status line, add `--only skills,commands,agents,rules`. Details: [The Stop hook](#the-stop-hook) and [Notifications and the status line](#notifications-and-the-status-line).
 
 ## Which agents are supported
 
@@ -44,7 +44,7 @@ A profile install is a merge: skills you installed earlier stay. Add `--prune` t
 | **Gemini CLI** | `--gemini` | `~/.agents/skills/` | portable commands in `~/.gemini/commands/` | no | merged into `~/.gemini/GEMINI.md` | no |
 | **Any agent that reads `SKILL.md`** | `npx skills add kensaurus/skills` | that agent's skills folder | no | no | no | no |
 
-**Why those folders.** Open the part for your agent. Each one links to that agent's own documentation.
+**Why those folders.** Open the part for your agent. Most link to that agent's own documentation.
 
 <details>
 <summary><b>Claude Code</b></summary>
@@ -59,8 +59,8 @@ A profile install is a merge: skills you installed earlier stay. Add `--prune` t
 
 - **Cursor is now Grok Build**, and its docs moved to docs.grok.com. Its Agents Window reads user skills from `~/.agents/skills/` and `~/.cursor/skills/`, and "for compatibility" also from `~/.claude/skills/` and `~/.codex/skills/`; its Terminal UI reads `~/.agents/skills/` and `~/.grok/skills/` ([skills docs](https://docs.grok.com/build/agents-window/skills)). Cursor 3.35 already reads the same folders. So the installer puts Cursor's copy of the pack in `~/.agents/skills/`, the one folder both surfaces read, and nowhere else (ADR-0023).
 - **Coming from a release before 2.18.0.** Those releases also wrote `~/.cursor/skills/`; an install moves those pack folders out, copying each to `~/.cursor/.kenji-pruned/<timestamp>/cursor-skills-moved/` first, and leaves your own skills there alone.
-- **Copies of your own skills.** The old layout also copied your own Cursor skills into `~/.agents/skills/`, where Cursor now sees them twice. An install removes such a copy (keeping it in `~/.agents/.kenji-pruned/<timestamp>/mirror-copies/`) only when the install record shows it made the copy, the original in `~/.cursor/skills/` is identical, and neither Codex nor Gemini is set up on the computer (they read only `~/.agents/skills/`, so for them the copy is the only one).
-- **Linked folders.** If you linked one of the two folders to the other to get rid of the duplicates, they are one folder, and the install moves and removes nothing there; folders are compared by what they are, not how a path is spelled. A link where the installer writes a skill is replaced by a real copy, and what the link pointed to is left alone.
+- **Copies of your own skills.** Releases before 2.18.0 also copied your own Cursor skills into `~/.agents/skills/`, where Cursor now sees them twice. An install removes such a copy (keeping it in `~/.agents/.kenji-pruned/<timestamp>/mirror-copies/`) only when the install record shows it made the copy, the original in `~/.cursor/skills/` is identical, and neither Codex nor Gemini is set up on the computer (they read only `~/.agents/skills/`, so for them the copy is the only one).
+- **Linked folders.** If you linked `~/.cursor/skills/` and `~/.agents/skills/` to each other to get rid of the duplicates, they are one folder, and the install moves and removes nothing there; folders are compared by what they are, not how a path is spelled. A link where the installer writes a skill is replaced by a real copy, and what the link pointed to is left alone.
 - **Names Cursor uses itself.** A folder in `~/.agents/skills/` named like a skill Cursor ships itself (`canvas`, `shell`, `babysit`, and so on) is copied to `~/.agents/.kenji-pruned/<timestamp>/` and removed, because Cursor would show it twice.
 - **Seeing a skill twice?** With Claude Code installed too, Grok Build also reads the pack from `~/.claude/skills/`. Its docs do not say how it treats two skills with one name. If you see duplicates, turn off **Include Third-Party Plugins, Skills, and Other Configs** under Settings → Agents → Third-Party Imports. That also stops Grok Build from running Claude Code hooks; the Cursor completion gate in `~/.cursor/hooks.json` keeps working.
 - **Cloud Agents.** Only `~/.cursor/skills/` syncs to Cloud Agents, and shared (multiplayer) agents load no personal skills. The pack in `~/.agents/skills/` stays on your machine. For a team, commit the skills you need to the repo's `.agents/skills/` or `.cursor/skills/`. `--no-agents-mirror` puts the pack back in `~/.cursor/skills/` (the old layout); turning sync on then moves it into cloud storage, and `--verify` will report it missing.

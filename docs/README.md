@@ -12,8 +12,9 @@ You don't need the other pages to use the pack. Come back when you have one of t
 | Which skills are there? | [Skills](SKILLS.md): every skill in one line. [Catalog](CATALOG.md): each skill in full, with commands and good combinations |
 | How do I choose what to install, update it, or remove it? | [Install, update, uninstall](INSTALL.md), with troubleshooting |
 | What else is in the pack? | [Reference](REFERENCE.md): commands, subagents, rules, tool connections (MCP) |
+| How does the check that stops an agent from quitting early work? | [The completion gate](articles/completion-gate.md) |
 | Does it really help? | [Proof](PROOF.md): the tests with and without the pack, the losses included |
-| Which model and effort should I use? | [Model and effort](MODEL-AND-EFFORT.md) |
+| Which model should I use, and how hard should it think (its "effort")? | [Model and effort](MODEL-AND-EFFORT.md) |
 
 ## Going further
 
@@ -32,14 +33,15 @@ You don't need the other pages to use the pack. Come back when you have one of t
 | How do I add or change a skill? | [Contributing](CONTRIBUTING.md), then the [prompt playbook](PROMPT-ENHANCEMENT-PLAYBOOK.md) for the wording |
 | Why was it built this way? | [Decision records](adr/INDEX.md) |
 | Which skills come from other people? | [Third-party skills](THIRD-PARTY-SKILLS.md). Read it before you edit a `thirdparty-*` folder |
+| What did the reviews of 2.14.0 find, and what is still open? | [Review findings](PLAN-REVIEW-FINDINGS-2026-12.md) |
 | How is a release made? | [Publishing](PUBLISHING.md) |
 | Where is the pack listed, and how is it announced? | [Distribution](DISTRIBUTION.md), [Promotion](PROMOTION.md), [Launch kit](LAUNCH-KIT.md) |
 
-The skill counts in these pages come from the folders in `skills/`. `npm run check:skills` fails when a number is wrong, and `npm run fix:skills` corrects it. Pictures for the README are in [screenshots/](screenshots/).
+The skill counts come from the folders in `skills/`. `npm run check:skills` checks the main ones, and `npm run fix:skills` corrects them. [Skills](SKILLS.md) shows a higher total because it also lists the Cursor-only skills. Pictures for the README are in [screenshots/](screenshots/).
 
 ## Old records
 
-Kept for history. Don't follow them as instructions: [housekeeping report, June 2026](HOUSEKEEP-REPORT.md), [skill pack plan, 94 skills](PLAN-SKILL-PACK-ENHANCEMENT.md), [plan review, December 2026](PLAN-REVIEW-FINDINGS-2026-12.md).
+Kept for history. Don't follow them as instructions: [housekeeping report, June 2026](HOUSEKEEP-REPORT.md) and [skill pack plan, 94 skills](PLAN-SKILL-PACK-ENHANCEMENT.md).
 
 ## Outside this folder
 
