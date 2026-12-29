@@ -101,6 +101,7 @@ Sometimes. We gave agents the same job with a skill and without it, and compared
 - **Why 2.20.0 lost:** long reports, and extra work that nobody asked for. Version 2.21.0 rewrites 159 skills because of that, and is now about even with a good agent on its own.
 - **New design skills in 2.22.0:** about even with a good agent on its own. One for design awards lost all four of its tests, so we left it out.
 - **2.22.1:** 24 more runs on 15 real apps to find faults in those skills. In two blind pairs the skill's version won, each time by a slight margin.
+- **2.23.0:** `research` now looks for what else uses the code before changing it. On a small model that kept a nearby feature working in 9 of 9 runs, up from 2 of 8. A larger model got it right with both versions.
 - **What a skill always saves you** is typing the steps, every time.
 - **You may not need this pack** if your agent already does the job well when you just ask, or if your jobs are mostly one-line edits.
 

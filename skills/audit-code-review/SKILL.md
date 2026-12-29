@@ -197,7 +197,7 @@ Alternative: [How to improve]
 
 ### TypeScript/JavaScript
 ```typescript
-// BLOCK: any types
+// SUGGEST: any types (BLOCK only with the wrong value that gets through)
 const data: any = response;
 
 // BLOCK: unhandled promises
@@ -241,7 +241,7 @@ SELECT * FROM users -- select only needed columns
 ## Self-critique before reporting  [LOW freedom — do not skip]
 
 1. Evidenced: `File:Line` from the diff, not "this could be better"
-2. Reproducible: read the full file, not only the hunk
+2. Reproducible: read the full file, not only the hunk. A blocking finding names the input or state and the wrong result, or a command you ran that fails; without that it is a suggestion or a question
 3. Severity justified: blocking = security / data-loss / break / missing critical handling
 4. Right owner: repo-wide smells → `audit-code-quality`; bulk transform → `audit-codemod-safety`
 5. No-false-safety: linter-covered style is not blocking

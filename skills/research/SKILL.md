@@ -288,6 +288,13 @@ Map every research finding to specific, actionable code changes.
 
 - Stay inside what the message allows. "Fix it" covers editing and running
   checks; commit, push, release and spending need their own words.
+- Before you change something other code uses, find what depends on it: search
+  for its callers, follow re-exports and new names, then find the tests that
+  reach them. Run those tests before the edit and after. What was green and is
+  now red belongs to this change. With no shell, read those callers and tests
+  against the new behavior instead.
+- If the request, done to the letter, breaks one of them, meet its goal another
+  way and say so in one line.
 - A few files: make the edits now and run the repo's own checks.
 - Several parts, a deploy, or "complete everything": load `complete-everything`
   and give it this plan as the closure set.

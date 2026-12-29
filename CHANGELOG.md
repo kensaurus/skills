@@ -4,6 +4,40 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
+## [2.23.0] — 2026-12-29
+
+Skills look for what a change can break before they edit, the completion judge
+lists stale notes apart from open work, and a review needs proof to block. The
+decision is in ADR-0028.
+
+### Changed
+
+- **`research` and `complete-everything` look for what depends on the code
+  first.** They search for callers, follow re-exports and other names, and run the
+  tests that reach them before and after the edit. If the request to the letter
+  breaks one of them, they meet its goal another way and say so. In a test where the
+  requested edit breaks a caller two steps away, Haiku with `research` loaded kept it
+  working in 9 of 9 runs, against 2 of 8 before (10 of 15 against 4 of 15 over all
+  runs, some of which never loaded the skill). With `complete-everything` it was 9 of 9
+  against 7 of 9. Opus did so on both versions. These agents could read the code but
+  not run tests, so the part about running them is not measured.
+- **`completion-judge` keeps stale notes out of the remaining work.** A wrong count
+  or date in the state file is listed under "Record fixes" and never forces a round.
+  Its verdicts did not change in our tests. Missing
+  proof, a claim above the proven level and wrong text in what ships still count.
+- **A second judgment is narrower.** Given its last verdict and the diff since, the
+  judge checks the open findings, that diff and the code it reaches.
+- **A blocking review finding needs proof** in `code-reviewer` and
+  `audit-code-review`: the input and the wrong result, or a command that fails. The
+  two disagreed about `any`; it no longer blocks on its own. A harmless `any`
+  was called critical in 3 of 3 reviews before and in 0 of 6 now.
+
+### Added
+
+- Six eval cases: `task-complete-reach`, `task-research-reach`,
+  `task-judge-records`, `task-judge-defect`, `task-judge-second-round` and
+  `task-review-proof`. Results are in `evals/README.md`.
+
 ## [2.22.1] — 2026-12-27
 
 One day of field tests of the 2.22.0 skills on 15 real apps, and fixes for

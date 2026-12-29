@@ -129,7 +129,7 @@ Next action: <the one step a fresh session takes first>
 - [ ] changed-file diagnostics
 - [ ] typecheck
 - [ ] lint
-- [ ] focused unit/integration tests
+- [ ] tests that reach the changed code, callers included
 - [ ] related/full tests
 - [ ] API contract verification (if applicable)
 - [ ] build (if configured)
@@ -192,7 +192,11 @@ Work in small, independently verifiable milestones. For each item:
 
 1. Mark it in progress in the native task list; keep it unchecked in the state
    file until its acceptance evidence exists.
-2. Read the relevant implementation and tests. Preserve existing public
+2. Read the relevant implementation and tests. Before you change something
+   other code uses, search for its callers, follow re-exports and new names, and
+   list the tests that reach them. Run those before the edit and after; with no
+   shell, read them against the new behavior. If the item, done to the letter,
+   breaks a caller, meet its goal another way and say so. Preserve public
    behavior unless the approved plan explicitly changes it.
 3. Implement the root-cause fix with surgical edits — change the lines the fix needs, not whole files. Do not delete features, narrow behavior, weaken tests, blanket-update snapshots, or silence errors to get green.
 4. Add or update tests whenever behavior, contracts, or error handling change.
@@ -252,8 +256,8 @@ in this order:
 3. Run diagnostics on changed files and fix introduced issues.
 4. Run the configured whole-project or affected-package typecheck.
 5. Run lint/format checks using the repository's commands.
-6. Run focused unit/integration tests, then the related or full suite required
-   by the blast radius.
+6. Run the tests that reach the changed code, callers included, then the full
+   suite when the blast radius needs it.
 7. Run API/FE-BE/runtime truth checks when those surfaces changed. Verify remote
    backend objects and client roles when required.
 8. Run the build when configured.
@@ -265,6 +269,8 @@ in this order:
     path, relevant diff range, baseline, and fresh command/runtime evidence.
     - `PASS` permits the closure report at the judge's claimable level.
     - `CONTINUE` adds every finding to the state file and returns to Phase 2.
+      Next round, give the judge its last verdict and the diff since then.
+    - Its "Record fixes" are corrected in the notes, with no new round.
     - `BLOCKED` records the precise human gate; it is not completion.
 
 On failure: diagnose, add the repair to the state file, fix it, and restart from
