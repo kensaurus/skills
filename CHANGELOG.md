@@ -4,7 +4,7 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
-## [Unreleased]
+## [2.23.0] — 2026-12-29
 
 Finding the tests a change can break, and a completion judge that stops sending
 finished work back over its notes. The decision is in ADR-0028.

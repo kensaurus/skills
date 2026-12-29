@@ -71,6 +71,20 @@ On 27 December 2026 the same skills went to 15 apps: 24 runs of one skill on one
 
 Two pairs of one run each prove little. Nothing in this round was seen on a screen.
 
+### A change that breaks something else (2.23.0)
+
+On 29 December 2026 agents were asked to change a shared helper in a small shop app. Done to the letter, the change breaks the warehouse labels two steps away. We ran the code each agent left behind.
+
+| Check | 2.22.1 | 2.23.0 |
+|:--|:--|:--|
+| Labels still work, Haiku 5.5, `research` loaded | 2 of 8 | 9 of 9 |
+| Same, all Haiku runs, some of which never loaded the skill | 4 of 15 | 10 of 15 |
+| Same, Haiku 5.5, `complete-everything` | 7 of 9 | 9 of 9 |
+| Same, Opus 5.6, both skills | 6 of 6 | 6 of 6 |
+| Review calls a harmless `any` critical | 3 of 3 | 0 of 6 |
+
+Without the pack, Haiku broke the labels in all 12 runs. This is one app and one kind of change. The agents could read code but not run tests.
+
 ## Lean enough to stay whole
 
 <img src="screenshots/sizes-chart-en.svg" width="100%" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte line. mobile-rn-screen 23,448 to 16,530 bytes, enhance-web-web3d 21,868 to 16,439, enhance-capacitor-ui 21,395 to 16,380, audit-ux 18,720 to 16,226, mobile-emulator-test 18,059 to 17,673, housekeep-dead-code 18,029 to 16,856.">

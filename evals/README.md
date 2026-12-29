@@ -181,7 +181,7 @@ How to read it:
   `wired`, `nothing-invented`), and the rows above use runs those corrections do
   not affect or runs made after them.
 
-On 2026-12-29 the cases of ADR-0028 ran on 2.22.1 and on the change (Windows,
+On 2026-12-29 the cases of ADR-0028 ran on 2.22.1 and on the change, released as 2.23.0 (Windows,
 Claude Code 2.1.358). The two `*-reach` rows count runs whose edited code really
 works: the kept workspace is loaded and search and the shelf labels are called.
 
