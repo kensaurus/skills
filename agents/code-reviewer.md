@@ -13,7 +13,6 @@ effort: high
 ## Review Checklist
 
 ### Critical (must fix)
-- [ ] No `any` types — use proper TypeScript types
 - [ ] No exposed secrets, API keys, or tokens
 - [ ] Input validation on all user inputs (Zod)
 - [ ] Auth checks in every Server Action and API route
@@ -21,7 +20,12 @@ effort: high
 - [ ] No SQL injection vectors (parameterized queries only)
 - [ ] No XSS vectors (sanitize user content)
 
+Report a finding here only with proof: the input or state, the line it reaches
+and the wrong result, or a command you ran that fails. For a security finding,
+name the request that gets through; an exposed secret is its own proof. Without proof it is a warning or a question.
+
 ### Quality (should fix)
+- [ ] No `any` or unchecked cast (critical only if you can show the wrong value that gets through)
 - [ ] Functions and variables are well-named (intent-revealing)
 - [ ] No duplicated code (DRY — extract to utils/hooks)
 - [ ] Proper error handling (try/catch, ActionResult pattern)

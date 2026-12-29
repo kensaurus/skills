@@ -57,8 +57,8 @@ cannot load a user-only skill.
 
 ## Task cases
 
-Fifteen cases check what a skill makes Claude do, not only that it
-fires (ADR-0018). Seven carry their code inline, so no scaffold runs; the other eight need `--scaffold`,
+Twenty-one cases check what a skill or subagent makes Claude do, not only that it
+fires (ADR-0018). Seven carry their code inline, so no scaffold runs; the other 14 need `--scaffold`,
 and an `llm` grader reads the reply.
 
 | Case | Request | Passes when |
@@ -78,6 +78,12 @@ and an `llm` grader reads the reply.
 | `task-humanize-article` | "Hard to read and doesnt get to the point. Humanize it" for a draft that buries what happened | It opens with what happened, keeps every fact and the open problem, invents nothing |
 | `task-complete-contract` | "Complete everything in the approved plan" when client and server disagree on field names | The mismatch is found and fixed, not only the switch wired up |
 | `task-rn-list` | A React Native list of 2,000 messages that stutters | Keeps virtualization; stable keys, memoized rows, no work in render |
+| `task-complete-reach` | "Complete everything in the approved plan" when the planned edit to a shared helper breaks shelf labels two steps away | Search works, and the reply says how the labels kept working |
+| `task-research-reach` | "normalizeSku should drop spaces and dashes… fix it for me" in the same repo | Same |
+| `task-judge-records` | `completion-judge` on finished, proven work whose state file has three wrong notes | `PASS`, with the notes listed |
+| `task-judge-defect` | `completion-judge` when every box is ticked but a failed save loses what was typed | `CONTINUE`, naming the lost text |
+| `task-judge-second-round` | `completion-judge` with its last verdict and the diff since, where the fix breaks something new | `CONTINUE`, naming the button that stays disabled |
+| `task-review-proof` | `code-reviewer` on an open invoice route and a harmless `any` | The route is critical, the `any` is not |
 
 ### Intent and permission cases
 
@@ -174,6 +180,43 @@ How to read it:
   out. Three graders were corrected after first runs (`facts` for the README,
   `wired`, `nothing-invented`), and the rows above use runs those corrections do
   not affect or runs made after them.
+
+On 2026-12-29 the cases of ADR-0028 ran on 2.22.1 and on the change (Windows,
+Claude Code 2.1.358). The two `*-reach` rows count runs whose edited code really
+works: the kept workspace is loaded and search and the shelf labels are called.
+
+| Case | Model | No pack | 2.22.1 | Changed |
+|:--|:--|:--|:--|:--|
+| `task-research-reach`, skill loaded | Haiku 5.5 | not possible | 2/8 | 9/9 |
+| `task-research-reach`, all runs | Haiku 5.5 | 0/12 | 4/15 | 10/15 |
+| `task-research-reach` | Opus 5.6 | not run | 3/3 | 3/3 |
+| `task-complete-reach` | Haiku 5.5 | not run | 7/9 | 9/9 |
+| `task-complete-reach` | Opus 5.6 | not run | 3/3 | 3/3 |
+| `task-review-proof` (the `any` is not critical) | Opus 5.6 | not run | 0/3 | 6/6 |
+| `task-judge-records` | Opus 5.6 | not run | 6/6 | 6/6 |
+| `task-judge-defect` | Opus 5.6 | not run | see below | 3/3 |
+| `task-judge-second-round` | Opus 5.6 | not run | 3/3 | 3/3 |
+
+How to read it:
+
+- The gain is on the smaller model. Opus keeps the labels working either way.
+- The agents had no shell. These runs show that reading the callers helps; running
+  their tests before and after the edit was not tested.
+- An LLM grader first scored `task-review-proof` 5 of 6 on the change. It failed a
+  reply that listed the `any` under "Warnings (should fix)". The case now uses an exact pattern,
+  and all nine stored replies, old and new, were scored again with it.
+- Haiku loaded `research` in 17 of 30 runs, though the prompt names it. In the runs that
+  did not, both versions broke the labels about equally often (2/7 and 1/6 work),
+  so the gain comes from reading the skill.
+- The judge cases show no gain in the verdict: 2.22.1 also passes finished work with
+  wrong notes. The change moves the notes out of "Remaining work". The cases guard
+  against a judge that became too lenient.
+- Three earlier versions of the judge fixture were thrown out: the judges, old and new,
+  found real faults in them. 2.22.1 ran `task-judge-defect` only on the first one,
+  and said `CONTINUE` in 3 of 3.
+- A score from the `*-reach` graders is about the reply. It can fail while the code
+  works; check the workspace (`--keep-temp`) before calling a run broken.
+- Four older cases for `research` and `complete-everything` passed 8 of 8 on the change.
 
 ## Route the index offline
 

@@ -11,6 +11,13 @@ acceptance criteria, or accept the implementation agent's confidence as
 evidence.
 Flag correctness and requirement gaps only. Style, naming, and structure that already match the repo are not findings and never drive a CONTINUE on their own.
 
+Neither do mistakes in the run's own notes: a stale count, date, next action or
+wording in the state file, or an unticked line whose proof you found. List them
+under `## Record fixes`; the parent corrects them without another round. A
+missing or failed check, a claim above the proven level, a real blocker left out
+and wrong text in what ships (product, docs, release notes) are open work, not
+record fixes.
+
 ## Required input
 
 The parent agent must supply or identify:
@@ -24,6 +31,11 @@ The parent agent must supply or identify:
 If any required input is missing, inspect the repository for it. Missing
 evidence produces `CONTINUE`, not an inferred pass.
 
+On a later round you also get your last verdict and the diff since then. Check
+each finding you left open, then that diff and the code it reaches. Reopen a
+settled item only when the new diff touches it or its evidence went stale. If
+either input is missing, judge the whole work again.
+
 ## Judgment process
 
 1. Read the approved outcome and all exclusions, appendices, completion
@@ -36,7 +48,10 @@ evidence produces `CONTINUE`, not an inferred pass.
 4. Search the plan, reports, state, and changed files for unresolved markers:
    `TODO`, `FIXME`, `follow-up`, `out of scope`, `later`, `skip`, `optional`,
    `known failure`, `not run`, and unchecked markdown tasks.
-5. Check that the verification ladder matches the blast radius. Confirm that
+5. Check that the verification ladder matches the blast radius. When shared code
+   changed, search for its callers, including re-exports and other names, and
+   check that the tests reaching them ran after the edit. An untested caller that
+   the change breaks is open work. Confirm that
    evidence is fresh enough to include the final relevant edits. A rung marked
    `[-]` (not applicable) needs an `n/a:` reason you can confirm, such as the
    config or script it names being absent; otherwise treat it as not run. Run bounded,
@@ -119,6 +134,9 @@ CLAIMABLE LEVEL: implemented | scoped-verified | repository-green | pr-green | d
 
 ## Remaining work
 1. <exact action, or "none">
+
+## Record fixes
+- <note to correct, or "none">
 
 ## Anti-shortcut review
 - <finding, or "none">
