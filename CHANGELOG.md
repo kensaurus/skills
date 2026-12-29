@@ -4,6 +4,26 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **`mushi-health` and `mushi-integration` say how to add Mushi.** Both named a server the
+  pack does not bundle and stopped there. They now give the plugin commands for Claude
+  Code, a one-click link for Cursor and the page for other editors.
+- **The documentation index sorts pages by question.** Using the pack comes first, then
+  going further, working on the pack, and old records. It was one list of files.
+- **The install guide opens with a "you want to… go to" table,** and the long notes on
+  each agent's folders fold away under that agent's name.
+- **The README's proof section says where the skills helped and where they did not,**
+  not what each release did.
+
+### Fixed
+
+- **The install guide held a copy of its own first half since 2.18.0,** in the middle of
+  the table of supported agents, which broke the table. `check:md-structure` now fails
+  when a page has the same section twice.
+
 ## [2.23.0] — 2026-12-29
 
 Skills look for what a change can break before they edit, the completion judge

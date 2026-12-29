@@ -11,6 +11,7 @@
  * as GitHub renders it (an icon heading's id starts with a dash).
  * Also fails `\|` in an rg command: ripgrep reads it as a literal bar, so the search
  * finds nothing and looks clean. Keep such commands out of tables.
+ * Also fails a `## ` heading that appears twice in one page: a sign that the page holds a copy of itself.
  * Scans every shipped .md/.mdc file except vendored thirdparty-* skills.
  *
  * USAGE:
@@ -124,6 +125,30 @@ export function checkReadmeAnchors(rel, text, slugs) {
   return errors;
 }
 
+/**
+ * A `## ` heading twice in one page. In 2.18.0 a scripted edit put "$`" in a
+ * replacement string, which inserts everything before the match: INSTALL.md
+ * held a copy of its own first half until 2026-12-29.
+ */
+export function checkRepeatedSections(rel, text) {
+  const seen = new Map();
+  const errors = [];
+  let fence = null;
+  text.replace(/\r\n/g, "\n").split("\n").forEach((line, i) => {
+    const f = line.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (f) {
+      if (!fence) fence = f[1];
+      else if (f[1][0] === fence[0] && f[1].length >= fence.length) fence = null;
+      return;
+    }
+    if (fence || !line.startsWith("## ")) return;
+    const h = line.trimEnd();
+    if (seen.has(h)) errors.push(`${rel}:${i + 1}: "${h}" is already on line ${seen.get(h)}; the page may hold a copy of itself`);
+    else seen.set(h, i + 1);
+  });
+  return errors;
+}
+
 /** An rg command with `\\|` never matches: agents run the raw text, also from a table cell. */
 export function checkRgBars(rel, text) {
   const errors = [];
@@ -157,6 +182,8 @@ function selfTest() {
   if (!checkRgBars("t.md", '| Leak | `npm run build && rg -l "a\\|b" dist` | stop |').length) fail.push("missed an escaped bar in a table command");
   if (!checkRgBars("t.md", 'rg "a\\|b" src').length) fail.push("missed an escaped bar in a code block");
   if (checkRgBars("t.md", 'rg "a|b" src | wc -l\n| x | `grep "a\\|b"` | rg |').length) fail.push("flagged a plain bar or a grep pattern");
+  if (!checkRepeatedSections("t.md", "## A\ntext\n## B\n## A \n").length) fail.push("missed a repeated section");
+  if (checkRepeatedSections("t.md", "## A\n### Same\n## B\n### Same\n```\n## A\n```\n").length) fail.push("flagged a subheading or a heading inside a fence");
   if (fail.length) {
     for (const f of fail) console.error(`✗ ${f}`);
     process.exit(1);
@@ -180,6 +207,7 @@ if (!isMain) {
     const text = readFileSync(file, "utf8");
     errors.push(...checkFences(rel, text));
     errors.push(...checkRgBars(rel, text));
+    errors.push(...checkRepeatedSections(rel, text));
     errors.push(...checkReadmeAnchors(rel, text, readmeSlugs));
   }
   if (errors.length) {
