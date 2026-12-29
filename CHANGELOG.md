@@ -4,6 +4,14 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **`mushi-health` and `mushi-integration` say how to add Mushi.** Both named a server the
+  pack does not bundle and stopped there. They now give the plugin commands for Claude
+  Code, a one-click link for Cursor and the page for other editors.
+
 ## [2.23.0] — 2026-12-29
 
 Skills look for what a change can break before they edit, the completion judge
