@@ -64,7 +64,7 @@ Full pack (skills + slash commands): `npx @kensaurus/skills --all`. That CLI's `
 - Publisher: `kensaurus/skills` · workflow `npm-publish.yml` · permission `npm publish`
 - Create a GitHub Release (tag `vX.Y.Z` matching `package.json`) → `.github/workflows/npm-publish.yml` publishes with `--provenance`
 
-**Fallback — `NPM_TOKEN` secret:** optional; CI uses OIDC when the secret is unset.
+**No token fallback:** the workflow reads no `NPM_TOKEN` secret.
 
 **Verify at:** https://www.npmjs.com/package/@kensaurus/skills
 
