@@ -42,7 +42,7 @@ This is clone-only. There is no `prepare` script — consumer `npm install` must
 
 **Primary:** npm Trusted Publishing (OIDC) — configured for `kensaurus/skills` + workflow [`npm-publish.yml`](.github/workflows/npm-publish.yml). Releases publish with `--provenance` via GitHub Actions; no long-lived token required.
 
-**Fallback:** `NPM_TOKEN` in GitHub Actions secrets (optional). The workflow only sets `NODE_AUTH_TOKEN` when the secret is non-empty so OIDC is not blocked.
+**No token fallback:** the workflow reads no `NPM_TOKEN`, so a token added to the repository's secrets changes nothing.
 
 Local emergency publish: copy a granular token to gitignored `.env` as `NPM_TOKEN=…` and run `npm publish --access public --//registry.npmjs.org/:_authToken="$NPM_TOKEN"`.
 

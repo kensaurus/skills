@@ -18,6 +18,11 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 - **The README's proof section says where the skills helped and where they did not,**
   not what each release did.
 
+### Removed
+
+- **The npm token fallback in the publish workflow.** Publishing uses npm trusted
+  publishing only; no such secret was set.
+
 ### Fixed
 
 - **The install guide held a copy of its own first half since 2.18.0,** in the middle of
