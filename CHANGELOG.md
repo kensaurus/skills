@@ -6,7 +6,7 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
-## [2.24.0] — 2027-01-01
+## [2.24.0] — 2027-01-02
 
 Fixes from a review that asked whether the pack is ready for version 3. It is not, and
 ADR-0030 proposes what version 3 should be. The published 2.23.0 was installed, upgraded and

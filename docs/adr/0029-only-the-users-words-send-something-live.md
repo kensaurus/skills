@@ -1,7 +1,7 @@
 # 0029. Only the user's words send something live
 
 Status: Accepted            Date: 2027-01-01
-Changes: the deploy items of `rules/full-stack-ship-discipline.mdc` and `rules/approved-plan-execution.mdc`, and of `skills/complete-everything`
+Changes: the deploy items of `rules/full-stack-ship-discipline.mdc` and `rules/approved-plan-execution.mdc`, of `skills/complete-everything`, and of `commands/fix-issue.md`
 
 ## Context
 
