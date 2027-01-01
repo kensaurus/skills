@@ -116,7 +116,7 @@ const SCENES = {
   profiles: {
     title: "Install only what you need",
     lines: [
-      ["cmd", "npx @kensaurus/skills --list-profiles", 1.2],
+      ["cmd", "npx @kensaurus/skills@latest --list-profiles", 1.2],
       ["out", "Profiles for --profile <name>[,<name>]. core is part of every profile.", 0.8],
       ["gap", "", 0.1],
       ["out", "core      Core — 32 skills. The daily loop: orient, grill, build, fix,", 0.1],
@@ -129,7 +129,7 @@ const SCENES = {
       ["out", "maintain  Maintain — 28 skills. CI gates, dead code, docs sync.", 0.5],
       ["out", "all       Everything in skills/. The default.", 1.6],
       ["gap", "", 0.1],
-      ["cmd", "npx @kensaurus/skills --auto --profile core", 3.2],
+      ["cmd", "npx @kensaurus/skills@latest --auto --profile core", 3.2],
     ],
   },
   // claude plugin eval at v2.9.0 (Claude Code 2.1.337), run 2026-12-05. Each

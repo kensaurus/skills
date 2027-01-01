@@ -12,7 +12,7 @@ You don't need the other pages to use the pack. Come back when you have one of t
 | Which skills are there? | [Skills](SKILLS.md): every skill in one line. [Catalog](CATALOG.md): each skill in full, with commands and good combinations |
 | How do I choose what to install, update it, or remove it? | [Install, update, uninstall](INSTALL.md), with troubleshooting |
 | What else is in the pack? | [Reference](REFERENCE.md): commands, subagents, rules, tool connections (MCP) |
-| How does the check that stops an agent from quitting early work? | [The completion gate](articles/completion-gate.md) |
+| How does the check that sends an agent back to open items work? | [The completion gate](articles/completion-gate.md) |
 | Does it really help? | [Proof](PROOF.md): the tests with and without the pack, the losses included |
 | Which model should I use, and how hard should it think (its "effort")? | [Model and effort](MODEL-AND-EFFORT.md) |
 

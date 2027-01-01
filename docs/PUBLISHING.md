@@ -76,7 +76,7 @@ Confirm the [GitHub Actions publish run](https://github.com/kensaurus/skills/act
 When a release fixes something that can lose a user's files, deprecate the versions that have the fault, after the fixed one is live. npm then prints the message on install. It needs your npm sign-in and 2FA, and `npm deprecate <range> ""` takes it back.
 
 ```bash
-npm deprecate "@kensaurus/skills@<2.22.1" "--uninstall can delete a skill of yours with the same name as one of ours. Run npx @kensaurus/skills@latest instead."
+npm deprecate "@kensaurus/skills@<2.22.1" "Fixed in 2.22.1: an uninstall could delete a skill of yours with the same name as one of ours. Use npx @kensaurus/skills@latest."
 ```
 
 ## Emergency local publish

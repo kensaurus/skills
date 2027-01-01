@@ -891,4 +891,4 @@ adoption checklist.
   responsive (one layout that flexes) from adaptive (different layouts
   per breakpoint); this skill argues hybrid apps need *adaptive* chrome
   + *responsive* content, with axes orthogonal.
-  <https://www.nngroup.com/articles/responsive-design/>
+  <https://www.nngroup.com/articles/responsive-web-design-definition/>

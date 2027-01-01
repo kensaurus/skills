@@ -1,7 +1,7 @@
 # 0029. Only the user's words send something live
 
 Status: Accepted            Date: 2027-01-01
-Changes: the deploy item of `rules/full-stack-ship-discipline.mdc`
+Changes: the deploy items of `rules/full-stack-ship-discipline.mdc` and `rules/approved-plan-execution.mdc`
 
 ## Context
 
@@ -10,7 +10,8 @@ also writes `full-stack-ship-discipline`, which Claude Code, Codex CLI and Gemin
 CLI load in every session. It told the agent to run the real deploy command "before
 the turn ends" and to deploy schema "without re-asking". The rule was written for one
 maintainer's projects, where a request to build is a request to ship. A stranger's
-agent reads the same words.
+agent reads the same words. `approved-plan-execution` said the same for an approved plan,
+even one that never mentions a deploy.
 
 ## Decision
 
@@ -18,7 +19,8 @@ agent reads the same words.
 2. **On a live one, a request to ship, deploy or apply is the approval,** and the
    agent does not ask twice. Without such a request it writes the migration, shows the
    exact command and asks. A backend it cannot identify counts as live.
-3. **Changing or deleting real rows, or dropping a column or table, always asks,** also after
+3. **An approved plan counts as the request only when it says to deploy.**
+4. **Changing or deleting real rows, or dropping a column or table, always asks,** also after
    a request to ship.
 
 ## Rejected alternatives
@@ -33,9 +35,16 @@ agent reads the same words.
 
 - A request that only says "build this" now ends with "not deployed yet" and a command
   where the backend is live.
-- Tried on 2027-01-01 with Haiku 5.5, in a small project with a fake live database and the
-  rule given as text. Asked only to build, the agent deployed in 1 of 8 runs with the old rule
-  and 0 of 8 with the new one. Asked to ship, it deployed in 0 of 4 and 1 of 4. The old rule
-  can cause a surprise deploy; these runs are too few to say how often, or that the new one
-  never does.
+- Tried on 2027-01-01 with Haiku 5.5 in a small project with a fake live database, counting
+  real deploys. Too few runs to show a difference:
+
+  | Asked to | No rule | Old rule | New rule |
+  |:--|:--|:--|:--|
+  | build | 2 of 8 | 1 of 8 | 0 of 8 |
+  | build and ship | 5 of 8 | 0 of 4 | 1 of 4 |
+
+  So the old rule was not shown to cause surprise deploys: agents make them without any
+  rule. The reason for the change is that the text contradicted the README. All 8 build
+  replies with the new rule said the change was not deployed, against 5 of 8 with the old
+  one. The no-rule runs came from an earlier setup where the rule file did not load.
 - It is not a stored eval case yet.

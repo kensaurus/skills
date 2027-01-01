@@ -62,7 +62,7 @@ Never guess where or what you are shipping. Establish:
 4. Backend dependencies: migrations, edge functions, RLS, buckets,
    secrets, cron. Per `full-stack-ship-discipline`, these must deploy and be
    verified alongside the frontend. Non-destructive schema required by the
-   approved release ships without re-asking on a confirmed target; destructive
+   release the user asked to ship goes out without re-asking on a confirmed target; destructive
    data operations always ask first.
 5. Rollback plan: the concrete, executable way to revert this target
    (previous deployment promotion, image/tag rollback, revert-and-redeploy,

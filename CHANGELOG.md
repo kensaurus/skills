@@ -16,9 +16,10 @@ removed in empty home folders to find these.
 
 - **Nothing goes to a live backend unless you asked to ship it or said yes.** The
   `full-stack-ship-discipline` rule, which the default install writes, told the agent to
-  deploy schema "without re-asking". A request to ship is still enough; a request to
+  deploy schema "without re-asking", and `approved-plan-execution` said much the same. A request to ship is still enough; a request to
   build is not. Changing real rows or dropping a column always asks. See ADR-0029.
-- **Every command we print or document names a version.** A bare
+- **Every command the installer prints and the docs write out names a version.** A few
+  older pictures still show the short form. A bare
   `npx @kensaurus/skills` can run an old copy from the npx cache, and releases before
   2.22.1 can delete a skill of your own on `--uninstall`. The re-check line after an
   install names the version that ran. `check-docs-facts` fails on a bare name.
@@ -52,6 +53,7 @@ removed in empty home folders to find these.
   committed without the local hook would have passed. The scanner also knows OpenAI,
   Anthropic, Google and more GitHub keys, and no longer skips the security skills. The
   first full scan found nothing.
+- **Five dead links in skill references** were replaced or marked as gone.
 - **Every pull request runs the checks,** not only those that touch certain folders, so
   `main` can require them. The install tests can run on macOS before a release.
 - **`check-docs-facts` reads options after `@latest`.** It skipped those commands.
