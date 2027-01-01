@@ -32,7 +32,7 @@ These five came up most in comparable threads. Each has a true answer in the rep
 | Objection | The answer, with where it is proven |
 |:----------|:------------------------------------|
 | Current models do not need this. | The gate exists because text alone does not stop an early finish; newer models end turns early more often at low and medium effort ([MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md)). |
-| It burns tokens and adds ceremony. | `--profile core` installs 32 skills with a listing of about 7,600 characters against about 39,000 for the full pack. `/kenji` and `/handoff` cost nothing until used. |
+| It burns tokens and adds ceremony. | `--profile core` installs 32 skills with a listing of about 7,800 characters against about 39,000 for the full pack. `/kenji` and `/handoff` cost nothing until used. |
 | Every developer has a personal skills suite; this is one AGENTS.md. | A skill's body loads only when it runs; an AGENTS.md loads every session. The installer is a merge and never deletes your own skills. |
 | There is no proof it changes output. | True today. `evals/` holds twelve routing cases; only one has been run. Say so, and publish numbers when you have them. |
 | Trust: instructions you did not write, telemetry. | The installer has no dependencies, opens no network connection, and starts no child processes. `--dry-run` lists every file first; `--verify` hash-checks each copy and checks that the hooks are registered. |
@@ -74,7 +74,7 @@ About 10 to 20 stars in one day is plausibly enough for GitHub's JavaScript tren
 |:-----|:----------------|
 | VS Code (Copilot) | `vscode://chat-plugin/add-marketplace?ref=kensaurus%2Fskills` |
 | Claude Code | `/plugin marketplace add kensaurus/skills` then `/plugin install kenji@kenji` |
-| Any agent | `npx @kensaurus/skills --auto` |
+| Any agent | `npx @kensaurus/skills@latest --auto` |
 
 ## Sources
 

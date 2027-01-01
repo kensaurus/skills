@@ -3,27 +3,27 @@
  * kenji installer
  *
  * Usage:
- *   npx @kensaurus/skills                  Merge-install into ~/.cursor/ AND ~/.agents/skills/
- *   npx @kensaurus/skills --auto           Detect installed tools and install to each
- *   npx @kensaurus/skills --claude         Install for Claude Code (~/.claude/) instead
- *   npx @kensaurus/skills --codex          Install for Codex CLI (~/.agents/skills + ~/.codex/AGENTS.md)
- *   npx @kensaurus/skills --gemini         Install for Gemini CLI (~/.agents/skills + ~/.gemini/GEMINI.md + commands)
- *   npx @kensaurus/skills --antigravity    Install skills for Antigravity CLI (~/.gemini/config/skills)
- *   npx @kensaurus/skills --all            Install for all four supported tools
- *   npx @kensaurus/skills --clean          Mirror: make target paths match this repo exactly
- *   npx @kensaurus/skills --only skills     Install only some groups (csv)
- *   npx @kensaurus/skills --skill audit-ux  Install a single skill
- *   npx @kensaurus/skills --profile core    Install only some profiles' skills (csv; core always included)
- *   npx @kensaurus/skills --profile core --prune  Also remove pack skills outside the profile
- *   npx @kensaurus/skills --list-profiles   Show the profiles and exit
- *   npx @kensaurus/skills --recommend "<job>; <job>"  Smallest profile set for your jobs (no writes)
- *   npx @kensaurus/skills --codex --codex-prompts  Also write ~/.codex/prompts (Codex before 0.117.0)
- *   npx @kensaurus/skills --link           Dev mode: symlink instead of copy
- *   npx @kensaurus/skills --restore [stamp] Restore a previous --clean backup
- *   npx @kensaurus/skills --dry-run        Preview without changing anything
- *   npx @kensaurus/skills --verify         Check files and hook registration against this package (no writes)
- *   npx @kensaurus/skills --uninstall      Remove what the installer wrote (shows the plan first)
- *   npx @kensaurus/skills --help
+ *   npx @kensaurus/skills@latest                  Merge-install into ~/.cursor/ AND ~/.agents/skills/
+ *   npx @kensaurus/skills@latest --auto           Detect installed tools and install to each
+ *   npx @kensaurus/skills@latest --claude         Install for Claude Code (~/.claude/) instead
+ *   npx @kensaurus/skills@latest --codex          Install for Codex CLI (~/.agents/skills + ~/.codex/AGENTS.md)
+ *   npx @kensaurus/skills@latest --gemini         Install for Gemini CLI (~/.agents/skills + ~/.gemini/GEMINI.md + commands)
+ *   npx @kensaurus/skills@latest --antigravity    Install skills for Antigravity CLI (~/.gemini/config/skills)
+ *   npx @kensaurus/skills@latest --all            Install for all four supported tools
+ *   npx @kensaurus/skills@latest --clean          Mirror: make target paths match this repo exactly
+ *   npx @kensaurus/skills@latest --only skills     Install only some groups (csv)
+ *   npx @kensaurus/skills@latest --skill audit-ux  Install a single skill
+ *   npx @kensaurus/skills@latest --profile core    Install only some profiles' skills (csv; core always included)
+ *   npx @kensaurus/skills@latest --profile core --prune  Also remove pack skills outside the profile
+ *   npx @kensaurus/skills@latest --list-profiles   Show the profiles and exit
+ *   npx @kensaurus/skills@latest --recommend "<job>; <job>"  Smallest profile set for your jobs (no writes)
+ *   npx @kensaurus/skills@latest --codex --codex-prompts  Also write ~/.codex/prompts (Codex before 0.117.0)
+ *   npx @kensaurus/skills@latest --link           Dev mode: symlink instead of copy
+ *   npx @kensaurus/skills@latest --restore [stamp] Restore a previous --clean backup
+ *   npx @kensaurus/skills@latest --dry-run        Preview without changing anything
+ *   npx @kensaurus/skills@latest --verify         Check files and hook registration against this package (no writes)
+ *   npx @kensaurus/skills@latest --uninstall      Remove what the installer wrote (shows the plan first)
+ *   npx @kensaurus/skills@latest --help
  *
  * Where Cursor (Grok Build) gets its skills (ADR-0023):
  *   ~/.agents/skills/   — the pack's skills, one copy. Both Grok Build surfaces
@@ -196,7 +196,7 @@ function usageError(message, word) {
       .map((f) => ({ f, d: editDistance(word.replace(/^-+/, ''), f) })).sort((x, y) => x.d - y.d);
     if (best.d <= 2) console.error(`  Did you mean --${best.f}?`);
   }
-  console.error('  Nothing was installed or changed. See every option: npx @kensaurus/skills --help');
+  console.error('  Nothing was installed or changed. See every option: npx @kensaurus/skills@latest --help');
   process.exit(1);
 }
 for (let i = 0; i < argv.length; i++) {
@@ -230,26 +230,26 @@ if (has('help', 'h')) {
 kenji installer
 
 Usage:
-  npx @kensaurus/skills                   Merge-install into ~/.cursor/ + ~/.agents/skills/
-  npx @kensaurus/skills --auto            Detect installed tools and install to each
-  npx @kensaurus/skills --claude          Install for Claude Code (~/.claude/) instead
-  npx @kensaurus/skills --codex           Install for Codex CLI (~/.agents/skills + ~/.codex/)
-  npx @kensaurus/skills --gemini          Install for Gemini CLI (~/.agents/skills + ~/.gemini/)
-  npx @kensaurus/skills --antigravity     Install skills for Antigravity CLI (~/.gemini/config/skills)
-  npx @kensaurus/skills --all             Install for all four supported tools
-  npx @kensaurus/skills --clean           Mirror: wipe and rebuild target paths from this repo
-  npx @kensaurus/skills --only skills      Install only some groups (skills,commands,agents,rules,hooks,statusline)
-  npx @kensaurus/skills --skill <name>     Install one skill by name
-  npx @kensaurus/skills --profile <csv>    Install only some profiles' skills (core always included)
-  npx @kensaurus/skills --list-profiles    Show the profiles and exit
-  npx @kensaurus/skills --recommend "fix flaky tests; speed up the landing page"
+  npx @kensaurus/skills@latest                   Merge-install into ~/.cursor/ + ~/.agents/skills/
+  npx @kensaurus/skills@latest --auto            Detect installed tools and install to each
+  npx @kensaurus/skills@latest --claude          Install for Claude Code (~/.claude/) instead
+  npx @kensaurus/skills@latest --codex           Install for Codex CLI (~/.agents/skills + ~/.codex/)
+  npx @kensaurus/skills@latest --gemini          Install for Gemini CLI (~/.agents/skills + ~/.gemini/)
+  npx @kensaurus/skills@latest --antigravity     Install skills for Antigravity CLI (~/.gemini/config/skills)
+  npx @kensaurus/skills@latest --all             Install for all four supported tools
+  npx @kensaurus/skills@latest --clean           Mirror: wipe and rebuild target paths from this repo
+  npx @kensaurus/skills@latest --only skills      Install only some groups (skills,commands,agents,rules,hooks,statusline)
+  npx @kensaurus/skills@latest --skill <name>     Install one skill by name
+  npx @kensaurus/skills@latest --profile <csv>    Install only some profiles' skills (core always included)
+  npx @kensaurus/skills@latest --list-profiles    Show the profiles and exit
+  npx @kensaurus/skills@latest --recommend "fix flaky tests; speed up the landing page"
                                            Smallest profile set for your jobs (no writes)
-  npx @kensaurus/skills --link            Dev mode: symlink repo into ~/.cursor (live edits)
-  npx @kensaurus/skills --restore [stamp]  Restore a previous --clean backup (latest if omitted)
-  npx @kensaurus/skills --dry-run         Preview without changing anything
-  npx @kensaurus/skills --verify          Check files and hook registration (no writes)
-  npx @kensaurus/skills --uninstall       Remove what the installer wrote; shows the plan first
-  npx @kensaurus/skills --uninstall --claude   Only one agent (same target flags as install)
+  npx @kensaurus/skills@latest --link            Dev mode: symlink repo into ~/.cursor (live edits)
+  npx @kensaurus/skills@latest --restore [stamp]  Restore a previous --clean backup (latest if omitted)
+  npx @kensaurus/skills@latest --dry-run         Preview without changing anything
+  npx @kensaurus/skills@latest --verify          Check files and hook registration (no writes)
+  npx @kensaurus/skills@latest --uninstall       Remove what the installer wrote; shows the plan first
+  npx @kensaurus/skills@latest --uninstall --claude   Only one agent (same target flags as install)
 
 Flags:
   --auto              Detect installed tools (~/.cursor, ~/.claude, ~/.codex, ~/.gemini) and
@@ -441,13 +441,13 @@ if (has('recommend')) {
   }
   console.log('');
   if (!matched.length) {
-    console.log('Nothing matched, so core is the place to start: npx @kensaurus/skills --auto --profile core');
+    console.log('Nothing matched, so core is the place to start: npx @kensaurus/skills@latest --auto --profile core');
   } else if (!bestSet) {
-    console.log(`No profile holds every match; it takes all ${names.length} skills: npx @kensaurus/skills --auto --profile all`);
+    console.log(`No profile holds every match; it takes all ${names.length} skills: npx @kensaurus/skills@latest --auto --profile all`);
   } else {
     const flag = bestSet.chosen.length ? bestSet.chosen.join(',') : 'core';
     console.log(`Smallest set with every match: core${bestSet.chosen.map((c) => ` + ${c}`).join('')}, ${bestSet.size} skills of ${names.length}.`);
-    console.log(`Install it: npx @kensaurus/skills --auto --profile ${flag}`);
+    console.log(`Install it: npx @kensaurus/skills@latest --auto --profile ${flag}`);
   }
   process.exit(0);
 }
@@ -457,7 +457,8 @@ if (has('quiet', 'q')) {
 }
 // Name the version first: `npx @kensaurus/skills` without @latest can run an
 // older copy from the npx cache, and this line shows which one ran.
-console.log(`kenji installer ${JSON.parse(readFileSync(resolve(__dir, 'package.json'), 'utf8')).version} (@kensaurus/skills)`);
+const PACK_VERSION = JSON.parse(readFileSync(resolve(__dir, 'package.json'), 'utf8')).version;
+console.log(`kenji installer ${PACK_VERSION} (@kensaurus/skills)`);
 
 const isDryRun = has('dry-run');
 const isVerifyOnly = has('verify');
@@ -1838,7 +1839,7 @@ function buildMergedRules(toolLabel, loadPath) {
   const header = `<!-- Generated by kenji — https://github.com/kensaurus/skills
      Merged from rules/. The skill-routing index is omitted; skills install to ~/.agents/skills.
      Applies to: ${toolLabel} — loaded automatically from ${loadPath}.
-     Regenerate: npx @kensaurus/skills --auto -->\n\n`;
+     Regenerate: npx @kensaurus/skills@latest --auto -->\n\n`;
   const body = files
     .map((f) => stripFrontmatter(readFileSync(join(rulesDir, f), 'utf8')).trim())
     .join('\n\n---\n\n');
@@ -2853,7 +2854,7 @@ if (wantClaude) {
     } catch { /* no settings file yet: the default budget applies */ }
     const budgetChars = Math.round(budget * 1_000_000 * 3);
     console.log(`  Claude Code skill listing from ~/.claude (all packs): ${entries} entries, ${listingChars.toLocaleString('en-US')} chars.`);
-    console.log(`  Budget: skillListingBudgetFraction ${budget} = ${+(budget * 100).toFixed(2)}% of the context window (about ${budgetChars.toLocaleString('en-US')} chars on a 1M session), shared with built-in skills;`);
+    console.log(`  Budget: skillListingBudgetFraction ${budget} = ${+(budget * 100).toFixed(2)}% of the context window (about ${budgetChars.toLocaleString('en-US')} chars on a 1M session, ${Math.round(budgetChars / 5).toLocaleString('en-US')} on a 200K one), shared with built-in skills;`);
     console.log(`  over budget the least-used skills show by name only.${listingChars > budgetChars ? ' This listing is over budget: raise the fraction in ~/.claude/settings.json or turn off skills you do not use.' : ''}`);
   }
 
@@ -2959,7 +2960,9 @@ if (isDryRun) {
   const targetFlags = [...targets].sort().map((t) => ` --${t}`).join('');
   const extraFlags = (wantCodex && CODEX_SPEC.writeCommands ? ' --codex-prompts' : '')
     + (profileNames ? ` --profile ${profileNames.join(',')}` : '');
-  console.log(`Re-check anytime with: npx @kensaurus/skills --verify${targetFlags === ' --cursor' ? '' : targetFlags}${extraFlags}`);
+  // The version is named: a later release would report every changed file as a
+  // mismatch, and a bare name can run an old copy from the npx cache.
+  console.log(`Re-check anytime with: npx @kensaurus/skills@${PACK_VERSION} --verify${targetFlags === ' --cursor' ? '' : targetFlags}${extraFlags}`);
   if (wantCursor) console.log('Restart Cursor to activate skills, commands, and agents.');
   if (wantClaude) console.log('Restart any active claude sessions — skills appear as /slash-commands.');
   if (wantCodex) {

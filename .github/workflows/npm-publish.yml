@@ -36,8 +36,8 @@ jobs:
       - name: Install smoke test
         run: node scripts/test-install.mjs && node scripts/test-uninstall.mjs && node scripts/test-user-files.mjs
 
-      - name: Secret scanner self-test
-        run: node scripts/scan-secrets.mjs --self-test
+      - name: Secret scan (self-test, then every tracked file)
+        run: node scripts/scan-secrets.mjs --self-test && node scripts/scan-secrets.mjs --all
 
       - name: MCP pin check
         run: node scripts/check-mcp-pins.mjs

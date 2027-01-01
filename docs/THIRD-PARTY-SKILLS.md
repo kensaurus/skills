@@ -25,7 +25,7 @@ Companion slash command (installed by `./install.sh`):
 
 `./install.sh` copies all `skills/*/` to `~/.agents/skills/` (read by Cursor, Codex and Gemini) and `~/.claude/skills/`, and installs commands to `~/.cursor/commands/` — including the three `thirdparty-*` skills and `/thirdparty-web-interface-guidelines`.
 
-`./install.sh` (Cursor + Claude) and `npx @kensaurus/skills --all` copy `skills/*/` including the three `thirdparty-*` skills. Current skill and command counts come from `npm run check:skills`, not a hardcoded installer transcript.
+`./install.sh` (Cursor + Claude) and `npx @kensaurus/skills@latest --all` copy `skills/*/` including the three `thirdparty-*` skills. Current skill and command counts come from `npm run check:skills`, not a hardcoded installer transcript.
 
 Third-party skills ship in the same pipeline as Kenji-curated skills — no separate install step.
 

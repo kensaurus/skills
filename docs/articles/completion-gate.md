@@ -183,9 +183,9 @@ It costs some, and you choose how much.
 
 The agent reads a one-line description of every installed skill in each session. For the full pack that is about 39,000 characters. A skill's body loads only when the skill runs.
 
-To pay less, install a profile. `core` is 31 skills for the daily loop, with a listing of about 7,200 characters.
+To pay less, install a profile. `core` is 32 skills for the daily loop, with a listing of about 7,800 characters.
 
-![Output of npx @kensaurus/skills --list-profiles: core, web, backend, mobile, growth, maintain, and all.](../screenshots/capture-profiles.gif)
+![Output of npx @kensaurus/skills@latest --list-profiles: core, web, backend, mobile, growth, maintain, and all.](../screenshots/capture-profiles.gif)
 
 A larger library also makes the agent more likely to pick a near-miss. One study measured pass rates falling by up to 21% at a 202-skill library ([Song & Wei, 2026](https://openreview.net/forum?id=RQuOPsCKnc)). Installing everything is not always the right choice.
 
@@ -216,15 +216,15 @@ If you want to start small, superpowers or mattpocock/skills may suit you better
 You need Node.js 18 or newer.
 
 ```bash
-npx @kensaurus/skills --auto --dry-run   # list every file it would write
-npx @kensaurus/skills --auto             # install for each agent it finds
-npx @kensaurus/skills --auto --verify    # hash-check every installed file and check the gate is registered
+npx @kensaurus/skills@latest --auto --dry-run   # list every file it would write
+npx @kensaurus/skills@latest --auto             # install for each agent it finds
+npx @kensaurus/skills@latest --auto --verify    # hash-check every installed file and check the gate is registered
 ```
 
 For a smaller install:
 
 ```bash
-npx @kensaurus/skills --auto --profile core
+npx @kensaurus/skills@latest --auto --profile core
 ```
 
 Letting someone else's instructions steer your agent is a fair worry. This is what the pack does about it:

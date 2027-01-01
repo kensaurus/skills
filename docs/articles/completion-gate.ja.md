@@ -185,7 +185,7 @@ Claude Code と Cursor には、エージェントが止まろうとしたとき
 
 減らすにはプロファイルを指定します。`core` は毎日の流れに必要な約30個だけで、説明文は全体の5分の1以下です。
 
-![npx @kensaurus/skills --list-profiles の出力。core、web、backend、mobile、growth、maintain、all の7つ。](https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-profiles.gif)
+![npx @kensaurus/skills@latest --list-profiles の出力。core、web、backend、mobile、growth、maintain、all の7つ。](https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-profiles.gif)
 
 スキルが増えると、エージェントが似たスキルを取り違えやすくなるという研究もあります([Song & Wei, 2026](https://openreview.net/forum?id=RQuOPsCKnc))。202個のライブラリで成功率が最大21%下がった、という結果です。全部入れるのが正解とは限りません。
 
@@ -216,15 +216,15 @@ Claude Code と Cursor には、エージェントが止まろうとしたとき
 Node.js 18 以上が必要です。
 
 ```bash
-npx @kensaurus/skills --auto --dry-run   # 書き込まれるファイルを先に確認
-npx @kensaurus/skills --auto             # 見つかったエージェントすべてに導入
-npx @kensaurus/skills --auto --verify    # 導入したファイルをハッシュで照合し、ゲートの登録も確認
+npx @kensaurus/skills@latest --auto --dry-run   # 書き込まれるファイルを先に確認
+npx @kensaurus/skills@latest --auto             # 見つかったエージェントすべてに導入
+npx @kensaurus/skills@latest --auto --verify    # 導入したファイルをハッシュで照合し、ゲートの登録も確認
 ```
 
 小さく入れる場合はこうです。
 
 ```bash
-npx @kensaurus/skills --auto --profile core
+npx @kensaurus/skills@latest --auto --profile core
 ```
 
 他人が書いた指示をエージェントに読ませるのは、不安があると思います。そのために次のようにしています。

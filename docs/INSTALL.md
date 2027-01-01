@@ -16,11 +16,11 @@ The short version is in the [README](../README.md#-install). This page has every
 The full pack is 167 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick the wrong one. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
 
 ```bash
-npx @kensaurus/skills --list-profiles           # show the profiles
-npx @kensaurus/skills --auto --profile core     # the 32 skills of the daily loop
-npx @kensaurus/skills --auto --profile web,mobile   # core plus two more sets
-npx @kensaurus/skills --auto --profile all      # every skill
-npx @kensaurus/skills --recommend "fix flaky tests; speed up the landing page"   # smallest set for your jobs, no writes
+npx @kensaurus/skills@latest --list-profiles           # show the profiles
+npx @kensaurus/skills@latest --auto --profile core     # the 32 skills of the daily loop
+npx @kensaurus/skills@latest --auto --profile web,mobile   # core plus two more sets
+npx @kensaurus/skills@latest --auto --profile all      # every skill
+npx @kensaurus/skills@latest --recommend "fix flaky tests; speed up the landing page"   # smallest set for your jobs, no writes
 ```
 
 `--recommend` matches each job to a skill by the words in the descriptions (or takes a skill name as written), then tries every combination of profiles and prints the smallest one that holds them all, with its install command. Check the matches it prints: it is a keyword match, and a job in Japanese or in words the descriptions do not use matches nothing.
@@ -50,7 +50,7 @@ A profile install is a merge: skills you installed earlier stay. Add `--prune` t
 <summary><b>Claude Code</b></summary>
 
 - **Claude Code** loads every file in `~/.claude/rules/` in every project, except rules with a `paths:` field, which load only when matching files are open ([Claude Code memory docs](https://code.claude.com/docs/en/memory)).
-- **Claude Code plugin.** Instead of the installer, you can run `/plugin marketplace add kensaurus/skills` and then `/plugin install kenji@kenji`.
+- **Claude Code plugin.** Instead of the installer, you can run `/plugin marketplace add kensaurus/skills` and then `/plugin install kenji@kenji`. The plugin always brings all 167 skills, and it can't change your settings. Their descriptions are longer than Claude Code's default limit, so the skills you use least show by name only. On a 1M-token session, `"skillListingBudgetFraction": 0.03` in `~/.claude/settings.json` keeps every description. On a 200K one that is not enough: use the installer, which starts with the small `core` set and keeps most descriptions.
 
 </details>
 
@@ -100,7 +100,7 @@ A profile install is a merge: skills you installed earlier stay. Add `--prune` t
 
 </details>
 
-<img src="screenshots/architecture-light.png" width="100%" alt="Diagram: skills, commands, subagents, rules, and MCP templates go through npx @kensaurus/skills --all into ~/.cursor and ~/.claude (skills, commands, agents, rules), ~/.codex (AGENTS.md, plus skills in ~/.agents) and ~/.gemini (GEMINI.md and commands, plus skills in ~/.agents).">
+<img src="screenshots/architecture-light.png" width="100%" alt="Diagram: skills, commands, subagents, rules, and MCP templates go through npx @kensaurus/skills@latest --all into ~/.cursor and ~/.claude (skills, commands, agents, rules), ~/.codex (AGENTS.md, plus skills in ~/.agents) and ~/.gemini (GEMINI.md and commands, plus skills in ~/.agents).">
 
 ## What the installer writes
 
@@ -131,25 +131,25 @@ A normal run **merges**: it adds or overwrites this pack's files and does not de
 <summary><b>All installer flags</b></summary>
 
 ```bash
-npx @kensaurus/skills                   # Cursor only (the default)
-npx @kensaurus/skills --auto            # every tool found under ~ (falls back to Cursor)
-npx @kensaurus/skills --all             # Cursor + Claude Code + Codex CLI + Gemini CLI
-npx @kensaurus/skills --claude --codex  # pick targets; combine freely
-npx @kensaurus/skills --only skills,commands      # subset of: skills, commands, agents, rules, hooks, statusline
-npx @kensaurus/skills --skill audit-ux  # one skill
-npx @kensaurus/skills --profile core    # only some profiles' skills (core is always included)
-npx @kensaurus/skills --profile core --prune   # also remove this pack's skills outside the profile
-npx @kensaurus/skills --list-profiles   # show the profiles and exit
-npx @kensaurus/skills --recommend "<job>; <job>"   # smallest profile set for your jobs, no writes
-npx @kensaurus/skills --antigravity     # skills for Antigravity CLI (~/.gemini/config/skills)
-npx @kensaurus/skills --codex --codex-prompts  # also write prompts, for Codex CLI before 0.117.0
-npx @kensaurus/skills --dry-run         # preview, no writes
-npx @kensaurus/skills --verify          # read-only: files match, hooks registered (add the same target flags)
-npx @kensaurus/skills --clean           # delete skills/commands/agents/rules folders first, yours too (backed up)
-npx @kensaurus/skills --restore [stamp] # put a --clean backup back (latest if no stamp)
-npx @kensaurus/skills --link            # symlink instead of copy, for editing skills in a clone
-npx @kensaurus/skills --no-agents-mirror  # old layout: Cursor's skills in ~/.cursor/skills, nothing in ~/.agents/skills
-npx @kensaurus/skills --help            # full help
+npx @kensaurus/skills@latest                   # Cursor only (the default)
+npx @kensaurus/skills@latest --auto            # every tool found under ~ (falls back to Cursor)
+npx @kensaurus/skills@latest --all             # Cursor + Claude Code + Codex CLI + Gemini CLI
+npx @kensaurus/skills@latest --claude --codex  # pick targets; combine freely
+npx @kensaurus/skills@latest --only skills,commands      # subset of: skills, commands, agents, rules, hooks, statusline
+npx @kensaurus/skills@latest --skill audit-ux  # one skill
+npx @kensaurus/skills@latest --profile core    # only some profiles' skills (core is always included)
+npx @kensaurus/skills@latest --profile core --prune   # also remove this pack's skills outside the profile
+npx @kensaurus/skills@latest --list-profiles   # show the profiles and exit
+npx @kensaurus/skills@latest --recommend "<job>; <job>"   # smallest profile set for your jobs, no writes
+npx @kensaurus/skills@latest --antigravity     # skills for Antigravity CLI (~/.gemini/config/skills)
+npx @kensaurus/skills@latest --codex --codex-prompts  # also write prompts, for Codex CLI before 0.117.0
+npx @kensaurus/skills@latest --dry-run         # preview, no writes
+npx @kensaurus/skills@latest --verify          # read-only: files match, hooks registered (add the same target flags)
+npx @kensaurus/skills@latest --clean           # delete skills/commands/agents/rules folders first, yours too (backed up)
+npx @kensaurus/skills@latest --restore [stamp] # put a --clean backup back (latest if no stamp)
+npx @kensaurus/skills@latest --link            # symlink instead of copy, for editing skills in a clone
+npx @kensaurus/skills@latest --no-agents-mirror  # old layout: Cursor's skills in ~/.cursor/skills, nothing in ~/.agents/skills
+npx @kensaurus/skills@latest --help            # full help
 ```
 
 From a clone, `./install.sh` with no arguments installs for Cursor and Claude Code. With arguments, it passes them to `node bin/install.mjs`.
@@ -160,7 +160,7 @@ From a clone, `./install.sh` with no arguments installs for Cursor and Claude Co
 
 The completion gate, [`hooks/completion-gate.mjs`](../hooks/completion-gate.mjs), is registered as a Stop hook in Claude Code and Cursor. It reads the open workspace for `.cursor/complete-everything-state.md` or `.cursor/burndown-state.md`. Those files exist only during a `complete-everything` or `burndown-full` run. If neither file exists, or the checklist was last updated more than a day ago, the hook exits without doing anything. Otherwise it sends the agent back to the unfinished items instead of letting it stop. After three follow-ups with no item closed, it gives up. Each run has a 5-second timeout and does not block the agent if it fails.
 
-- **Skip it at install time:** `npx @kensaurus/skills --all --only skills,commands,agents,rules`. Any `--only` also skips the `mcp.json` template.
+- **Skip it at install time:** `npx @kensaurus/skills@latest --all --only skills,commands,agents,rules`. Any `--only` also skips the `mcp.json` template.
 - **Remove it later:** delete the entry whose command contains `kenji-hooks/completion-gate.mjs` from `hooks.Stop` in `~/.claude/settings.json` and from `hooks.stop` in `~/.cursor/hooks.json`. Then delete `~/.claude/kenji-hooks/` and `~/.cursor/kenji-hooks/`. A later install without `--only` adds it back.
 
 ### Notifications and the status line
@@ -169,7 +169,7 @@ Claude Code only. These are merged into `~/.claude/settings.json` in the same si
 
 - **Desktop notifications.** [`hooks/notify.mjs`](../hooks/notify.mjs) is registered as a `Notification` hook for `permission_prompt` (a tool call has waited about six seconds for approval), `idle_prompt` (Claude finished about a minute ago and you have not typed), `agent_needs_input` and `agent_completed` (background sessions). It calls `notify-send` on Linux, `osascript` on macOS and a WinRT toast on Windows, spawns no shell, and always exits 0. If the notifier is missing, nothing happens. Source: [hooks reference](https://code.claude.com/docs/en/hooks).
 - **Status line.** [`hooks/statusline.mjs`](../hooks/statusline.mjs) shows model and effort level, folder, branch, context used, session cost, five-hour usage and session name. The context percentage counts toward the auto-compact point, the same number `/context` shows, since Claude Code 2.1.336. The effort is the session's level: a skill's own `effort:` does not show there. It is set only when you have no `statusLine`; your own is never replaced. It runs no commands: the branch is read from `.git/HEAD`, so large repos do not slow it down. Source: [status line docs](https://code.claude.com/docs/en/statusline).
-- **Skill-listing budget.** Claude Code shows the model a listing of your skills against 1% of the context window and, over budget, keeps only the names of the least-used ones. A full install of this pack goes over (a `--profile` install does not, and leaves the setting alone), so `skillListingBudgetFraction` is set to `0.03` when it is unset. A value you set is kept. The installer prints the listing size against the budget in force. Source: [skills docs](https://code.claude.com/docs/en/skills).
+- **Skill-listing budget.** Claude Code shows the model a listing of your skills against 1% of the context window and, over budget, keeps only the names of the least-used ones. The limit grows with the window: about 30,000 characters on a 1M-token session and 6,000 on a 200K one. A full install of this pack goes over, so `skillListingBudgetFraction` is set to `0.03` when it is unset. A value you set is kept. A `--profile` install leaves the setting alone: `core` is about 7,800 characters, which fits a 1M session and goes over on a 200K one. The installer prints the listing size against the budget in force. Source: [skills docs](https://code.claude.com/docs/en/skills).
 - **Skip them:** `--only skills,commands,agents,rules` installs no hooks and no status line. `--only hooks` installs the Stop and Notification hooks without the status line; `--only statusline` installs only the status line. The budget rides with the `skills` group, because that is what fills the listing.
 - **Remove them later:** in `~/.claude/settings.json`, delete the `hooks.Notification` entry whose command contains `kenji-hooks/notify.mjs`, the `statusLine` key if its command contains `kenji-hooks/statusline.mjs`, and `skillListingBudgetFraction`. A later install without `--only` adds them back. With the notification entry gone, `--verify` warns that desktop alerts are off and still passes.
 
@@ -180,33 +180,33 @@ These skills and rules were written on React, Next.js, and Supabase projects. He
 | Piece | What it assumes | Loads when |
 |:------|:----------------|:-----------|
 | `rules/senior-engineer.mdc` | Next.js + React + Supabase defaults: TanStack Query, Zustand, Zod, RLS on every table | Claude Code: only with files under `app/`, `supabase/`, or `next.config.*` open (its `paths:` field). Cursor: when the agent judges its description relevant. Codex and Gemini: every session, because it is merged into `AGENTS.md` / `GEMINI.md`. |
-| `rules/full-stack-ship-discipline.mdc` | Deploy schema with the feature; uses Supabase as the worked example | Claude Code, Codex, Gemini: every session (no `paths:` field). Cursor: when the agent judges its description relevant. |
+| `rules/full-stack-ship-discipline.mdc` | Deploy schema with the feature, and to a live backend only when you asked to ship or said yes; uses Supabase as the worked example | Claude Code, Codex, Gemini: every session (no `paths:` field). Cursor: when the agent judges its description relevant. |
 | `rules/project-starter/`, `rules/native-rn-monorepo/` | Per-project rule sets for Next.js/Supabase and React Native | Never installed. Copy them into a project yourself. |
 | Skills such as `plan-rls-audit`, `backend-realtime`, `mushi-*` | The tool in their name or description | Only when your request matches |
 
 The other global rules (`verification-before-completion`, `approved-plan-execution`, `shell-first-search`, `skill-workflows`) do not depend on a stack.
 
-To install without the global rules: `npx @kensaurus/skills --all --only skills,commands,agents`. This also skips the Stop hook, the Notification hook, the status line, and the MCP template. To drop a single rule, delete its file after installing. A later install without `--only` puts it back.
+To install without the global rules: `npx @kensaurus/skills@latest --all --only skills,commands,agents`. This also skips the Stop hook, the Notification hook, the status line, and the MCP template. To drop a single rule, delete its file after installing. A later install without `--only` puts it back.
 
 ## Verify, update, uninstall
 
 **A mistyped option stops the installer.** It prints the closest option and changes nothing.
 
-**Verify.** `npx @kensaurus/skills --verify` plus the target flags you installed with (`--auto`, `--all`, `--codex`, …). It makes no changes. It fails if a packaged file is missing or differs from the package, or if `~/.cursor/hooks.json` or `~/.claude/settings.json` does not run the completion gate, and lists each problem. Extra files and hooks of your own are allowed. If hooks are registered but switched off (`disableAllHooks`, or a managed policy that allows only its own hooks), or the optional notification hook is gone, it warns and names the file. Line endings are normalized before hashing, so CRLF copies on Windows still match.
+**Verify.** `npx @kensaurus/skills@latest --verify` plus the target flags you installed with (`--auto`, `--all`, `--codex`, …). It makes no changes. To check an install from an earlier day, name its version instead of `latest`; the install prints the exact line. It fails if a packaged file is missing or differs from the package, or if `~/.cursor/hooks.json` or `~/.claude/settings.json` does not run the completion gate, and lists each problem. Extra files and hooks of your own are allowed. If hooks are registered but switched off (`disableAllHooks`, or a managed policy that allows only its own hooks), or the optional notification hook is gone, it warns and names the file. Line endings are normalized before hashing, so CRLF copies on Windows still match.
 
 **Update.** Run the same install command again, with `@latest` after the package name: `npx @kensaurus/skills@latest --auto`. Without it, `npx` can run an older copy from its cache; the installer's first line names the version that ran. Unchanged files are left as they are, and renamed skills from older releases are removed.
 
 **Roll back.**
-- `--clean` runs keep a backup. Restore it with `npx @kensaurus/skills --restore` (Cursor) or `--restore --claude`, plus a stamp from `.kenji-backups/` to pick an older one. The pack folders `--clean` removes from `~/.agents/skills/` are copied to `~/.agents/.kenji-pruned/<timestamp>/clean-skills/`, which `--restore` does not read; a normal install writes them again. When the skills folder being restored is also `~/.agents/skills/` (one linked to the other), `--restore` merges the backup into it instead of replacing it, so skills that are not in the backup stay.
+- `--clean` runs keep a backup. Restore it with `npx @kensaurus/skills@latest --restore` (Cursor) or `--restore --claude`, plus a stamp from `.kenji-backups/` to pick an older one. The pack folders `--clean` removes from `~/.agents/skills/` are copied to `~/.agents/.kenji-pruned/<timestamp>/clean-skills/`, which `--restore` does not read; a normal install writes them again. When the skills folder being restored is also `~/.agents/skills/` (one linked to the other), `--restore` merges the backup into it instead of replacing it, so skills that are not in the backup stay.
 - `AGENTS.md`, `GEMINI.md`, `settings.json`, `hooks.json`, and the Codex/Gemini command files keep `.bak-<timestamp>` copies next to them. Copy one back by hand.
 - **Your own skill, command, subagent or rule under one of this pack's names:** the first install copies it to `~/.kenji/kept/<timestamp>/`, prints that it did, and `--uninstall` puts it back. An update replaces this pack's files. If you edited one of them in place, your version is copied there first. The first update from 2.22.0 or older copies every file that changed, because those releases did not record what they wrote; delete the copies if you never edited any.
 
 **Uninstall.** Run the same command with `--uninstall`:
 
 ```bash
-npx @kensaurus/skills --uninstall               # every agent
-npx @kensaurus/skills --uninstall --claude      # one agent; the same target flags as install
-npx @kensaurus/skills --uninstall --dry-run     # only show the plan
+npx @kensaurus/skills@latest --uninstall               # every agent
+npx @kensaurus/skills@latest --uninstall --claude      # one agent; the same target flags as install
+npx @kensaurus/skills@latest --uninstall --dry-run     # only show the plan
 ```
 
 It prints its plan, then asks before it changes anything. Outside a terminal, add `--yes`. Add `--verbose` to list every path.
@@ -322,7 +322,7 @@ Skills are matched against what you say. Name the skill to force it, for example
 
 | You installed with | Do this once |
 |---|---|
-| `npx @kensaurus/cursor-kenji` | `npx @kensaurus/skills --all`. The installer moves its Stop hook from `cursor-kenji-hooks/` to `kenji-hooks/` and removes the old copy. |
+| `npx @kensaurus/cursor-kenji` | `npx @kensaurus/skills@latest --all`. The installer moves its Stop hook from `cursor-kenji-hooks/` to `kenji-hooks/` and removes the old copy. |
 | `npx skills add kensaurus/cursor-kenji` | `npx skills add kensaurus/skills`. Old installs still update through the GitHub redirect. |
 | Claude Code plugin | Existing installs keep loading under the new name. For the clean ID: `/plugin marketplace remove cursor-kenji`, `/plugin marketplace add kensaurus/skills`, `/plugin install kenji@kenji`. |
 | A clone | `git remote set-url origin https://github.com/kensaurus/skills.git` |

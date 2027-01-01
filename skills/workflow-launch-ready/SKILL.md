@@ -71,6 +71,21 @@ Skip steps 2 (PWA) and 4 (i18n) if not applicable — note the skip in the check
 
 ---
 
+## A package, CLI or plugin instead of an app  [HIGH freedom]
+
+Steps 1-4 and 6 do not apply; say so in one line. Judge it as you would, then
+check for what a passing test suite hides:
+
+- The published file, not the checkout: install it in an empty home folder, on the oldest runtime it claims, then upgrade from an older release and uninstall. What the user had before is still there.
+- Older releases that can lose data or leak something, still installable with no warning.
+- A check that is green but never looks, such as a scanner that only tests itself, and a default branch that merges on red.
+- Each claim on the first screen against a measurement or the code, and against what the default install does.
+- A major version: name what breaks for whom. With no breaking change, it is a minor.
+
+Publishing is `deploy-npm`, which the user starts.
+
+---
+
 ## Running the chain  [LOW freedom — run exactly]
 
 - Load each chained skill when its phase starts, not before. A loaded skill stays in context for the rest of the conversation, and after a compaction only the most recent ones come back.

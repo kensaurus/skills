@@ -41,6 +41,8 @@ purpose.
 | [0026](0026-a-starter-plugin-for-people-without-a-terminal.md) | A starter plugin for people without a terminal | Accepted | `kenji-starter` in the same marketplace: text only, one skill for a plain chat that adds a check and prescribes nothing, outside the 165; no MCP server |
 | [0027](0027-design-complaints-get-checks-and-research-hands-over.md) | Design complaints get a skill of checks, and research hands over | Accepted | Two new skills (self-explaining, immersive) made of checks; `research` names one skill per design complaint; a design award skill lost four tests and became a page of dated facts |
 | [0028](0028-run-the-tests-that-reach-the-change.md) | Run the tests that reach the change, and judge the work, not its notes | Accepted | `research` and `complete-everything` find callers and their tests before editing; the judge lists stale notes without another round and re-checks only what changed; a blocking review finding needs proof |
+| [0029](0029-only-the-users-words-send-something-live.md) | Only the user's words send something live | Accepted | A live backend is deployed to only after a request to ship or a yes; staging is part of the work; real rows and dropped columns always ask |
+| [0030](0030-version-3-installs-less.md) | Version 3 installs less, and only what helped | Proposed | Rules by choice, no ports of Cursor's built-ins in Claude Code, skills kept by blind test; not approved yet |
 
 ## Conventions
 

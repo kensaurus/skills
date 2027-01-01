@@ -3,7 +3,7 @@
 ## Architecture in one breath
 
 This repo **is** the playbook pack: skills + slash commands + agents +
-rules. `npx @kensaurus/skills --all` installs Cursor, Claude
+rules. `npx @kensaurus/skills@latest --all` installs Cursor, Claude
 Code, Codex CLI, and Gemini CLI; a bare `npx` stays Cursor-only.
 `npx skills add` is skills-only.
 Default install merges; `--clean` is opt-in. Descriptions cap at 320

@@ -152,8 +152,8 @@ runs ~3× the 9% average; only 24–34% of PLG companies track PQLs/activation.
 | "Powered by" badge | 0.5–3% conversion, ~100% exposure; value-before-signup lifts referred conversion 2–5× | nativeviralloop |
 | Warm invites (user-sent, named recipient) | 10–25% accept → signup | nativeviralloop |
 
-- https://hub.causo.ai/guides/show-hn-launch-playbook-technical-founders-2026
-- https://hub.causo.ai/guides/product-hunt-vs-hacker-news-vs-betalist-2026
+- https://hub.causo.ai/guides/show-hn-launch-playbook-technical-founders-2026 (gone on 2027-01-01)
+- https://hub.causo.ai/guides/product-hunt-vs-hacker-news-vs-betalist-2026 (gone on 2027-01-01)
 - https://dodatathings.dev/blog/launch-platform-roi-the-math-nobody-shares
 - https://news.ycombinator.com/showhn.html (rules: runnable thing, no signup wall, no vote solicitation)
 - https://awesome-directories.com/blog/product-hunt-launch-guide-2025-algorithm-changes/
@@ -162,7 +162,7 @@ runs ~3× the 9% average; only 24–34% of PLG companies track PQLs/activation.
 - https://developers.google.com/search/docs/essentials/spam-policies (scaled content abuse covers AI-generated pages)
 - https://www.digitalapplied.com/blog/google-llms-txt-no-seo-value-lighthouse-audit-2026
 - https://nativeviralloop.com/knowledge/viral-loop-metrics.html
-- https://www.reforge.com/blog/growth-loops
+- https://www.reforge.com/blog/growth-loops (gone on 2027-01-01)
 
 ## Positioning and messaging
 

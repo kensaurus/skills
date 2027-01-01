@@ -13,25 +13,30 @@ is never deployed, the live API 404s, and the bug masquerades as a UI issue.
 1. **Inventory backend dependencies first.** Before editing components ask:
    does this read/write data, call an RPC, or depend on a table / column /
    function / policy / bucket / secret? Fix those in the same turn.
-2. **Deploy schema, don't just author it.** Supabase: `apply_migration` /
-   `execute_sql` on the confirmed `project_id`, then verify in the same turn
-   — re-query `information_schema` / `pg_proc` / `pg_policies`, exercise the
+2. **Deploy schema, don't just author it.** On a local, preview or staging
+   backend, deploy as part of the work. On a live one the user's words decide:
+   a request to ship, deploy or apply it is the approval, so don't ask twice.
+   Without one, write the migration, show the exact command, and ask. If you
+   can't tell which backend it is, treat it as live.
+   Supabase: `apply_migration` / `execute_sql` on the confirmed
+   `project_id`, then verify in the same turn — re-query `information_schema` / `pg_proc` / `pg_policies`, exercise the
    surface as `anon` / `authenticated`, check `query_logs` and `get_advisors`.
    Other stacks: run the real deploy command (`prisma migrate deploy`,
    `drizzle-kit push`, `rails db:migrate`, …) against the confirmed
-   environment before the turn ends.
+   environment.
 3. **Keep file and deploy in sync.** SQL applied via MCP also gets a matching
    versioned file in the repo's migrations folder. Do not `git push` unless
    the user asked in this turn.
 4. **Edge functions, secrets, RLS, buckets, and cron jobs count as schema** —
-   deploy and configure them with the UI change (`verify_jwt`, CORS, keys).
-5. **Schema vs data.** Deploy schema the user asked to ship without
-   re-asking — the request was the approval. Ask before mutating production
-   data (`DELETE` / `TRUNCATE` / `UPDATE` on real rows) — it is hard to reverse.
+   they follow item 2, together with the UI change (`verify_jwt`, CORS, keys).
+5. **Data always asks.** Ask before mutating production data (`DELETE` /
+   `TRUNCATE` / `UPDATE` on real rows) or dropping a column or table, even
+   when the user asked to ship — it is hard to reverse.
 6. **Do not attach during a present-then-stop pass.** If the active skill is
    `plan-*` or a read-only `audit-*`, emit findings/plan only — do not
    `apply_migration` or deploy until the user approves a phase.
 
 Done means: remote objects verified to exist, anon + authenticated paths
 exercised, migration file on disk, and the frontend observed hitting a 200 —
-not a stale 404.
+not a stale 404. While a live deploy waits for a yes, the report opens with
+"not deployed yet" and the command.

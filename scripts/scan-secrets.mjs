@@ -1,24 +1,22 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency pre-commit secret scanner.
- * Scans staged files (or paths passed as args) for common credential patterns.
+ * Zero-dependency secret scanner.
+ * Scans staged files (pre-commit), every tracked file (--all, CI and the
+ * publish job) or the paths passed as args for common credential patterns.
  *
  * Usage:
  *   node scripts/scan-secrets.mjs           # staged files only (pre-commit)
+ *   node scripts/scan-secrets.mjs --all       # every file git tracks
  *   node scripts/scan-secrets.mjs --self-test
  *   node scripts/scan-secrets.mjs path/to/file
  */
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
-import { extname } from 'node:path';
+import { dirname, extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+// Only this file's own test strings are exempt: a real key in a security skill is still a real key.
 const SKIP_PATH_PREFIXES = [
-  'docs/examples/',
-  'skills/plan-secrets-audit/',
-  'skills/audit-security/',
-  'skills/plan-input-validation/',
-  'skills/plan-dependency-provenance/',
-  'skills/plan-rls-audit/',
   'scripts/scan-secrets.mjs',
 ];
 
@@ -30,13 +28,16 @@ const SKIP_EXTENSIONS = new Set([
 
 /** @type {{ id: string; re: RegExp }[]} */
 const PATTERNS = [
-  { id: 'github_pat', re: /\bghp_[A-Za-z0-9]{20,}\b/g },
+  { id: 'github_token', re: /\bgh[pousr]_[A-Za-z0-9]{20,}\b/g },
   { id: 'github_pat_fine', re: /\bgithub_pat_[A-Za-z0-9_]{20,}\b/g },
   { id: 'aws_access_key', re: /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g },
   { id: 'stripe_live', re: /\bsk_live_[A-Za-z0-9]{16,}\b/g },
-  { id: 'stripe_restricted_live', re: /\srk_live_[A-Za-z0-9]{16,}\b/g },
+  { id: 'stripe_restricted_live', re: /\brk_live_[A-Za-z0-9]{16,}\b/g },
   { id: 'npm_token', re: /\bnpm_[A-Za-z0-9]{20,}\b/g },
   { id: 'openai_key', re: /\bsk-[A-Za-z0-9]{20,}T3BlbkFJ[A-Za-z0-9]{10,}\b/g },
+  { id: 'openai_project_key', re: /\bsk-(?:proj|svcacct)-[A-Za-z0-9_-]{40,}/g },
+  { id: 'anthropic_key', re: /\bsk-ant-[A-Za-z0-9_-]{30,}/g },
+  { id: 'google_api_key', re: /\bAIza[0-9A-Za-z_-]{35}(?![0-9A-Za-z_-])/g },
   { id: 'slack_token', re: /\bxox[baprs]-[0-9A-Za-z-]{10,}\b/g },
   { id: 'supabase_pat', re: /\bsbp_[a-f0-9]{40}\b/g },
   { id: 'private_key_block', re: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g },
@@ -67,8 +68,6 @@ const ALLOWLIST_SUBSTRINGS = [
   '${SUPABASE',
   'xoxb-your',
   '-----BEGIN PRIVATE KEY-----\\n...\\n-----END',
-  'plan-secrets-audit',
-  'never commit',
 ];
 
 function shouldSkipPath(filePath) {
@@ -134,6 +133,12 @@ function scanFile(filePath) {
   return hits;
 }
 
+function getTrackedFiles() {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+  const out = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  return out.split('\0').filter(Boolean).map((f) => join(root, f));
+}
+
 function runSelfTest() {
   const fixtures = [
     { text: 'token = ghp_your_token_here', expect: 0 },
@@ -141,6 +146,12 @@ function runSelfTest() {
     { text: 'NPM_TOKEN=npm_your_token_here', expect: 0 },
     { text: 'export NPM_TOKEN=npm_abcdefghijklmnopqrstuvwxyz123456', expect: 1 },
     { text: 'sk_test_abc123', expect: 0 },
+    { text: `STRIPE_KEY=rk_live_${'a1B2'.repeat(6)}`, expect: 1 },
+    { text: `key: "rk_live_${'a1B2'.repeat(6)}"`, expect: 1 },
+    { text: `ANTHROPIC_API_KEY=sk-ant-${'a1B2'.repeat(10)}`, expect: 1 },
+    { text: `OPENAI_API_KEY=sk-proj-${'a1B2'.repeat(12)}`, expect: 1 },
+    { text: `key: AIza${'a1B2c'.repeat(7)}`, expect: 1 },
+    { text: 'ANTHROPIC_API_KEY=sk-ant-...', expect: 0 },
     { text: 'FAL_KEY=keyid:keysecret', expect: 0 },
     { text: 'FAL_KEY=aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee:ffffffffffffffffffffffffffffffff', expect: 1 },
   ];
@@ -171,9 +182,12 @@ function main() {
     return;
   }
 
-  const files = args.length > 0 ? args : getStagedFiles();
+  const all = args.includes('--all');
+  const files = all ? getTrackedFiles() : args.length > 0 ? args : getStagedFiles();
   if (files.length === 0) {
-    process.exit(0);
+    // Staged mode has nothing to do; --all with no files means it looked in the wrong place.
+    if (all) console.error('scan-secrets --all: git lists no files, so nothing was scanned.');
+    process.exit(all ? 1 : 0);
   }
 
   const allHits = [];
@@ -182,10 +196,11 @@ function main() {
   }
 
   if (allHits.length === 0) {
+    if (all) console.log(`✓ scan-secrets: no keys in ${files.length} tracked files (images and lock files are skipped)`);
     process.exit(0);
   }
 
-  console.error('pre-commit: possible secrets detected — commit blocked.\n');
+  console.error(`${all ? 'scan-secrets --all' : 'pre-commit'}: possible secrets detected${all ? '' : ' — commit blocked'}.\n`);
   for (const h of allHits) {
     console.error(`  ${h.file}:${h.line} [${h.id}] ${h.preview}`);
   }

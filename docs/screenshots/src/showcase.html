@@ -329,7 +329,7 @@
           ${box("c", "15", "MCP templates", "pinned versions")}
         </div>
         <div class="arrows">→</div>
-        <div class="hub"><code>npx @kensaurus/skills --all</code><div class="d">merge-install, then hash-check every copy</div><div class="d">no install scripts · no network · no shell</div></div>
+        <div class="hub"><code>npx @kensaurus/skills@latest --all</code><div class="d">merge-install, then hash-check every copy</div><div class="d">no install scripts · no network · no shell</div></div>
         <div class="arrows">→</div>
         <div class="stack">
           ${box("w", "CURSOR", "~/.cursor/", "<span class=path>skills · commands · agents · rules</span>")}
@@ -404,7 +404,7 @@
           <p class="sub" style="font-size:30px">Step-by-step skills for Claude Code, Cursor, Codex CLI and Gemini CLI.</p></div>
         <div class="mascot">${sprite({ size: 14 })}</div>
       </div>
-      <div><span class="install">npx @kensaurus/skills --auto</span></div>`;
+      <div><span class="install">npx @kensaurus/skills@latest --auto</span></div>`;
     },
     og: () => {
       app.classList.add("og");
@@ -416,7 +416,7 @@
           <p class="sub" style="font-size:26px">Agent skills for Claude Code, Cursor, Codex CLI, and Gemini CLI. They ask first, test first, and prove the result.</p></div>
         <div class="mascot">${sprite({ size: 14 })}</div>
       </div>
-      <div><span class="install">npx @kensaurus/skills --auto</span></div>`;
+      <div><span class="install">npx @kensaurus/skills@latest --auto</span></div>`;
     },
     logo: () => { app.className = "logo"; return sprite({ size: 80, map: HEAD, palette: MONO }); },
     "logo-light": () => { app.className = "logo light"; return sprite({ size: 80, map: HEAD }); },

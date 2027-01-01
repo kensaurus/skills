@@ -67,9 +67,21 @@ for (const name of existsSync(join(root, "plugins/kenji-starter")) ? readdirSync
   const pages = ["README.md", "AGENTS.md", "llms.txt", "site/index.html", "package.json", "install.sh",
     ...["docs", "skills", "skills-cursor", "commands", "rules", "agents", "shell-aliases", ".github"].flatMap(under)];
   for (const rel of pages) {
-    for (const call of read(rel).matchAll(/(?:npx(?: -y)? @kensaurus\/skills|node (?:\.\/)?bin\/install\.mjs|\.\/install\.sh)((?: +[^\s`<|#]+)*)/g)) {
+    for (const call of read(rel).matchAll(/(?:npx(?: -y)? @kensaurus\/skills(?:@[\w.-]+)?|node (?:\.\/)?bin\/install\.mjs|\.\/install\.sh)((?: +[^\s`<|#]+)*)/g)) {
       for (const flag of call[1].matchAll(/(?:^| )--([a-z-]+)/g)) {
         if (!known.has(flag[1])) errors.push(`${rel}: shows --${flag[1]}, which bin/install.mjs does not have`);
+      }
+    }
+  }
+
+  // Without a version, npx can run an old copy from its cache, and releases
+  // before 2.22.1 could delete a user's own skill on --uninstall. Decision
+  // records and saved examples keep the words they were written with.
+  for (const rel of [...pages, "bin/install.mjs"]) {
+    if (/^docs\/(adr|examples)\//.test(rel)) continue;
+    for (const line of read(rel).split("\n")) {
+      if (/npx(?: -y)? @kensaurus\/skills(?![@\w-])/.test(line) && !line.includes("without @latest")) {
+        errors.push(`${rel}: names npx @kensaurus/skills without @latest: ${line.trim().slice(0, 80)}`);
       }
     }
   }

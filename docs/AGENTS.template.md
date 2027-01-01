@@ -132,7 +132,7 @@ shows the new path, spec/roadmap reflect reality. **"The agent stopped editing" 
 
 ## Using with kenji
 
-Install the full pack (skills + commands): `npx @kensaurus/skills --all`. Skills only: `npx skills add kensaurus/skills`. Re-check: `npx @kensaurus/skills --verify`.
+Install the full pack (skills + commands): `npx @kensaurus/skills@latest --all`. Skills only: `npx skills add kensaurus/skills`. Re-check: `npx @kensaurus/skills@latest --verify`.
 
 Plan loops: [PLAN-LOOPS.md](https://github.com/kensaurus/skills/blob/main/docs/PLAN-LOOPS.md)
 

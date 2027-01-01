@@ -66,6 +66,8 @@ check, review or report, run them report-only: no edits, findings first, then as
 | Finish a plan with nothing parked | `complete-everything` | Every item closed and judged done |
 | Turn the working tree into a PR | `workflow-release-prep` | A merge-ready PR; it does not merge |
 | Deploy and watch it | `workflow-ship-and-observe` | Live revision confirmed, rollback if it breaks |
+| Know if an app or package is ready to launch | `workflow-launch-ready` | A yes or no, with what blocks it |
+| Publish an npm package | `deploy-npm` (the user types `/deploy-npm`) | A version live on npm, checked |
 | Get users for a shipped product | `workflow-gtm` | A go-to-market plan, then the work |
 | Stop for today | `handoff` (the user types `/handoff`) | A handoff file for the next session |
 
@@ -74,7 +76,7 @@ check, review or report, run them report-only: no edits, findings first, then as
 A profile install (`--profile core`) leaves some skills out. If the skill you
 picked is not available in this session, say so plainly, name the profile that
 holds it (`web`, `backend`, `mobile`, `growth`, or `maintain`), and give the one
-command that adds it: `npx @kensaurus/skills --auto --profile <name>`. Then do
+command that adds it: `npx @kensaurus/skills@latest --auto --profile <name>`. Then do
 the job with the closest installed playbook, or without one, and say which.
 
 ## Worked example

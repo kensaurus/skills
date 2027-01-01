@@ -44,7 +44,7 @@ A green suite is necessary, not sufficient. In your trace, state why the change 
 
 ## 5. Terminal caution
 - Re-read any shell command before running. For anything destructive (migrations, `rm`, force-push, prod-pointed scripts, DB writes), prefer a dry-run/preview and pause for confirmation. Never run a state-mutating command unless it is in the approved plan.
-- Schema DDL, RPCs, edge functions, policies, or buckets explicitly required by the approved plan are not optional follow-ups. With the target environment confirmed, deploy and verify them under `full-stack-ship-discipline`; do not pause solely because the implementation uses a migration.
+- Schema DDL, RPCs, edge functions, policies, or buckets explicitly required by the approved plan are not optional follow-ups. On a local, preview or staging target, deploy and verify them without a pause. On a live one, deploy when the approved plan or the request says to deploy; otherwise finish the files, show the command and ask (`full-stack-ship-discipline`).
 
 ## 6. Verify-before-trust
 - Before each change, state in one line: what behavior must stay identical here — then confirm it does.
@@ -58,7 +58,7 @@ A green suite is necessary, not sufficient. In your trace, state why the change 
 - A real data/contract/endpoint/target is unknown (don't fabricate a substitute).
 - A fix would change public behavior/API/output not covered by the approved plan.
 - A change touches auth behavior, RLS semantics, secrets/rotation, payments, destructive production-data mutation, or an unconfirmed migration target (when the human clears it, execute at high effort and have a fresh-context reviewer check the diff before merge).
-- Do **not** stop merely because an approved feature requires non-destructive schema DDL on a confirmed target; deploy and verify it under `full-stack-ship-discipline`.
+- Do **not** stop merely because an approved feature needs non-destructive schema DDL, when the target is not live or the plan says to deploy it.
 - The only way to pass is a shortcut that doesn't satisfy the real intent.
 - Tests would need to be deleted, skipped, or weakened to pass.
 
