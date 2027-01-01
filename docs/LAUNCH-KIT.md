@@ -74,7 +74,7 @@ About 10 to 20 stars in one day is plausibly enough for GitHub's JavaScript tren
 |:-----|:----------------|
 | VS Code (Copilot) | `vscode://chat-plugin/add-marketplace?ref=kensaurus%2Fskills` |
 | Claude Code | `/plugin marketplace add kensaurus/skills` then `/plugin install kenji@kenji` |
-| Any agent | `npx @kensaurus/skills --auto` |
+| Any agent | `npx @kensaurus/skills@latest --auto` |
 
 ## Sources
 

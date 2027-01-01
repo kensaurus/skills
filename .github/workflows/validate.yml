@@ -1,24 +1,14 @@
 name: validate
 
+# Every pull request runs this, whatever it touches: main requires these checks,
+# and a required check that never starts would block the merge for good.
+# macOS runs when asked, before a release:
+#   gh workflow run validate.yml --ref <release branch>
 on:
   pull_request:
-    paths:
-      - "skills/**"
-      - "skills-cursor/**"
-      - "commands/**"
-      - "agents/**"
-      - "rules/**"
-      - "bin/**"
-      - "scripts/**"
-      - "mcp/**"
-      - ".mcp.json"
-      - "llms.txt"
-      - "SECURITY.md"
-      - "README.md"
-      - "package.json"
-      - "docs/**"
   push:
     branches: [main]
+  workflow_dispatch:
 
 # A new push to a PR cancels its older run; a run on main is never cancelled.
 concurrency:
@@ -33,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
@@ -47,8 +37,8 @@ jobs:
         run: node scripts/generate-skill-index.mjs --check
       - name: Offline routing ratchet for the /kenji index
         run: node scripts/eval-routing-offline.mjs --check
-      - name: Secret scanner self-test
-        run: node scripts/scan-secrets.mjs --self-test
+      - name: Secret scan (self-test, then every tracked file)
+        run: node scripts/scan-secrets.mjs --self-test && node scripts/scan-secrets.mjs --all
       - name: MCP pin check
         run: node scripts/check-mcp-pins.mjs
       - name: npx package names (offline list)

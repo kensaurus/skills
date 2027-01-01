@@ -11,7 +11,7 @@
 - **What it is:** 167 free recipes, called skills, for AI coding agents such as Claude Code and Cursor. A recipe says what to check, what to test, and when to stop and ask you.
 - **How you use it:** run one command, restart your agent, then type `/kenji` and the job in your own words.
 - **Start here:** `npx @kensaurus/skills@latest --claude` (or `--cursor`, `--codex`, `--gemini`). It writes only to your home folder, and `--uninstall` puts everything back.
-- **Does it help?** On long plans it stops the agent from quitting early. On many ordinary jobs a good agent does as well without it. [The numbers](#-does-it-help) say where.
+- **Does it help?** Sometimes, and it costs more to run. On many ordinary jobs a good agent does as well without it. [The numbers](#-does-it-help) say where.
 - **New to code, or no terminal?** [Start here instead](docs/START-WITHOUT-A-TERMINAL.md). You only click.
 
 ## How it works
@@ -55,13 +55,15 @@ npx @kensaurus/skills@latest --claude --dry-run
 
 **Good to know**
 
-- **You get the 32 everyday skills first.** Add `--profile all` for all 167, or [pick a set](#skill-sets).
+- **You get the 32 everyday skills first.** Claude Code also gets 12 small ones, such as `babysit` and `canvas`, that Cursor already has. Add `--profile all` for all 167, or [pick a set](#skill-sets).
 - **Your own files stay.** Only files with the same name are replaced. For Claude Code it also adds [a stop check](docs/INSTALL.md#the-stop-hook), [notifications and a status line](docs/INSTALL.md#notifications-and-the-status-line). To leave those out, add `--only skills,commands,agents,rules`.
 - **To remove it,** run `npx @kensaurus/skills@latest --uninstall`. It lists what goes, asks first, and puts back the files you had.
 
 [Every option, update and uninstall →](docs/INSTALL.md)
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/say.png" width="28" height="28" alt="" align="absmiddle"> What you can ask for
+
+Type `/kenji` in front, as in the install table. Without it, your agent decides for itself, and for some of these it does the job its own way.
 
 | You say | What runs | What you get |
 |:--|:--|:--|
@@ -82,7 +84,7 @@ More phrases: [cheat sheet](docs/TRIGGER-CHEATSHEET.md). Every skill: [catalog](
 
 ## The check that does not take "done" for an answer
 
-Say "complete everything", and the agent keeps its checklist in a file. Each time it tries to stop, a small script reads that file. While items are open, it sends the agent back to work. After three tries with no progress it lets go, so it can't loop forever. It works in Claude Code and Cursor.
+Say "complete everything", and the agent keeps its checklist in a file. Each time it tries to stop, a small script reads that file. While items are open, it sends the agent back to work. After three tries with no progress it lets go, so it can't loop forever. It works in Claude Code and Cursor. We have not measured how often an agent would have stopped early without it.
 
 <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-gate.gif" width="100%" alt="Terminal capture of real output. The checklist file has two open items and the agent says it is done. The stop check answers decision: block and lists the two items. Once both are checked, it returns an empty object and the agent may stop.">
 
@@ -101,6 +103,7 @@ Sometimes. We gave agents the same job with a skill and without it, and compared
 - **Why 2.20.0 lost:** long reports, and extra work that nobody asked for. Version 2.21.0 rewrites 159 skills because of that, and is now about even with a good agent on its own.
 - **Where it helped:** answers for beginners (the last row), and one job on a small model. In 2.23.0 `research` looks for what else uses the code before it changes it. That kept a nearby feature working in 10 of 15 runs, up from 4 of 15 with the version before. In the runs where the skill loaded, it was 9 of 9, up from 2 of 8. A larger model got it right with both versions.
 - **Where it did not:** the design skills from 2.22.0 are about even, and one payment page came out worse. One for design awards lost all four of its tests, so we left it out.
+- **What it costs:** in our short test jobs in Claude Code, a run with the pack cost about two to four times as much as one without it. The agent reads the skill and does its checks.
 - **What a skill always saves you** is typing the steps, every time.
 - **You may not need this pack** if your agent already does the job well when you just ask, or if your jobs are mostly one-line edits.
 
@@ -115,6 +118,8 @@ Besides the 167 skills there are 63 slash commands, 6 subagents, rules, and sett
 ### Skill sets
 
 Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @kensaurus/skills@latest --recommend "fix flaky tests; speed up the landing page"` names a skill for each job, and writes nothing.
+
+Claude Code gets 12 more with every set.
 
 | Profile | Skills | Installed, with `core` | What it covers |
 |:--------|-------:|----------------------:|:---------------|

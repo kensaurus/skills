@@ -6,8 +6,31 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.24.0] — 2027-01-01
+
+Fixes from a review that asked whether the pack is ready for version 3. It is not, and
+ADR-0030 proposes what version 3 should be. The published 2.23.0 was installed, upgraded and
+removed in empty home folders to find these.
+
 ### Changed
 
+- **Nothing goes to a live backend unless you asked to ship it or said yes.** The
+  `full-stack-ship-discipline` rule, which the default install writes, told the agent to
+  deploy schema "without re-asking". A request to ship is still enough; a request to
+  build is not. Changing real rows or dropping a column always asks. See ADR-0029.
+- **Every command we print or document names a version.** A bare
+  `npx @kensaurus/skills` can run an old copy from the npx cache, and releases before
+  2.22.1 can delete a skill of your own on `--uninstall`. The re-check line after an
+  install names the version that ran. `check-docs-facts` fails on a bare name.
+- **The README says what the pack costs** (about two to four times as much per run in
+  our short tests), that the gain from the stop check is not measured, that the example
+  requests need `/kenji` in front to be sure, and that Claude Code gets 12 skills more.
+- **The routing rule says what to do when a skill is missing.** It names 11 skills that a
+  first install does not have.
+- **`workflow-launch-ready` covers packages, CLIs and plugins,** and `/kenji` lists it
+  and `deploy-npm`.
+- **The install guide gives the plugin's listing limit** and the numbers for a 200K
+  session.
 - **`mushi-health` and `mushi-integration` say how to add Mushi.** Both named a server the
   pack does not bundle and stopped there. They now give the plugin commands for Claude
   Code, a one-click link for Cursor and the page for other editors.
@@ -25,6 +48,13 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ### Fixed
 
+- **CI now scans the repo for keys.** It ran only the scanner's self-test, so a key
+  committed without the local hook would have passed. The scanner also knows OpenAI,
+  Anthropic, Google and more GitHub keys, and no longer skips the security skills. The
+  first full scan found nothing.
+- **Every pull request runs the checks,** not only those that touch certain folders, so
+  `main` can require them. The install tests can run on macOS before a release.
+- **`check-docs-facts` reads options after `@latest`.** It skipped those commands.
 - **The install guide held a copy of its own first half since 2.18.0,** in the middle of
   the table of supported agents, which broke the table. `check:md-structure` now fails
   when a page has the same section twice.

@@ -28,7 +28,7 @@ MCP templates pin semver versions in [`mcp/pinned-versions.json`](mcp/pinned-ver
 
 ## Pre-commit protection
 
-This repo runs `scripts/scan-secrets.mjs` on staged files before commit. It blocks common patterns (GitHub PATs, npm tokens, Stripe live keys, AWS access keys, private key blocks, fal.ai `keyid:keysecret` pairs). Placeholders like `ghp_your_token_here`, `keyid:keysecret`, and `YOUR_*` are allowed.
+This repo runs `scripts/scan-secrets.mjs` on staged files before commit, and CI runs it on every tracked file (`--all`) for each pull request and release. It blocks common patterns (GitHub, OpenAI, Anthropic and Google keys, npm tokens, Stripe live keys, AWS access keys, private key blocks, fal.ai `keyid:keysecret` pairs). Placeholders like `ghp_your_token_here`, `keyid:keysecret`, and `YOUR_*` are allowed.
 
 Enable hooks after clone:
 

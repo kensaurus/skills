@@ -11,13 +11,13 @@ Where kenji is published and how users find it.
 
 | Channel | Command |
 |---------|---------|
-| **npm** (full pack) | `npx @kensaurus/skills --all` |
+| **npm** (full pack) | `npx @kensaurus/skills@latest --all` |
 | **skills.sh** (skills only) | `npx skills add kensaurus/skills` |
 | **Clone (four tools)** | `git clone https://github.com/kensaurus/skills.git && cd skills && node bin/install.mjs --all` |
 | **Clone (Cursor + Claude)** | `git clone https://github.com/kensaurus/skills.git && cd skills && ./install.sh` |
 | **Claude Code plugin** | `/plugin marketplace add kensaurus/skills` then `/plugin install kenji@kenji` |
 
-`npx skills add --all` is **not** the same as `npx @kensaurus/skills --all`. The skills CLI `--all` means “every skill to every detected agent”. The kenji installer `--all` means Cursor + Claude Code + Codex + Gemini, including slash commands.
+`npx skills add --all` is **not** the same as `npx @kensaurus/skills@latest --all`. The skills CLI `--all` means “every skill to every detected agent”. The kenji installer `--all` means Cursor + Claude Code + Codex + Gemini, including slash commands.
 
 Current npm version: see [npm package page](https://www.npmjs.com/package/@kensaurus/skills) or `npm view @kensaurus/skills version`.
 
@@ -66,9 +66,9 @@ Track submission URLs and review status in [PROMOTION.md](PROMOTION.md).
 
 | Channel | Cursor skills | Claude Code | Commands | Agents | Rules | Completion hook | MCP config |
 |---------|:------:|:-----------:|:--------:|:------:|:-----:|:---------------:|:----------:|
-| `npx @kensaurus/skills --antigravity` | No (skills go to Antigravity CLI's `~/.gemini/config/skills`) | No | No | No | No | No | No |
+| `npx @kensaurus/skills@latest --antigravity` | No (skills go to Antigravity CLI's `~/.gemini/config/skills`) | No | No | No | No | No | No |
 | `npx skills add kensaurus/skills` | Yes (project `.agents/skills` by default; `-g` → `~/.cursor/skills`) | only with `-a claude-code` | No | No | No | No | No |
-| `npx @kensaurus/skills` (`--claude` / `--all` / `--auto`) | Yes | Yes (`--claude` / `--all` / `--auto`) | Yes | Yes | Yes | Cursor + Claude Code | Template copy if missing |
+| `npx @kensaurus/skills@latest` (`--claude` / `--all` / `--auto`) | Yes | Yes (`--claude` / `--all` / `--auto`) | Yes | Yes | Yes | Cursor + Claude Code | Template copy if missing |
 | `./install.sh` (clone) | Yes | Yes | Yes | Yes | Yes | Cursor + Claude Code | Template copy if missing |
 | Cursor Marketplace / cursor.directory | Yes | No | Yes | Yes | Yes | Plugin stop hook (`hooks/cursor-hooks.json`) | `.mcp.json` at repo root |
 | Claude Code `/plugin marketplace add kensaurus/skills` | No | Yes (plugin-namespaced skills) | Yes | Yes | No | Plugin Stop hook (`hooks/hooks.json`) | No |
@@ -77,7 +77,7 @@ Use one Claude Code channel for the completion hook: the plugin's Stop hook
 and the one `--claude` merges into `~/.claude/settings.json` run the same
 gate, so installing both blocks twice per stop and halves the loop cap.
 
-Re-check a kenji install without writing: `npx @kensaurus/skills --verify` (add `--all` to include the Claude, Codex, and Gemini destinations, including `~/.agents/skills`). Extra personal files and hooks are allowed; missing or hash-mismatched packaged files fail, and so does a Cursor `hooks.json` or Claude Code `settings.json` that does not register the completion gate.
+Re-check a kenji install without writing: `npx @kensaurus/skills@latest --verify` (add `--all` to include the Claude, Codex, and Gemini destinations, including `~/.agents/skills`). Extra personal files and hooks are allowed; missing or hash-mismatched packaged files fail, and so does a Cursor `hooks.json` or Claude Code `settings.json` that does not register the completion gate.
 
 The installer merges into:
 
@@ -87,7 +87,7 @@ The installer merges into:
 - `~/.cursor/hooks.json` + `~/.cursor/kenji-hooks/` — safely merged (2.0.0+ migrates a pre-2.0.0 `cursor-kenji-hooks/`)
   opt-in completion gate; inert unless a closure state file has actionable
   unchecked items
-- `~/.claude/skills/`, `~/.claude/commands/`, `~/.claude/agents/`, `~/.claude/rules/` — Claude Code (`npx @kensaurus/skills --claude` or `./install.sh --claude`; `.mdc` rules installed as `.md`); `~/.claude/settings.json` gets the same completion Stop hook, a desktop Notification hook, a status line (only if none is set) and `skillListingBudgetFraction` (only if unset), merged in one write
+- `~/.claude/skills/`, `~/.claude/commands/`, `~/.claude/agents/`, `~/.claude/rules/` — Claude Code (`npx @kensaurus/skills@latest --claude` or `./install.sh --claude`; `.mdc` rules installed as `.md`); `~/.claude/settings.json` gets the same completion Stop hook, a desktop Notification hook, a status line (only if none is set) and `skillListingBudgetFraction` (only if unset), merged in one write
 
 Claude Code 2.1.139+ provides the equivalent independent continuation evaluator
 through `/goal`; the `complete-everything` skill includes the recommended goal

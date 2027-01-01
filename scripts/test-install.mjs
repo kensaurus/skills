@@ -1030,6 +1030,12 @@ try {
   expect(countDir(join(profileHome, ".cursor", "agents")) === repoAgents, "--profile core changed the agents group");
   expect(countDir(join(profileHome, ".cursor", "rules")) === repoCursorRules, "--profile core changed the rules group");
   expect(String(profileRun.stdout).includes("--prune"), "--profile core without --prune did not mention --prune");
+  // A bare name can run an old copy from the npx cache, and @latest would report
+  // a newer release as a broken install: the hint names the version that ran.
+  {
+    const { version } = JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8"));
+    expect(String(profileRun.stdout).includes(`npx @kensaurus/skills@${version} --verify`), "the re-check hint does not name the installed version");
+  }
   expect(spawnAs(profileHome, ["--verify", "--profile", "core"]).status === 0, "--verify --profile core failed right after --profile core");
   expect(spawnAs(profileHome, ["--verify"]).status === 0, "--verify without --profile failed on a core-only install");
 
