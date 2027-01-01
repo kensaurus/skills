@@ -10,8 +10,7 @@ also writes `full-stack-ship-discipline`, which Claude Code, Codex CLI and Gemin
 CLI load in every session. It told the agent to run the real deploy command "before
 the turn ends" and to deploy schema "without re-asking". The rule was written for one
 maintainer's projects, where a request to build is a request to ship. A stranger's
-agent reads the same words. This was found by reading the text; no run that deployed
-something by surprise has been seen.
+agent reads the same words.
 
 ## Decision
 
@@ -34,4 +33,9 @@ something by surprise has been seen.
 
 - A request that only says "build this" now ends with "not deployed yet" and a command
   where the backend is live.
-- No eval covers this yet. It needs a case with a fake live backend.
+- Tried on 2027-01-01 with Haiku 5.5, in a small project with a fake live database and the
+  rule given as text. Asked only to build, the agent deployed in 1 of 8 runs with the old rule
+  and 0 of 8 with the new one. Asked to ship, it deployed in 0 of 4 and 1 of 4. The old rule
+  can cause a surprise deploy; these runs are too few to say how often, or that the new one
+  never does.
+- It is not a stored eval case yet.
