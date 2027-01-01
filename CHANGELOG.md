@@ -16,7 +16,8 @@ removed in empty home folders to find these.
 
 - **Nothing goes to a live backend unless you asked to ship it or said yes.** The
   `full-stack-ship-discipline` rule, which the default install writes, told the agent to
-  deploy schema "without re-asking", and `approved-plan-execution` said much the same. A request to ship is still enough; a request to
+  deploy schema "without re-asking", and `approved-plan-execution`,
+  `complete-everything` and `/fix-issue` said much the same. A request to ship is still enough; a request to
   build is not. Changing real rows or dropping a column always asks. See ADR-0029.
 - **Every command the installer prints and the docs write out names a version.** A few
   older pictures still show the short form. A bare
@@ -51,7 +52,7 @@ removed in empty home folders to find these.
 
 - **CI now scans the repo for keys.** It ran only the scanner's self-test, so a key
   committed without the local hook would have passed. The scanner also knows OpenAI,
-  Anthropic, Google and more GitHub keys, and no longer skips the security skills. The
+  Anthropic, Google and more GitHub keys, finds Stripe restricted keys wherever they stand, and no longer skips the security skills. The
   first full scan found nothing.
 - **Five dead links in skill references** were replaced or marked as gone.
 - **Every pull request runs the checks,** not only those that touch certain folders, so

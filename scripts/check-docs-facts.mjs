@@ -76,9 +76,9 @@ for (const name of existsSync(join(root, "plugins/kenji-starter")) ? readdirSync
 
   // Without a version, npx can run an old copy from its cache, and releases
   // before 2.22.1 could delete a user's own skill on --uninstall. Decision
-  // records and articles keep the words they were written with.
+  // records and saved examples keep the words they were written with.
   for (const rel of [...pages, "bin/install.mjs"]) {
-    if (/^docs\/(adr|articles|examples)\//.test(rel)) continue;
+    if (/^docs\/(adr|examples)\//.test(rel)) continue;
     for (const line of read(rel).split("\n")) {
       if (/npx(?: -y)? @kensaurus\/skills(?![@\w-])/.test(line) && !line.includes("without @latest")) {
         errors.push(`${rel}: names npx @kensaurus/skills without @latest: ${line.trim().slice(0, 80)}`);

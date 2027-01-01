@@ -31,7 +31,7 @@ Search for the component, route, or error text named in the issue. Read the surr
 - Make the minimal change that resolves the issue.
 - Follow the repo's existing patterns.
 - If UI: design tokens and `t()` keys — no hardcoded strings or hex colours.
-- If DB or backend: ship the schema change with the code and verify it. Do not stop at a local migration file.
+- If DB or backend: keep the schema change with the code and verify it. Deploy it to a local or staging backend; to a live one when the user asked to ship, else show the command and ask.
 - Do not delete working code to make the fix smaller.
 - Edit surgically: change the lines the fix needs, not the whole file.
 - Add the regression test `workflow-fix-and-ship` calls for (one that would have caught this bug), in the repo's existing test layout; keep scratch checks out of the repo.

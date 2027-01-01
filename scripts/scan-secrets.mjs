@@ -32,7 +32,7 @@ const PATTERNS = [
   { id: 'github_pat_fine', re: /\bgithub_pat_[A-Za-z0-9_]{20,}\b/g },
   { id: 'aws_access_key', re: /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g },
   { id: 'stripe_live', re: /\bsk_live_[A-Za-z0-9]{16,}\b/g },
-  { id: 'stripe_restricted_live', re: /\srk_live_[A-Za-z0-9]{16,}\b/g },
+  { id: 'stripe_restricted_live', re: /\brk_live_[A-Za-z0-9]{16,}\b/g },
   { id: 'npm_token', re: /\bnpm_[A-Za-z0-9]{20,}\b/g },
   { id: 'openai_key', re: /\bsk-[A-Za-z0-9]{20,}T3BlbkFJ[A-Za-z0-9]{10,}\b/g },
   { id: 'openai_project_key', re: /\bsk-(?:proj|svcacct)-[A-Za-z0-9_-]{40,}/g },
@@ -68,8 +68,6 @@ const ALLOWLIST_SUBSTRINGS = [
   '${SUPABASE',
   'xoxb-your',
   '-----BEGIN PRIVATE KEY-----\\n...\\n-----END',
-  'plan-secrets-audit',
-  'never commit',
 ];
 
 function shouldSkipPath(filePath) {
@@ -148,6 +146,8 @@ function runSelfTest() {
     { text: 'NPM_TOKEN=npm_your_token_here', expect: 0 },
     { text: 'export NPM_TOKEN=npm_abcdefghijklmnopqrstuvwxyz123456', expect: 1 },
     { text: 'sk_test_abc123', expect: 0 },
+    { text: `STRIPE_KEY=rk_live_${'a1B2'.repeat(6)}`, expect: 1 },
+    { text: `key: "rk_live_${'a1B2'.repeat(6)}"`, expect: 1 },
     { text: `ANTHROPIC_API_KEY=sk-ant-${'a1B2'.repeat(10)}`, expect: 1 },
     { text: `OPENAI_API_KEY=sk-proj-${'a1B2'.repeat(12)}`, expect: 1 },
     { text: `key: AIza${'a1B2c'.repeat(7)}`, expect: 1 },

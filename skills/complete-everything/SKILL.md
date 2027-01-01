@@ -24,7 +24,7 @@ Neighbors: `burndown-full`.
 
 ## Worked example
 
-> **Observe:** plan shipped the UI; "out of scope" noted the RLS migration file; live API 404s.
+> **Observe:** plan says to ship; it shipped the UI; "out of scope" noted the RLS migration file; live API 404s.
 > **Interpret:** the parked migration is connected — the UI cannot work without it.
 > **Classify:** previously-parked now in scope; deploy+verify the RPC.
 > **Done:** state file ticked with evidence; completion-judge PASS.
@@ -65,6 +65,7 @@ Only these may block execution:
 - destructive production-data operations or irreversible external actions;
 - auth behavior, RLS semantics, secrets, payments, destructive data mutation,
   or an unconfirmed deployment target where project rules require approval;
+- a deploy to a live target that neither the request nor the plan asks for;
 - a genuine product decision with materially different valid outcomes.
 
 Ask one precise question immediately when blocked. Effort, context length, an
@@ -236,9 +237,10 @@ the check turns up a problem you cannot place.
   flourishes; put a fact there or nothing. Keep every fact (`docs-writer`).
 - Speed (fetching, lists, images, heavy rendering): measure before and after on
   the same path (`audit-performance`).
-- Schema, RPC, edge function, RLS, bucket, secret or cron: get the approvals
-  the project requires, deploy to the confirmed target, keep the migration file
-  in the repo, then call it as the client role (`full-stack-ship-discipline`).
+- Schema, RPC, edge function, RLS, bucket, secret or cron: keep the
+  migration file in the repo. Deploy to a local, preview or staging target; to a
+  live one when the request or the plan says to ship, else show the command and
+  ask. Then call it as the client role (`full-stack-ship-discipline`).
 - Rename or migration: a search for the old form returns nothing
   (`burndown-full` for a wide one).
 

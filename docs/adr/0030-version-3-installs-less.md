@@ -12,8 +12,8 @@ The owner has not approved this. Nothing in 2.24.0 depends on it.
 - A run with the pack costs about two to four times as much (`evals/README.md`).
 - A short list of checks added to the agent's own answer won 19 of 24 (ADR-0026).
 - On the maintainer's computer, two skills were 189 of 211 pack skill calls (ADR-0024).
-- The default install writes six rule files. In Claude Code five of them load in every
-  session of every project, about 14,000 bytes.
+- The default install writes six rule files. In Claude Code four of them load in every
+  session of every project, about 9,000 bytes.
 
 ## Proposal
 
