@@ -8,7 +8,7 @@
 
 ## TL;DR
 
-- **What it is:** 167 free recipes, called skills, for AI coding agents such as Claude Code and Cursor. A recipe says what to check, what to test, and when to stop and ask you.
+- **What it is:** 161 free recipes, called skills, for AI coding agents such as Claude Code and Cursor. A recipe says what to check, what to test, and when to stop and ask you.
 - **The two names:** **kensaurus** is the small company that makes it, and **kenji** is the pack. So you install `@kensaurus/skills`, and in your agent you type `/kenji`.
 - **How you use it:** run one command, restart your agent, then type `/kenji` and the job in your own words.
 - **Start here:** `npx @kensaurus/skills@latest --claude` (or `--cursor`, `--codex`, `--gemini`). It writes only to your home folder, and `--uninstall` puts everything back.
@@ -56,7 +56,7 @@ npx @kensaurus/skills@latest --claude --dry-run
 
 **Good to know**
 
-- **You get the 32 everyday skills first.** Add `--profile all` for all 167, or [pick a set](#skill-sets). A profile is a named set of skills.
+- **You get the 26 everyday skills first.** Add `--profile all` for all 161, or [pick a set](#skill-sets). A profile is a named set of skills.
 - **Your own files stay.** Only files with the same name are replaced, and a copy of yours is kept.
 - **It asks you two things:** whether to add [the rules](docs/INSTALL.md#the-two-questions), which your agent reads in every project, and [the helpers](docs/INSTALL.md#the-two-questions), small scripts such as desktop alerts. We recommend yes. The skills work without both.
 - **To remove it,** run `npx @kensaurus/skills@latest --uninstall`. It lists what goes, asks first, and puts back the files you had.
@@ -86,28 +86,27 @@ More phrases: [cheat sheet](docs/TRIGGER-CHEATSHEET.md). Every skill: [catalog](
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/shield.png" width="28" height="28" alt="" align="absmiddle"> Does it help?
 
-Sometimes. We gave agents the same job with a skill and without it, and compared the results.
+Less often than you might hope. On 2 January 2027 we gave Claude Code the same small jobs with and without each of 25 everyday skills. Hidden checks and a second model that didn't know which was which picked the better result.
 
-| What we tested | With the skill | Without it | Tie |
-|:--|--:|--:|--:|
-| Version 2.20.0: 148 jobs on real repositories | 55 | 89 | 4 |
-| Version 2.21.0: 112 of those jobs again, mostly ones the skill had lost | 56 | 51 | 5 |
-| Answers for beginners, with the [starter](docs/START-WITHOUT-A-TERMINAL.md): 24 questions | 19 | 5 | 0 |
+| What we tested | Skill better | Plain better | Tie | Cost with | Cost without |
+|:--|--:|--:|--:|--:|--:|
+| 25 skills, as they were | 12 | 33 | 4 | $12.28 | $5.40 |
+| 14 of the losers, rewritten as short checks, on new jobs | 11 | 13 | 4 | $9.27 | $5.94 |
 
-- **Why 2.20.0 lost:** long reports, and extra work that nobody asked for. Version 2.21.0 rewrites 159 skills because of that, and is now about even with a good agent on its own.
-- **Where it helped:** answers for beginners (the last row), and one job on a small model. In 2.23.0 `research` looks for what else uses the code before it changes it. That kept a nearby feature working in 10 of 15 runs, up from 4 of 15 with the version before. In the runs where the skill loaded, it was 9 of 9, up from 2 of 8. A larger model got it right with both versions.
-- **Where it did not:** the design skills from 2.22.0 are about even, and one payment page came out worse. One for design awards lost all four of its tests, so we left it out.
-- **What it costs:** in our short test jobs in Claude Code, a run with the pack cost about two to four times as much as one without it. The agent reads the skill and does its checks.
-- **What a skill always saves you** is typing the steps, every time.
-- **You may not need this pack** if your agent already does the job well when you just ask, or if your jobs are mostly one-line edits.
+- **What we did:** six skills lost both times, so version 3 removes them. One was our own favorite. For those jobs, just ask your agent.
+- **What a skill does for you:** it saves you typing the steps, and adds a few checks an agent tends to skip. We can't promise a better result.
+- **What it costs:** about 1.6 to 2.3 times as much per job in these tests. In Claude Code, type `/usage` to see each skill's share of your use.
+- **What we don't know:** two tries per test is few, and about 135 skills outside the everyday set have not been tested this way.
+- **You may not need this pack** if your agent already does the job well when you just ask.
+- **For beginners' questions** the small [starter](docs/START-WITHOUT-A-TERMINAL.md) did better: 19 of 24 answers were preferred over the plain ones.
 
-The first two rows ran in Cursor with a Grok model, one run each way. [How we tested, the older tests, and what this doesn't show →](docs/PROOF.md)
+[Every skill's result, how we tested, and the older tests →](docs/PROOF.md) · [The longer story →](docs/WHITEPAPER.md)
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/inside.png" width="28" height="28" alt="" align="absmiddle"> What's inside
 
 <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/skill-anatomy.png" width="100%" alt="What is written in a skill, in five rows. When to use it: fix this bug, it is broken; this one line is all your agent reads until the job comes up. The steps, in order: make the bug happen, find the cause, fix it, test it again. What to prove: the bug is gone and the checks were run again after the last change. When to stop and ask: before it touches your live site, real users' data, money or keys. What to tell you: what changed, what was checked, and what was not.">
 
-Besides the 167 skills there are 58 slash commands, 6 subagents, rules, and settings for connecting tools such as Supabase. The skills come from React, Next.js and Supabase projects; most work on any stack. [Reference →](docs/REFERENCE.md)
+Besides the 161 skills there are 58 slash commands, 6 subagents, rules, and settings for connecting tools such as Supabase. The skills come from React, Next.js and Supabase projects; most work on any stack. [Reference →](docs/REFERENCE.md)
 
 ### Skill sets
 

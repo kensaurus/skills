@@ -104,7 +104,7 @@
       <div class="label">161 agent skills, 58 slash commands, 6 subagents</div>
     </div>
     <h1>Say the job.<br>Your agent follows the <span class="hl">written steps</span>.</h1>
-    <p class="lead">A skill is a recipe for your AI agent. This is a free pack of 167, for <b>Claude Code, Cursor, Codex CLI, and Gemini CLI</b>.</p>
+    <p class="lead">A skill is a recipe for your AI agent. This is a free pack of 161, for <b>Claude Code, Cursor, Codex CLI, and Gemini CLI</b>.</p>
     <pre><code>npx @kensaurus/skills@latest --auto</code></pre>
     <p class="cap">Then remember one command: <code>/kenji</code> and the job in your own words. It picks the skill that fits.</p>
     <h2>NO TERMINAL? START HERE</h2>
@@ -113,8 +113,7 @@
     <img class="hero" src="./how-it-works.gif" width="1200" height="675" alt="A short film in four steps. 1, you type /kenji the login page is broken. 2, kenji finds the written steps for that job among many, here Fix a bug. 3, your AI agent does them in order: make the bug happen, find the cause, fix it, test it again. 4, you see an example report and decide whether it goes live. A skill is a recipe for your AI agent.">
     <p class="cap">1. You say the job. 2. kenji finds the written steps for it. 3. Your agent does them in order. 4. You see the proof and decide.</p>
     <img class="hero" src="./skill-anatomy.png" width="1200" height="820" alt="What is written in a skill: when to use it, the steps in order, what to prove, when to stop and ask, and what to tell you.">
-    <h2>BEFORE AND AFTER</h2>
-    <img class="hero" src="./before-after.gif" width="1200" height="630" alt="Before and after. Without a skill, you type the steps every time, and on a long plan you check each item yourself. With kenji skills, you type /kenji CI is red, the steps are already written, and on a long plan a stop check sends the agent back until it is done.">
+    <h2>A REAL RUN</h2>
     <nav>
       <a href="https://github.com/kensaurus/skills">GitHub</a>
       <a href="https://www.npmjs.com/package/@kensaurus/skills">npm</a>
@@ -123,15 +122,8 @@
     </nav>
     <img class="hero" src="./capture-fix.gif" width="960" height="537" alt="Terminal capture of a real run. /kenji CI is red, get the tests passing. The agent picks workflow-green-repo, finds 1 of 3 tests passing, fixes the code and not the tests, and ends with 3 of 3 passing.">
     <p class="cap">A real run on a small demo project with two failing tests. It took 21 seconds. Some lines are left out to fit.</p>
-    <h2>THE COMPLETION GATE</h2>
-    <img class="hero" src="./gate-diagram-en.png" width="1200" height="470" alt="Diagram of the completion gate. 1, the state file holds the checklist on disk. 2, the Stop hook runs when the agent tries to stop and sends it back while items are open, giving up after three tries with no progress. 3, when every item is checked, a judge in a fresh context compares the request, the diff, and test evidence, and returns PASS, CONTINUE, or BLOCKED.">
-    <img class="hero" src="./capture-gate.svg" width="920" height="550" alt="Animated capture of real output. The state file has two open items and the agent says it is done. The Stop hook returns decision: block and lists the two items. Once both are checked, the hook returns an empty object and the agent may stop.">
-    <h2>PROOF, NOT PROMISES</h2>
-    <p class="cap">The same request, sent with the pack and without it. A judge model votes three times on each reply. An excerpt of real output from one run on 2026-12-05.</p>
-    <img class="hero" src="./capture-evals.svg" width="920" height="470" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The auth audit and the direct-coding case score 1.00 both ways.">
-    <p class="cap">Scored by outcome since 2.17.0: over every stored result the pack rescued one of 10 paired task cases and broke none, at $0.30 a success against $0.13 without it.</p>
-    <p class="cap">Every skill is under an 18,000-byte line, so it stays whole after Claude Code compacts a long session.</p>
-    <img class="hero" src="./sizes-chart-en.svg" width="1200" height="582" alt="Animated bar chart. Six skills shrink from their 2.8.1 size to their 2.9.0 size, all below an 18,000-byte safety line. The largest, mobile-rn-screen, goes from 23,448 to 16,530 bytes.">
+    <h2>DOES IT HELP?</h2>
+    <p>Less often than you might hope. In January 2027 we gave Claude Code the same small jobs with and without each of 25 everyday skills. Plain Claude Code won 33 of 49, for less than half the cost. We rewrote the 14 weakest, tested them on new jobs, and removed the six that lost again. <a href="https://github.com/kensaurus/skills/blob/main/docs/PROOF.md">Every result, and what it doesn't show</a>.</p>
     <h2>OTHER WAYS TO INSTALL</h2>
     <ul>
       <li>A first install gets the 26 skills of the daily loop. Every skill: <code>npx @kensaurus/skills@latest --auto --profile all</code></li>

@@ -100,6 +100,23 @@ and line was failed for that, so the judge now accepts either.
 
 Run them after changing a skill body, three runs per case: `claude plugin eval . --case "task-*" --runs 3 --no-publish` (about $4.40 a set). To compare two versions, run the same command in a checkout of each and compare the WITH column; one run per case is too noisy to compare.
 
+## Blind comparison, January 2027
+
+For version 3, 25 core skills were compared with plain Claude Code: same job, same repo copy, Claude
+Sonnet, two pairs a round. Hidden checks decided first, then a blind judge in both orders. Results per
+skill are in [docs/PROOF.md](../docs/PROOF.md). Totals:
+
+| Round | Pairs | Won | Lost | Tied | Cost with | Cost without |
+|:--|--:|--:|--:|--:|--:|--:|
+| 1: 25 skills as in 2.24 | 49 | 12 | 33 | 4 | $12.28 | $5.40 |
+| 3: 14 rewritten skills, new app, other author | 28 | 11 | 13 | 4 | $9.27 | $5.94 |
+
+Round 2 was thrown away unread: one author had written both the skills and the jobs. One pair of
+`audit-performance` in round 1 gave no answer. Costs leave out the judge.
+
+**Before you compare a skill yourself:** let someone who has not read the skill write the job and the
+checks, freeze the skill's text first, and write down the rule for dropping it before you run anything.
+
 ## Score by outcome
 
 A skill that loads more often is not better unless more tasks pass. After a

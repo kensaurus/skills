@@ -1,6 +1,6 @@
 # 0024. Improve the skills that run, where they run
 
-Status: Accepted            Date: 2026-12-25
+Status: Accepted; decision 2 superseded by ADR-0030            Date: 2026-12-25
 
 ## Context
 

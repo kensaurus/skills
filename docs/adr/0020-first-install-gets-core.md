@@ -1,6 +1,6 @@
 # 0020. A first install gets core
 
-Status: Accepted            Date: 2026-12-20
+Status: Accepted; amended by ADR-0030            Date: 2026-12-20
 Supersedes: ADR-0016 decision 2, "`all` stays the default"
 
 ## Context

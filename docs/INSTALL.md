@@ -63,7 +63,7 @@ Skills, commands and subagents do nothing until you or your agent call them. Two
 <summary><b>Claude Code</b></summary>
 
 - **Claude Code** loads every file in `~/.claude/rules/` in every project, except rules with a `paths:` field, which load only when matching files are open ([Claude Code memory docs](https://code.claude.com/docs/en/memory)).
-- **Claude Code plugin.** Instead of the installer, you can run `/plugin marketplace add kensaurus/skills` and then `/plugin install kenji@kenji`. The plugin always brings all 167 skills, and it can't change your settings. Their descriptions are longer than Claude Code's default limit, so the skills you use least show by name only. On a 1M-token session, `"skillListingBudgetFraction": 0.03` in `~/.claude/settings.json` keeps every description. On a 200K one that is not enough: use the installer, which starts with the small `core` set and keeps most descriptions.
+- **Claude Code plugin.** Instead of the installer, you can run `/plugin marketplace add kensaurus/skills` and then `/plugin install kenji@kenji`. The plugin always brings all 161 skills, and it can't change your settings. Their descriptions are longer than Claude Code's default limit, so the skills you use least show by name only. On a 1M-token session, `"skillListingBudgetFraction": 0.03` in `~/.claude/settings.json` keeps every description. On a 200K one that is not enough: use the installer, which starts with the small `core` set and keeps most descriptions.
 
 </details>
 

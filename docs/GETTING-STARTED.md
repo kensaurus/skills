@@ -6,7 +6,7 @@ For people who have never used an agent skill. You don't need to be a programmer
 
 An AI coding agent is a program that can read and change the files of an app when you ask it to. Claude Code and Cursor are two of them. Ask one to "fix the login page", and it decides by itself how careful to be: it may test the fix, or it may not.
 
-A **skill** is a recipe for that agent. Somebody has written down what to check first, what to do in which order, what to test, and when to stop and ask you. **kenji skills** is a pack of 167 recipes, and `/kenji` finds the right one for you.
+A **skill** is a recipe for that agent. Somebody has written down what to check first, what to do in which order, what to test, and when to stop and ask you. **kenji skills** is a pack of 161 recipes, and `/kenji` finds the right one for you.
 
 **kensaurus** is the small company that makes it, and **kenji** is the pack. That is why you install `@kensaurus/skills` and then type `/kenji`.
 
@@ -56,7 +56,7 @@ npx @kensaurus/skills@latest --auto
 
 That finds the agents on your machine and installs the skills for each one. It asks whether to add two parts that work on their own, the rules and the helper scripts ([what they are](INSTALL.md#the-two-questions)). We recommend yes, and the skills work without them. Then it checks every copied file. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills@latest --verify --auto`.
 
-**Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 161 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
+**Want more?** A first install gets `core`, the 26 skills that cover the daily loop. The full pack is 161 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
 
 **Skills only** (no `/commands` — Vercel skills CLI, current project by default):
 
@@ -206,12 +206,10 @@ Skills-only refresh: `npx skills add kensaurus/skills` (does not update slash co
 No, for most skills. Skills that talk to Sentry, Supabase, or Langfuse tell you when they need API keys.
 
 **Will this slow my agent down or cost more?**
-A little, and you control it. A skill's full text loads only when it runs. What rides in every request is a one-line description of each installed skill: about 39,000 characters for the full pack. A profile install (`--profile core`) is a small fraction of that. `/kenji` and `/handoff` are not in that listing at all. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
+Yes, while a skill runs. In our tests a job with a skill cost about 1.6 to 2.3 times as much as the same job without one. The rest of the time only a one-line description of each installed skill rides along: about 37,000 characters for the full pack, a small part of that for the 26 everyday skills. In Claude Code, type `/usage` to see how much of your use came from each skill. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
 
 **Does it actually help?**
-We test it. The same request goes to the agent with the pack and without it, and a judge model grades each reply. Most cases pass with or without the pack, because current models already handle them. Where they differ, the results are in the README, three runs per case. Every skill is also short enough to stay whole after Claude Code compacts a long session. Details and the real output: [Proof, not promises](PROOF.md).
-
-<img src="screenshots/capture-evals.svg" width="100%" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The auth audit and the direct-coding case score 1.00 both ways.">
+Less often than you might hope. In January 2027 we gave Claude Code the same small jobs with and without each of 25 everyday skills. The plain agent won more often. We rewrote the weakest skills, tested them again on new jobs, and removed the six that lost twice. Every result is in [Proof](PROOF.md).
 
 **Can I remove skills I don't need?**
 Yes. `npx @kensaurus/skills@latest --auto --profile core --prune` keeps the core set and removes the rest of this pack's skills, after copying them to a `.kenji-pruned/` backup folder. It removes by folder name, so a skill of yours with a name this pack does not ship is never touched.

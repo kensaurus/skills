@@ -1,6 +1,83 @@
-# Proof, not promises
+# Proof: what the tests say
 
-A skill earns its place only if the agent does better with it than without it. Six task evals send the same request with the pack and without it, and a judge model votes three times on each reply. The capture is an excerpt of real output from one run on 2026-12-05.
+**Short answer:** for most jobs we tested, Claude Code did as well or better without the skill, and for less money. We removed the six skills that lost twice. For the rest, a skill saves you typing the steps; we can't promise a better result.
+
+## Version 3: every everyday skill against plain Claude Code
+
+On 2 January 2027 we tested 25 of the 32 skills in the core set. (The other seven need a browser, a build, a deploy or a conversation, or only point to other skills.)
+
+**How it worked.** The same job went to Claude Code twice, each time in a fresh copy of the same small app: once with `/skill-name` in front and the core set installed, once without the pack. The model was Claude Sonnet. Hidden checks ran on the result first. If both sides passed the same number, a second model compared the two without knowing which was which, twice, with the order swapped. If its two answers disagreed, we called it a tie. We wrote the rule for dropping a skill before the first run.
+
+| | Skill better | Plain better | Tie | Cost with | Cost without |
+|:--|--:|--:|--:|--:|--:|
+| Round 1: 25 skills as they were in 2.24 | 12 | 33 | 4 | $12.28 | $5.40 |
+| Second test: 14 of them, rewritten as short checks, on an app and jobs they had never met | 11 | 13 | 4 | $9.27 | $5.94 |
+
+**What we did with it.** The 14 skills that won nothing in round 1 were rewritten as short lists of checks and tested again. Six won nothing again and lost at least once, so they left the pack. Eight won at least one pair and stayed.
+
+<details>
+<summary><b>Result for each skill</b> (won-lost-tied, and the average cost of a run in its last test)</summary>
+
+| Skill | Round 1 | Second test | With | Without | Now |
+|:--|:-:|:-:|--:|--:|:--|
+| `audit-code-quality` | 1-0-1 | – | $0.25 | $0.13 | kept |
+| `audit-code-review` | 0-2-0 | 1-1-0 | $0.33 | $0.21 | kept, rewritten |
+| `audit-performance` | 0-1-0 | 2-0-0 | $0.27 | $0.13 | kept, rewritten |
+| `audit-security` | 0-2-0 | 0-1-1 | $0.28 | $0.22 | removed |
+| `burndown-full` | 1-1-0 | – | $0.17 | $0.10 | kept |
+| `complete-everything` | 0-2-0 | 0-1-1 | $1.25 | $0.66 | removed |
+| `debug-error` | 0-2-0 | 0-2-0 | $0.20 | $0.13 | removed |
+| `docs-adr` | 0-2-0 | 0-2-0 | $0.15 | $0.10 | removed |
+| `docs-writer` | 1-1-0 | – | $0.13 | $0.07 | kept |
+| `research` | 1-1-0 | – | $0.15 | $0.09 | kept |
+| `test-red-team` | 1-1-0 | – | $1.33 | $0.32 | kept |
+| `test-unit` | 0-2-0 | 2-0-0 | $0.29 | $0.18 | kept, rewritten |
+| `workflow-build-feature` | 2-0-0 | – | $0.26 | $0.10 | kept |
+| `workflow-coding-discipline` | 0-2-0 | 1-0-1 | $0.17 | $0.14 | kept, rewritten |
+| `workflow-fix-and-ship` | 1-1-0 | – | $0.26 | $0.10 | kept |
+| `workflow-git-commit` | 2-0-0 | – | $0.09 | $0.06 | kept |
+| `workflow-green-repo` | 0-2-0 | 1-0-1 | $0.21 | $0.15 | kept, rewritten |
+| `workflow-grilling` | 0-0-2 | – | $0.13 | $0.07 | kept |
+| `workflow-housekeep` | 0-2-0 | 0-2-0 | $0.28 | $0.24 | removed |
+| `workflow-onboard` | 0-1-1 | 1-1-0 | $0.16 | $0.20 | kept, rewritten |
+| `workflow-pr` | 1-1-0 | – | $0.09 | $0.06 | kept |
+| `workflow-quality-gate` | 0-2-0 | 2-0-0 | $0.38 | $0.20 | kept, rewritten |
+| `workflow-refactor` | 0-2-0 | 1-1-0 | $0.29 | $0.20 | kept, rewritten |
+| `workflow-release-prep` | 0-2-0 | 0-2-0 | $0.37 | $0.21 | removed |
+| `workflow-spec-tdd` | 1-1-0 | – | $0.17 | $0.12 | kept |
+
+</details>
+
+**Where the plain agent won.** Mostly because the skill made it do or write more than was asked: extra files, a longer report, a rule nobody requested. On the hidden checks the two sides were usually equal.
+
+**What this does not show.**
+
+- Two pairs per test is very few. "Won 2-0" is not proof that a skill helps, and a lost pair can be bad luck. The rule filters out skills that never win; it does no more.
+- The two rows can't be compared. The second test holds only skills that had lost, on another app with other jobs, so it does not prove that the rewrites made them better.
+- These were small jobs on one small app, with one model. Long jobs, other models and other agents may differ.
+- The setup blocked some commands, and the side with the skill ran into that more often (72 times against 45 in the second test).
+- We repaired the judge once after seeing round 1, because hiding skill names had damaged some texts. All 49 pairs were judged again.
+- A second round was thrown away unread: the same author had written the skills and the jobs, and the skills gave away the answers. A separate agent then wrote new jobs. It had seen the skills' names and one-line descriptions, not their text.
+- Removing six skills changed a few lines in those that named them. `workflow-fix-and-ship` lost its separate debugging step that way. Those lines were not tested again.
+- **The other skills, about 135, have not been tested this way.** They are in the optional sets, and they are untested, not proven.
+
+**What others found.** One study of 98 public skills found no statistically significant effect for 92 of them on software jobs ([SWE-Skills-Bench](https://arxiv.org/abs/2603.15401)). Another, with skills picked for its 87 tasks, saw the share of solved tasks rise from 33.9% to 50.5%, most with short, focused skills ([SkillsBench](https://arxiv.org/abs/2602.12670)). Both fit what we saw: a skill helps when it holds something the agent would otherwise miss.
+
+## See what it costs you
+
+- **In Claude Code, type `/usage`.** On a subscription it shows the share of your recent use that came from each skill, subagent and plugin. The numbers are estimates from this computer. A share is not a saving: it does not tell you what the job would have cost without the skill.
+- **To know whether a skill pays off, run the job both ways.** With this repository checked out, `claude plugin eval` runs a case with and without the pack, and `npm run eval:score` prints the cost of each success on both sides.
+- We found no honest way to show "you saved X" while you work. That number needs the run that did not happen.
+
+---
+
+# Older tests
+
+These are kept as they were written. Some name skills that are no longer in the pack.
+
+## Short task evals, December 2026
+
+Six task evals send the same request with the pack and without it, and a judge model votes three times on each reply. The capture is an excerpt of real output from one run on 2026-12-05.
 
 <img src="screenshots/capture-evals.svg" width="100%" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The summary table shows the auth audit and the direct-coding case at 1.00 both ways, and the debugging case at 1.00 with the pack and 0.00 without, a difference of plus 1.00. Three cases, mean difference plus 0.33, 49 seconds, 77 cents.">
 
