@@ -56,7 +56,7 @@ npx @kensaurus/skills@latest --auto
 
 That finds the agents on your machine and installs the skills for each one. It asks whether to add two parts that work on their own, the rules and the helper scripts ([what they are](INSTALL.md#the-two-questions)). We recommend yes, and the skills work without them. Then it checks every copied file. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills@latest --verify --auto`.
 
-**Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 162 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
+**Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 161 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
 
 **Skills only** (no `/commands` — Vercel skills CLI, current project by default):
 
@@ -151,7 +151,7 @@ build the feature from those decisions
 
 `workflow-build-feature` takes over: spec → failing test → code → smoke test → PR.
 
-When you ask it to finish a whole plan (`complete everything`), a gate checks the moment the agent tries to stop. This is real output from that gate; only the `agent` line was added:
+When one change has to reach every file (`/burndown-full`), the optional stop check looks at the checklist each time the agent tries to stop. This is real output from that gate; only the `agent` line was added:
 
 <img src="screenshots/capture-gate.svg" width="100%" alt="Animated capture of real output. The state file has two open items and the agent says it is done. The Stop hook returns decision: block and lists the two items. Once both are checked, the hook returns an empty object and the agent may stop.">
 
@@ -176,11 +176,10 @@ You can also describe the task directly. A few phrases that do a lot of work:
 | `build a feature: user notifications` | Spec → TDD → implement → smoke → PR |
 | `fix this Sentry error and ship it` | Triage → reproduce → fix → verify → PR |
 | `is this ready to ship?` | Adversarial test + security + bundle + perf |
-| `prepare this for a PR` | Review dirty tree → commit → push → open PR (does not merge) |
 | `monkey-test as guest and logged-in, ticket every real bug, then lock a Playwright pass on the worst ones` | Wander twice → tickets → lock the worst bugs |
 | `grill me about this plan` | One question at a time until you're aligned |
-| `audit my app's security` | OWASP-style findings with file:line |
-| `complete everything` | Close the plan — no parked leftovers |
+| `make a security plan for my app` | Findings by severity and a plan to approve |
+| `it stopped halfway, apply this everywhere` | One change, in every file that needs it |
 
 Full phrase list → [TRIGGER-CHEATSHEET.md](TRIGGER-CHEATSHEET.md). Plan loops (approve before edits) → [PLAN-LOOPS.md](PLAN-LOOPS.md).
 

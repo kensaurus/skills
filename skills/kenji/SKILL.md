@@ -62,7 +62,6 @@ check, review or report, run them report-only: no edits, findings first, then as
 | Make a mobile app feel native | `enhance-mobile-native-feel` | Native tabs, sheets, haptics, motion |
 | Prove a change works in the browser | `test-playwright` | A headed test pass on this session's diff |
 | Get every check green | `workflow-green-repo` | Typecheck, lint, tests, and build passing |
-| Finish a plan with nothing parked | `complete-everything` | Every item closed and judged done |
 | Open a pull request and get it green | `workflow-pr` | A PR with a full description; it does not merge |
 | Deploy and watch it | `workflow-ship-and-observe` | Live revision confirmed, rollback if it breaks |
 | Know if an app or package is ready to launch | `workflow-launch-ready` | A yes or no, with what blocks it |
@@ -74,8 +73,9 @@ check, review or report, run them report-only: no edits, findings first, then as
 
 Do these yourself, the way you would without this pack, and say in one line that no
 skill is needed: find the cause of one error, check a small app for security holes,
-clean up a repo, write down a decision, get the working tree ready for a pull request.
-In our blind tests that gave the better answer, for less money.
+finish every item of a plan, clean up a repo, write down a decision, get the
+working tree ready for a pull request. In our blind tests the
+answer was as good or better that way, for less money.
 
 ## When the skill is not installed
 

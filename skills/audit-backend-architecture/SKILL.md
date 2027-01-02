@@ -243,4 +243,3 @@ recommending a service split that yields a **distributed monolith** (shared DB +
 - `audit-db-schema` — the data-model side of CQRS / event sourcing / outbox tables / db-per-service
 - `backend-db-performance` — cache-aside, query optimization, read replicas for hot paths
 - `workflow-refactor` — hexagonal restructure and strangler-fig migration; modular-monolith boundaries
-- `complete-everything` — close the audited gaps to done with verification

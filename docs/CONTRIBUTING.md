@@ -43,7 +43,6 @@ migration):
 |:-----|:------------------------|
 | `research` | User-invoked protocol; `/research` is the picker entry |
 | `handoff` | `disable-model-invocation: true` — only `/handoff` matters |
-| `complete-everything` | Stop hook + `.cursor/complete-everything-state.md` are path-coupled |
 | `burndown-full` | Stop hook + `.cursor/burndown-state.md` are path-coupled |
 
 Examples: `audit-performance`, `backend-realtime`, `mobile-rn-screen`.

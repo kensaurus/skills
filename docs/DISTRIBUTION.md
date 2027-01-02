@@ -90,8 +90,7 @@ The installer merges into:
 - `~/.claude/skills/`, `~/.claude/commands/`, `~/.claude/agents/`, `~/.claude/rules/` — Claude Code (`npx @kensaurus/skills@latest --claude` or `./install.sh --claude`; `.mdc` rules installed as `.md`); `~/.claude/settings.json` gets `skillListingBudgetFraction` (only if unset) and, if the person says yes, the completion Stop hook, a desktop Notification hook and a status line (only if none is set), merged in one write. Rules and hooks are written only after a yes
 
 Claude Code 2.1.139+ provides the equivalent independent continuation evaluator
-through `/goal`; the `complete-everything` skill includes the recommended goal
-condition.
+through `/goal`.
 
 MCP templates live in the repo under `mcp/` — copy `mcp/mcp.json.template` to `~/.cursor/mcp.json` and set `FIRECRAWL_API_KEY`, `CONTEXT7_API_KEY`, `SUPABASE_ACCESS_TOKEN`, and `SUPABASE_PROJECT_REF` in the environment. Slack/Notion in the full template still use `YOUR_*`. See [mcp/README.md](../mcp/README.md).
 

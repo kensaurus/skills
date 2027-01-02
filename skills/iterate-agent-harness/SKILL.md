@@ -31,7 +31,7 @@ skill converts a single failure into a durable guard plus a regression check.
 
 ## Worked example
 
-> **Observe:** agent said complete-everything was done; `.cursor/complete-everything-state.md` still has 12 unchecked items.
+> **Observe:** agent said the burndown was done; `.cursor/burndown-state.md` still has 12 unchecked items.
 > **Interpret:** false completion — no harness stopped the claim.
 > **Classify:** false completion; gap is an unwired or skippable completion gate.
 > **Fix:** add a hook test that fails while unchecked items remain; confirm it fails on this tree; then wire the hook. Do not delete the open items to go green.
@@ -139,6 +139,6 @@ Lesson recorded: <where>
 
 - `verification-before-completion` — the evidence discipline guards enforce
 - `completion-judge` — independent verdict that catches false completion
-- `complete-everything` / `burndown-full` — the closure loops guards protect
+- `burndown-full` — the closure loops guards protect
 - `create-skill` / `create-rule` / `create-hook` — build the new guard
 - `meta-skill-creator` — author or refine a skill correctly

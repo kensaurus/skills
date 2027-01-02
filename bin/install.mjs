@@ -983,8 +983,8 @@ function pruneRenamedSkills(skillsDest, label) {
  *  and won none (ADR-0030, docs/PROOF.md). An update moves the user's copy to
  *  ~/.kenji/kept, edits included. */
 const RETIRED = {
-  skills: ['audit-security', 'debug-error', 'docs-adr', 'workflow-housekeep', 'workflow-release-prep'],
-  commands: ['adr.md', 'debug-issue.md', 'release-prep.md', 'update-deps.md'],
+  skills: ['audit-security', 'complete-everything', 'debug-error', 'docs-adr', 'workflow-housekeep', 'workflow-release-prep'],
+  commands: ['adr.md', 'complete-everything.md', 'debug-issue.md', 'release-prep.md', 'update-deps.md'],
 };
 
 const retiredNow = new Set();
@@ -1425,12 +1425,12 @@ const PART_TEXT = {
   extras: (tools) => (tools.includes('claude')
     ? [
       `Helpers for ${toolText(tools)}: small scripts that run on this computer. They send nothing anywhere.`,
-      'Stop check: keeps the agent working until its checklist is done, only after you say "complete everything".',
+      'Stop check: keeps the agent working until its checklist is done, only while it runs /burndown-full.',
       'Desktop alerts: tell you when Claude Code needs an answer. Status line: shows model, cost and usage.',
     ]
     : [
       'Stop check for Cursor: a small script that runs on this computer and sends nothing anywhere.',
-      'It keeps the agent working until its checklist is done, only after you say "complete everything".',
+      'It keeps the agent working until its checklist is done, only while it runs /burndown-full.',
     ]),
 };
 const PART_FLAG = { rules: 'rules', extras: 'extras' };
@@ -3286,7 +3286,7 @@ if (isDryRun) {
     if (r.mcpInstalled) console.log(`✓ MCP template written to ${join(r.base, 'mcp.json')} — edit it to add your API keys.`);
     if (r.hookStatus && !r.hookStatus.startsWith('skip') && (!r.claudeSettings || r.claudeSettings.gate === 'installed')) {
       const where = r.target === 'Cursor' ? 'hooks.json' : 'settings.json';
-      console.log(`✓ Stop check is in ${join(r.base, where)}. It does nothing until you say "complete everything"; then it sends the agent back to work until its checklist is done, or after three tries with no progress.`);
+      console.log(`✓ Stop check is in ${join(r.base, where)}. It does nothing until you run /burndown-full; then it sends the agent back to work until its checklist is done, or after three tries with no progress.`);
     }
     if (r.claudeSettings) {
       const s = r.claudeSettings;

@@ -192,7 +192,6 @@ remediation is human-reviewed, runs at high effort, and keeps the `approved-plan
 - `data-pipeline` — reconciliation/settlement ingestion jobs
 - the Stripe plugin skills (`stripe-best-practices`, `connect-recommend`, `upgrade-stripe`) — Stripe-specific integration
 - `audit-monetization-iap` — StoreKit / Play Billing / RevenueCat (not Stripe/web)
-- `complete-everything` — close audited gaps to done with verification (human-reviewed for payment code)
 
 ## Further reading
 

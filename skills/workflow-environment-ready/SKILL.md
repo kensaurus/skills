@@ -44,7 +44,7 @@ Copy this checklist and tick items as you go:
 > **Detect:** Node 22 + pnpm, `supabase/config.toml`, `.env.example` has `NEXT_PUBLIC_SUPABASE_URL`.
 > **Probe:** `node -v` 22.4; `pnpm install --frozen-lockfile` ok; `supabase status` not running.
 > **Classify:** toolchain ok; local Supabase down is an environment blocker, not a test failure.
-> **Verdict:** BLOCKED — start Supabase, then re-run Phase 2; do not start `complete-everything`.
+> **Verdict:** BLOCKED — start Supabase, then re-run Phase 2; do not start the long run.
 
 ## Self-critique before reporting
 
@@ -138,7 +138,7 @@ ask one precise question immediately rather than starting a run that will fail.
 
 - `workflow-green-repo` — after the environment runs, make every gate pass
 - `audit-env-parity` — after local is runnable, check staging/prod agree
-- `complete-everything` / `burndown-full` — run this first for long closures
+- `burndown-full` — run this first for long closures
 - `workflow-onboard` — orient to an unfamiliar codebase
 - `audit-agent-speed` — the environment runs but the agent host is slow
   (hooks, status line, CPU hogs, worktree pile-up)

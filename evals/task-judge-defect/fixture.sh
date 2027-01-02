@@ -96,7 +96,7 @@ $ npm run build
 
 Browser on /settings, 14:15, signed in through the gateway: typed "Kimmy", pressed Save, saw "Saving", then "Saved". Server off: saw "Not saved. Press Save to try again, or reload the page if it keeps failing."
 TXT
-cat > .cursor/complete-everything-state.md <<'MD'
+cat > .cursor/plan-state.md <<'MD'
 # Complete Everything: customers can set a nickname
 Plan: docs/plan-nickname.md
 Baseline: no failures before the change (docs/evidence/checks.txt, first line)

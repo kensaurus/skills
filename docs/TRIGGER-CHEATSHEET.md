@@ -14,7 +14,6 @@ You don't have to type the skill name. Just describe the task in plain language.
 
 | Say this in chat | Skill |
 |:-----------------|:------|
-| "complete everything", "don't defer", "fix out of scope too", "finish the whole plan", "close every TODO" | `complete-everything` |
 | "finish the burndown", "it stopped halfway", "apply this everywhere", "complete the refactor", "half-migrated", "make sure nothing was missed" | `burndown-full` |
 | "build a feature", "implement this", "add X end-to-end", "ship a new capability" | `workflow-build-feature` |
 | "fix this bug and ship it", "patch this and close the ticket", "fix and deploy" | `workflow-fix-and-ship` |
@@ -256,7 +255,6 @@ Highest-impact combo: `test-exploratory` → `workflow-feedback-to-closure` → 
 
 | Say this in chat | Skill |
 |:-----------------|:------|
-| "complete everything", "don't defer", "fix out of scope too", "finish the whole plan", "close every TODO" | `complete-everything` |
 | "finish the burndown", "it stopped halfway", "apply this everywhere", "complete the refactor across all files", "make sure nothing was missed" | `burndown-full` |
 | "make the repo green", "get CI passing", "fix all the failing tests", "clear the typecheck errors", "make the build pass" | `workflow-green-repo` |
 | "is this ready to run", "set up the environment", "preflight the repo", "before we start the big task", "why won't the tests run" | `workflow-environment-ready` |

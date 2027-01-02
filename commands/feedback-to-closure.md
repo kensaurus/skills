@@ -22,7 +22,7 @@ Follow the **`workflow-feedback-to-closure`** skill end to end. In brief:
    (and `gh issue create` when a tracker is used).
 4. **Prioritize** by impact × severity ÷ effort.
 5. **Fix through the right skill** — `workflow-fix-and-ship`,
-   `complete-everything`, `debug-fe-be-integration`, or `workflow-green-repo`;
+   `debug-fe-be-integration`, or `workflow-green-repo`;
    add a regression test.
 6. **Verify and close** only after the fix is confirmed where the user hit it;
    resolve linked Sentry/tracker issues. Closing before live verification is

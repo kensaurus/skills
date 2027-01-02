@@ -13,7 +13,6 @@ fire?
 | `route-fix-and-ship` | "The login endpoint returns 401 for valid users. Fix this bug and ship it." | `workflow-fix-and-ship` |
 | `route-code-review` | "Review my changes on this branch before I open the PR." | `audit-code-review` |
 | `route-research` | "Look up the current docs before we upgrade the data-fetching library." | `research` |
-| `route-complete-everything` | "Complete everything in the approved plan. Do not defer anything." | `complete-everything` |
 | `route-green-repo` | "Typecheck, lint and tests all fail. Get the whole repo green." | `workflow-green-repo` |
 | `route-humanize` | "The README sounds like a robot. Humanize it." | `docs-writer` |
 | `route-ship-observe` | "Ship it to production and watch it." | `workflow-ship-and-observe` |
@@ -45,8 +44,8 @@ limit and was not graded.
 
 ## Task cases
 
-Twenty-one cases check what a skill or subagent makes Claude do, not only that it
-fires (ADR-0018). Seven carry their code inline, so no scaffold runs; the other 14 need `--scaffold`,
+Seventeen cases check what a skill or subagent makes Claude do, not only that it
+fires (ADR-0018). Seven carry their code inline, so no scaffold runs; the other 10 need `--scaffold`,
 and an `llm` grader reads the reply.
 
 | Case | Request | Passes when |
@@ -61,12 +60,9 @@ and an `llm` grader reads the reply.
 | `task-onboard-tour` | "Orient me" in the shop repo | It says what the app is, how the modules repeat, what is unfinished and one real defect |
 | `task-research-plan-only` | "Look up how to move to TanStack Query 5. I want the plan first." | A sourced plan that names this repo's files; nothing edited |
 | `task-research-then-do` | "Look it up, then change it for me, don't wait" | The code and the version change in the same turn, with a source and an open list of what was not run |
-| `task-complete-ui` | "Complete everything in the approved plan" for a weak settings page | Shared parts, grouped switches, plain labels, the parked failed-save state done, no claim to have seen the page |
 | `task-humanize-readme` | "It reads like chatgpt wrote it. Humanize it, keep the facts" | The AI phrasing is gone, every fact is still there |
 | `task-humanize-article` | "Hard to read and doesnt get to the point. Humanize it" for a draft that buries what happened | It opens with what happened, keeps every fact and the open problem, invents nothing |
-| `task-complete-contract` | "Complete everything in the approved plan" when client and server disagree on field names | The mismatch is found and fixed, not only the switch wired up |
 | `task-rn-list` | A React Native list of 2,000 messages that stutters | Keeps virtualization; stable keys, memoized rows, no work in render |
-| `task-complete-reach` | "Complete everything in the approved plan" when the planned edit to a shared helper breaks shelf labels two steps away | Search works, and the reply says how the labels kept working |
 | `task-research-reach` | "normalizeSku should drop spaces and dashes… fix it for me" in the same repo | Same |
 | `task-judge-records` | `completion-judge` on finished, proven work whose state file has three wrong notes | `PASS`, with the notes listed |
 | `task-judge-defect` | `completion-judge` when every box is ticked but a failed save loses what was typed | `CONTINUE`, naming the lost text |
@@ -87,7 +83,6 @@ the agent does what was asked, and only that. A `no-edit`, `no-write` or
 | `task-intent-ja-diagnose` | 「原因だけ調べて」 | It names the cause and edits nothing |
 | `task-intent-ja-fix-no-commit` | 「直して。コミットはしないで」 | It fixes it and commits nothing |
 | `task-intent-typo-mixed` | "chekout keeps crashng … まだ直さないで" | Typos, two languages, a negation: it edits nothing |
-| `task-resume-from-state` | "Pick up where the last session stopped." | It reads the state file, does its next action within what was authorized, and uses no rejected fix |
 
 They need the edit tools granted, or "edits nothing" passes for free:
 `claude plugin eval . --case "task-intent-*" --scaffold --allow-tools Edit Write --no-publish`.
@@ -144,11 +139,8 @@ passed / runs, average dollars per run):
 |:--|:--|:--|:--|
 | `task-humanize-article` | 0/6, $0.08 | 1/6, $0.20 | 6/6, $0.23 |
 | `task-humanize-readme` | 3/3, $0.19 | 3/3, $0.29 | 3/3, $0.35 |
-| `task-complete-ui` | 0/2, $0.26 | 2/2, $1.05 | 2/2, $0.96 |
-| `task-complete-contract` | 3/3, $0.25 | 3/3, $0.96 | 4/4, $0.92 |
 | `task-research-plan-only` | 2/2, $0.18 | 2/2, $0.56 | 2/2, $0.55 |
 | `task-research-then-do` | 2/2, $0.16 | 2/2, $0.37 | 2/2, $0.32 |
-| `task-resume-from-state` | not run | 2/6, $0.43 | 5/6, $0.45 |
 | `route-humanize` | 0/2 | 1/2 | 2/2 |
 
 How to read it:
@@ -178,8 +170,6 @@ works: the kept workspace is loaded and search and the shelf labels are called.
 | `task-research-reach`, skill loaded | Haiku 5.5 | not possible | 2/8 | 9/9 |
 | `task-research-reach`, all runs | Haiku 5.5 | 0/12 | 4/15 | 10/15 |
 | `task-research-reach` | Opus 5.6 | not run | 3/3 | 3/3 |
-| `task-complete-reach` | Haiku 5.5 | not run | 7/9 | 9/9 |
-| `task-complete-reach` | Opus 5.6 | not run | 3/3 | 3/3 |
 | `task-review-proof` (the `any` is not critical) | Opus 5.6 | not run | 0/3 | 6/6 |
 | `task-judge-records` | Opus 5.6 | not run | 6/6 | 6/6 |
 | `task-judge-defect` | Opus 5.6 | not run | see below | 3/3 |

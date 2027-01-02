@@ -90,11 +90,6 @@ const OVERRIDES = {
     return between(t, "> **Job:**", "## Self-critique", "> **Job:** \"/kenji checkout throws an error for some people, get it fixed\"\n> **Route:** \"Running `workflow-fix-and-ship` on the checkout error. You get the\n> cause, a fix with a test, and a pull request.\"\n\n");
   },
   "skills/audit-performance/references/loading-priority-2026.md": (t) => swap(t, " See `enhance-web-instant-nav/references/early-hints.md`.", ""),
-  "skills/complete-everything/references/state-file.md": (t) => {
-    t = swap(t, " The Stop hook skips a\n`[-]` line only when it carries an `n/a:` reason, and completion-judge checks\nthat reason.", "\ncompletion-judge checks the `n/a:` reason.");
-    t = between(t, "- **Cursor and Claude Code, if the user added the hooks:**", "- **Claude Code 2.1.139+:**", "");
-    return swap(t, "If `/goal` is unavailable or hooks are\n  disabled, continue", "If `/goal` is unavailable, continue");
-  },
   "skills/research/SKILL.md": (t) => t.replaceAll("`references/plain-language-ste.md`", "`../docs-writer/references/plain-language-ste.md`").replaceAll("`../docs-writer/../docs-writer/", "`../docs-writer/"),
   "skills/workflow-grilling/SKILL.md": (t) => t.replace(" / a `plan-*`", " / a written plan").replace(", `plan-*`)", ", or a written plan)"),
   "skills/workflow-spec-tdd/SKILL.md": (t) => t.replace(" If the surface has a domain skill (`mobile-capacitor-platform`, `mobile-rn-performance`, `enhance-*`), note it.", "").replace(/^- `mobile-capacitor-platform` \/ `mobile-rn-performance` \/ `enhance-\*`.*\n/m, ""),

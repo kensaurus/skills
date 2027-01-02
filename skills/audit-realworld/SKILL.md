@@ -48,7 +48,7 @@ API spec, shared E2E suite, shared CSS theme, hosted API at
 > scheme matches the spec.
 > **Classify:** Partial (pagination / `articlesCount`); auth Implemented.
 > **Severity:** High — feed is a core Conduit surface.
-> **Finding:** Article list | no pagination / articlesCount | High | complete-everything
+> **Finding:** Article list | no pagination / articlesCount | High | fix it in the app
 
 ---
 
@@ -242,7 +242,7 @@ parity means production-ready:
 ### Partial (works but incomplete or diverges)
 | Feature/Pattern | Gap | file:line | Severity | Fix via |
 |---|---|---|---|---|
-| Article feed | No pagination / articlesCount | ... | High | complete-everything |
+| Article feed | No pagination / articlesCount | ... | High | fix it in the app |
 
 ### Missing
 | Feature/Pattern | file:line (where it should live) | Severity | Fix via |
@@ -258,7 +258,7 @@ parity means production-ready:
 - Security → `plan-security-audit` · Perf → `plan-perf-audit` · RLS → `plan-rls-audit` · ...
 
 ### Recommended order
-1. [Critical conformance/parity gaps] → complete-everything / workflow-fix-and-ship
+1. [Critical conformance/parity gaps] → workflow-fix-and-ship
 2. [Production hardening] → `plan-security-audit` → plan-perf-audit → ...
 ```
 
@@ -285,6 +285,5 @@ silently skipping a layer (FE, BE, or DB).
 - `plan-rls-audit` — Supabase access control
 - `plan-perf-audit` / `audit-performance` — the performance depth RealWorld omits
 - `test-unit` / `test-playwright` — write the coverage this audit finds missing
-- `complete-everything` — close the parity + hardening gaps to done
 - `workflow-fix-and-ship` — fix a single missing endpoint/feature and ship it
 - `full-stack-ship-discipline` (rule) — migrations/functions must actually deploy

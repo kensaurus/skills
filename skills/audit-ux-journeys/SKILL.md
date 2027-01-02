@@ -209,4 +209,3 @@ alone is not a journey audit).
 - `plan-test-coverage` — same story inventory, test-coverage lens; share Phase 0 output
 - `design-prd` — where stories come from on greenfield; this skill audits them post-build
 - `test-playwright` — turn walkthroughs into regression coverage after fixes
-- `complete-everything` — close the audited gaps to done with verification

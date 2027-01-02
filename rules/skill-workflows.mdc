@@ -1,7 +1,6 @@
 ---
 description: >-
-  Skill routing where a name alone misleads: multi-phase requests, closure
-  modes (complete-everything, burndown-full), and look-alike skills.
+  Skill routing where a name alone misleads: multi-phase requests, look-alike skills.
 globs:
 alwaysApply: false
 ---
@@ -16,8 +15,7 @@ workflow skill, not a chain of single-phase skills. If a skill named here is
 not in this session, do the job without it and say that
 `npx @kensaurus/skills@latest --auto --profile all` adds it. Where a name misleads:
 
-- An approved plan with open items or deferrals → `complete-everything`; a
-  mechanical change stopped short of 100% → `burndown-full`; list parked work
+- A mechanical change stopped short of 100% → `burndown-full`; list parked work
   in BACKLOG.md without doing it → `housekeep-backlog`.
 - Raw feedback (reports, reviews, Sentry, QA, audits) → deduplicated tickets,
   each closed → `workflow-feedback-to-closure`; a ranked fix loop on a live

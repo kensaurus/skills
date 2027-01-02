@@ -50,8 +50,8 @@ Neighbors: `deploy-verify`.
 Never guess where or what you are shipping. Establish:
 
 1. Source revision: the exact commit SHA to release. Confirm it is merged
-   and that the repository is green (route to `workflow-green-repo` /
-   `complete-everything` if not). Record the SHA.
+   and that the repository is green (route to
+   `workflow-green-repo` if not). Record the SHA.
 2. Target environment: which environment and provider. Discover from the
    repo, do not assume: `vercel.json`, `netlify.toml`, `fly.toml`,
    `Dockerfile`, `render.yaml`, Kubernetes manifests, GitHub Actions deploy

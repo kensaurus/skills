@@ -422,7 +422,6 @@ for (const group of ["commands", "commands-portable"]) {
 // a new undeclared pair ships as two /entries. Fail CI instead of drifting.
 const INTENTIONAL_SKILL_COMMAND_PAIRS = new Set([
   "burndown-full",
-  "complete-everything",
   "handoff",
   "housekeep-backlog",
   "housekeep-files",

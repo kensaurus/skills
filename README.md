@@ -76,21 +76,13 @@ Type `/kenji` in front, as in the install table. Without it, your agent decides 
 | "I'm new to this repo, orient me" | [`workflow-onboard`](skills/workflow-onboard/SKILL.md) | A short tour of the codebase |
 | "Plan the security fixes for my app" | [`plan-security-audit`](skills/plan-security-audit/SKILL.md) | Findings by severity and a plan to approve |
 | "This looks stretched on desktop" | [`audit-responsive`](skills/audit-responsive/SKILL.md) | The layout checked and fixed at each screen size |
-| "Complete everything in this plan" | [`complete-everything`](skills/complete-everything/SKILL.md) | Every item closed, and a second agent that checks the result |
+| "It stopped halfway, apply this everywhere" | [`burndown-full`](skills/burndown-full/SKILL.md) | One change, in every file that needs it |
 
 More phrases: [cheat sheet](docs/TRIGGER-CHEATSHEET.md). Every skill: [catalog](docs/CATALOG.md).
 
 **A real run of the first one,** on a [small demo project](docs/examples/cart-demo/README.md): 21 seconds, $0.30, from 1 of 3 tests passing to 3 of 3. It fixed the code and left the tests alone. Some lines are cut to fit.
 
 <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-fix.gif" width="100%" alt="Terminal capture of a real run. The user types /kenji CI is red, get the tests passing. The agent picks workflow-green-repo. npm test shows 1 pass and 2 fail. The agent says both failures are real bugs in src/cart.js and that it is fixing the code and leaving the tests alone. One of the two changed lines turns the discount into a percentage. npm test now shows 3 pass and 0 fail.">
-
-## The check that does not take "done" for an answer
-
-Say "complete everything", and the agent keeps its checklist in a file. Each time it tries to stop, a small script reads that file. While items are open, it sends the agent back to work. After three tries with no progress it lets go, so it can't loop forever. It works in Claude Code and Cursor. We have not measured how often an agent would have stopped early without it.
-
-<img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-gate.gif" width="100%" alt="Terminal capture of real output. The checklist file has two open items and the agent says it is done. The stop check answers decision: block and lists the two items. Once both are checked, it returns an empty object and the agent may stop.">
-
-This is real output; only the `agent` line was added. [How it works](docs/articles/completion-gate.md) ([日本語](docs/articles/completion-gate.ja.md)).
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/shield.png" width="28" height="28" alt="" align="absmiddle"> Does it help?
 
@@ -115,7 +107,7 @@ The first two rows ran in Cursor with a Grok model, one run each way. [How we te
 
 <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/skill-anatomy.png" width="100%" alt="What is written in a skill, in five rows. When to use it: fix this bug, it is broken; this one line is all your agent reads until the job comes up. The steps, in order: make the bug happen, find the cause, fix it, test it again. What to prove: the bug is gone and the checks were run again after the last change. When to stop and ask: before it touches your live site, real users' data, money or keys. What to tell you: what changed, what was checked, and what was not.">
 
-Besides the 167 skills there are 59 slash commands, 6 subagents, rules, and settings for connecting tools such as Supabase. The skills come from React, Next.js and Supabase projects; most work on any stack. [Reference →](docs/REFERENCE.md)
+Besides the 167 skills there are 58 slash commands, 6 subagents, rules, and settings for connecting tools such as Supabase. The skills come from React, Next.js and Supabase projects; most work on any stack. [Reference →](docs/REFERENCE.md)
 
 ### Skill sets
 
@@ -123,13 +115,13 @@ Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @
 
 | Profile | Skills | Installed, with `core` | What it covers |
 |:--------|-------:|----------------------:|:---------------|
-| `core` | 27 | 27 | Orient, grill, build, fix, review, test, ship. Part of every profile. |
-| `web` | 50 | 74 | Design, polish, and audit web front ends |
-| `backend` | 36 | 62 | APIs, databases, auth, resilience, LLM features |
-| `mobile` | 19 | 46 | React Native, Capacitor, emulators, store readiness |
-| `growth` | 24 | 51 | Go to market, onboarding, SEO, pricing, launch copy |
-| `maintain` | 29 | 56 | CI gates, dead code, docs sync, agent setup, pack authoring |
-| `all` | 162 | 162 | Everything |
+| `core` | 26 | 26 | Orient, grill, build, fix, review, test, ship. Part of every profile. |
+| `web` | 50 | 73 | Design, polish, and audit web front ends |
+| `backend` | 36 | 61 | APIs, databases, auth, resilience, LLM features |
+| `mobile` | 19 | 45 | React Native, Capacitor, emulators, store readiness |
+| `growth` | 24 | 50 | Go to market, onboarding, SEO, pricing, launch copy |
+| `maintain` | 29 | 55 | CI gates, dead code, docs sync, agent setup, pack authoring |
+| `all` | 161 | 161 | Everything |
 
 <details>
 <summary><b>Skill families, with counts</b></summary>
@@ -158,11 +150,11 @@ Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @
 | [Protocols — session guardrails](docs/SKILLS.md#protocols--session-guardrails-1) | **1** | Keep browser automation from freezing |
 | [Authoring — build skills & MCP](docs/SKILLS.md#authoring--build-skills--mcp-2) | **2** | Author new skills or MCP servers |
 | [Third-party (upstream-maintained)](docs/SKILLS.md#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
-| [Core & cross-cutting](docs/SKILLS.md#core--cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
+| [Core & cross-cutting](docs/SKILLS.md#core--cross-cutting-4) | **4** | Close everything, burndown, research, handoff |
 | [Cursor IDE skills](docs/SKILLS.md#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **174** | [Every skill, one line each](docs/SKILLS.md) |
+| **Total** | **173** | [Every skill, one line each](docs/SKILLS.md) |
 
-_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **174 skills.** The full list is [docs/SKILLS.md](docs/SKILLS.md); trigger phrases are in [docs/CATALOG.md](docs/CATALOG.md)._
+_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **173 skills.** The full list is [docs/SKILLS.md](docs/SKILLS.md); trigger phrases are in [docs/CATALOG.md](docs/CATALOG.md)._
 
 <!-- SKILL-INDEX:END -->
 
@@ -187,7 +179,7 @@ You talk normally. The agent matches your words against each skill's `descriptio
 <details>
 <summary><b>How many skills, and where do the counts come from?</b></summary>
 
-**162** agent skills in `skills/` plus **12** Cursor-specific skills in `skills-cursor/` (**174** total). Cursor, Codex, Gemini, and the skills CLI get the first set. Claude Code gets the second one only when you ask, with `--with-cursor-skills`. Every count in this README comes from the filesystem: `npm run check:skills` fails CI when a number here drifts, and `npm run fix:skills` rewrites it. The family table is generated by `npm run gen:skill-index`.
+**161** agent skills in `skills/` plus **12** Cursor-specific skills in `skills-cursor/` (**173** total). Cursor, Codex, Gemini, and the skills CLI get the first set. Claude Code gets the second one only when you ask, with `--with-cursor-skills`. Every count in this README comes from the filesystem: `npm run check:skills` fails CI when a number here drifts, and `npm run fix:skills` rewrites it. The family table is generated by `npm run gen:skill-index`.
 
 </details>
 
@@ -208,7 +200,7 @@ Copy `mcp/mcp.json.template` to `~/.cursor/mcp.json` and set the environment var
 <details>
 <summary><b>Why not put the steps in my own rules file?</b></summary>
 
-A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 162 of them.
+A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 161 of them.
 
 </details>
 

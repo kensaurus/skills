@@ -1,35 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 416" width="920" height="416" role="img" aria-label="/kenji with no job shows the menu. Command: /kenji. What do you want to do? Say the job in your own words and I'll pick the playbook and run it. Understand a repo you just opened     workflow-onboard Decide what to build before any code  workflow-grilling Build a feature                       workflow-build-feature Fix a bug and ship the fix            workflow-fix-and-ship Get a diff or PR reviewed             audit-code-review Get every check green                 workflow-green-repo Finish a plan with nothing parked     complete-everything ...and 9 more">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 389" width="920" height="389" role="img" aria-label="/kenji with no job shows the menu. Command: /kenji. What do you want to do? Say the job in your own words and I'll pick the playbook and run it. Understand a repo you just opened     workflow-onboard Decide what to build before any code  workflow-grilling Build a feature                       workflow-build-feature Fix a bug and ship the fix            workflow-fix-and-ship Get a diff or PR reviewed             audit-code-review Get every check green                 workflow-green-repo ...and 9 more">
 <title>/kenji with no job shows the menu</title>
 <style>
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:16px;white-space:pre}
 .t{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;font-weight:600;fill:#a1a1aa}
-@keyframes l0{0%,4.52%{opacity:0}6.78%,97%{opacity:1}100%{opacity:0}}
-.l0{animation:l0 8.8s linear infinite}
-@keyframes l1{0%,18.08%{opacity:0}20.34%,97%{opacity:1}100%{opacity:0}}
-.l1{animation:l1 8.8s linear infinite}
-@keyframes l2{0%,20.34%{opacity:0}22.60%,97%{opacity:1}100%{opacity:0}}
-.l2{animation:l2 8.8s linear infinite}
-@keyframes l3{0%,31.64%{opacity:0}33.90%,97%{opacity:1}100%{opacity:0}}
-.l3{animation:l3 8.8s linear infinite}
-@keyframes l4{0%,33.90%{opacity:0}36.16%,97%{opacity:1}100%{opacity:0}}
-.l4{animation:l4 8.8s linear infinite}
-@keyframes l5{0%,37.85%{opacity:0}40.11%,97%{opacity:1}100%{opacity:0}}
-.l5{animation:l5 8.8s linear infinite}
-@keyframes l6{0%,41.81%{opacity:0}44.07%,97%{opacity:1}100%{opacity:0}}
-.l6{animation:l6 8.8s linear infinite}
-@keyframes l7{0%,45.76%{opacity:0}48.02%,97%{opacity:1}100%{opacity:0}}
-.l7{animation:l7 8.8s linear infinite}
-@keyframes l8{0%,49.72%{opacity:0}51.98%,97%{opacity:1}100%{opacity:0}}
-.l8{animation:l8 8.8s linear infinite}
-@keyframes l9{0%,53.67%{opacity:0}55.93%,97%{opacity:1}100%{opacity:0}}
-.l9{animation:l9 8.8s linear infinite}
-@keyframes l10{0%,57.63%{opacity:0}59.89%,97%{opacity:1}100%{opacity:0}}
-.l10{animation:l10 8.8s linear infinite}
-@keyframes l11{0%,61.58%{opacity:0}63.84%,97%{opacity:1}100%{opacity:0}}
-.l11{animation:l11 8.8s linear infinite}
+@keyframes l0{0%,4.71%{opacity:0}7.06%,97%{opacity:1}100%{opacity:0}}
+.l0{animation:l0 8.5s linear infinite}
+@keyframes l1{0%,18.82%{opacity:0}21.18%,97%{opacity:1}100%{opacity:0}}
+.l1{animation:l1 8.5s linear infinite}
+@keyframes l2{0%,21.18%{opacity:0}23.53%,97%{opacity:1}100%{opacity:0}}
+.l2{animation:l2 8.5s linear infinite}
+@keyframes l3{0%,32.94%{opacity:0}35.29%,97%{opacity:1}100%{opacity:0}}
+.l3{animation:l3 8.5s linear infinite}
+@keyframes l4{0%,35.29%{opacity:0}37.65%,97%{opacity:1}100%{opacity:0}}
+.l4{animation:l4 8.5s linear infinite}
+@keyframes l5{0%,39.41%{opacity:0}41.76%,97%{opacity:1}100%{opacity:0}}
+.l5{animation:l5 8.5s linear infinite}
+@keyframes l6{0%,43.53%{opacity:0}45.88%,97%{opacity:1}100%{opacity:0}}
+.l6{animation:l6 8.5s linear infinite}
+@keyframes l7{0%,47.65%{opacity:0}50.00%,97%{opacity:1}100%{opacity:0}}
+.l7{animation:l7 8.5s linear infinite}
+@keyframes l8{0%,51.76%{opacity:0}54.12%,97%{opacity:1}100%{opacity:0}}
+.l8{animation:l8 8.5s linear infinite}
+@keyframes l9{0%,55.88%{opacity:0}58.24%,97%{opacity:1}100%{opacity:0}}
+.l9{animation:l9 8.5s linear infinite}
+@keyframes l10{0%,60.00%{opacity:0}62.35%,97%{opacity:1}100%{opacity:0}}
+.l10{animation:l10 8.5s linear infinite}
 @media (prefers-reduced-motion:reduce){text{animation:none!important;opacity:1!important}}
 </style>
-<rect width="920" height="416" rx="14" fill="#18181b"/>
+<rect width="920" height="389" rx="14" fill="#18181b"/>
 <rect width="920" height="44" rx="14" fill="#27272a"/>
 <rect y="30" width="920" height="14" fill="#27272a"/>
 <circle cx="24" cy="22" r="6" fill="#52525b"/><circle cx="44" cy="22" r="6" fill="#52525b"/><circle cx="64" cy="22" r="6" fill="#52525b"/>
@@ -44,6 +42,5 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
 <text class="l7" x="28" y="265" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">Fix a bug and ship the fix            workflow-fix-and-ship</tspan></text>
 <text class="l8" x="28" y="292" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">Get a diff or PR reviewed             audit-code-review</tspan></text>
 <text class="l9" x="28" y="319" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">Get every check green                 workflow-green-repo</tspan></text>
-<text class="l10" x="28" y="346" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">Finish a plan with nothing parked     complete-everything</tspan></text>
-<text class="l11" x="28" y="373" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">...and 9 more</tspan></text>
+<text class="l10" x="28" y="346" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">...and 9 more</tspan></text>
 </svg>

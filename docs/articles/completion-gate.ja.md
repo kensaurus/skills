@@ -2,6 +2,8 @@
 
 > Zenn に載せる記事の原稿です。英語版は [completion-gate.md](completion-gate.md)、note 向けの短い版は [completion-gate.note.ja.md](completion-gate.note.ja.md)。
 
+> **3.0.0(2027年1月)以降:** この記事に出てくる `complete-everything` と `audit-security` は、スキル集から外しました。目隠しテストで、スキルなしのエージェントと同じかそれ以下の結果だったためです。止まるのを確かめる仕組みは残っていて、`/burndown-full` で使えます。
+
 AIコーディングエージェントに作業を頼むと、「完了しました」と返ってきたのにテストが落ちていることがあります。チェックリストが半分残ったまま止まることもあります。
 
 これを仕組みで止める「完了ゲート」を作りました。自作のスキル集 [kensaurus/skills](https://github.com/kensaurus/skills) に入っています。MIT ライセンスのオープンソースです。

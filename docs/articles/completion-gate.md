@@ -2,6 +2,8 @@
 
 > Japanese version: [completion-gate.ja.md](completion-gate.ja.md).
 
+> **Since 3.0.0 (January 2027):** the `complete-everything` and `audit-security` skills named here are no longer in the pack. In blind tests the plain agent did those jobs as well or better. The stop check is still there; it works with `/burndown-full`.
+
 A coding agent says the work is complete. The tests fail, or half the checklist is still open.
 
 I built a completion gate to stop that. It ships in my skills pack, [kensaurus/skills](https://github.com/kensaurus/skills), which is open source under the MIT license.

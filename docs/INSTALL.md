@@ -13,11 +13,11 @@ The short version is in the [README](../README.md#-install). This page has every
 
 ## Install a profile
 
-The full pack is 162 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick the wrong one. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
+The full pack is 161 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick the wrong one. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
 
 ```bash
 npx @kensaurus/skills@latest --list-profiles           # show the profiles
-npx @kensaurus/skills@latest --auto --profile core     # the 27 skills of the daily loop
+npx @kensaurus/skills@latest --auto --profile core     # the 26 skills of the daily loop
 npx @kensaurus/skills@latest --auto --profile web,mobile   # core plus two more sets
 npx @kensaurus/skills@latest --auto --profile all      # every skill
 npx @kensaurus/skills@latest --recommend "fix flaky tests; speed up the landing page"   # smallest set for your jobs, no writes
@@ -173,7 +173,7 @@ From a clone, `./install.sh` with no arguments installs for Cursor and Claude Co
 
 ### The Stop hook
 
-The completion gate, [`hooks/completion-gate.mjs`](../hooks/completion-gate.mjs), is registered as a Stop hook in Claude Code and Cursor. It reads the open workspace for `.cursor/complete-everything-state.md` or `.cursor/burndown-state.md`. Those files exist only during a `complete-everything` or `burndown-full` run. It acts only on a checklist that this session wrote or asked for, so a file that came with a repository does nothing. If there is none, or it was last updated more than a day ago, the hook exits without doing anything. Otherwise it sends the agent back to the unfinished items instead of letting it stop. After three follow-ups with no item closed, it gives up. Each run has a 5-second timeout and does not block the agent if it fails.
+The completion gate, [`hooks/completion-gate.mjs`](../hooks/completion-gate.mjs), is registered as a Stop hook in Claude Code and Cursor. It reads the open workspace for `.cursor/burndown-state.md`, the checklist of a `burndown-full` run. (It also still reads the one that `complete-everything` kept before 3.0.0.) It acts only on a checklist that this session wrote or asked for, so a file that came with a repository does nothing. If there is none, or it was last updated more than a day ago, the hook exits without doing anything. Otherwise it sends the agent back to the unfinished items instead of letting it stop. After three follow-ups with no item closed, it gives up. Each run has a 5-second timeout and does not block the agent if it fails.
 
 - **Skip it:** answer no to the helpers, or add `--no-extras`.
 - **Remove it later:** `npx @kensaurus/skills@latest --uninstall --only hooks,statusline`. Updates then leave it out.

@@ -13,7 +13,7 @@ Every playbook follows the same five steps. It assesses before it changes anythi
 | **Orient** | `workflow-onboard`, `/research` | A decision log |
 | **Assess** | `audit-*`, `plan-*`, `/grill-me` | A failing test, or a plan you approve |
 | **Change** | `design-*`, `enhance-*`, `backend-*`, `housekeep-*` | A diff you can read in one sitting |
-| **Prove** | `test-*`, `complete-everything`, `completion-judge` | Evidence, not a claim |
+| **Prove** | `test-*`, `completion-judge` | Evidence, not a claim |
 | **Ship** | `workflow-ship-and-observe`, `deploy-*`, `debug-*` | A release that stayed up |
 
 Each rung of the ladder also carries one experience check, so the work keeps the user's flow in view. The codes are in [EXPERIENCE-LENSES.md](EXPERIENCE-LENSES.md).
@@ -66,12 +66,11 @@ Tools your project installs itself, such as `vitest`, `eslint` and `expo`, are c
 
 ## Commands
 
-There are 59 slash commands. Claude Code and Cursor get all of them. Codex and Gemini get the portable ones in `commands-portable/`.
+There are 58 slash commands. Claude Code and Cursor get all of them. Codex and Gemini get the portable ones in `commands-portable/`.
 
 | Command | When | What |
 |:--------|:-----|:-----|
 | `/burndown-full` | A refactor stopped early | Drive the plan to 100% repo coverage with a verification gate |
-| `/complete-everything` | A plan marked done with deferrals | Close planned, parked, and discovered work; run the test ladder |
 | `/green-repo` | Whole-repo debt cleanup | Drive typecheck, lint, test, and build to green |
 | `/ship-and-observe` | Deploy to production | Verify the live revision, watch the window, roll back if needed |
 | `/feedback-to-closure` | Reports, QA, Sentry | Dedupe into tickets, fix, verify in production |
@@ -150,9 +149,9 @@ source ~/skills/shell-aliases/cursor-helpers.sh
 
 ```
 skills/
-├── skills/             # 162 Agent Skills (SKILL.md each)
+├── skills/             # 161 Agent Skills (SKILL.md each)
 ├── skills-cursor/      # Cursor's built-in skills, ported for Claude Code
-├── commands/           # 59 slash commands
+├── commands/           # 58 slash commands
 ├── commands-portable/  # commands ported to Codex and Gemini
 ├── agents/             # 6 subagents
 ├── hooks/              # Stop hook, Claude Code Notification hook and status line

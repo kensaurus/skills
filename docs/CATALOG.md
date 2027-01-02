@@ -33,7 +33,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 ---
 
-## Skills (162)
+## Skills (161)
 
 ### Enhance
 
@@ -164,8 +164,8 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `housekeep-backlog`
 **Triggers:** "what's left behind", "inventory TODOs", "consolidate the backlog", "parked work register", "living BACKLOG.md", "/housekeep-backlog"
-**What it does:** Apply-now collector for parked work. Scans unfinished plan/burndown docs, deferred phases, TODO/FIXME/HACK markers, skipped tests, open audit findings, commented-out blocks, and unfinished feature flags; dedups so one real piece of work is one `BL-` row; writes a living `docs/BACKLOG.md` that regenerates and diffs (new / done / newly-stale). Inventories only — high-priority items hand off to `complete-everything` / `burndown-full`.
-**Related:** `complete-everything`, `burndown-full`, `plan-stub-checker`, `workflow-feature-flag`, `enhance-agent-guardrails`, `audit-doctrine`
+**What it does:** Apply-now collector for parked work. Scans unfinished plan/burndown docs, deferred phases, TODO/FIXME/HACK markers, skipped tests, open audit findings, commented-out blocks, and unfinished feature flags; dedups so one real piece of work is one `BL-` row; writes a living `docs/BACKLOG.md` that regenerates and diffs (new / done / newly-stale). Inventories only — high-priority items hand off to `burndown-full`.
+**Related:** `burndown-full`, `plan-stub-checker`, `workflow-feature-flag`, `enhance-agent-guardrails`, `audit-doctrine`
 
 #### `enhance-web-forms`
 **Triggers:** "improve this form", "form validation", "accessible form", "multi-step form", "form error handling", "the form UX is bad", "enhance-web-forms"
@@ -477,22 +477,22 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `audit-realworld`
 **Triggers:** "audit against realworld", "compare my app to realworld", "conduit conformance", "is my full-stack app complete", "full-stack gap check", "what's missing to reach production"
 **What it does:** Audits a full-stack app against the RealWorld ("Conduit") reference — its formal API spec, shared Bruno/Hurl E2E suite, and closest-stack reference implementation. Auto-detects strict spec conformance (repo is a RealWorld build) vs benchmarking the repo's own domain against RealWorld's production-relevant patterns, and bows out on non-CRUD/non-web repos. Read-only: produces a prioritized Implemented/Partial/Missing/Diverges gap report across FE/BE/data, then delegates real production hardening to `plan-*`. RealWorld is a completeness/pattern reference, not a production bar.
-**Related:** `audit-fe-api`, `debug-fe-be-integration`, `audit-ux-journeys`, `plan-perf-audit`, `plan-rls-audit`, `complete-everything`, `full-stack-ship-discipline`
+**Related:** `audit-fe-api`, `debug-fe-be-integration`, `audit-ux-journeys`, `plan-perf-audit`, `plan-rls-audit`, `full-stack-ship-discipline`
 
 #### `audit-resilience`
 **Triggers:** "is this production-ready", "resilience audit", "will this survive real traffic", "audit retries/timeouts/idempotency", "reliability review", "the 80% problem"
 **What it does:** Read-only audit for the non-functional "20%" agents skip: timeouts, retries with backoff+jitter, circuit breakers, idempotency keys, rate limiting, graceful degradation, cancellation, audit logging, and PII handling in logs. Inventories every external call, mutation, webhook, and payment path and marks each concern Implemented/Partial/Missing with `file:line`, severity, and the exact fix skill. Delegates remediation to backend-* and plan-* skills.
-**Related:** `backend-error-handling`, `backend-patterns`, `backend-observability`, `audit-realworld`, `plan-llm-cost-guardrails`, `plan-input-validation`, `complete-everything`
+**Related:** `backend-error-handling`, `backend-patterns`, `backend-observability`, `audit-realworld`, `plan-llm-cost-guardrails`, `plan-input-validation`
 
 #### `audit-backend-architecture`
 **Triggers:** "audit backend architecture", "which pattern should I use", "is my backend production-grade", "am I over-engineering", "sync vs event-driven", "cache-aside/CQRS/saga/db-per-service", "microservices resilience review", "lift the backend to production"
 **What it does:** Read-only audit **and decision advisor** for backend/distributed-systems architecture. Topology-gated so a serverless/monolith and a Kubernetes fleet each see only relevant findings. **Two lenses:** (1) *conformance* — marks each pattern Implemented/Partial/Missing/N-A with `file:line`; (2) *fit/decision* — following "start simple, earn every pattern" (modular-monolith-first), recommends which to **adopt now / adopt-when-[trigger] / defer as premature**, with a maturity ladder + symptom→pattern table, flagging over-engineering and the **distributed-monolith** anti-pattern just as loudly as real gaps. Covers communication style (sync request/response vs async event-driven, per interaction), cache-aside, database-per-service, API gateway, BFF / API composition / GraphQL federation, circuit breaker, bulkhead, backpressure/load-shedding, outbox + CDC, saga (compensation + saga-pivot), CQRS + event sourcing, hexagonal / ports-and-adapters, anti-corruption layer, strangler-fig, sidecar / service mesh (incl. ambient/sidecarless), cell-based, zero-trust/mTLS, distributed tracing + SLOs, and contract testing. Defers per-call runtime resilience to `audit-resilience` (no overlap); delegates fixes to `backend-patterns` (see its `references/architecture-patterns.md`).
-**Related:** `audit-resilience`, `backend-patterns`, `design-api`, `backend-observability`, `audit-db-schema`, `workflow-refactor`, `complete-everything`, `enhance-arch-boundaries`
+**Related:** `audit-resilience`, `backend-patterns`, `design-api`, `backend-observability`, `audit-db-schema`, `workflow-refactor`, `enhance-arch-boundaries`
 
 #### `audit-payment-system`
 **Triggers:** "audit payment system", "payment gateway audit", "double charge / idempotency", "double-entry ledger", "reconciliation / settlement", "webhook signature / 3DS / SCA", "PCI DSS", "is my payment flow safe", "audit-payment-system"
 **What it does:** Read-only audit for payment/money-movement systems — the code that fails differently from normal CRUD (a retried charge is a double-charge, a lost ledger write is vanished money, a logged PAN is PCI liability, an unverified webhook is a spoofed "payment succeeded"). **Scope-gated (P0 merchant integrator / P1 platform-marketplace / P2 gateway-PSP-fintech)** so a simple Stripe-Checkout site and an in-house ledger each see only relevant findings — never flags "no double-entry ledger" on a shop that offloads it to Stripe. Checks the 2026 pillars (idempotency + double-entry ledger + reconciliation, with PCI DSS v4.0.1 as the floor and webhooks as source of truth) across seven groups: **A** money-movement correctness (idempotency on every mutation + DB unique constraint, dedup, payment state machine / no double-capture, integer minor units, multi-currency+FX); **B** ledger & data integrity (double-entry balanced/sum-zero, append-only immutable, derived balance snapshots, auditability, date partitioning); **C** async & webhooks (sync-auth vs async-everything, HMAC verify, event-id dedup + 200-then-process, atomic state+ledger+outbox, pull-based recovery for stuck payments, refund/dispute/payout saga); **D** reconciliation & settlement (daily 3-way match ledger↔PSP↔bank, break report, discrepancy handling, halt-on-unreconciled brake); **E** fraud/risk/SCA (velocity/geo/device + rules/ML score, 3DS2/SCA + exemptions, fraud-service fail policy, chargeback/VAMP monitoring, AML); **F** PCI/compliance (never store/log PAN or CVV, tokens-only, key rotation, access audit); **G** resilience (PSP/bank timeout + breaker, bulkhead, partial-write safety, graceful degradation). When the PSP is Stripe and the Stripe MCP is connected (it is not bundled in this pack), uses it for version-anchored provider checks; otherwise `/research` against Stripe's official docs. Every finding cites `file:line`; no severity below Critical for a double-charge, lost-money, or PAN-exposure gap. Read-only and payment code is a STOP-and-confirm surface — findings feed a human-reviewed remediation, not an unattended edit.
-**Related:** `audit-resilience`, `audit-db-schema`, `audit-backend-architecture`, `plan-data-integrity`, `plan-secrets-audit`, `backend-patterns`, `data-pipeline`, `audit-monetization-iap`, `complete-everything`
+**Related:** `audit-resilience`, `audit-db-schema`, `audit-backend-architecture`, `plan-data-integrity`, `plan-secrets-audit`, `backend-patterns`, `data-pipeline`, `audit-monetization-iap`
 
 #### `audit-langfuse-llm`
 **Triggers:** "audit LLM quality", "check Langfuse", "audit prompts", "check AI quality", "LLM PDCA", "audit AI costs", "check traces", "audit eval scores", "check hallucination"
@@ -727,37 +727,32 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `burndown-full`
 **Triggers:** "finish the burndown", "it stopped halfway", "apply this everywhere", "complete the refactor across all files", "make sure nothing was missed", "ran out of steam", "half-migrated repo", "/burndown-full"
 **What it does:** Drive a planned change to 100% coverage when a prior agent run stopped early. Defines MATCH/DONE searchable patterns, enumerates the full repo-wide worklist (not the plan's file list), executes in small batches with persistent `.cursor/burndown-state.md`, and loops a verification gate (fresh grep → zero hits, typecheck, lint, test, build) until provably complete. Framework-agnostic — discovers project verification commands from package.json/Makefile/AGENTS.md.
-**Related:** `complete-everything`, `approved-plan-execution`, `audit-gate-logic`, `audit-codemod-safety`, `plan-*` skills (audit-only), `workflow-refactor`
+**Related:** `approved-plan-execution`, `audit-gate-logic`, `audit-codemod-safety`, `plan-*` skills (audit-only), `workflow-refactor`
 
 #### `research`
 **Triggers:** "/research", "look up current docs", "what does the industry recommend", "research this before we implement", "current best practices"
 **What it does:** Repo-first, version-matched research before a non-trivial change. Reads the current implementation, fetches official docs (Context7 when connected), searches the web when the docs do not answer, then writes a gap analysis and a file-mapped plan. Asked for research only, it stops there; asked for the change too, it makes the change in the same turn.
-**Related:** `workflow-onboard`, `plan-*`, `complete-everything`
-
-#### `complete-everything`
-**Triggers:** "complete everything", "don't defer", "fix out of scope too", "finish the whole plan", "close every TODO", "finish all follow-ups", "no deferrals", "/complete-everything"
-**What it does:** Close an approved plan's intent, behavior, and verification gaps. Recovers unfinished plan items plus connected work parked as out of scope/follow-up/optional, writes observable acceptance criteria and durable progress to `.cursor/complete-everything-state.md`, implements in independently verifiable milestones, routes API/FE-BE/performance/UI work to the matching skills, and loops the full applicable verification ladder until every closure item has fresh evidence. The packaged Cursor stop hook continues actionable unchecked state; Claude Code 2.1.139+ can use `/goal`. Final closure requires an independent `completion-judge` PASS at the claimed evidence level.
-**Related:** `completion-judge`, `verification-before-completion`, `burndown-full`, `test-unit`, `audit-fe-api`, `debug-fe-be-integration`, `audit-performance`, `test-playwright`
+**Related:** `workflow-onboard`, `plan-*`
 
 #### `workflow-green-repo`
 **Triggers:** "make the repo green", "get CI passing", "fix all the failing tests", "clear the typecheck errors", "zero lint errors", "make the build pass", "clean up the baseline", "/green-repo"
-**What it does:** Drive an entire repository to a verified-green baseline — typecheck, lint, tests, and build all passing from a clean run — when fixing pre-existing debt is explicitly authorized. Discovers the real gate commands, captures the baseline, enumerates every failure into `.cursor/green-repo-state.md`, fixes root causes in batches (never skip/`.only`/`@ts-ignore`/blanket-snapshot to force green), and proves green with a fresh from-scratch run. Distinct from `complete-everything` (one plan's scope) and `burndown-full` (one searchable pattern).
-**Related:** `complete-everything`, `burndown-full`, `audit-gate-logic`, `verification-before-completion`, `completion-judge`
+**What it does:** Drive an entire repository to a verified-green baseline — typecheck, lint, tests, and build all passing from a clean run — when fixing pre-existing debt is explicitly authorized. Discovers the real gate commands, captures the baseline, enumerates every failure into `.cursor/green-repo-state.md`, fixes root causes in batches (never skip/`.only`/`@ts-ignore`/blanket-snapshot to force green), and proves green with a fresh from-scratch run.
+**Related:** `burndown-full`, `audit-gate-logic`, `verification-before-completion`, `completion-judge`
 
 #### `workflow-feedback-to-closure`
 **Triggers:** "triage this feedback", "turn these reports into tickets", "process the bug backlog", "handle these review comments", "close the loop on QA findings", "manage incoming issues", "/feedback-to-closure"
 **What it does:** Turn raw feedback — bug reports, complaints, review comments, Sentry issues, QA/audit findings — into deduplicated, durable, trackable tickets and drive each to production-verified closure. Normalizes and clusters signals, dedupes against existing issues, writes reproducible tickets to `.cursor/feedback-closure-state.md` (and the tracker), prioritizes by impact, fixes via the right skill with a regression test, and closes only after the fix is verified where the user hit it — not when a PR merges.
-**Related:** `workflow-fix-and-ship`, `complete-everything`, `iterate-post-launch`, `workflow-ship-and-observe`, `debug-sentry-monitor`, `verification-before-completion`, `test-exploratory`
+**Related:** `workflow-fix-and-ship`, `iterate-post-launch`, `workflow-ship-and-observe`, `debug-sentry-monitor`, `verification-before-completion`, `test-exploratory`
 
 #### `workflow-environment-ready`
 **Triggers:** "set up the environment", "is this ready to run", "before we start the big task", "preflight the repo", "why won't the tests run", start of any long/autonomous run
 **What it does:** Prove the working environment is actually runnable before a long or autonomous task, so a multi-hour run doesn't fail at the finish line on a missing tool, dependency, service, or credential. Detects the stack, verifies runtimes and reproducible installs, confirms required services are reachable and every `.env.example` variable is present (names only — never printing secrets), and confirms each verification command executes. Emits a READY / READY WITH NOTES / BLOCKED verdict.
-**Related:** `workflow-green-repo`, `complete-everything`, `burndown-full`, `workflow-onboard`
+**Related:** `workflow-green-repo`, `burndown-full`, `workflow-onboard`
 
 #### `iterate-agent-harness`
 **Triggers:** "the agent stopped early again", "it said done but wasn't", "it gamed the test", "improve the skills so this doesn't recur", "add a guard for this", "close the loop on that failure"
 **What it does:** Turn an agent's own failure — premature stop, false "done", reward-hacked check, missed file, broken handoff — into a durable improvement to the harness (skills, rules, hooks, subagents, verification scripts) plus a regression check that would have caught it. Classifies the failure mode, locates the harness gap, adds a guard that fails before the fix, makes the smallest durable fix, validates, and records the lesson. Operates on this toolkit itself.
-**Related:** `verification-before-completion`, `completion-judge`, `complete-everything`, `burndown-full`, `create-skill`, `create-rule`, `create-hook`, `meta-skill-creator`
+**Related:** `verification-before-completion`, `completion-judge`, `burndown-full`, `create-skill`, `create-rule`, `create-hook`, `meta-skill-creator`
 
 #### `workflow-parallel-agents`
 **Triggers:** "run agents in parallel", "parallel worktrees", "multi-model", "best-of-N", "compare approaches"
@@ -799,7 +794,7 @@ Orchestrator skills that sequence multiple individual skills into a tracked, pha
 **Triggers:** "build a feature", "implement this", "add X", "ship a new capability", "build this end to end", "implement from scratch"
 **What it does:** End-to-end feature build: spec (`workflow-spec-tdd`) → implement → unit tests (`test-unit`) → smoke test (`test-playwright`) → PR (`workflow-pr`). Enforces spec-before-code discipline and full-stack verification. Done criteria: spec written, RED test was failing, GREEN after implementation, smoke test passed, PR open with evidence.
 **Chain:** `workflow-spec-tdd` → `test-unit` → `test-playwright` → `workflow-pr`
-**Related:** `workflow-spec-tdd`, `test-unit`, `test-playwright`, `workflow-pr`, `complete-everything`, `workflow-fix-and-ship`
+**Related:** `workflow-spec-tdd`, `test-unit`, `test-playwright`, `workflow-pr`, `workflow-fix-and-ship`
 
 #### `workflow-fix-and-ship`
 **Triggers:** "fix this bug and ship it", "patch this and close the ticket", "fix this Sentry issue", "bug report from user", "fix and deploy", "triage and fix"
@@ -887,7 +882,7 @@ On Claude Code each agent's frontmatter `effort:` sets its depth; `completion-ju
 
 ---
 
-## Commands (59)
+## Commands (58)
 
 Commands fall into two groups: **standalone** (full playbook in the file) and **pointer** (thin slash entry delegating to a skill).
 
@@ -905,7 +900,6 @@ Commands fall into two groups: **standalone** (full playbook in the file) and **
 |---------|-----------|-------|
 | `/burndown-full` | `burndown-full` | Finish a partial refactor/migration to 100% repo coverage (MATCH/DONE + verification gate) |
 | `/research` | `research` | Official docs and web search → gap analysis → file-mapped plan, and the change if you asked for it |
-| `/complete-everything` | `complete-everything` | Close connected deferrals and prove the whole approved outcome with fresh tests |
 | `/green-repo` | `workflow-green-repo` | Drive the whole repo to green (typecheck/lint/test/build) — authorized debt cleanup |
 | `/ship-and-observe` | `workflow-ship-and-observe` | Deploy, verify the live revision, observe the stability window, roll back if needed |
 | `/feedback-to-closure` | `workflow-feedback-to-closure` | Feedback → deduped durable tickets → fix → production-verified closure |
@@ -974,14 +968,12 @@ These are the loops that move a product the most. Paste the phrase; the pack cha
 | Pre-release go/no-go with a live identity probe | `wander the app as guest vs logged-in, then run the quality gate` | `test-exploratory` → `workflow-quality-gate` |
 | Build a feature end-to-end | `build this feature` | `workflow-build-feature` (spec → TDD → `test-playwright` → PR) |
 | Fix a bug and ship it | `fix this bug and ship it` | `workflow-fix-and-ship` |
-| Close a plan with nothing parked | `complete everything` | `complete-everything` |
 | Ship and watch it | `ship it and watch it` | `workflow-ship-and-observe` |
 
 ### Bundled workflows (start here)
 
 | Intent | Bundled skill | What it chains |
 |--------|--------------|----------------|
-| Close a plan with no connected deferrals | `complete-everything` | durable closure set → conditional specialists → full verification → completion judge |
 | Build a feature end-to-end | `workflow-build-feature` | spec → TDD → unit tests → smoke → PR |
 | Fix a bug and ship it | `workflow-fix-and-ship` | debug → fix → smoke → PR → deploy |
 | Pre-release quality check | `workflow-quality-gate` | (optional explore) → red-team → security → bundle → perf → unit tests |
@@ -1029,8 +1021,7 @@ workflow-gtm
      monetize: plan-pricing ⏸ approve → enhance-web-conversion (pricing)
 
 workflow-feedback-to-closure
-  └─ gather → dedupe → durable tickets → fix (workflow-fix-and-ship /
-     complete-everything) → verify live → close
+  └─ gather → dedupe → durable tickets → fix (workflow-fix-and-ship) → verify live → close
 ```
 
 ### Specialist compositions (individual skills)
@@ -1136,7 +1127,7 @@ After approval: `backend-patterns`, `db-migrator`, `backend-observability`, prov
 `plan-test-coverage` (lock behavior first) → `plan-dead-code` (config, baseline, keep/kill) → `housekeep-dead-code` (delete by category, install `--max-issues`) → `housekeep-gates` (one aggregator). Duplication → `workflow-refactor`. Schema drops → `plan-data-integrity` / `db-migrator`.
 
 #### Parked work → living register → execute
-`housekeep-backlog` (inventory + diff) → `complete-everything` / `burndown-full` (one plan or one mechanical change). Decisions → a decision record. Flag debt → `workflow-feature-flag`.
+`housekeep-backlog` (inventory + diff) → `burndown-full` (one plan or one mechanical change). Decisions → a decision record. Flag debt → `workflow-feature-flag`.
 
 #### Pre-release trio
 `housekeep-backlog` (what's not done) → `workflow-pr` (what's done, in a pull request)
