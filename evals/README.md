@@ -111,6 +111,9 @@ skill are in [docs/PROOF.md](../docs/PROOF.md). Totals:
 | 1: 25 skills as in 2.24 | 49 | 12 | 33 | 4 | $12.28 | $5.40 |
 | 3: 14 rewritten skills, new app, other author | 28 | 11 | 13 | 4 | $9.27 | $5.94 |
 
+A new article skill, written by the same rules as round 3, lost all 8 of its pairs ($1.76 against $1.22)
+and was not added.
+
 Round 2 was thrown away unread: one author had written both the skills and the jobs. One pair of
 `audit-performance` in round 1 gave no answer. Costs leave out the judge.
 

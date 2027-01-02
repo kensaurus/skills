@@ -50,6 +50,8 @@ On 2 January 2027 we tested 25 of the 32 skills in the core set. (The other seve
 
 **Where the plain agent won.** Mostly because the skill made it do or write more than was asked: extra files, a longer report, a rule nobody requested. On the hidden checks the two sides were usually equal.
 
+**A new skill that did not make it.** We also wrote a skill for articles: check the facts, cut AI phrases, keep people reading. A separate agent wrote four jobs for it. It lost all eight pairs ($1.76 against $1.22). It rewrote a draft when only a fact check was asked for, and it added claims the notes did not support. It is not in the pack. Just ask for the article.
+
 **What this does not show.**
 
 - Two pairs per test is very few. "Won 2-0" is not proof that a skill helps, and a lost pair can be bad luck. The rule filters out skills that never win; it does no more.

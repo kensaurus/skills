@@ -37,6 +37,8 @@ So a skill has to beat a strong rival: the same agent, with no instructions at a
 
 **The most thorough skill was not the best one.** `complete-everything` passed 16 of 16 checks. So did plain Claude Code, in about half the time and for about half the money.
 
+**A new skill failed too.** We wrote one for articles, by our own new rules: short, and only checks. It lost all eight comparisons. Following our rules does not make a skill good. Only a test can tell.
+
 **What to keep.** Skills that won both comparisons in their last test: `audit-performance`, `test-unit`, `workflow-build-feature`, `workflow-git-commit` and `workflow-quality-gate`. Two wins are a good sign, not proof.
 
 The result for every skill is in [PROOF.md](PROOF.md).

@@ -62,4 +62,5 @@ The owner was told which were not met before the merge.
 
 Names disappear and a new install does less, which makes it a major version. Two to
 four pairs per skill filter out skills that never win; they do not prove that a kept
-skill helps. A new skill needs more pairs won than lost before it joins.
+skill helps. A new skill needs more pairs won than lost before it joins. The first one to try, for
+articles, lost eight of eight and did not.
