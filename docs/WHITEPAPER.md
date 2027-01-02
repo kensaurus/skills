@@ -20,8 +20,8 @@ So a skill has to beat a strong rival: the same agent, with no instructions at a
 ## How we tested
 
 1. **Same job, two runs.** Each run got a fresh copy of the same small app. One side had our core set installed and the skill named. The other side had neither. Both used Claude Sonnet.
-2. **Code decides first.** Hidden checks ran on what each side left behind. More checks passed means a win.
-3. **Then a blind judge.** When both sides passed the same number, a second model read both results with the skill names taken out. It judged twice, with the order swapped. If it changed its mind, we counted a tie.
+2. **Code decides first.** In 42 of the 77 comparisons, hidden checks ran on what each side left behind. More checks passed means a win.
+3. **Then a blind judge.** When both sides passed the same number, or the job had no checks, a second model read both results with the skill names taken out. It judged twice, with the order swapped. If it changed its mind, we counted a tie.
 4. **The rule came first.** Before any run we wrote down: a skill that wins nothing and loses at least once is rewritten and tested once more. If it happens again, it goes.
 
 ## What we found
@@ -33,7 +33,7 @@ So a skill has to beat a strong rival: the same agent, with no instructions at a
 
 **The plain agent is already good at ordinary jobs.** On the hidden checks the two sides were usually equal. The judge then preferred the shorter answer that did only what was asked.
 
-**Most losses came from extra work.** A decision record with made-up conditions for reviewing it. A bug fix with a changelog entry nobody wanted. A checklist file left in the project.
+**Most losses came from extra work.** A decision record with made-up conditions for reviewing it. A long report where a short answer was asked for. A checklist file left in the project.
 
 **The most thorough skill was not the best one.** `complete-everything` passed 16 of 16 checks. So did plain Claude Code, in about half the time and for about half the money.
 
@@ -84,7 +84,7 @@ This is our working rule now. It is based on a small number of tests.
 - Two comparisons per skill and round is very few. Luck can decide a single one.
 - The jobs were small, on two small apps, with one model. Long jobs may turn out differently.
 - The two rounds used different apps and jobs, and the second held only skills that had lost. So they can't show that the rewrites made the skills better.
-- The setup blocked some commands. That hit the side with the skill more often: 72 times against 45 in the second test.
+- The setup blocked some commands. That hit the side with the skill more often: 130 times against 65 in the first round, 72 against 45 in the second. That may have cost it some comparisons.
 - The judge is a language model. People might choose differently.
 - The author of the second test had seen the names and one-line descriptions of the skills, not their text.
 - About 135 skills outside the everyday set have not been tested this way.

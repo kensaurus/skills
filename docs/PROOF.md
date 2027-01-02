@@ -6,14 +6,14 @@
 
 On 2 January 2027 we tested 25 of the 32 skills in the core set. (The other seven need a browser, a build, a deploy or a conversation, or only point to other skills.)
 
-**How it worked.** The same job went to Claude Code twice, each time in a fresh copy of the same small app: once with `/skill-name` in front and the core set installed, once without the pack. The model was Claude Sonnet. Hidden checks ran on the result first. If both sides passed the same number, a second model compared the two without knowing which was which, twice, with the order swapped. If its two answers disagreed, we called it a tie. We wrote the rule for dropping a skill before the first run.
+**How it worked.** The same job went to Claude Code twice, each time in a fresh copy of the same small app: once with `/skill-name` in front and the core set installed, once without the pack. The model was Claude Sonnet. Where a job had hidden checks, they ran first. If both sides passed the same number, or the job had no checks (35 of the 77 pairs), a second model compared the two without knowing which was which, twice, with the order swapped. If its two answers disagreed, we called it a tie. We wrote the rule for dropping a skill before the first run.
 
 | | Skill better | Plain better | Tie | Cost with | Cost without |
 |:--|--:|--:|--:|--:|--:|
 | Round 1: 25 skills as they were in 2.24 | 12 | 33 | 4 | $12.28 | $5.40 |
 | Second test: 14 of them, rewritten as short checks, on an app and jobs they had never met | 11 | 13 | 4 | $9.27 | $5.94 |
 
-**What we did with it.** The 14 skills that won nothing in round 1 were rewritten as short lists of checks and tested again. Six won nothing again and lost at least once, so they left the pack. Eight won at least one pair and stayed.
+**What we did with it.** The 14 skills that won nothing and lost at least once in round 1 were rewritten as short lists of checks and tested again. Six won nothing again and lost at least once, so they left the pack. Eight won at least one pair and stayed.
 
 <details>
 <summary><b>Result for each skill</b> (won-lost-tied, and the average cost of a run in its last test)</summary>
@@ -56,8 +56,8 @@ On 2 January 2027 we tested 25 of the 32 skills in the core set. (The other seve
 
 - Two pairs per test is very few. "Won 2-0" is not proof that a skill helps, and a lost pair can be bad luck. The rule filters out skills that never win; it does no more.
 - The two rows can't be compared. The second test holds only skills that had lost, on another app with other jobs, so it does not prove that the rewrites made them better.
-- These were small jobs on one small app, with one model. Long jobs, other models and other agents may differ.
-- The setup blocked some commands, and the side with the skill ran into that more often (72 times against 45 in the second test).
+- These were small jobs on two small apps, with one model. Long jobs, other models and other agents may differ.
+- The setup blocked some commands, and the side with the skill ran into that more often (130 times against 65 in round 1, 72 against 45 in the second test). That may have cost it some pairs.
 - We repaired the judge once after seeing round 1, because hiding skill names had damaged some texts. All 49 pairs were judged again.
 - A second round was thrown away unread: the same author had written the skills and the jobs, and the skills gave away the answers. A separate agent then wrote new jobs. It had seen the skills' names and one-line descriptions, not their text.
 - Removing six skills changed a few lines in those that named them. `workflow-fix-and-ship` lost its separate debugging step that way. Those lines were not tested again.

@@ -128,7 +128,7 @@ The installer is one Node script, [`bin/install.mjs`](../bin/install.mjs). It ha
 | `~/.cursor/commands/`, `~/.claude/commands/` | Slash commands (`.md`). Claude Code does not get a command whose name is also a skill, because the skill wins there. | Same-named files are overwritten. |
 | `~/.cursor/agents/`, `~/.claude/agents/` | Subagent definitions | Same-named files are overwritten. |
 | `~/.cursor/rules/`, `~/.claude/rules/` | Only if you say yes: global rules (`.mdc` for Cursor, `.md` for Claude Code) | Same-named files are overwritten. |
-| `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` | Only if you say yes: two rules, between two marker lines | Your own text stays as it is, and the block goes under it. The old file is copied to `<file>.bak-<timestamp>` first. An unchanged file is not rewritten. |
+| `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` | Only if you say yes: two rules, between two marker lines | Your own text stays as it is, and the block goes under it. The old file is copied to `<file>.bak-<timestamp>` first. If the block lost its end mark and was changed too, the run says to look in that copy for text you wrote below it. An unchanged file is not rewritten. |
 | `~/.gemini/commands/*.toml` | `plan-mode`, `research`, `fix-issue` | Backed up like `GEMINI.md`. |
 | `~/.codex/prompts/*.md` | The same three, only with `--codex-prompts` | Backed up like `AGENTS.md`. |
 | `~/.gemini/config/skills/<name>/` | Skills for Antigravity CLI, only with `--antigravity` or when `--auto` finds `~/.gemini/config` | Same-named files are overwritten. Your other skills stay. |

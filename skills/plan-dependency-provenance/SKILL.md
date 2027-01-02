@@ -59,7 +59,7 @@ Trigger phrases: *"check my dependencies"*, *"is this package real"*,
 check"*, *"generate an SBOM"*, *"did the AI invent a package"*, *"pre-launch /
 pre-open-source dependency audit"*.
 
-Do **not** fire for: routine version bumps (`/update-deps`), bundle-size trimming
+Do **not** fire for: routine version bumps (no skill needed), bundle-size trimming
 (`audit-bundle-size`), or general repo cleanup. This skill
 owns *existence, integrity, provenance, and licensing* of dependencies.
 
@@ -67,7 +67,7 @@ owns *existence, integrity, provenance, and licensing* of dependencies.
 
 ## Why a dedicated skill
 
-`/update-deps` assumes the packages are *legitimate* and just need upgrading.
+A routine update assumes the packages are *legitimate* and just need upgrading.
 This skill asks the prior question the AI era forces: *is this package even real,
 who published it, when, and under what license?*
 
@@ -138,7 +138,7 @@ For each finding: package, issue, evidence, severity, remediation *direction*.
 1. evidenced-not-assumed: registry resolve (or "none found"), not vibe
 2. plan-only: no install/add/remove/update to "check"
 3. phase justified: squat/non-existent is Phase 1, not de-bloat
-4. right-owner: routine bumps → `/update-deps`; bundle trim → `audit-bundle-size`; unimported deps + dead source → `plan-dead-code`
+4. right-owner: routine bumps → no skill, just ask; bundle trim → `audit-bundle-size`; unimported deps + dead source → `plan-dead-code`
 5. no-false-safety: exists ≠ safe; license is a finding
 
 ---

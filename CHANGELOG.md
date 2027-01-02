@@ -29,13 +29,19 @@ beyond skills, commands and subagents. All results: [docs/PROOF.md](docs/PROOF.m
   An update moves your copies to `~/.kenji/kept`, edits included. To keep one, move its folder back.
 - **The installer asks about two parts:** the rules your agent reads in every project, and the
   helpers (stop check, desktop alerts, status line). It recommends yes. In a script nobody can
-  answer, so it adds neither: use `--with-rules` and `--with-extras`. An update keeps what you have.
+  answer, so it adds neither: use `--with-rules` and `--with-extras`. `--yes` says yes to both. If you
+  have them, an update keeps them.
+- **The rules are fewer.** Claude Code no longer gets `shell-first-search`. Codex and Gemini get two
+  rules instead of five. The rule about live sites now says to ask before a deploy you did not ask
+  for, and always before real data changes.
 - **Claude Code no longer gets the ports of Cursor's built-in skills.** `--with-cursor-skills` adds
-  them.
+  them. Ports you already have stay and are updated.
 - **The stop check acts only on a checklist that this session wrote,** so a file that came with a
   repository does nothing. It works with `/burndown-full`.
 
-**To go back:** `npx @kensaurus/skills@2.24.1 --auto`.
+**To go back:** `npx @kensaurus/skills@2.24.1 --auto`. Copy your own text out of `~/.codex/AGENTS.md` and
+`~/.gemini/GEMINI.md` first: 2.24.1 replaces the whole file (a copy stays beside it). It also installs
+all its rules without asking, even after a no.
 
 ### Changed
 
@@ -52,7 +58,8 @@ beyond skills, commands and subagents. All results: [docs/PROOF.md](docs/PROOF.m
 
 ### Fixed
 
-- **Your own text in `AGENTS.md` and `GEMINI.md` is never lost,** whatever an editor did to the file.
+- **Your own text in `AGENTS.md` and `GEMINI.md` stays there,** above or below the rules. If the
+  installer can't tell it from old rules, it copies the whole file first and says where.
 - **Gemini CLI no longer reports a failed import** on start. It read a name in our block as a file.
 
 ## [2.24.1] — 2027-01-02

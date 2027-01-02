@@ -25,7 +25,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 | `test-` | Prove | Write/run tests & QA |
 | `deploy-` | Ship | Release & post-deploy verification |
 | `debug-` | Operate | Diagnose & fix a specific failure |
-| `workflow-` | Spans stages | Dev process (git, PR, release-prep, refactor, spec-TDD, housekeep) |
+| `workflow-` | Spans stages | Dev process (git, PR, refactor, spec-TDD, green repo) |
 | `meta-` | Author | Authoring skills & MCP servers |
 | `protocol-` | Guardrail | Session-level protocols used by other skills |
 | `mushi-` | Operate | Mushi Mushi SDK integration and health checks |
