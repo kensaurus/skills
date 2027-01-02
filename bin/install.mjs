@@ -996,8 +996,12 @@ function pruneRetired(dest, group, label) {
     if (!lstatOrNull(stale)) continue;
     // The name alone does not make it this pack's.
     if (!record?.paths[resolve(stale)] && !underAny(resolve(stale), record?.older ?? [])) continue;
+    // Once only: a copy the user put back is theirs.
+    if (record.retired?.includes(resolve(stale))) continue;
     if (isDryRun) { console.log(`  [dry-run] move ${label} ${group.slice(0, -1)} ${basename(name, '.md')}, which left this pack, to ${KEPT_ROOT}`); continue; }
     takeOut(stale, { keepAll: true });
+    ledger.retired = [...(ledger.retired ?? []), resolve(stale)];
+    flushLedger();
     retiredNow.add(group === 'skills' ? name : `/${basename(name, '.md')}`);
   }
 }

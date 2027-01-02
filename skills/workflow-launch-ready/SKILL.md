@@ -61,7 +61,7 @@ Copy this checklist and tick items as you go:
 2. PWA          → enhance-pwa        (manifest, service worker, offline, install)
 3. BUNDLE       → audit-bundle-size  (first-load JS ≤ 200 KB goal)
 4. i18n         → audit-i18n         (if multi-locale: natural copy, no hardcoded strings)
-5. QUALITY GATE → workflow-quality-gate (red-team + security + perf + unit tests)
+5. QUALITY GATE → workflow-quality-gate (run it as a stranger and as another user, one verdict)
 6. DEPLOY       → deploy-verify      (post-deploy smoke after the release)
 7. ITERATE      → iterate-post-launch (close loop on day-1 production signals)
 ```

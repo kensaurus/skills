@@ -1,12 +1,10 @@
 ---
 name: workflow-quality-gate
 description: >
-  Release go or no-go: run the app as a stranger, as another user and with
-  bad input, then give one verdict with the blockers. Use when "is this ready to ship?", "quality
-  gate", or "pre-release checklist".
+  Release go or no-go: run the app as a stranger, as another user and with bad
+  input, then give one verdict with the blockers. Use when "is this ready to
+  ship?", "quality gate", or "pre-release checklist".
 license: MIT
-metadata:
-  chain: "test-red-team audit-bundle-size audit-performance test-unit"
 effort: high
 ---
 

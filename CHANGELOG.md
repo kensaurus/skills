@@ -6,6 +6,55 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [3.0.0] — 2027-01-02
+
+We tested 25 everyday skills against plain Claude Code. The plain agent won 33 of 49 comparisons.
+This release removes what lost twice, shortens what lost once, and asks before it adds anything
+beyond skills, commands and subagents. All results: [docs/PROOF.md](docs/PROOF.md).
+
+### What breaks
+
+- **Six skills are gone.** For these jobs, ask in plain words; in our tests the answer was as good or
+  better.
+
+  | Gone | Its command | Ask instead |
+  |:--|:--|:--|
+  | `audit-security` | | "check this app for security holes", or `plan-security-audit` for a plan |
+  | `complete-everything` | `/complete-everything` | "finish every open item in this plan and test it" |
+  | `debug-error` | `/debug-issue` | "find out why this fails" |
+  | `docs-adr` | `/adr` | "write this decision down in docs/adr" |
+  | `workflow-housekeep` | `/update-deps` | "update the packages, one at a time, with tests" |
+  | `workflow-release-prep` | `/release-prep` | `/commit`, then `/pr` |
+
+  An update moves your copies to `~/.kenji/kept`, edits included. To keep one, move its folder back.
+- **The installer asks about two parts:** the rules your agent reads in every project, and the
+  helpers (stop check, desktop alerts, status line). It recommends yes. In a script nobody can
+  answer, so it adds neither: use `--with-rules` and `--with-extras`. An update keeps what you have.
+- **Claude Code no longer gets the ports of Cursor's built-in skills.** `--with-cursor-skills` adds
+  them.
+- **The stop check acts only on a checklist that this session wrote,** so a file that came with a
+  repository does nothing. It works with `/burndown-full`.
+
+**To go back:** `npx @kensaurus/skills@2.24.1 --auto`.
+
+### Changed
+
+- **Eight skills are now short lists of checks:** `audit-code-review`, `audit-performance`,
+  `test-unit`, `workflow-coding-discipline`, `workflow-green-repo`, `workflow-onboard`,
+  `workflow-quality-gate`, `workflow-refactor`. They do the job as usual, then check what agents
+  tend to miss.
+- **`/kenji` says so when a job needs no skill.**
+- **The README, the proof page and the site show the new results,** with the cost of each run and
+  what the tests don't show. About 135 skills in the optional sets are still untested.
+- **New: [what we learned from testing our own skills](docs/WHITEPAPER.md)**, and how to see what a
+  skill costs you (`/usage`).
+- **`--uninstall --only rules` or `hooks,statusline`** takes out one part and keeps it out.
+
+### Fixed
+
+- **Your own text in `AGENTS.md` and `GEMINI.md` is never lost,** whatever an editor did to the file.
+- **Gemini CLI no longer reports a failed import** on start. It read a name in our block as a file.
+
 ## [2.24.1] — 2027-01-02
 
 The package is called kensaurus and the command is called kenji, and no page said why. Three

@@ -421,7 +421,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `audit-code-review`
 **Triggers:** "code review", "review this PR", "review this code", "review changes"
-**What it does:** Thorough code review — correctness, security, performance, a11y, maintainability. Uses Sentry MCP for production error context, Firecrawl for current best practices. Bulk mechanical-transform semantics → `audit-codemod-safety`.
+**What it does:** Reviews a diff or pull request the usual way, then checks eight things reviews often miss: data that never arrives, rules of the repo, who may do it, double saves, lists that must know about new data. Changes nothing.
 **Related:** `audit-code-quality`, `workflow-pr`, `audit-codemod-safety`
 
 #### `audit-cicd`
@@ -446,7 +446,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `audit-performance`
 **Triggers:** "slow page", "LCP/INP/CLS", "optimize performance", "Web Vitals", "lighthouse score", "fetchpriority", "bfcache"
-**What it does:** Audit-and-fix runtime performance (Core Web Vitals, loading priority, long tasks). JS payload → `audit-bundle-size`. Instant navigations (implement) → `enhance-web-instant-nav`. Concurrent breaking point → `test-load`. Timeouts/retries → `audit-resilience`.
+**What it does:** Measures the slow thing with realistic data, names the cause with its number, and fixes only what the measurement blames when asked. Web pages get their own checklist. JS payload → `audit-bundle-size`. Breaking point → `test-load`.
 **Related:** `audit-bundle-size`, `enhance-web-instant-nav`, `test-load`, `audit-resilience`, `backend-db-performance`
 
 #### `audit-auth-flows`
@@ -599,7 +599,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `test-unit`
 **Triggers:** "write unit tests", "add tests for this function", "unit test", "Vitest", "pytest"
-**What it does:** Write effective unit tests. Auto-detects framework (Vitest/Jest/pytest/Go/etc.), researches patterns via Firecrawl, fetches docs via Context7. Uses Sentry MCP to identify production errors lacking test coverage.
+**What it does:** Writes unit tests in the style the repo already has, then checks them: would each one notice a broken rule, both sides of each limit, every way out.
 **Related:** `workflow-spec-tdd`, `test-qa`, `test-mutation`
 
 #### `test-mutation`
@@ -711,7 +711,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `workflow-refactor`
 **Triggers:** "refactor", "split file", "extract", "cleanup", "reorganize", "too big", "technical debt"
-**What it does:** Applies a scoped behavior-preserving refactor after mapping dependencies, then runs affected tests. Repo-wide smell cleanup and mechanical whole-repo transforms have dedicated owners.
+**What it does:** Changes the structure and keeps the behaviour. Compares old and new answers for normal, odd and wrong input. A bug it finds is reported, not fixed.
 **Related:** `audit-code-quality`, `burndown-full`, `audit-codemod-safety`, `workflow-spec-tdd`
 
 #### `workflow-git-commit`
@@ -736,7 +736,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `workflow-green-repo`
 **Triggers:** "make the repo green", "get CI passing", "fix all the failing tests", "clear the typecheck errors", "zero lint errors", "make the build pass", "clean up the baseline", "/green-repo"
-**What it does:** Drive an entire repository to a verified-green baseline — typecheck, lint, tests, and build all passing from a clean run — when fixing pre-existing debt is explicitly authorized. Discovers the real gate commands, captures the baseline, enumerates every failure into `.cursor/green-repo-state.md`, fixes root causes in batches (never skip/`.only`/`@ts-ignore`/blanket-snapshot to force green), and proves green with a fresh from-scratch run.
+**What it does:** Gets typecheck, lint, tests and build passing from a clean start when you ask for it. Finds the cause behind several failures and silences nothing.
 **Related:** `burndown-full`, `audit-gate-logic`, `verification-before-completion`, `completion-judge`
 
 #### `workflow-feedback-to-closure`
@@ -761,7 +761,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `workflow-coding-discipline`
 **Triggers:** "coding guidelines", "LLM discipline", "avoid vibe-coding", "think before coding", "simplicity first", "Karpathy guidelines"
-**What it does:** Behavioral guardrails for writing, editing, refactoring, debugging, or reviewing code. Reduces LLM mistakes — overcomplication, drive-by edits, hidden assumptions, weak success criteria. Adapted from Karpathy's observations.
+**What it does:** Makes the change, then reads the diff once: does every line answer the request, was it there already, is it the cause, who else relies on it.
 **Related:** `workflow-spec-tdd`, `audit-code-quality`
 
 #### `workflow-feature-flag`
@@ -771,7 +771,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `workflow-onboard`
 **Triggers:** "I'm new to this repo", "orient me", "explain this codebase", "what does this do?", "onboard me", "first day on this project", "catch me up on the codebase", "help me understand this project"
-**What it does:** First-contact orientation for any codebase. Reads package manifests, entry points, routing, data layer, auth, env vars, and recent git history. Produces a concise briefing: what the app does, how it's structured, how to run it, and the top 3 areas to understand first.
+**What it does:** A one-screen tour of a repo you have never seen: what it is, how to run it, the path of one request, the house rules, and where to start. Changes nothing.
 **Related:** `workflow-build-feature`, `docs-writer`
 
 #### `workflow-merge-conflicts` *(adapted from mattpocock/skills, MIT)*
@@ -804,8 +804,7 @@ Orchestrator skills that sequence multiple individual skills into a tracked, pha
 
 #### `workflow-quality-gate`
 **Triggers:** "is this ready to ship?", "quality gate", "pre-release checklist", "what do I need to fix before launch?", "ship-readiness check", "run the quality gate"
-**What it does:** Pre-release go/no-go. Optional live identity probe (`test-exploratory`) then: adversarial red team (`test-red-team`) → static security review → bundle size (`audit-bundle-size`) → Core Web Vitals (`audit-performance`) → unit test coverage (`test-unit`). Produces a single GO / NO-GO / GO WITH CONDITIONS verdict with a ranked defect list. Does not commit or open a PR.
-**Chain:** (`test-exploratory`) → `test-red-team` → `audit-bundle-size` → `audit-performance` → `test-unit`
+**What it does:** Release go or no-go. Runs the app as a stranger and as another user, breaks it once, runs every test and build, and gives one verdict with the blockers first. Does not commit or open a PR.
 **Related:** `test-exploratory`, `test-red-team`, `audit-bundle-size`, `audit-performance`, `test-unit`, `audit-gate-logic`
 
 #### `workflow-launch-ready`
@@ -976,7 +975,7 @@ These are the loops that move a product the most. Paste the phrase; the pack cha
 |--------|--------------|----------------|
 | Build a feature end-to-end | `workflow-build-feature` | spec → TDD → unit tests → smoke → PR |
 | Fix a bug and ship it | `workflow-fix-and-ship` | debug → fix → smoke → PR → deploy |
-| Pre-release quality check | `workflow-quality-gate` | (optional explore) → red-team → security → bundle → perf → unit tests |
+| Pre-release quality check | `workflow-quality-gate` | run it as a stranger → as another user → break it once → tests and build → one verdict |
 | Full launch preparation | `workflow-launch-ready` | SEO + PWA + bundle + i18n + quality gate + deploy + iterate |
 | Make an existing mobile app feel native, verified | `workflow-mobile-native-uiux` | surfaces → Capacitor plumbing → native feel → a11y → layout → device QA → PR |
 | Take a shipped product to market | `workflow-gtm` | plan-gtm ⏸ approve → analytics → conversion → onboarding + lifecycle email → SEO / comparison pages / AEO → launch kit + loops → `iterate-gtm-weekly` |
@@ -994,8 +993,7 @@ workflow-fix-and-ship
   └─ test-playwright → workflow-pr → deploy-verify
 
 workflow-quality-gate
-  └─ (optional live probe) test-exploratory
-     → test-red-team → audit-bundle-size → audit-performance → test-unit
+  └─ as a stranger → as another user → break it once → tests and build → one verdict
 
 test-exploratory → workflow-feedback-to-closure → test-playwright
   └─ guest+authed wander → durable tickets → lock the worst bugs

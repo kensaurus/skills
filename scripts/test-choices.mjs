@@ -179,7 +179,10 @@ const cases = {
     const kept = readdirSync(join(dir, ".kenji/kept"), { recursive: true }).map((f) => f.replaceAll("\\", "/"));
     for (const end of ["skills/debug-error/SKILL.md", "commands/adr.md"]) expect(kept.filter((f) => f.endsWith(end)).length === 1, `${end} was not kept once: ${kept}`);
     expect(text(dir, ".claude/skills/docs-adr/SKILL.md") === "my own docs-adr\n", "the user's own skill is gone");
+    mkdirSync(join(dir, ".claude/skills/debug-error"));
+    writeFileSync(join(dir, ".claude/skills/debug-error/SKILL.md"), "put back\n");
     expect(!ok(dir, ["--claude"]).includes("left this pack"), "the next run says it again");
+    expect(text(dir, ".claude/skills/debug-error/SKILL.md") === "put back\n", "a copy the user put back was taken again");
   },
   "the rules in AGENTS.md name nothing Codex lacks"() {
     const dir = home({ ".codex/config.toml": "" });
