@@ -182,6 +182,16 @@ try {
   expect(stop().decision === undefined, "a checklist this session never touched sent the agent on");
   said(typed("look around"), use("Read", { file_path: statePath }), { type: "user", message: { role: "user", content: [{ type: "tool_result", content: "<command-name>/complete-everything</command-name> complete-everything-state.md" }] } });
   expect(stop().decision === undefined, "reading the checklist, or a tool result that names the command, made it this session's");
+  for (const command of ["cat .cursor/complete-everything-state.md", "grep -n todo .cursor/complete-everything-state.md > out.txt", "cp .cursor/complete-everything-state.md /tmp/x"]) {
+    said(typed("look around"), use("Bash", { command }));
+    expect(stop().decision === undefined, `a command that only reads the checklist made it this session's: ${command}`);
+  }
+  said(typed("go"), use("Agent", { prompt: "look at complete-everything-state.md" }));
+  expect(stop().decision === undefined, "a prompt that names the checklist made it this session's");
+  for (const [name, command] of [["Bash", "cat > .cursor/complete-everything-state.md <<'EOF'\n- [ ] a\nEOF"], ["Bash", "sed -i 's/a/b/' .cursor/complete-everything-state.md"], ["PowerShell", "Set-Content -Path .cursor/complete-everything-state.md -Value x"]]) {
+    said(typed("go"), use(name, { command }));
+    expect(stop().decision === "block", `the gate ignored a checklist written with: ${command}`);
+  }
   said(typed("go"), use("Write", { file_path: statePath, content: "x" }));
   expect(stop().decision === "block", "the gate ignored a checklist this session wrote");
   said(typed("<command-name>/kenji:complete-everything</command-name>"));

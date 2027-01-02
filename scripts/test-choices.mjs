@@ -124,6 +124,35 @@ const cases = {
     ok(dir, ["--uninstall", "--yes"]);
     expect(text(dir, ".codex/AGENTS.md") === "top edited\nbottom\n", "removal changed the user's text");
   },
+  "no character of your AGENTS.md text is lost, whatever the editor did to it"() {
+    const spoil = {
+      "a blank line before the block was deleted": (t) => t.replace(/^top\n+/, "top\n"),
+      "all blank lines before the block were deleted": (t) => t.replace(/^top\n+/, "top"),
+      "Windows line ends": (t) => t.replace(/\n/g, "\r\n"),
+      "no newline at the end": (t) => t.trimEnd(),
+      "text right below the block": (t) => `${t}bottom`,
+    };
+    for (const [what, change] of Object.entries(spoil)) for (const start of ["top\n", "top"]) {
+      const dir = home({ ".codex/AGENTS.md": start });
+      ok(dir, ["--codex", "--only", "rules"]);
+      writeFileSync(join(dir, ".codex/AGENTS.md"), change(text(dir, ".codex/AGENTS.md")));
+      if (!what.startsWith("all blank")) ok(dir, ["--codex", "--only", "rules", "--verify"]);
+      ok(dir, ["--uninstall", "--yes"]);
+      const left = text(dir, ".codex/AGENTS.md").replace(/\r/g, "").trimEnd();
+      const want = what.startsWith("text right") ? /^top\n+bottom$/ : /^top$/;
+      expect(want.test(left), `${what}, file ${JSON.stringify(start)}: ${JSON.stringify(left.slice(0, 80))}`);
+    }
+  },
+  "a later yes by --only counts, and a no to something installed is said as it is"() {
+    const dir = home(claude);
+    ok(dir, ["--claude"], "n\nn\n");
+    ok(dir, ["--claude", "--only", "rules"]);
+    expect(ok(dir, ["--claude"]).includes("The rules from your earlier install were updated"), "rules added with --only were not updated later");
+    ok(dir, ["--claude", "--no-rules"]);
+    const again = ok(dir, ["--claude"]);
+    expect(again.includes("still on for Claude Code") && state(dir) === "rules -", `rules that are on were called not installed:\n${again}`);
+    expect(ok(dir, ["--claude", "--verify"]).includes("although you said no"), "verify does not say the rules are still on");
+  },
   "the rules in AGENTS.md name nothing Codex lacks"() {
     const dir = home({ ".codex/config.toml": "" });
     ok(dir, ["--codex", "--with-rules"]);

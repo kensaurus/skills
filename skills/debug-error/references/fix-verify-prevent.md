@@ -1,7 +1,7 @@
 # Fix, verify, prevent
 
 Read this only when the user asked for a fix, not only the cause. It continues
-`debug-error` after Phase 4, once the root cause is stated with evidence.
+`debug-error` once the root cause is stated with evidence.
 
 ## Contents
 

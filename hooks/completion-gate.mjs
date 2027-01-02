@@ -72,7 +72,17 @@ function actionableItems(markdown) {
 // to the agent. So it counts only when this session made it its own: a tool that
 // can write named the file, or a skill that keeps one was started (ADR-0030).
 const OWNING_SKILL = /(?:^|[:/])(?:complete-everything|burndown-full)$/;
-const READ_ONLY_TOOLS = new Set(["Read", "Grep", "Glob", "LS", "NotebookRead"]);
+const WRITE_TOOLS = new Set(["Write", "Edit", "MultiEdit"]);
+/** Does this shell command write the file, and not only name it? */
+function shellWrites(command, fileName) {
+  const name = fileName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return [
+    `>{1,2}\\s*["']?[^\\s"'|;&<>]*${name}`,
+    `\\b(?:tee|touch|Set-Content|Add-Content|Out-File|New-Item)\\b[^|;&\\n]*${name}`,
+    `\\bsed\\b[^|;&\\n]*\\s-i[^|;&\\n]*${name}`,
+    `\\b(?:cp|mv)\\b[^|;&\\n]*\\s["']?[^\\s"']*${name}["']?\\s*(?:$|[;&|\\n])`,
+  ].some((pattern) => new RegExp(pattern, "m").test(command));
+}
 function startedHere(transcriptPath, fileName) {
   let text;
   try {
@@ -103,7 +113,8 @@ function startedHere(transcriptPath, fileName) {
       if (part?.type !== "tool_use") continue;
       structured = true;
       if (part.name === "Skill" && OWNING_SKILL.test(String(part.input?.skill ?? ""))) return true;
-      if (!READ_ONLY_TOOLS.has(part.name) && JSON.stringify(part.input ?? {}).includes(fileName)) return true;
+      if (WRITE_TOOLS.has(part.name) && String(part.input?.file_path ?? "").includes(fileName)) return true;
+      if ((part.name === "Bash" || part.name === "PowerShell") && shellWrites(String(part.input?.command ?? ""), fileName)) return true;
     }
   }
   // Another host's transcript has another shape: there, a mention has to do.

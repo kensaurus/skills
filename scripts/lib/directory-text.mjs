@@ -89,12 +89,6 @@ const OVERRIDES = {
     t = between(t, "## When the skill is not installed", "## Worked example", "## When no skill fits\n\nSay so plainly. Then do the job with the closest skill here, or without one,\nand say which.\n\n");
     return between(t, "> **Job:**", "## Self-critique", "> **Job:** \"/kenji checkout throws an error for some people\"\n> **Match:** two fit. `debug-error` finds the cause; `workflow-fix-and-ship`\n> also fixes it and opens the PR.\n> **One question:** \"Do you want the fix shipped too? I'd start there.\"\n> **Route:** \"Running `workflow-fix-and-ship` on the checkout error. You get the\n> cause, a fix with a test, and a PR.\"\n\n");
   },
-  "skills/complete-everything/SKILL.md": (t) => {
-    t = swap(t, "it is missing. `[-]` means not applicable, never passed. The Stop hook skips a\n`[-]` line only when it carries an `n/a:` reason, and completion-judge checks\nthat reason.", "it is missing. `[-]` means not applicable, never passed. completion-judge\nchecks the `n/a:` reason.");
-    t = between(t, "- **Cursor and Claude Code:** the packaged Stop hook reads", "- **Claude Code 2.1.139+:**", "");
-    return swap(t, "If `/goal` is unavailable or hooks are\n  disabled, continue", "If `/goal` is unavailable, continue");
-  },
-  "skills/docs-adr/SKILL.md": (t) => t.replaceAll("handoff hook", "handoff step"),
   "skills/audit-performance/references/loading-priority-2026.md": (t) => swap(t, " See `enhance-web-instant-nav/references/early-hints.md`.", ""),
   "skills/research/SKILL.md": (t) => t.replaceAll("`references/plain-language-ste.md`", "`../docs-writer/references/plain-language-ste.md`").replaceAll("`../docs-writer/../docs-writer/", "`../docs-writer/"),
   "skills/workflow-grilling/SKILL.md": (t) => t.replace(" / a `plan-*`", " / a written plan").replace(", `plan-*`)", ", or a written plan)"),
@@ -104,39 +98,15 @@ const OVERRIDES = {
 // Sentences where the plain words read badly. [text after the rewrite, better text];
 // each must still match, so a change in the source shows up as a failed build.
 const EDITS = {
-  "skills/audit-performance/SKILL.md": [
-    ["Instant navigations → instant-navigation work. ", ""],
-    [" Instant-nav implementation → instant-navigation work.", ""],
-    ["- [ ] Full implementation → instant-navigation work\n", ""],
-  ],
   "skills/audit-performance/references/loading-priority-2026.md": [["Implement instant navigations in instant-navigation work.", "Instant navigations are a separate job."]],
-  "skills/audit-code-review/SKILL.md": [["Bulk transform semantics → a review of the bulk transform.", "Review what a bulk transform changed separately."]],
   "skills/burndown-full/SKILL.md": [["is an audit of the CI gates. Whether the transform preserved behavior is a review of the bulk transform.", "is a question for an audit of the CI gates. Whether the transform preserved behavior needs its own review."]],
-  "skills/complete-everything/SKILL.md": [["- a backlog inventory inventories parked work", "- A backlog inventory lists parked work"]],
-  "skills/docs-adr/SKILL.md": [
-    ["(architecture boundaries model is ADR #1", "(the layering model is ADR #1"],
-    ["(agent guardrails can install the", "(an agent guardrail can install the"],
-  ],
   "skills/protocol-browser-anti-stall/references/playwright-session-coordination.md": [
     ["- 6. Dual-identity exploratory sessions (an exploratory test)", "- 6. Dual-identity exploratory sessions"],
     ["## 6. Dual-identity exploratory sessions (an exploratory test)", "## 6. Dual-identity exploratory sessions"],
   ],
   "skills/test-playwright/SKILL.md": [["→ frontend-to-backend debugging mindset.", "→ compare what the frontend sends with what the backend expects."]],
   "skills/workflow-grilling/SKILL.md": [["(see a glossary of the domain when", "(write a short glossary when"]],
-  "skills/workflow-housekeep/SKILL.md": [
-    ["> **Do not** delete design-token cleanup token work — that is another skill.", "> **Do not** delete design-token work — that is another job."],
-    ["a dead-code audit → dead-code removal (dead-code removal)", "a dead-code audit → dead-code removal"],
-  ],
   "skills/workflow-pr/SKILL.md": [["a loop that keeps the PR green owns the green loop if the host has it; otherwise run Phase 2 here.", "Keep the PR green with Phase 2 here."]],
-  "skills/workflow-quality-gate/SKILL.md": [["gamed is an audit of the CI gates.", "gamed needs an audit of the CI gates."]],
-  "skills/workflow-release-prep/SKILL.md": [
-    ["markers a backlog inventory / a stub check hunt:", "markers a backlog inventory or a stub check looks for:"],
-    ["(a CI-gate cleanup / `workflow-quality-gate` if those exist here)", "(`workflow-quality-gate`)"],
-    ["Hand to a loop that keeps the PR green to keep the PR merge-ready:", "Keep the PR merge-ready:"],
-    ["multi-concern work routed to a split into several PRs", "multi-concern work split into several PRs"],
-    ["Driven to merge-ready via a loop that keeps the PR green;", "Driven to merge-ready;"],
-    ["`workflow-pr`, a loop that keeps the PR green, a secrets audit", "`workflow-pr`, a secrets audit"],
-  ],
   "skills/workflow-spec-tdd/SKILL.md": [["an emulator test pass for device; Capacitor → vitest + Capacitor platform work E2E.", "an emulator for device checks; Capacitor → vitest + E2E on a device."]],
 };
 

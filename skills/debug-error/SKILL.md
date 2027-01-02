@@ -9,233 +9,54 @@ license: MIT
 effort: high
 ---
 
-# Debug Error Skill
+# Debug an error
 
-**Degree of freedom: MIXED.** Root-cause judgment `[HIGH freedom]`; the red
-feedback loop and verify-green re-run `[LOW freedom — run exactly]`.
+**Degree of freedom: HIGH.** Find the cause the way you would without this skill.
+Then run the checks below before you report or fix.
 
-Systematic approach to debugging errors and unexpected behavior. Works with any project.
+**Was a fix asked for?** "Why", "find out", "look into" and "原因だけ" ask for
+the cause: change no file, and offer the fix in one line. "Fix", "直して", or a
+pasted error with no stopping point: fix it too.
 
-## How to reason
+## Checks before you call it the cause
 
-1. Observe: exact symptom, stack, environment, first-seen
-2. Interpret: crash site vs producer; FE / BE / integration / data
-3. Classify: null-access / contract / env / race / unknown
-4. Severity: prod-wide auth break outranks a single-user edge
+1. **Seen, not guessed.** Run one command that shows the user's exact symptom. If you
+   cannot, say so, and give the command or click path that would.
+2. **The producer, not the crash line.** Where did the bad value come from, and why was
+   it allowed? A `?.` or a catch at the crash line hides it.
+3. **Does it explain all of it?** Who has the problem and who does not, since when, how
+   often. A cause that explains only half is not the cause yet.
+4. **Try to prove it wrong.** Say what else you would see if it were true, and look.
+   Two possible causes: run the check that tells them apart.
+5. **The same cause elsewhere.** Follow the item through every state and every worker
+   that handles it. List other places it can hit, marked proven or read in code.
+6. **What changed?** `git log` around the first report, the last deploy, new data.
+
+For an error from production, read the event in Sentry (or what the project uses)
+before the code: stack, release, tags. For data, look at the row. For a library,
+search the exact message in its current docs.
+
+## When you fix it
+
+Read [references/fix-verify-prevent.md](references/fix-verify-prevent.md) before
+the first edit. A limit in the request, such as "don't commit", holds throughout.
+
+## The answer
+
+The cause in the first sentence, in plain words. Then the evidence (`file:line`, the
+command and what it printed), how to see it yourself, and the fix or what you
+changed. Leave out the ideas that turned out wrong, the checks above, and other
+bugs, unless one is serious: then one line. Delete what you made to try things.
 
 ## Worked example
 
-> **Observe:** `TypeError: Cannot read property 'email' of undefined` on `/account` after signup.
-> **Interpret:** crash is in the profile card; API returns `null` for incomplete onboarding.
-> **Classify:** data bug — producer returns null, consumer assumes an object.
-> **Fix:** handle the onboarding-null at the producer contract + UI empty state; do not `?.` the crash site only.
+> People who signed up but never finished their profile get a blank account page. The
+> API returns `null` for them (`api/profile.ts:31`), and the card reads `.email` from
+> it (`ProfileCard.tsx:14`). Fix: return an empty profile, and show "Finish your
+> profile".
 
-## Self-critique before reporting
+## Self-critique
 
-- Red loop first: a failing command existed before the hypothesis
-- Root, not symptom: no `?.` / swallowed catch as the sole fix
-- Green loop, when you fixed it: the same command was re-run and passed
+- The symptom was seen, or the report says it was not
+- The cause explains who has the problem and who does not
 - Cause only, when that was the ask: no file changed
-
-## Pre-debug checks
-
-**Before debugging:**
-
-### 1. Read Relevant Documentation
-```
-README.md (project overview)
-src/[domain]/@_[domain]-README.md (domain-specific behavior)
-docs/ (system documentation)
-```
-
-### 2. Check for Sentry Context (if production error)
-
-If the error is from production and Sentry is configured, fetch the full context. Given a Sentry URL or issue ID, call `get_sentry_resource` with it. Otherwise call `search_issues` with a Sentry-syntax query built from the message (for example `is:unresolved "Cannot read properties of undefined"`) and `limit: 5`, then `get_sentry_resource` with `resourceType: "issue"` and the match's short ID. The tools default to the user's organization; call `find_organizations` only if a tool asks for `organizationSlug`.
-
-Extract: stacktrace, breadcrumbs, tags (browser, OS, URL, release), event frequency.
-
-### 3. Check Database State (if data-related)
-
-If data is involved, verify expectations against reality using Supabase MCP or direct queries.
-
-### 4. Verification statement — so the diagnosis rests on what you read and fetched
-
-Before diving into debug, note for yourself (in the report, only the checks you could
-not do, one line at the end):
-```
-"Pre-debug check:
-- README/docs read: [list]
-- Sentry context: [YES with details / NO — not production / not configured]
-- Database state verified: [YES/NO — findings]
-- Backend API checked: [YES/NO — status]
-- Error scope identified: [FE only / BE only / Integration / Data]"
-```
-
----
-
-## Debug Process
-
-```
-1. Reproduce → 2. Isolate → 3. Research → 4. Identify → 5. Fix → 6. Verify → 7. Prevent
-```
-
----
-
-## Phase 1: Reproduce
-
-### Build a tight feedback loop first
-
-**This is the skill — everything after is mechanical.** Before reading code to
-build a theory, construct one command that goes red on *this* bug and will go
-green when it's fixed (adapted from
-[mattpocock/skills](https://github.com/mattpocock/skills), MIT). In rough order
-of preference: a failing test at the nearest seam → a curl/HTTP script against
-the dev server → a CLI invocation with a fixture input → a headless browser
-script → replaying a captured trace/payload through the code path in isolation.
-
-The loop is done when it is:
-
-- [ ] **Red-capable** — asserts the user's exact symptom, not "runs without erroring"
-- [ ] **Deterministic** — same verdict every run (flaky bugs: loop the trigger to raise the reproduction rate until debuggable)
-- [ ] **Fast** — seconds, not minutes
-- [ ] **Already run once** — you can paste the invocation and its red output
-
-If you catch yourself forming a hypothesis before this command exists, stop —
-that is the exact failure this phase prevents. If you genuinely cannot build a
-loop, say so explicitly, list what you tried, and ask for a captured artifact
-(HAR, log dump, recording) instead of proceeding blind.
-
-If you cannot run commands yourself, still write the exact reproduce step (command, request, or click path) and the check that confirms the fix, so the user can run the red and green loop.
-
-### Gather Information
-
-```markdown
-Error Report:
-- What happened: [description]
-- Expected behavior: [what should happen]
-- Steps to reproduce:
- 1. [step]
- 2. [step]
-- Environment: [browser/OS/Node version]
-- Error message: [exact message]
-- Stack trace: [if available]
-- First seen: [when — correlate with deploys]
-```
-
-### Questions to Determine Scope
-- Can you reproduce it consistently?
-- When did it start happening? (check `git log` for recent changes)
-- Does it happen for all users or specific ones? (check Sentry tag distribution)
-- Is it environment-specific? (dev vs staging vs production)
-
----
-
-## Phase 2: Isolate
-
-### Narrow Down the Problem
-
-```
-Works in: Fails in:
-├─ Production? ├─ Production?
-├─ Staging? ├─ Staging?
-├─ Local? ├─ Local?
-├─ All browsers? ├─ Specific browser?
-├─ All users? ├─ Specific user?
-└─ All data? └─ Specific data?
-```
-
-### Trace the Data Flow
-
-For data-related bugs, trace the full pipeline:
-```
-User Action → Frontend Handler → API Call → Backend Controller → Database → Response → State Update → Render
-```
-
-Identify where the data goes wrong by checking each boundary.
-
-### Minimise the repro
-
-Once the feedback loop is red, shrink the repro to the smallest scenario that
-still goes red: cut inputs, callers, config, and data one at a time, re-running
-the loop after each cut. Done when every remaining element is load-bearing —
-removing any one makes the loop go green. A minimal repro shrinks the hypothesis
-space and becomes the regression test in Phase 6.
-
----
-
-## Phase 3: Research the error pattern before fixing
-
-For non-trivial errors, research the correct fix before implementing. Recognizing the framework or the error is not knowing its current behavior — search the exact error string and read the current docs even when you think you know the fix:
-
-Use whatever search or fetch tool you have. If none works, go on from the code and the installed packages' own docs, and say so in one line.
-
-Search: `<framework> <exact error message> fix best practice`
-
-Then scrape the most relevant result:
-
-Read: <best-result-url>
-
-Also check official docs via Context7 if the error relates to a library:
-
-```json
-context7:resolve-library-id
-{
- "libraryName": "<library>",
- "query": "<error description>"
-}
-```
-
-**Trust hierarchy**: Official docs > maintainer posts > engineering blogs > Stack Overflow (current year, high votes).
-
----
-
-## Phase 4: Identify Root Cause
-
-### Root Cause Formulation
-
-Before writing any fix, state:
-1. What happened: The specific runtime state that caused the error
-2. Why it happened: The upstream reason that state was possible
-3. Where to fix it: The correct layer — usually NOT the crash site
-
-Write each candidate cause as hypothesis, predicts, test: what you would observe if it is true, and the check that would prove it false. Example: "the refetch overwrites the optimistic row" predicts "the GET right after the save lacks the row"; test: log that response. Run the test before fixing; a cause whose test has not run is still a guess. Rate a cause by its evidence level (E0 guess to E3 reproduced) and whether a falsifying test exists, never by a confidence number. Format: [EXPERIENCE-LENSES.md](https://github.com/kensaurus/skills/blob/main/docs/EXPERIENCE-LENSES.md#root-cause-hypotheses).
-
----
-
-## Phases 5 to 7: only when a fix was asked for
-
-Read the request again. **"Why", "find out", "look into" and "原因だけ" ask
-for the cause:** stop after Phase 4 and change no file. Report the root cause
-with its evidence, the reproduce step, and the check that would confirm a fix,
-then offer the fix in one line. Before reporting, follow the failing item through
-every state and every worker that handles it, and list any other place where it can
-cause the same symptom, marked proven or read in code.
-
-**A request to fix it** ("fix", "直して"), or one that names no stopping
-point ("debug this error", a pasted stack trace), continues: read
-[references/fix-verify-prevent.md](references/fix-verify-prevent.md) before
-the first edit. It holds the fix rules (root layer, no `?.`-only fixes), the
-green re-run and regression test, and prevention. A limit in the request,
-such as "don't commit", holds through every phase.
-
----
-
-## Debug Checklist
-
-```markdown
-## Bug Investigation: [Title]
-
-**Pre-Debug:**
-- [ ] Docs/README read
-- [ ] Sentry context fetched (if applicable)
-- [ ] Database state checked (if data-related)
-- [ ] Error scope identified
-
-**Investigation:**
-- [ ] Can reproduce locally (or have Sentry reproduction)
-- [ ] Isolated to specific component/function/layer
-- [ ] Research completed (docs or web)
-- [ ] Root cause identified and stated
-
-**Fix and prevention:** the checklist in references/fix-verify-prevent.md.
-```
