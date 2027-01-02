@@ -269,8 +269,20 @@ Flags:
   --all               Target all four supported tools in one run.
   --clean, --mirror   Wipe managed dirs first so target paths exactly mirror this repo.
   --no-backup         Skip the timestamped backup taken before a --clean wipe.
+  --with-rules, --no-rules
+                      Add or leave out the working rules. They load in every chat.
+  --with-extras, --no-extras
+                      Add or leave out the scripts that run by themselves: a check
+                      before the agent stops, a desktop notice, a status line.
+                      Without these flags the installer asks on a terminal. With
+                      nobody to ask, it leaves both out and prints the command
+                      that adds them. Your answer is kept for updates.
+  --with-cursor-skills
+                      With --claude: also add the skills written for Cursor.
   --only <csv>        Limit to a subset of: skills, commands, agents, rules, hooks,
-                      statusline (Claude Code only).
+                      statusline (Claude Code only). Naming rules, hooks or
+                      statusline here counts as a yes. With --uninstall: rules,
+                      or hooks,statusline, to remove only that part.
   --skill <name>      Install a single skill (implies --only skills). Wins over --profile.
   --profile <csv>     Install only the named profiles' skills from skills/, plus core.
                       Names come from profiles.json; all installs everything.
@@ -311,8 +323,9 @@ Flags:
                       those agents. Installs before 2.11.0 have no record, so
                       it goes by name and content. Text it did not write is
                       copied to ~/.kenji/kept before it is removed.
-  --yes               Apply --uninstall without asking.
-  --verbose           With --uninstall, list every path in the plan. With an install,
+  --yes               Do not ask: an install takes the recommended answers (rules
+                      and extras yes), and --uninstall goes ahead.
+  --verbose           With --uninstall or --dry-run, list every path. With an install,
                       also show how much room the skill names take in Claude Code.
   --quiet             Suppress install logs (errors still print).
   --no-agents-mirror  Write nothing to ~/.agents/skills: Cursor's skills go to
@@ -325,8 +338,8 @@ What gets installed (Cursor):
   ~/.cursor/skills/       ← only with --no-agents-mirror; older pack copies are moved out
   ~/.cursor/commands/     ← slash commands
   ~/.cursor/agents/       ← subagent definitions
-  ~/.cursor/rules/        ← project rules starter pack
-  ~/.cursor/hooks.json    ← merged completion stop hook (preserves existing hooks)
+  ~/.cursor/rules/        ← working rules, if you say yes
+  ~/.cursor/hooks.json    ← completion stop hook, if you say yes (your hooks are kept)
   ~/.cursor/mcp.json      ← MCP server template (only if missing; never overwritten)
 
 What gets installed (Claude Code, with --claude or --all):
@@ -334,10 +347,12 @@ What gets installed (Claude Code, with --claude or --all):
   ~/.claude/commands/     ← custom slash commands (a name that is also a skill is
                             skipped: Claude Code lets the skill win)
   ~/.claude/agents/       ← subagent definitions
-  ~/.claude/rules/        ← rules (.mdc installed as .md)
-  ~/.claude/kenji-hooks/  ← completion-gate.mjs, notify.mjs, statusline.mjs
-  ~/.claude/settings.json ← merged: completion Stop hook, desktop Notification hook,
-                            statusLine (only if you have none), and
+  ~/.claude/rules/        ← working rules, if you say yes
+  ~/.claude/kenji-hooks/  ← if you say yes to the extras: completion-gate.mjs,
+                            notify.mjs, statusline.mjs
+  ~/.claude/settings.json ← merged, with the extras: completion Stop hook, desktop
+                            Notification hook, statusLine (only if you have none);
+                            always:
                             skillListingBudgetFraction (only if unset, and not
                             set with --profile: a smaller listing fits the
                             default). Your other settings and hooks are kept.
@@ -345,11 +360,12 @@ What gets installed (Claude Code, with --claude or --all):
 What gets installed (Codex CLI / Gemini CLI, with --codex, --gemini or --all):
   ~/.agents/skills/       ← skills: the user skills directory both tools read
                             (one shared copy; same set as the Cursor mirror)
-  ~/.codex/AGENTS.md      ← rules merged into one context file (auto-loaded)
+  ~/.codex/AGENTS.md      ← two rules, in a marked block under your own text, if
+                            you say yes
   ~/.codex/prompts/       ← only with --codex-prompts: portable commands as custom
                             prompts. Codex CLI removed custom prompts in 0.117.0
                             and uses the skills instead. Existing files are kept.
-  ~/.gemini/GEMINI.md     ← rules merged into one context file (auto-loaded)
+  ~/.gemini/GEMINI.md     ← the same block, if you say yes
   ~/.gemini/commands/     ← portable commands as TOML commands
   Subagents are not written for these tools.
   Existing AGENTS.md/GEMINI.md is backed up (.bak-<stamp>) before an update.
