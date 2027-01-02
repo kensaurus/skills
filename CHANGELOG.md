@@ -6,6 +6,26 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+## [2.24.1] — 2027-01-02
+
+The package is called kensaurus and the command is called kenji, and no page said why. Three
+small-model agents that played a newcomer could not say what either name is.
+
+### Changed
+
+- **The README, the beginner guide, the install guide and the npm description say what the
+  two names are.** kensaurus is the company that makes it; kenji is the pack and the command.
+- **The installer ends in plain words.** It said "Opt-in completion gate" and printed
+  `skillListingBudgetFraction` after every install. It now says what the stop check, the
+  alerts and the status line do. The listing numbers show when the listing is too long, or
+  with `--verbose`.
+- **The README lists what Claude Code gets in its settings file** as its own point.
+- **`/kenji` and the beginner guide say "skill" for a skill,** not "playbook".
+
+### Fixed
+
+- **The README's install table names Cursor and Grok Build as the same row** in plain words.
+
 ## [2.24.0] — 2027-01-02
 
 Fixes from a review that asked whether the pack is ready for version 3. It is not, and

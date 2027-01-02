@@ -1,7 +1,7 @@
 ---
 name: kenji
 description: >-
-  Pick and start the right kenji playbook from a plain request. User-invoked
+  Pick and start the right kenji skill from a plain request. User-invoked
   via /kenji; the argument is the job in your own words. Use when "which skill
   do I use", "what can kenji do", "where do I start", or "help me pick".
 argument-hint: "[the job, in your own words]"
@@ -9,20 +9,20 @@ disable-model-invocation: true
 license: MIT
 ---
 
-# kenji: say the job, get the playbook
+# kenji: say the job, get the skill
 
 **Degree of freedom: MIXED.** The routing table and the one-question limit
-`[LOW freedom — run exactly]`. Which playbook fits an unusual request
+`[LOW freedom — run exactly]`. Which skill fits an unusual request
 `[HIGH freedom]`.
 
 The user should not have to remember skill names. They type `/kenji` and the
-job. You name the one playbook that fits, say why in one line, and run it.
+job. You name the one skill that fits, say why in one line, and run it.
 
 ## How to route
 
 1. **Read the job.** It is the argument, or the user's last message. With no
    job at all, show the menu below and ask what they want to do.
-2. **Match it to one playbook.** Use the menu first. When nothing there fits,
+2. **Match it to one skill.** Use the menu first. When nothing there fits,
    read the one index file for that kind of job, one line per skill. Open a
    second file only when the first has no match:
    - [Audits](references/index-audit.md): check something and report; some then fix it
@@ -30,25 +30,25 @@ job. You name the one playbook that fits, say why in one line, and run it.
    - [Design and polish](references/index-design.md): new or better UI, forms, SEO, email
    - [Build, test and ship](references/index-build.md): features, bugs, tests, backend, mobile, releases
    - [Docs and upkeep](references/index-upkeep.md): docs, cleanup, after launch, agent setup
-3. **Two playbooks fit?** Ask one question that separates them, with your
+3. **Two skills fit?** Ask one question that separates them, with your
    recommended answer first. Ask at most one question, then decide.
-4. **Say the route in one line**, in plain words: the playbook's name, what it
+4. **Say the route in one line**, in plain words: the skill's name, what it
    will do, and what the user gets at the end.
 5. **Run it.** Load that skill and carry out the job with it in this turn.
-   Routing is not the result; the playbook's output is.
+   Routing is not the result; the skill's output is.
 
-A few playbooks are rituals only the user can start: `audit-agent-safety`, `handoff`,
+A few skills are rituals only the user can start: `audit-agent-safety`, `handoff`,
 `deploy-npm`, `iterate-gtm-weekly`, `mushi-health`, and `mushi-integration`. You cannot load
 those. Name the one that fits and tell the user to type `/<name>`.
 
-A playbook that changes code after an audit (`plan-*` and most `audit-*`)
+A skill that changes code after an audit (`plan-*` and most `audit-*`)
 stops for approval on its own. Do not add a second approval step in front.
 Some audits, such as `audit-security`, fix as they go. If the user asked only to
 check, review or report, run them report-only: no edits, findings first, then ask.
 
 ## The menu
 
-| The user wants to… | Playbook | They get |
+| The user wants to… | Skill | They get |
 |:--|:--|:--|
 | Understand a repo they just opened | `workflow-onboard` | A short tour and the commands that work |
 | Decide what to build before any code | `workflow-grilling` | One question at a time, then a decision log |
@@ -71,13 +71,13 @@ check, review or report, run them report-only: no edits, findings first, then as
 | Get users for a shipped product | `workflow-gtm` | A go-to-market plan, then the work |
 | Stop for today | `handoff` (the user types `/handoff`) | A handoff file for the next session |
 
-## When the playbook is not installed
+## When the skill is not installed
 
 A profile install (`--profile core`) leaves some skills out. If the skill you
 picked is not available in this session, say so plainly, name the profile that
 holds it (`web`, `backend`, `mobile`, `growth`, or `maintain`), and give the one
 command that adds it: `npx @kensaurus/skills@latest --auto --profile <name>`. Then do
-the job with the closest installed playbook, or without one, and say which.
+the job with the closest installed skill, or without one, and say which.
 
 ## Worked example
 
@@ -95,5 +95,5 @@ Fail the run if any of these is true:
 
 - You listed several skills and left the choice to the user
 - You asked more than one question before routing
-- You named a playbook and stopped without running it
+- You named a skill and stopped without running it
 - You described the route in skill jargon the user did not use

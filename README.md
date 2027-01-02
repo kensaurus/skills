@@ -9,6 +9,7 @@
 ## TL;DR
 
 - **What it is:** 167 free recipes, called skills, for AI coding agents such as Claude Code and Cursor. A recipe says what to check, what to test, and when to stop and ask you.
+- **The two names:** **kensaurus** is the small company that makes it, and **kenji** is the pack. So you install `@kensaurus/skills`, and in your agent you type `/kenji`.
 - **How you use it:** run one command, restart your agent, then type `/kenji` and the job in your own words.
 - **Start here:** `npx @kensaurus/skills@latest --claude` (or `--cursor`, `--codex`, `--gemini`). It writes only to your home folder, and `--uninstall` puts everything back.
 - **Does it help?** Sometimes, and it costs more to run. On many ordinary jobs a good agent does as well without it. [The numbers](#-does-it-help) say where.
@@ -40,7 +41,7 @@ npx @kensaurus/skills@latest --claude --dry-run
 | You use | Run this | Then type |
 |:--|:--|:--|
 | **Claude Code** | `npx @kensaurus/skills@latest --claude` | `/kenji` and the job |
-| **Cursor (Grok Build)** | `npx @kensaurus/skills@latest --cursor` | `/kenji` and the job |
+| **Cursor** or **Grok Build** | `npx @kensaurus/skills@latest --cursor` | `/kenji` and the job |
 | **Codex CLI** | `npx @kensaurus/skills@latest --codex` | `$kenji` and the job |
 | **Gemini CLI** | `npx @kensaurus/skills@latest --gemini` | "use the kenji skill" and the job |
 | **Antigravity CLI** | `npx @kensaurus/skills@latest --antigravity` | `/kenji` and the job |
@@ -55,8 +56,9 @@ npx @kensaurus/skills@latest --claude --dry-run
 
 **Good to know**
 
-- **You get the 32 everyday skills first.** Claude Code also gets 12 small ones, such as `babysit` and `canvas`, that Cursor already has. Add `--profile all` for all 167, or [pick a set](#skill-sets).
-- **Your own files stay.** Only files with the same name are replaced. For Claude Code it also adds [a stop check](docs/INSTALL.md#the-stop-hook), [notifications and a status line](docs/INSTALL.md#notifications-and-the-status-line). To leave those out, add `--only skills,commands,agents,rules`.
+- **You get the 32 everyday skills first.** Claude Code also gets 12 small ones, such as `babysit` and `canvas`, that Cursor already has. Add `--profile all` for all 167, or [pick a set](#skill-sets). A profile is a named set of skills.
+- **Your own files stay.** Only files with the same name are replaced, and a copy of yours is kept.
+- **Claude Code gets three extras,** written to its settings file, so they work in every project: [a stop check](docs/INSTALL.md#the-stop-hook), [desktop alerts, and a status line if you have none](docs/INSTALL.md#notifications-and-the-status-line). To leave those out, add `--only skills,commands,agents,rules`.
 - **To remove it,** run `npx @kensaurus/skills@latest --uninstall`. It lists what goes, asks first, and puts back the files you had.
 
 [Every option, update and uninstall →](docs/INSTALL.md)

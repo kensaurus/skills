@@ -311,7 +311,8 @@ Flags:
                       it goes by name and content. Text it did not write is
                       copied to ~/.kenji/kept before it is removed.
   --yes               Apply --uninstall without asking.
-  --verbose           With --uninstall, list every path in the plan.
+  --verbose           With --uninstall, list every path in the plan. With an install,
+                      also show how much room the skill names take in Claude Code.
   --quiet             Suppress install logs (errors still print).
   --no-agents-mirror  Write nothing to ~/.agents/skills: Cursor's skills go to
                       ~/.cursor/skills instead (the layout before 2.18.0, which
@@ -2853,9 +2854,12 @@ if (wantClaude) {
       budget = JSON.parse(readFileSync(join(claudeBase, 'settings.json'), 'utf8')).skillListingBudgetFraction ?? 0.01;
     } catch { /* no settings file yet: the default budget applies */ }
     const budgetChars = Math.round(budget * 1_000_000 * 3);
-    console.log(`  Claude Code skill listing from ~/.claude (all packs): ${entries} entries, ${listingChars.toLocaleString('en-US')} chars.`);
-    console.log(`  Budget: skillListingBudgetFraction ${budget} = ${+(budget * 100).toFixed(2)}% of the context window (about ${budgetChars.toLocaleString('en-US')} chars on a 1M session, ${Math.round(budgetChars / 5).toLocaleString('en-US')} on a 200K one), shared with built-in skills;`);
-    console.log(`  over budget the least-used skills show by name only.${listingChars > budgetChars ? ' This listing is over budget: raise the fraction in ~/.claude/settings.json or turn off skills you do not use.' : ''}`);
+    // Only a listing that is too long needs the user to do something.
+    if (has('verbose') || listingChars > budgetChars) {
+      console.log(`  Claude Code skill listing from ~/.claude (all packs): ${entries} entries, ${listingChars.toLocaleString('en-US')} chars.`);
+      console.log(`  Budget: skillListingBudgetFraction ${budget} = ${+(budget * 100).toFixed(2)}% of the context window (about ${budgetChars.toLocaleString('en-US')} chars on a 1M session, ${Math.round(budgetChars / 5).toLocaleString('en-US')} on a 200K one), shared with built-in skills;`);
+      console.log(`  over budget the least-used skills show by name only.${listingChars > budgetChars ? ' This listing is over budget: raise the fraction in ~/.claude/settings.json or turn off skills you do not use.' : ''}`);
+    }
   }
 
   results.push({ target: 'Claude Code', base: claudeBase, ...counts, clean, mcpInstalled: false, hookStatus, claudeSettings });
@@ -2932,20 +2936,20 @@ if (isDryRun) {
     if (r.clean && r.clean.backupRoot && !noBackup && r.clean.wiped > 0) {
       console.log(`✓ Backed up previous ${r.base}/{${managedDests.join(',')}} → ${r.clean.backupRoot}`);
     }
-    console.log(`\n✓ kenji installed for ${r.target} (${mode}) — ${r.copiedDirs} directories and ${r.copiedFiles} files ${verb} to ${r.base}`);
+    console.log(`\n✓ kenji is installed for ${r.target}: ${r.copiedDirs} folders and ${r.copiedFiles} files ${verb} to ${r.base}${has('verbose') ? ` (${mode})` : ''}`);
     if (r.target === 'Cursor' && cursorMirrorRuns) {
       console.log(`✓ Cursor reads the skills from ${agentsSkillsDir}, the folder Grok Build's Agents Window and Terminal UI share.`);
     }
     if (r.mcpInstalled) console.log(`✓ MCP template written to ${join(r.base, 'mcp.json')} — edit it to add your API keys.`);
     if (r.hookStatus && !r.hookStatus.startsWith('skip') && (!r.claudeSettings || r.claudeSettings.gate === 'installed')) {
       const where = r.target === 'Cursor' ? 'hooks.json' : 'settings.json';
-      console.log(`✓ Opt-in completion gate ${r.hookStatus} in ${join(r.base, where)}.`);
+      console.log(`✓ Stop check is in ${join(r.base, where)}. It does nothing until you say "complete everything"; then it sends the agent back to work until its checklist is done, or after three tries with no progress.`);
     }
     if (r.claudeSettings) {
       const s = r.claudeSettings;
       const settingsPath = join(r.base, 'settings.json');
-      if (s.notify === 'installed') console.log(`✓ Desktop notification hook (${HOOK_DIR}/notify.mjs) registered in ${settingsPath}: permission prompts, idle, background sessions.`);
-      if (s.statusLine === 'installed') console.log(`✓ Status line set to ${HOOK_DIR}/statusline.mjs: model, folder, branch, context, cost, usage.`);
+      if (s.notify === 'installed') console.log(`✓ Desktop alerts are on, in ${settingsPath}: one when Claude needs your answer, has waited for you, or finished in the background.`);
+      if (s.statusLine === 'installed') console.log('✓ Status line is on, under the chat box: model, folder, branch, context, cost and usage.');
       else if (s.statusLine === 'kept-user') console.log(`  Your own statusLine was kept. Ours is at ${join(r.base, HOOK_DIR, 'statusline.mjs')} if you want to switch.`);
       if (s.budget === 'installed') console.log(`✓ skillListingBudgetFraction set to ${CLAUDE_SKILL_BUDGET} in ${settingsPath} so every skill keeps its description.`);
     }
@@ -2962,9 +2966,9 @@ if (isDryRun) {
     + (profileNames ? ` --profile ${profileNames.join(',')}` : '');
   // The version is named: a later release would report every changed file as a
   // mismatch, and a bare name can run an old copy from the npx cache.
-  console.log(`Re-check anytime with: npx @kensaurus/skills@${PACK_VERSION} --verify${targetFlags === ' --cursor' ? '' : targetFlags}${extraFlags}`);
+  console.log(`To check this install later: npx @kensaurus/skills@${PACK_VERSION} --verify${targetFlags === ' --cursor' ? '' : targetFlags}${extraFlags}`);
   if (wantCursor) console.log('Restart Cursor to activate skills, commands, and agents.');
-  if (wantClaude) console.log('Restart any active claude sessions — skills appear as /slash-commands.');
+  if (wantClaude) console.log('Close Claude Code and open it again. It reads the skills when it starts.');
   if (wantCodex) {
     console.log('Codex CLI loads ~/.codex/AGENTS.md and ~/.agents/skills on start; type $ or /skills to pick a skill.');
     // Since 0.176.0 Codex shows the model skill names and locations only
