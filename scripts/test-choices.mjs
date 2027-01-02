@@ -124,6 +124,13 @@ const cases = {
     ok(dir, ["--uninstall", "--yes"]);
     expect(text(dir, ".codex/AGENTS.md") === "top edited\nbottom\n", "removal changed the user's text");
   },
+  "the block in GEMINI.md holds no at-sign, which Gemini CLI would read as an import"() {
+    const dir = home({ ".gemini/GEMINI.md": "top\n" });
+    ok(dir, ["--gemini", "--with-rules"]);
+    const now = text(dir, ".gemini/GEMINI.md");
+    expect(now.includes("End of the kenji rules"), "the rules are missing");
+    expect(!now.includes("@"), `at-sign in: ${now.split("\n").find((l) => l.includes("@"))}`);
+  },
   "no character of your AGENTS.md text is lost, whatever the editor did to it"() {
     const spoil = {
       "a blank line before the block was deleted": (t) => t.replace(/^top\n+/, "top\n"),
