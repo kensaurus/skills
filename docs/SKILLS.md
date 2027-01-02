@@ -28,9 +28,9 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | [Protocols — session guardrails](#protocols--session-guardrails-1) | **1** | Keep browser automation from freezing |
 | [Authoring — build skills & MCP](#authoring--build-skills--mcp-2) | **2** | Author new skills or MCP servers |
 | [Third-party (upstream-maintained)](#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
-| [Core & cross-cutting](#core--cross-cutting-4) | **4** | Close everything, burndown, research, handoff |
+| [Core & cross-cutting](#core--cross-cutting-4) | **4** | Burndown, research, handoff, `/kenji` |
 | [Cursor IDE skills](#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **173** |  |
+| **Total** | **173** | 161 in the pack and 12 only for Cursor.  |
 
 ### Audit — inspect; some then fix (33)
 

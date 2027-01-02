@@ -37,11 +37,12 @@ Skills, commands and subagents do nothing until you or your agent call them. Two
 
 | It asks about | What it is | We recommend |
 |:--|:--|:--|
-| **Rules** | Short instructions the agent reads in every session, in all your projects, about 2,200 tokens in Claude Code. They tell it to test its work before it says "done", and to ask before it changes a live site or its data. A project's own instructions win over them. | Yes |
+| **Rules** | Short instructions the agent reads in every session, in all your projects, about 2,800 tokens in Claude Code. They tell it to test its work before it says "done", and to ask before it changes a live site or its data. A project's own instructions win over them. | Yes |
 | **Helpers** | Small scripts that run on your computer and send nothing anywhere: a [stop check](#the-stop-hook) for Claude Code and Cursor, and for Claude Code [desktop alerts and a status line](#notifications-and-the-status-line). | Yes |
 
 - **We recommend yes, and not everyone agrees.** When we had three AI agents play new users, all three advised against recommending the rules, because they change every project and we have no test that shows a gain. You can try without them and add them later.
 - **Answer without being asked:** `--with-rules` or `--no-rules`, `--with-extras` or `--no-extras`. `--yes` takes the recommended answers.
+- **For a team:** put the version in the command, for example `npx @kensaurus/skills@3.0.0 --claude --no-rules --no-extras`, so everyone gets the same files.
 - **Nobody to ask?** In a script, in CI or when an agent runs the installer, both parts are left out, and the last lines say how to add them.
 - **An update asks nothing that you have answered.** What you have is updated. A no stays a no.
 - **Changed your mind?** `npx @kensaurus/skills@latest --uninstall --only rules` or `--uninstall --only hooks,statusline` removes one part and leaves the rest.

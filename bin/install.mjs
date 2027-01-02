@@ -1414,8 +1414,18 @@ function rulesTokens(tools) {
     codex: () => ruleNames().filter((n) => !RULES_EXCLUDE.has(n)),
   };
   read.gemini = read.codex;
-  const most = Math.max(...tools.map((t) => read[t]().reduce((sum, n) => sum + size(n), 0) / 4));
-  return `about ${(Math.ceil(most / 100) * 100).toLocaleString('en-US')} tokens`;
+  const most = Math.max(...tools.map((t) => read[t]().reduce((sum, n) => sum + size(n), 0)));
+  return tokenText(most);
+}
+
+/** Claude Code itself counts 3 characters a token for current models (ADR-0010). */
+const tokenText = (chars) => `about ${(Math.ceil(chars / 300) * 100).toLocaleString('en-US')} tokens`;
+
+/** What the one-line descriptions of the chosen skills add to each session. */
+function descriptionTokens() {
+  const fronts = agentsSkillItems().map((it) => [it.outName, readFileSync(join(it.itemSrc, 'SKILL.md'), 'utf8').replace(/\r\n/g, '\n').split('\n---')[0]]);
+  const length = ([name, front]) => name.length + (/^description:([\s\S]*?)(?=\n[\w-]+:|$(?![\s\S]))/m.exec(front)?.[1].replace(/\s+/g, ' ').length ?? 0) + 4;
+  return tokenText(fronts.filter(([, front]) => !/^disable-model-invocation:\s*true/m.test(front)).reduce((sum, f) => sum + length(f), 0));
 }
 
 const listText = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
@@ -3255,7 +3265,8 @@ if (isDryRun) {
     const own = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
     console.log(`\n${r.target} (${mode}) would get:`);
     if (r.clean) console.log(`  first ${own(r.clean.wiped, 'folder')} backed up and emptied (--clean)`);
-    if (countText(r.counts)) console.log(`  ${countText(r.counts)}, in ${r.base}${r.target === 'Cursor' && cursorMirrorRuns && r.counts.skills ? ` (the skills in ${agentsSkillsDir})` : ''}. They do nothing until used.`);
+    if (countText(r.counts)) console.log(`  ${countText(r.counts)}, in ${r.base}${r.target === 'Cursor' && cursorMirrorRuns && r.counts.skills ? ` (the skills in ${agentsSkillsDir})` : ''}.`);
+    if (r.counts.skills) console.log(`  Your agent reads one line about each skill in every session, ${descriptionTokens()} in all, and the rest only when it is used.`);
     if (r.counts.rules) console.log(`  ${own(r.counts.rules, 'rule file')} in ${join(r.base, 'rules')}, read in your sessions`);
     const s = r.claudeSettings;
     const edits = [

@@ -69,7 +69,7 @@ Type `/kenji` in front, as in the install table. Without it, your agent decides 
 
 | You say | What runs | What you get |
 |:--|:--|:--|
-| "CI is red, get the tests passing" | [`workflow-green-repo`](skills/workflow-green-repo/SKILL.md) | Each failing check fixed at its cause, then a fresh passing run |
+| "CI is red, get the tests passing" | [`workflow-green-repo`](skills/workflow-green-repo/SKILL.md) | Each failing check fixed at its cause, and how the last full run went |
 | "Fix this bug and ship it" | [`workflow-fix-and-ship`](skills/workflow-fix-and-ship/SKILL.md) | The bug reproduced, a test for it, the fix, and a pull request |
 | "Grill me before I build this" | [`workflow-grilling`](skills/workflow-grilling/SKILL.md) | One question at a time, then a list of what you decided |
 | "Build this feature" | [`workflow-build-feature`](skills/workflow-build-feature/SKILL.md) | A short spec, tests, the code, a browser check, and a pull request |
@@ -86,7 +86,7 @@ More phrases: [cheat sheet](docs/TRIGGER-CHEATSHEET.md). Every skill: [catalog](
 
 ## <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/icons/shield.png" width="28" height="28" alt="" align="absmiddle"> Does it help?
 
-Less often than you might hope. On 2 January 2027 we gave Claude Code the same small jobs with and without each of 25 everyday skills. Hidden checks and a second model that didn't know which was which picked the better result.
+Less often than you might hope. On 2 January 2027 we gave Claude Code the same small jobs with and without each of 25 everyday skills (there were 32 then). Hidden checks and a second model that didn't know which was which picked the better result.
 
 | What we tested | Skill better | Plain better | Tie | Cost with | Cost without |
 |:--|--:|--:|--:|--:|--:|
@@ -149,9 +149,9 @@ Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @
 | [Protocols — session guardrails](docs/SKILLS.md#protocols--session-guardrails-1) | **1** | Keep browser automation from freezing |
 | [Authoring — build skills & MCP](docs/SKILLS.md#authoring--build-skills--mcp-2) | **2** | Author new skills or MCP servers |
 | [Third-party (upstream-maintained)](docs/SKILLS.md#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
-| [Core & cross-cutting](docs/SKILLS.md#core--cross-cutting-4) | **4** | Close everything, burndown, research, handoff |
+| [Core & cross-cutting](docs/SKILLS.md#core--cross-cutting-4) | **4** | Burndown, research, handoff, `/kenji` |
 | [Cursor IDE skills](docs/SKILLS.md#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **173** | [Every skill, one line each](docs/SKILLS.md) |
+| **Total** | **173** | 161 in the pack and 12 only for Cursor. [Every skill, one line each](docs/SKILLS.md) |
 
 _Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **173 skills.** The full list is [docs/SKILLS.md](docs/SKILLS.md); trigger phrases are in [docs/CATALOG.md](docs/CATALOG.md)._
 
