@@ -191,6 +191,15 @@ const cases = {
     for (const word of ["Cursor", "Grep", "SemanticSearch", "Next.js", "don't ask twice"]) expect(!rules.includes(word), `AGENTS.md says "${word}"`);
     expect(rules.length < 8000, `AGENTS.md is ${rules.length} characters`);
   },
+  "--verify --yes checks what is installed, not what a yes would add"() {
+    const dir = home(claude);
+    ok(dir, ["--claude"]);
+    ok(dir, ["--claude", "--verify", "--yes"]);
+    expect(run(dir, ["--claude", "--verify", "--with-rules"]).code === 1, "--with-rules did not look for the rules");
+    ok(dir, ["--claude", "--with-rules"]);
+    rmSync(join(dir, ".claude/rules/senior-engineer.md"));
+    expect(run(dir, ["--claude", "--verify", "--yes"]).code === 1, "a missing rule was not found");
+  },
   "a saved no holds for --link too"() {
     const dir = home(claude);
     ok(dir, ["--claude", "--no-rules", "--no-extras"]);

@@ -1477,7 +1477,8 @@ async function chooseParts() {
       if (has(`with-${name}`)) { add(mine); put('yes', tool); continue; }
       if (saved?.choices?.[name]?.[tool] === 'no') { put(present.length ? 'left' : 'before', tool); continue; }
       if (present.length) { add(present); put('updated', tool); continue; }
-      if (has('yes')) { add(mine); put('yes', tool); continue; }
+      // A check asks nothing, so a yes there adds nothing to look for.
+      if (has('yes') && !isVerifyOnly) { add(mine); put('yes', tool); continue; }
       put('open', tool);
     }
     if (note.open && canAsk) questions.push(name);
