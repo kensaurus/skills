@@ -5,6 +5,9 @@ alwaysApply: false
 
 # Full-Stack Ship Discipline
 
+Your project's own instructions (CLAUDE.md, AGENTS.md, its rules) win over this
+file wherever the two differ.
+
 A feature is **not done** when the UI compiles — it is done when the flow
 works end-to-end against the **remote** backend the user actually hits. The
 recurring failure this prevents: a migration file authored beside a feature
@@ -14,9 +17,9 @@ is never deployed, the live API 404s, and the bug masquerades as a UI issue.
    does this read/write data, call an RPC, or depend on a table / column /
    function / policy / bucket / secret? Fix those in the same turn.
 2. **Deploy schema, don't just author it.** On a local, preview or staging
-   backend, deploy as part of the work. On a live one the user's words decide:
-   a request to ship, deploy or apply it is the approval, so don't ask twice.
-   Without one, write the migration, show the exact command, and ask. If you
+   backend, deploy as part of the work. On a live one, deploy
+   only when the user asked for that deploy. Otherwise write the migration, show
+   the exact command, and ask. If you
    can't tell which backend it is, treat it as live.
    Supabase: `apply_migration` / `execute_sql` on the confirmed
    `project_id`, then verify in the same turn — re-query `information_schema` / `pg_proc` / `pg_policies`, exercise the

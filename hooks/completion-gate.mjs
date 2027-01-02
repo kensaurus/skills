@@ -11,7 +11,7 @@ import {
 } from "node:fs";
 import { createHash } from "node:crypto";
 import { homedir } from "node:os";
-import { dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const STATE_FILES = [
@@ -68,7 +68,60 @@ function actionableItems(markdown) {
   return items;
 }
 
-function inspectWorkspace(root) {
+// A checklist can arrive with a cloned or downloaded project, and its text goes
+// to the agent. So it counts only when this session made it its own: a tool that
+// can write named the file, or a skill that keeps one was started (ADR-0030).
+const OWNING_SKILL = /(?:^|[:/])(?:complete-everything|burndown-full)$/;
+const READ_ONLY_TOOLS = new Set(["Read", "Grep", "Glob", "LS", "NotebookRead"]);
+function startedHere(transcriptPath, fileName) {
+  let text;
+  try {
+    text = readFileSync(transcriptPath, "utf8");
+  } catch {
+    return null; // no transcript to ask
+  }
+  let structured = false;
+  for (const line of text.split("\n")) {
+    if (!line.startsWith("{")) continue;
+    if (!/tool_use|command-name/.test(line)) continue;
+    let entry;
+    try {
+      entry = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    const content = entry?.message?.content;
+    if (entry.type === "user") {
+      // What a tool returned is also a "user" entry; only typed text counts.
+      const typed = typeof content === "string" ? content : Array.isArray(content) ? content.filter((c) => c?.type === "text").map((c) => c.text).join("\n") : "";
+      const command = typed.match(/<command-name>\/?([^<\s]+)<\/command-name>/);
+      if (command && OWNING_SKILL.test(command[1])) return true;
+      continue;
+    }
+    if (entry.type !== "assistant" || !Array.isArray(content)) continue;
+    for (const part of content) {
+      if (part?.type !== "tool_use") continue;
+      structured = true;
+      if (part.name === "Skill" && OWNING_SKILL.test(String(part.input?.skill ?? ""))) return true;
+      if (!READ_ONLY_TOOLS.has(part.name) && JSON.stringify(part.input ?? {}).includes(fileName)) return true;
+    }
+  }
+  // Another host's transcript has another shape: there, a mention has to do.
+  return structured || /"type":\s*"(?:user|assistant)"/.test(text) ? false : text.includes(fileName);
+}
+
+/** Is the file part of the repo's commits? Reads .git/index; runs nothing. */
+function committed(root, relativePath) {
+  try {
+    let gitDir = join(root, ".git");
+    if (statSync(gitDir).isFile()) gitDir = resolve(root, readFileSync(gitDir, "utf8").replace(/^gitdir:\s*/, "").trim());
+    return readFileSync(join(gitDir, "index")).includes(Buffer.from(relativePath));
+  } catch {
+    return false;
+  }
+}
+
+function inspectWorkspace(root, transcriptPath) {
   const pending = [];
 
   try {
@@ -84,7 +137,10 @@ function inspectWorkspace(root) {
     try {
       if (Date.now() - statSync(absolutePath).mtimeMs > STALE_MS) continue;
       const items = actionableItems(readFileSync(absolutePath, "utf8"));
-      if (items.length) pending.push({ relativePath, items });
+      if (!items.length) continue;
+      const own = transcriptPath ? startedHere(transcriptPath, basename(relativePath)) : null;
+      if (own === false || (own === null && committed(root, relativePath))) continue;
+      pending.push({ relativePath, items });
     } catch {
       // Fail open: a hook must not trap a session because a state file vanished
       // or became unreadable between existence check and read.
@@ -229,7 +285,7 @@ function main() {
 
   const conversation = String(input.conversation_id || input.session_id || "unknown");
   const gated = roots
-    .flatMap((root) => inspectWorkspace(root).map((state) => ({ root, ...state })))
+    .flatMap((root) => inspectWorkspace(root, input.transcript_path).map((state) => ({ root, ...state })))
     .map((state) => ({ ...state, followUp: spendFollowUp(state.root, conversation, state.items.map(itemTitle)) }))
     .filter((state) => state.followUp > 0);
   if (gated.length === 0) pass();

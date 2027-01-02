@@ -8,6 +8,9 @@ alwaysApply: false
 
 # Skill Routing Index
 
+Your project's own instructions (CLAUDE.md, AGENTS.md, its rules) win over this
+file wherever the two differ.
+
 A request that spans phases (spec, build, test, ship) goes to a bundled
 workflow skill, not a chain of single-phase skills. If a skill named here is
 not in this session, do the job without it and say that

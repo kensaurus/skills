@@ -34,6 +34,12 @@ for (const f of ["package.json", "kenji.cmd", ...JSON.parse(readFileSync(join(wo
   cpSync(join(workTree, f), join(repoRoot, f), { recursive: true });
 }
 const installer = join(repoRoot, "bin", "install.mjs");
+
+/** These tests are about the whole install, so they take the recommended
+ *  answers. scripts/test-choices.mjs covers the questions themselves. */
+function answered(args) {
+  return args.some((a) => a === "--uninstall" || /^--(?:with|no)-(?:rules|extras)$/.test(a)) ? args : [...args, "--yes"];
+}
 const sandbox = mkdtempSync(join(tmpdir(), "kenji-test-"));
 // Windows: a virus scan or indexer can hold a new file for a moment.
 const removeTree = (dir) => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
@@ -50,7 +56,7 @@ const countDir = (p) => (existsSync(p) ? readdirSync(p).length : 0);
 
 try {
   // Run the installer with HOME/USERPROFILE pointed at the sandbox.
-  execFileSync(process.execPath, [installer, "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--profile", "all"], {
     env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox },
     stdio: "pipe",
   });
@@ -67,7 +73,7 @@ try {
   const repoCursorExtra = readdirSync(join(repoRoot, "skills-cursor"))
     .filter((name) => !cursorBuiltinDupes.has(name)).length;
   const repoCursorSkills = repoGeneralSkills + repoCursorExtra;
-  const repoClaudeSkills = repoGeneralSkills + countDir(join(repoRoot, "skills-cursor"));
+  const repoClaudeSkills = repoGeneralSkills;
   // Per-project command bundles (directories) are excluded from global installs.
   const repoCommands = readdirSync(join(repoRoot, "commands"))
     .filter((f) => !statSync(join(repoRoot, "commands", f)).isDirectory()).length;
@@ -76,7 +82,7 @@ try {
   const repoRuleFiles = readdirSync(join(repoRoot, "rules"))
     .filter((f) => !statSync(join(repoRoot, "rules", f)).isDirectory());
   const repoCursorRules = repoRuleFiles.filter((f) => !f.endsWith(".md")).length;
-  const repoClaudeRules = repoRuleFiles.length;
+  const repoClaudeRules = repoRuleFiles.length - 1; // not shell-first-search
 
   // Cursor (Grok Build) reads the pack from ~/.agents/skills, not ~/.cursor/skills (ADR-0023).
   const curSkills = join(sandbox, ".agents", "skills");
@@ -125,7 +131,7 @@ try {
   // Reinstall must preserve unrelated user hooks and replace our entry once.
   stopHooks.unshift({ command: "node user-owned-hook.mjs" });
   writeFileSync(hooksPath, JSON.stringify(hooksConfig, null, 2) + "\n");
-  execFileSync(process.execPath, [installer, "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--profile", "all"], {
     env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox },
     stdio: "pipe",
   });
@@ -155,7 +161,7 @@ try {
   // --skill should install exactly one skill into a fresh sandbox.
   const sandbox2 = join(sandbox, "single");
   mkdirSync(sandbox2, { recursive: true });
-  execFileSync(process.execPath, [installer, "--skill", "audit-ux"], {
+  execFileSync(process.execPath, [installer, "--yes", "--skill", "audit-ux"], {
     env: { ...process.env, HOME: sandbox2, USERPROFILE: sandbox2 },
     stdio: "pipe",
   });
@@ -166,7 +172,7 @@ try {
   // A fresh sandbox auto-detects nothing, so force both paths with explicit flags.
   const sandbox3 = join(sandbox, "context-tools");
   mkdirSync(sandbox3, { recursive: true });
-  execFileSync(process.execPath, [installer, "--codex", "--gemini", "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--codex", "--gemini", "--profile", "all"], {
     env: { ...process.env, HOME: sandbox3, USERPROFILE: sandbox3 },
     stdio: "pipe",
   });
@@ -189,7 +195,8 @@ try {
 
   // Merged rules must include a real rule and exclude the skill-routing index.
   const codexText = readFileSync(codexRules, "utf8");
-  expect(codexText.includes("Senior Engineer"), "AGENTS.md missing senior-engineer rule content");
+  expect(codexText.includes("Verification Before Completion"), "AGENTS.md is missing a rule");
+  expect(!codexText.includes("Senior Engineer"), "AGENTS.md has the Next.js + Supabase defaults, which are for some repos only");
   expect(!codexText.includes("Skill Routing Index"),
     "AGENTS.md leaked the skill-routing index (should be excluded)");
   expect(!/^---\s*$/m.test(codexText.split("\n").slice(0, 3).join("\n")),
@@ -201,7 +208,7 @@ try {
   expect(geminiToml.includes("prompt = '''"), "gemini command missing prompt literal block");
 
   // Idempotency: a second identical run must not spawn .bak backups.
-  execFileSync(process.execPath, [installer, "--codex", "--gemini", "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--codex", "--gemini", "--profile", "all"], {
     env: { ...process.env, HOME: sandbox3, USERPROFILE: sandbox3 },
     stdio: "pipe",
   });
@@ -212,11 +219,11 @@ try {
 
   // Skills land once in the shared user skills dir both tools document
   // (~/.agents/skills), with the same set as the Cursor mirror.
-  const runAs = (home, args) => execFileSync(process.execPath, [installer, ...args], {
+  const runAs = (home, args) => execFileSync(process.execPath, [installer, ...answered(args)], {
     env: { ...process.env, HOME: home, USERPROFILE: home },
     stdio: "pipe",
   });
-  const spawnAs = (home, args) => spawnSync(process.execPath, [installer, ...args], {
+  const spawnAs = (home, args) => spawnSync(process.execPath, [installer, ...answered(args)], {
     env: { ...process.env, HOME: home, USERPROFILE: home },
     stdio: "pipe",
   });
@@ -290,7 +297,7 @@ try {
   // --auto must detect a pre-existing tool dir and install to it.
   const sandbox4 = join(sandbox, "auto");
   mkdirSync(join(sandbox4, ".codex"), { recursive: true });
-  execFileSync(process.execPath, [installer, "--auto", "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--auto", "--profile", "all"], {
     env: { ...process.env, HOME: sandbox4, USERPROFILE: sandbox4 },
     stdio: "pipe",
   });
@@ -298,20 +305,27 @@ try {
 
   const sandbox5 = join(sandbox, "claude-skills");
   mkdirSync(sandbox5, { recursive: true });
-  execFileSync(process.execPath, [installer, "--claude", "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--claude", "--profile", "all"], {
     env: { ...process.env, HOME: sandbox5, USERPROFILE: sandbox5 },
     stdio: "pipe",
   });
   expect(countDir(join(sandbox5, ".claude", "skills")) === repoClaudeSkills,
     `claude skills: expected ${repoClaudeSkills}, got ${countDir(join(sandbox5, ".claude", "skills"))}`);
-  expect(existsSync(join(sandbox5, ".claude", "skills", "create-skill")),
-    "Claude should still receive portable skills-cursor copies");
-  expect(existsSync(join(sandbox5, ".claude", "skills", "babysit")),
-    "Claude should still receive the portable babysit copy");
+  expect(!existsSync(join(sandbox5, ".claude", "skills", "babysit")),
+    "Claude Code got Cursor's own skills without --with-cursor-skills");
   expect(existsSync(join(sandbox5, ".claude", "skills", "research")),
     "Claude should receive skills/research");
-  expect(existsSync(join(sandbox5, ".claude", "rules", "shell-first-search.md")),
-    "Claude should receive shell-first-search.md");
+  expect(!existsSync(join(sandbox5, ".claude", "rules", "shell-first-search.md")),
+    "Claude Code got the note about Cursor's search tools");
+  const portHome = join(sandbox, "claude-ports");
+  mkdirSync(portHome, { recursive: true });
+  for (const args of [["--with-cursor-skills"], []]) {
+    execFileSync(process.execPath, [installer, "--claude", "--only", "skills", "--profile", "core", ...args], {
+      env: { ...process.env, HOME: portHome, USERPROFILE: portHome },
+      stdio: "pipe",
+    });
+    expect(existsSync(join(portHome, ".claude", "skills", "babysit")), `Cursor's skills are missing after: ${args.join(" ") || "an update"}`);
+  }
   expect(countDir(join(sandbox5, ".claude", "rules")) === repoClaudeRules,
     `claude rules: expected ${repoClaudeRules}, got ${countDir(join(sandbox5, ".claude", "rules"))}`);
   expect(existsSync(join(sandbox5, ".claude", "kenji-hooks", "completion-gate.mjs")),
@@ -343,7 +357,7 @@ try {
   writeFileSync(join(claudeCommands, "my-own-research.md"), "---\ndescription: mine\n---\n");
   claudeSettings.permissions = { allow: ["Bash(npm test)"] };
   writeFileSync(claudeSettingsPath, JSON.stringify(claudeSettings, null, 2) + "\n");
-  execFileSync(process.execPath, [installer, "--claude", "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--claude", "--profile", "all"], {
     env: { ...process.env, HOME: sandbox5, USERPROFILE: sandbox5 },
     stdio: "pipe",
   });
@@ -378,7 +392,7 @@ try {
     skillListingBudgetFraction: 0.05,
     hooks: { Notification: [{ matcher: "idle_prompt", hooks: [{ type: "command", command: "node my-notify.mjs" }] }] },
   }, null, 2));
-  execFileSync(process.execPath, [installer, "--claude", "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--claude", "--profile", "all"], {
     env: { ...process.env, HOME: sandbox7, USERPROFILE: sandbox7 },
     stdio: "pipe",
   });
@@ -393,7 +407,7 @@ try {
   // budget rides with the skills group because that is what fills the listing.
   const sandbox8 = join(sandbox, "claude-no-hooks");
   mkdirSync(sandbox8, { recursive: true });
-  execFileSync(process.execPath, [installer, "--claude", "--profile", "all", "--only", "skills,commands,agents,rules"], {
+  execFileSync(process.execPath, [installer, "--yes", "--claude", "--profile", "all", "--only", "skills,commands,agents,rules"], {
     env: { ...process.env, HOME: sandbox8, USERPROFILE: sandbox8 },
     stdio: "pipe",
   });
@@ -427,7 +441,7 @@ try {
     ] },
   }, null, 2));
   for (const args of [[], ["--claude"]]) {
-    execFileSync(process.execPath, [installer, ...args], {
+    execFileSync(process.execPath, [installer, ...answered(args)], {
       env: { ...process.env, HOME: sandbox6, USERPROFILE: sandbox6 },
       stdio: "pipe",
     });
@@ -454,7 +468,7 @@ try {
   const regHome = join(sandbox, "hook-registration");
   const regManaged = join(regHome, "managed-policy");
   mkdirSync(regManaged, { recursive: true });
-  const regRun = (args) => spawnSync(process.execPath, [installer, ...args], {
+  const regRun = (args) => spawnSync(process.execPath, [installer, ...answered(args)], {
     env: { ...process.env, HOME: regHome, USERPROFILE: regHome, KENJI_CLAUDE_MANAGED_DIR: regManaged },
     stdio: "pipe",
   });
@@ -568,7 +582,7 @@ try {
   const ledgerHome = join(sandbox, "ledger-after-failure");
   mkdirSync(join(ledgerHome, ".claude"), { recursive: true });
   writeFileSync(join(ledgerHome, ".claude", "settings.json"), "{ not json");
-  const ledgerRun = (args) => spawnSync(process.execPath, [installer, ...args], {
+  const ledgerRun = (args) => spawnSync(process.execPath, [installer, ...answered(args)], {
     env: { ...process.env, HOME: ledgerHome, USERPROFILE: ledgerHome, KENJI_CLAUDE_MANAGED_DIR: regManaged },
     stdio: "pipe",
   });
@@ -657,7 +671,7 @@ try {
     put(`.claude/skills/${ownSkill}/SKILL.md`, "the user's skill of the same name\n");
     put(".claude/settings.json", '{"theme":"dark"}\n');
     put(".codex/AGENTS.md", "# My own rules\n");
-    const run = (args, env = {}, node = []) => spawnSync(process.execPath, [...node, installer, ...args], {
+    const run = (args, env = {}, node = []) => spawnSync(process.execPath, [...node, installer, ...answered(args)], {
       env: { ...process.env, HOME: home, USERPROFILE: home, KENJI_CLAUDE_MANAGED_DIR: join(home, "no-policy"), ...env },
       encoding: "utf8",
     });
@@ -703,7 +717,7 @@ try {
       { type: "command", command: "npm run type-check" },
     ] }] },
   }));
-  const runHook = () => execFileSync(process.execPath, [installer, "--typecheck-hook"], {
+  const runHook = () => execFileSync(process.execPath, [installer, "--yes", "--typecheck-hook"], {
     cwd: repo7, env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox }, stdio: "pipe", encoding: "utf8",
   });
   const firstRun = runHook();
@@ -728,7 +742,7 @@ try {
   const cmdProbe = join(cur, "commands", "research.md");
   writeFileSync(skillProbe, marker);
   writeFileSync(cmdProbe, marker);
-  execFileSync(process.execPath, [installer, "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--profile", "all"], {
     env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox },
     stdio: "pipe",
   });
@@ -740,7 +754,7 @@ try {
     "overwritten research skill is missing frontmatter");
 
   // --verify passes on a good install and fails closed on corruption.
-  execFileSync(process.execPath, [installer, "--verify"], {
+  execFileSync(process.execPath, [installer, "--yes", "--verify"], {
     env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox },
     stdio: "pipe",
   });
@@ -748,14 +762,14 @@ try {
   // core.autocrlf=true) must verify against the LF source in the npm tarball.
   const lfSource = readFileSync(join(repoRoot, "skills", "research", "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
   writeFileSync(skillProbe, lfSource.replace(/\n/g, "\r\n"));
-  execFileSync(process.execPath, [installer, "--verify"], {
+  execFileSync(process.execPath, [installer, "--yes", "--verify"], {
     env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox },
     stdio: "pipe",
   });
   writeFileSync(skillProbe, marker);
   let verifyFailed = false;
   try {
-    execFileSync(process.execPath, [installer, "--verify"], {
+    execFileSync(process.execPath, [installer, "--yes", "--verify"], {
       env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox },
       stdio: "pipe",
     });
@@ -768,7 +782,7 @@ try {
   const staleBabysit = join(cur, "skills", "babysit");
   mkdirSync(staleBabysit, { recursive: true });
   writeFileSync(join(staleBabysit, "SKILL.md"), marker);
-  execFileSync(process.execPath, [installer, "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--profile", "all"], {
     env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox },
     stdio: "pipe",
   });
@@ -792,7 +806,7 @@ try {
   };
   plantOld(join(cur, "skills"));
   plantOld(join(sandbox, ".agents", "skills"));
-  execFileSync(process.execPath, [installer, "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--profile", "all"], {
     env: {
       ...process.env,
       HOME: sandbox,
@@ -808,7 +822,7 @@ try {
   const sandboxSkill = join(sandbox, "rename-skill-scope");
   const scopedSkills = join(sandboxSkill, ".cursor", "skills");
   plantOld(scopedSkills);
-  execFileSync(process.execPath, [installer, "--skill", "audit-ux"], {
+  execFileSync(process.execPath, [installer, "--yes", "--skill", "audit-ux"], {
     env: {
       ...process.env,
       HOME: sandboxSkill,
@@ -821,12 +835,12 @@ try {
 
   const sandboxClaude = join(sandbox, "rename-claude");
   mkdirSync(sandboxClaude, { recursive: true });
-  execFileSync(process.execPath, [installer, "--claude", "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--claude", "--profile", "all"], {
     env: { ...process.env, HOME: sandboxClaude, USERPROFILE: sandboxClaude },
     stdio: "pipe",
   });
   plantOld(join(sandboxClaude, ".claude", "skills"));
-  execFileSync(process.execPath, [installer, "--claude", "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--claude", "--profile", "all"], {
     env: {
       ...process.env,
       HOME: sandboxClaude,
@@ -841,8 +855,8 @@ try {
   // Renamed rule files are pruned on both hosts (RENAMED_RULES).
   writeFileSync(join(cur, "rules", "composer-2.5-execution.mdc"), marker);
   writeFileSync(join(sandboxClaude, ".claude", "rules", "composer-2.5-execution.md"), marker);
-  execFileSync(process.execPath, [installer, "--profile", "all"], { env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox }, stdio: "pipe" });
-  execFileSync(process.execPath, [installer, "--claude", "--profile", "all"], { env: { ...process.env, HOME: sandboxClaude, USERPROFILE: sandboxClaude }, stdio: "pipe" });
+  execFileSync(process.execPath, [installer, "--yes", "--profile", "all"], { env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox }, stdio: "pipe" });
+  execFileSync(process.execPath, [installer, "--yes", "--claude", "--profile", "all"], { env: { ...process.env, HOME: sandboxClaude, USERPROFILE: sandboxClaude }, stdio: "pipe" });
   expect(!existsSync(join(cur, "rules", "composer-2.5-execution.mdc")), "Cursor did not prune the renamed rule");
   expect(!existsSync(join(sandboxClaude, ".claude", "rules", "composer-2.5-execution.md")), "Claude did not prune the renamed rule");
   expect(existsSync(join(cur, "rules", "approved-plan-execution.mdc")), "renamed rule missing after prune");
@@ -859,8 +873,8 @@ try {
   mkdirSync(join(claudeCmds, "native-rn-monorepo"), { recursive: true });
   writeFileSync(join(claudeCmds, "native-rn-monorepo", "rn-verify.md"), marker);
   writeFileSync(join(claudeCmds, "native-rn-monorepo", "my-note.md"), marker);
-  execFileSync(process.execPath, [installer, "--profile", "all"], { env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox }, stdio: "pipe" });
-  execFileSync(process.execPath, [installer, "--claude", "--profile", "all"], { env: { ...process.env, HOME: sandboxClaude, USERPROFILE: sandboxClaude }, stdio: "pipe" });
+  execFileSync(process.execPath, [installer, "--yes", "--profile", "all"], { env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox }, stdio: "pipe" });
+  execFileSync(process.execPath, [installer, "--yes", "--claude", "--profile", "all"], { env: { ...process.env, HOME: sandboxClaude, USERPROFILE: sandboxClaude }, stdio: "pipe" });
   expect(!existsSync(join(cur, "commands", "plan.md")), "Cursor did not prune the pack's renamed plan.md");
   expect(existsSync(join(claudeCmds, "plan.md")), "installer deleted a user-owned plan.md");
   expect(!existsSync(join(cur, "commands", "native-rn-monorepo")), "Cursor kept the leaked per-project command bundle");
@@ -877,8 +891,8 @@ try {
   writeFileSync(join(cur, "rules", "native-rn-monorepo", "my-rule.mdc"), marker);
   mkdirSync(join(claudeRules, "project-starter"), { recursive: true });
   writeFileSync(join(claudeRules, "project-starter", "git.md"), marker);
-  execFileSync(process.execPath, [installer, "--profile", "all"], { env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox }, stdio: "pipe" });
-  execFileSync(process.execPath, [installer, "--claude", "--profile", "all"], { env: { ...process.env, HOME: sandboxClaude, USERPROFILE: sandboxClaude }, stdio: "pipe" });
+  execFileSync(process.execPath, [installer, "--yes", "--profile", "all"], { env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox }, stdio: "pipe" });
+  execFileSync(process.execPath, [installer, "--yes", "--claude", "--profile", "all"], { env: { ...process.env, HOME: sandboxClaude, USERPROFILE: sandboxClaude }, stdio: "pipe" });
   expect(!existsSync(join(cur, "rules", "project-starter")), "Cursor kept the leaked per-project rule bundle");
   expect(!existsSync(join(cur, "rules", "native-rn-monorepo", "native-ios.mdc")), "Cursor kept a leaked bundle rule");
   expect(existsSync(join(cur, "rules", "native-rn-monorepo", "my-rule.mdc")), "installer deleted a user rule inside the bundle folder");
@@ -887,7 +901,7 @@ try {
 
   const sandboxDry = join(sandbox, "rename-dry");
   plantOld(join(sandboxDry, ".cursor", "skills"));
-  execFileSync(process.execPath, [installer, "--dry-run"], {
+  execFileSync(process.execPath, [installer, "--yes", "--dry-run"], {
     env: {
       ...process.env,
       HOME: sandboxDry,
@@ -907,7 +921,7 @@ try {
   plantNamed(join(cur, "skills"), "grilling");
   plantNamed(join(sandbox, ".agents", "skills"), "domain-modeling");
   plantNamed(join(sandbox, ".agents", "skills"), "grilling");
-  execFileSync(process.execPath, [installer, "--profile", "all"], {
+  execFileSync(process.execPath, [installer, "--yes", "--profile", "all"], {
     env: { ...process.env, HOME: sandbox, USERPROFILE: sandbox },
     stdio: "pipe",
   });
@@ -949,7 +963,7 @@ try {
     const brief = runLocked(sandboxLock, 3);
     expect(brief.status === 0, `install failed under a brief lock: ${brief.stderr}`);
     expect(brief.stderr.includes("lock-shim threw 3"), `simulated lock never fired: ${brief.stderr}`);
-    const briefVerify = spawnSync(process.execPath, [installer, "--verify", "--claude"], {
+    const briefVerify = spawnSync(process.execPath, [installer, "--yes", "--verify", "--claude"], {
       env: { ...process.env, HOME: sandboxLock, USERPROFILE: sandboxLock },
       encoding: "utf8",
     });
@@ -1044,7 +1058,7 @@ try {
   mkdirSync(firstHome, { recursive: true });
   const firstOut = String(runAs(firstHome, ["--claude"]));
   const firstSkills = join(firstHome, ".claude", "skills");
-  expect(sameSet(firstSkills, [...coreOnDisk, ...readdirSync(join(repoRoot, "skills-cursor"))]), "a first install is not the core set");
+  expect(sameSet(firstSkills, coreOnDisk), "a first install is not the core set");
   expect(firstOut.includes("--profile all"), "a first install does not say how to get every skill");
   runAs(firstHome, ["--claude"]);
   expect(!existsSync(join(firstSkills, nonCore[0])), "updating a core install added skills outside core");
@@ -1064,13 +1078,13 @@ try {
   expect(sameSet(join(unionHome, ".agents", "skills"), [...packSkillDirs.filter((n) => unionNames.has(n)), ...cursorExtraSkills]),
     `--profile ${firstOther}: skills are not ${firstOther} plus core plus skills-cursor`);
 
-  // Claude Code: same filter; skills-cursor still lands; the listing budget is
+  // Claude Code: same filter; the listing budget is
   // not raised under a profile, and a value already set is kept.
   const profileClaude = join(sandbox, "profile-claude");
   mkdirSync(profileClaude, { recursive: true });
   runAs(profileClaude, ["--claude", "--profile", "core"]);
-  expect(sameSet(join(profileClaude, ".claude", "skills"), [...coreOnDisk, ...readdirSync(join(repoRoot, "skills-cursor"))]),
-    "--claude --profile core: ~/.claude/skills is not the core set plus skills-cursor");
+  expect(sameSet(join(profileClaude, ".claude", "skills"), coreOnDisk),
+    "--claude --profile core: ~/.claude/skills is not the core set");
   for (const f of commandsOutsideCore) expect(!existsSync(join(profileClaude, ".claude", "commands", f)), `--claude --profile core installed ${f}`);
   const profileSettingsPath = join(profileClaude, ".claude", "settings.json");
   const profileSettings = JSON.parse(readFileSync(profileSettingsPath, "utf8"));
@@ -1426,7 +1440,7 @@ try {
   // Codex reads AGENTS.md up to a byte limit: a merged file over half of it warns.
   const capHome = join(sandbox, "codex-cap");
   mkdirSync(capHome, { recursive: true });
-  const capRun = spawnSync(process.execPath, [installer, "--codex", "--profile", "core"], {
+  const capRun = spawnSync(process.execPath, [installer, "--yes", "--codex", "--profile", "core"], {
     env: { ...process.env, HOME: capHome, USERPROFILE: capHome, KENJI_CODEX_DOC_MAX_BYTES: "2000" }, stdio: "pipe",
   });
   expect(String(capRun.stderr).includes("project_doc_max_bytes"), `no warning for an AGENTS.md near Codex's limit: ${capRun.stderr}`);
@@ -1480,13 +1494,13 @@ try {
   const sandboxAgy = mkdtempSync(join(tmpdir(), "kenji-agy-"));
   try {
     const agyEnv = { ...process.env, HOME: sandboxAgy, USERPROFILE: sandboxAgy };
-    execFileSync(process.execPath, [installer, "--antigravity", "--profile", "all"], { env: agyEnv, stdio: "pipe" });
+    execFileSync(process.execPath, [installer, "--yes", "--antigravity", "--profile", "all"], { env: agyEnv, stdio: "pipe" });
     const agySkills = join(sandboxAgy, ".gemini", "config", "skills");
     expect(countDir(agySkills) >= repoGeneralSkills,
       `--antigravity: expected at least ${repoGeneralSkills} skills in ~/.gemini/config/skills, got ${countDir(agySkills)}`);
     expect(!existsSync(join(sandboxAgy, ".cursor")), "--antigravity must not write ~/.cursor");
     expect(!existsSync(join(sandboxAgy, ".agents")), "--antigravity must not write ~/.agents");
-    execFileSync(process.execPath, [installer, "--antigravity", "--verify"], { env: agyEnv, stdio: "pipe" });
+    execFileSync(process.execPath, [installer, "--yes", "--antigravity", "--verify"], { env: agyEnv, stdio: "pipe" });
   } finally {
     removeTree(sandboxAgy);
   }
