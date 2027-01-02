@@ -61,9 +61,9 @@ before any completion claim.
 Instruction text alone cannot reliably prevent premature stops. Use the host's
 continuation mechanism in addition to the state file:
 
-- **Cursor and Claude Code:** the packaged Stop hook reads
+- **Cursor and Claude Code, if the user added the hooks:** the Stop hook reads
   `.cursor/complete-everything-state.md` and continues the turn only while
-  actionable unchecked items remain. It ignores completed states, errored or
+  actionable unchecked items remain. It acts only on a list this session wrote. It ignores completed states, errored or
   aborted turns, human-gate-only states, items marked
   `blocked by: <who or what>`, and a state file untouched for 24 hours. Each
   conversation gets three follow-ups while none of the items it saw closes;
