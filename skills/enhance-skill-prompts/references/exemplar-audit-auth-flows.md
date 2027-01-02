@@ -98,7 +98,7 @@ tutorial. The output-format section carries the rest. -->
 > excludes /api; handler has no `getUser()` check | probe P5-a confirmed
 > 200 while logged out.
 
-Neighbors: `audit-security`, `plan-security-audit`, `plan-secrets-audit`, `plan-privacy-compliance`, `backend-patterns`, `test-exploratory`.
+Neighbors: `plan-security-audit`, `plan-secrets-audit`, `plan-privacy-compliance`, `backend-patterns`, `test-exploratory`.
 
 <!-- TECHNIQUE: routing once (ADR-0018). The description already names
 plan-rls-audit, so it is not repeated here; the other neighbors' descriptions

@@ -47,7 +47,7 @@ empty secret lets any attacker forge valid signatures and credit unlimited quota
 without payment.
 
 This skill is the **audit-and-plan** half. Execution goes to `backend-patterns` /
-`backend-error-handling` / `audit-security` after you approve each phase.
+`backend-error-handling` after you approve each phase.
 
 ---
 
@@ -162,7 +162,7 @@ Use only phases with work in them. Name absent classes in one line.
 - **Phase 1 — Forgeable money/data paths** → `backend-patterns` — webhooks, mass-assign
 - **Phase 2 — XSS / rendered content** → `backend-error-handling` / `enhance-web-ux` — I2…
 - **Phase 3 — Schema validation pass** → `backend-patterns` — the validator the repo already has; a new package needs the owner's yes
-- **Phase 4 — Uploads & concurrency** → `audit-security` — files, races
+- **Phase 4 — Uploads & concurrency** → `plan-security-audit` — files, races
 
 ## Execution handoff
 Approve a phase to run it. Re-run after; for webhooks, verify with Stripe CLI
@@ -175,7 +175,7 @@ fixtures (real signed events) not mocked payloads.
 
 - Security spine: entry layer (**this skill**); data access: `plan-rls-audit`;
   credentials: `plan-secrets-audit`.
-- **Execution:** `backend-patterns`, `backend-error-handling`, `audit-security`,
+- **Execution:** `backend-patterns`, `backend-error-handling`,
   `audit-fe-api`.
 - **Verify:** `test-red-team` + Stripe CLI signed webhook fixtures.
 

@@ -51,7 +51,7 @@ Copy this checklist and tick items as you go:
 - Executed: every row is a command + output, not a config inference
 - Secrets: presence/absence only
 - Cannot-run vs red: code failures are notes, not BLOCKED
-- Right owner: commands run but code is red → `workflow-green-repo`; diagnose a hung command → `debug-error`
+- Right owner: commands run but code is red → `workflow-green-repo`; a hung command → find out why before the long run
 
 ## Phase 0 — Detect the stack and requirements  [LOW freedom — run exactly]
 
@@ -140,6 +140,5 @@ ask one precise question immediately rather than starting a run that will fail.
 - `audit-env-parity` — after local is runnable, check staging/prod agree
 - `complete-everything` / `burndown-full` — run this first for long closures
 - `workflow-onboard` — orient to an unfamiliar codebase
-- `debug-error` — diagnose a command that cannot start
 - `audit-agent-speed` — the environment runs but the agent host is slow
   (hooks, status line, CPU hogs, worktree pile-up)

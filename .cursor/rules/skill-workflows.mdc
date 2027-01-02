@@ -26,7 +26,6 @@ not in this session, do the job without it and say that
   `workflow-environment-ready`; checks run but fail → `workflow-green-repo`.
 - Agent stopped early, claimed false completion, or gamed a check → a guard
   with a regression test → `iterate-agent-harness`.
-- Working tree → merge-ready PR, never merges → `workflow-release-prep`.
 - Orient in an unfamiliar codebase → `workflow-onboard` (product user
   onboarding → `enhance-onboarding`).
 - Is a lint or ratchet rule right → `audit-doctrine`; is it enforced →
@@ -35,6 +34,6 @@ not in this session, do the job without it and say that
   `audit-agent-speed`; the product is slow → `audit-performance`.
 - These `audit-*` skills fix after reporting, not present-then-stop:
   `audit-responsive`, `audit-code-quality`, `audit-performance`,
-  `audit-security`, `audit-i18n`, `audit-bundle-size`, `audit-agent-speed`.
+  `audit-i18n`, `audit-bundle-size`, `audit-agent-speed`.
 
 Rules hold always-on policy and routing; procedures stay in skills.

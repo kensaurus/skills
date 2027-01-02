@@ -157,4 +157,3 @@ run" and go on.
 - `plan-input-validation` — non-LLM trust boundaries
 - `enhance-agent-guardrails` — coding-agent policy
 - `test-red-team` — full-app adversarial
-- `audit-security` — classic OWASP web

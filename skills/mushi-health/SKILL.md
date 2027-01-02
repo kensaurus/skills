@@ -179,7 +179,7 @@ After running all steps, record results:
 | QA cron | ✅ / ❌ / not checked | Last run at? |
 
 Healthy only if every row is ✅. With any `not checked` row, say which parts are unknown.  
-If any ❌ → run the mushi MCP `diagnose_setup` tool for targeted diagnosis when the Mushi MCP server is connected. Without that server, run `mushi doctor` and follow `debug-error` on the failing component.
+If any ❌ → run the mushi MCP `diagnose_setup` tool for targeted diagnosis when the Mushi MCP server is connected. Without that server, run `mushi doctor` and find the cause in the failing component.
 
 This pack does not bundle the Mushi server. If it is missing, give the user the line for their editor; both sign in through the browser, with no key to paste:
 

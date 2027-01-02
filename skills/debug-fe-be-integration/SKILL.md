@@ -3,7 +3,7 @@ name: debug-fe-be-integration
 description: >
   Diagnose frontend↔backend contract failures by tracing one request end to
   end. Use for API 4xx/5xx, mismatched payloads, or "frontend and backend
-  disagree". One layer → debug-error.
+  disagree".
 license: MIT
 effort: high
 ---

@@ -446,7 +446,7 @@ What each layer owes so a code does not happen. The full template and data rules
 | N4 Displays agree | `audit-db-schema`, `design-api`, `debug-fe-be-integration`, `data-visualization` |
 | N5 Body and habit | `audit-accessibility`, `audit-responsive`, `audit-uiux-design-system`, `plan-uiux-unification` |
 | N6 Others are visible | `audit-db-schema`, `enhance-agent-guardrails`, `audit-gate-logic`, the `completion-judge` subagent |
-| N7 Report joined with evidence | `debug-error`, `debug-fe-be-integration`, `debug-sentry-monitor` |
+| N7 Report joined with evidence | `debug-fe-be-integration`, `debug-sentry-monitor` |
 
 The [ladder in REFERENCE.md](REFERENCE.md#how-one-request-lifts-the-repo) puts one experience check on each rung.
 

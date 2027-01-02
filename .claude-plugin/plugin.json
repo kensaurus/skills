@@ -1,7 +1,7 @@
 {
   "name": "kenji",
   "displayName": "kenji skills",
-  "description": "kenji skills: say the job; your AI agent follows the written steps. 167 agent skills, 63 slash commands, 6 subagents and MCP templates for Claude Code, Cursor, Codex CLI and Gemini CLI. Each skill says what to check, and what to show before it says done.",
+  "description": "kenji skills: say the job; your AI agent follows the written steps. 162 agent skills, 59 slash commands, 6 subagents and MCP templates for Claude Code, Cursor, Codex CLI and Gemini CLI. Each skill says what to check, and what to show before it says done.",
   "version": "2.24.1",
   "author": {
     "name": "kensaurus",
@@ -29,7 +29,6 @@
     "./skills"
   ],
   "commands": [
-    "./commands/adr.md",
     "./commands/aeo-plan.md",
     "./commands/arch-boundaries.md",
     "./commands/aso-plan.md",
@@ -43,7 +42,6 @@
     "./commands/cost-plan.md",
     "./commands/deadcode-plan.md",
     "./commands/deadcode.md",
-    "./commands/debug-issue.md",
     "./commands/deps-plan.md",
     "./commands/docs-plan.md",
     "./commands/doctrine.md",
@@ -73,7 +71,6 @@
     "./commands/readability.md",
     "./commands/readme.md",
     "./commands/refactor.md",
-    "./commands/release-prep.md",
     "./commands/research.md",
     "./commands/responsive-audit.md",
     "./commands/review-code.md",
@@ -90,7 +87,6 @@
     "./commands/thirdparty-web-interface-guidelines.md",
     "./commands/uiux-plan.md",
     "./commands/uiux.md",
-    "./commands/update-deps.md",
     "./commands/validation-plan.md"
   ],
   "agents": [

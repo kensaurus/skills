@@ -31,7 +31,7 @@ that are measuring taste, not correctness.
 
 Present findings. Do not rewrite detectors, baselines, or tokens here.
 
-Neighbors: `housekeep-gates`, `enhance-arch-boundaries`, `housekeep-design`, `docs-adr`, `housekeep-backlog`.
+Neighbors: `housekeep-gates`, `enhance-arch-boundaries`, `housekeep-design`, `housekeep-backlog`.
 
 ## The governance contract
 
@@ -165,4 +165,4 @@ fix decays.
 3. The sound rules, named in one line, and what you did not check.
 4. Baselines that could shrink now, with the current count.
 5. Handoffs: enforcement/bypass → `audit-gate-logic`; token
-   SSOT → `housekeep-design`; justified divergence → `docs-adr`
+   SSOT → `housekeep-design`; justified divergence → a decision record

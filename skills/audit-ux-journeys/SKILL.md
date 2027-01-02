@@ -63,7 +63,7 @@ its rules to every step.**
 > **Classify:** BLOCKED (mobile nav) + COMPLETED-WITH-FRICTION (desktop cart).
 > **Severity:** Blocker for mobile nav; High for cart loss.
 > **Finding:** Checkout loses cart on refresh | con | High | observed | buy §3 |
-> High × Med | debug-error → enhance-web-ux
+> High × Med | find the cause → enhance-web-ux
 
 ---
 

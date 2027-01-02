@@ -28,7 +28,7 @@ Read `protocol-browser-anti-stall` before any browser action (Rule 0: manual
 > request, emulate) or **inspect** — never perform the click/type/submit
 > under test. The defect must be reachable the way a real attacker reaches it.
 
-Neighbors: `test-qa`, `test-playwright`, `audit-llm-security`, `test-load`, `audit-security`.
+Neighbors: `test-qa`, `test-playwright`, `audit-llm-security`, `test-load`.
 
 ## How to reason (every cell / finding)
 
@@ -355,4 +355,4 @@ Leave out empty sections and count tables.
 
 - `audit-llm-security` — product LLM / prompt-injection depth
 - `test-load` — concurrency breaking point (not a headed UI attack)
-- `test-playwright` / `test-qa` / `audit-security` / `iterate-post-launch`
+- `test-playwright` / `test-qa` / `iterate-post-launch`

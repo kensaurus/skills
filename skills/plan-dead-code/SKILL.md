@@ -26,7 +26,7 @@ explicit — running `--fix` "before your configuration is fully settled is
 dangerous", and `ignore` patterns are "a last resort" because "hiding a
 result is not the same as resolving it."
 
-Neighbors: `housekeep-dead-code`, `plan-stub-checker`, `plan-antislop`, `plan-dependency-provenance`, `audit-code-quality`, `workflow-refactor`, `enhance-arch-boundaries`, `audit-db-schema`, `housekeep-backlog`, `workflow-housekeep`.
+Neighbors: `housekeep-dead-code`, `plan-stub-checker`, `plan-antislop`, `plan-dependency-provenance`, `audit-code-quality`, `workflow-refactor`, `enhance-arch-boundaries`, `audit-db-schema`, `housekeep-backlog`.
 
 Boundary with `plan-dependency-provenance`: it owns *manifest facts* (does
 this package exist, is it licensed). This owns the *graph fact* (nothing

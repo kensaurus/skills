@@ -87,7 +87,7 @@ const OVERRIDES = {
     // No command that installs more skills: the directory does not allow a
     // plugin to pull in instructions from outside it.
     t = between(t, "## When the skill is not installed", "## Worked example", "## When no skill fits\n\nSay so plainly. Then do the job with the closest skill here, or without one,\nand say which.\n\n");
-    return between(t, "> **Job:**", "## Self-critique", "> **Job:** \"/kenji checkout throws an error for some people\"\n> **Match:** two fit. `debug-error` finds the cause; `workflow-fix-and-ship`\n> also fixes it and opens the PR.\n> **One question:** \"Do you want the fix shipped too? I'd start there.\"\n> **Route:** \"Running `workflow-fix-and-ship` on the checkout error. You get the\n> cause, a fix with a test, and a PR.\"\n\n");
+    return between(t, "> **Job:**", "## Self-critique", "> **Job:** \"/kenji checkout throws an error for some people, get it fixed\"\n> **Route:** \"Running `workflow-fix-and-ship` on the checkout error. You get the\n> cause, a fix with a test, and a pull request.\"\n\n");
   },
   "skills/audit-performance/references/loading-priority-2026.md": (t) => swap(t, " See `enhance-web-instant-nav/references/early-hints.md`.", ""),
   "skills/complete-everything/references/state-file.md": (t) => {

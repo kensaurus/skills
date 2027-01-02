@@ -43,7 +43,7 @@ complaint.
 
 Recognizing a library, tool, or product name is not knowing its current state. Search the name as written and fetch the installed version's docs even when you think you already know the answer — that is the whole point of this skill.
 
-Neighbors: `docs-adr`, `workflow-onboard`, `complete-everything`.
+Neighbors: `workflow-onboard`, `complete-everything`.
 
 ## How to reason
 

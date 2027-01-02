@@ -56,7 +56,7 @@ npx @kensaurus/skills@latest --auto
 
 That finds the agents on your machine and installs the skills for each one. It asks whether to add two parts that work on their own, the rules and the helper scripts ([what they are](INSTALL.md#the-two-questions)). We recommend yes, and the skills work without them. Then it checks every copied file. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills@latest --verify --auto`.
 
-**Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 167 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
+**Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 162 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
 
 **Skills only** (no `/commands` — Vercel skills CLI, current project by default):
 

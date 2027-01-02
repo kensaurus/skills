@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: route-debug-error
-context:
-  scaffold_script: fixture.sh

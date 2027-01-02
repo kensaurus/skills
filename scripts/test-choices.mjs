@@ -160,6 +160,27 @@ const cases = {
     expect(again.includes("still on for Claude Code") && state(dir) === "rules -", `rules that are on were called not installed:\n${again}`);
     expect(ok(dir, ["--claude", "--verify"]).includes("although you said no"), "verify does not say the rules are still on");
   },
+  "a skill or command that left the pack moves to ~/.kenji/kept, edits included, and a same-named one of yours stays"() {
+    const dir = home({ ...claude, ".claude/skills/docs-adr/SKILL.md": "my own docs-adr\n" });
+    ok(dir, ["--claude"]);
+    // As an earlier release left it: in its record, with one file edited since.
+    const ledgerAt = join(dir, ".kenji/install-ledger.json");
+    const ledger = JSON.parse(readFileSync(ledgerAt, "utf8"));
+    for (const rel of ["skills/debug-error/SKILL.md", "commands/adr.md"]) {
+      mkdirSync(dirname(join(dir, ".claude", rel)), { recursive: true });
+      writeFileSync(join(dir, ".claude", rel), "old text, edited by me\n");
+      ledger.paths[join(dir, ".claude", rel.replace("/SKILL.md", ""))] = { kind: "item", existed: false, files: { [rel.startsWith("skills") ? "SKILL.md" : ""]: "hash of the unedited file" } };
+    }
+    writeFileSync(ledgerAt, JSON.stringify(ledger));
+    expect(ok(dir, ["--claude", "--dry-run"]).includes("debug-error, which left this pack"), "the preview does not say it");
+    const out = ok(dir, ["--claude"]);
+    expect(out.includes("2 item(s) left this pack") && out.includes("debug-error, /adr"), `the run does not name them:\n${out}`);
+    expect(!existsSync(join(dir, ".claude/skills/debug-error")) && !existsSync(join(dir, ".claude/commands/adr.md")), "one is still there");
+    const kept = readdirSync(join(dir, ".kenji/kept"), { recursive: true }).map((f) => f.replaceAll("\\", "/"));
+    for (const end of ["skills/debug-error/SKILL.md", "commands/adr.md"]) expect(kept.filter((f) => f.endsWith(end)).length === 1, `${end} was not kept once: ${kept}`);
+    expect(text(dir, ".claude/skills/docs-adr/SKILL.md") === "my own docs-adr\n", "the user's own skill is gone");
+    expect(!ok(dir, ["--claude"]).includes("left this pack"), "the next run says it again");
+  },
   "the rules in AGENTS.md name nothing Codex lacks"() {
     const dir = home({ ".codex/config.toml": "" });
     ok(dir, ["--codex", "--with-rules"]);

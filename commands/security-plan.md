@@ -13,7 +13,7 @@ hardening plan. **Audit and plan only — change no code until the plan is
 approved.**
 
 Emit findings ranked by severity with concrete `file:line` locations and a
-phased hardening checklist. After approval, execute with `audit-security`,
-`plan-rls-audit`, and `backend-patterns`.
+phased hardening checklist. After approval, fix one finding at a time,
+with `plan-rls-audit` and `backend-patterns` where they apply.
 
 The full playbook lives in the **`plan-security-audit`** skill.

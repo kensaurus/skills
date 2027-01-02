@@ -39,7 +39,7 @@ without burning time on duplicate Metros, stale caches, or racing the dev client
 - One Metro: no second cwd serving the wrong graph
 - Order held: emulator in `adb devices` before reverse; `/status` before intent
 - Size expected: `wm size` is 1080×2400 unless scroll-QA was requested
-- Right owner: guest/signed-in QA walk → `mobile-emulator-test`; crash after start → `debug-error`
+- Right owner: guest/signed-in QA walk → `mobile-emulator-test`; crash after start → find the cause in the logs first
 
 ---
 
@@ -295,4 +295,3 @@ If such a script **polls `/status`** and sets **`adb reverse`**, prefer it **aft
 ## Cross-links
 
 - `mobile-emulator-test`: AVD **`layout`** template, guest/sign-in walks, DB/Sentry loops.
-- `debug-error`: systematic JS/native failure isolation if the bundle crashes after start.

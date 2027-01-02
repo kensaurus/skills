@@ -3,8 +3,7 @@ name: housekeep-files
 description: >
   Copy-not-move organizer for document trees: hash inventory, dry run, labeled
   copies, a catalog, every source verified. Use when "organize my Downloads",
-  "sort my company folders", or "file my receipts". Repo cleanup →
-  workflow-housekeep.
+  "sort my company folders", or "file my receipts".
 license: MIT
 ---
 

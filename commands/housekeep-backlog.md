@@ -12,7 +12,7 @@ audit findings; dedup; write or regenerate `docs/BACKLOG.md` with stable
 `BL-` IDs and a new/done/stale diff.
 
 Inventories only. Execution stays on `complete-everything` /
-`burndown-full`. Decisions stay on `docs-adr`. Flag debt stays on
+`burndown-full`. Decisions belong in a decision record. Flag debt stays on
 `workflow-feature-flag`.
 
 The full playbook lives in the **`housekeep-backlog`** skill.

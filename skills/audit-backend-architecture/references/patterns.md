@@ -50,7 +50,7 @@ rg -n "kong|apisix|traefik|envoy|nginx|api-?gateway|middleware" -l .
 Traefik/Envoy, Next middleware, an edge layer); consistent error shape; cache headers/TTL centralized.
 **Red flags.** `Access-Control-Allow-Origin: *` per handler; auth re-implemented in each route; no
 single place to add a rate limit; logging ad hoc per function.
-**Fix via** `backend-patterns` (middleware/gateway), `audit-security` (authz/CORS correctness).
+**Fix via** `backend-patterns` (middleware/gateway) and a check of authz and CORS.
 
 ---
 
@@ -245,7 +245,7 @@ rg -n "istio|linkerd|consul-connect|envoy|ztunnel|waypoint|sidecar|VirtualServic
 mesh policy; consistent observability; ambient mode for new clusters.
 **Red flags.** Every service hand-rolling mTLS/retries/telemetry; classic per-pod sidecars adopted
 for a net-new cluster without reason; no service identity.
-**Fix via** `backend-patterns`, `audit-security` (mTLS/zero-trust).
+**Fix via** `backend-patterns` and a check of service identity (mTLS/zero-trust).
 
 ---
 
@@ -278,7 +278,7 @@ rg -n "mtls|mutual.?tls|spiffe|spire|PeerAuthentication|serviceaccount|workload.
 implicitly trusted.
 **Red flags.** Internal APIs with no auth ("private network"); shared god-tokens between services;
 plaintext internal traffic.
-**Fix via** `audit-security` (+ mesh #12 for enforcement).
+**Fix via** `plan-security-audit` (+ mesh #12 for enforcement).
 
 ---
 

@@ -52,4 +52,4 @@ Local emergency publish: copy a granular token to gitignored `.env` as `NPM_TOKE
 
 ## Consumer projects
 
-Skills that touch Supabase, Stripe, or auth (`plan-secrets-audit`, `plan-rls-audit`, `audit-security`) assume **your app repo** follows the same rules: service-role keys never in client bundles, RLS on every table, env vars in deployment secrets — not in git.
+Skills that touch Supabase, Stripe, or auth (`plan-secrets-audit`, `plan-rls-audit`) assume **your app repo** follows the same rules: service-role keys never in client bundles, RLS on every table, env vars in deployment secrets — not in git.

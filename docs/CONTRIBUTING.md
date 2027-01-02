@@ -19,7 +19,7 @@ when it is the distinctive word (`/housekeep-gates`).
 
 | Prefix | Purpose |
 |:-------|:--------|
-| `audit-` | Findings; default present-then-stop. Audit-and-fix exceptions: `audit-responsive`, `audit-code-quality`, `audit-performance`, `audit-security`, `audit-i18n`, `audit-bundle-size` |
+| `audit-` | Findings; default present-then-stop. Audit-and-fix exceptions: `audit-responsive`, `audit-code-quality`, `audit-performance`, `audit-i18n`, `audit-bundle-size` |
 | `plan-` | Audit + burndown — **no edits until the user approves** |
 | `backend-` | Server-side patterns (DB, observability, realtime) |
 | `data-` | Pipelines, ETL, visualization |
@@ -34,12 +34,7 @@ when it is the distinctive word (`/housekeep-gates`).
 | `mobile-` | React Native, Capacitor, emulator |
 | `protocol-` | Session guardrails used by other skills |
 | `test-` | QA, unit tests, load, visual regression |
-| `workflow-` | Multi-phase process (git, refactor, PR, spec-TDD, housekeep-the-repo) |
-
-`workflow-housekeep` stays in `workflow-` — it is a multi-phase repo cleanup,
-not one-register consolidation. That is why "housekeep" appears at the
-**front** on `housekeep-gates` / `housekeep-backlog` / `housekeep-design` /
-`housekeep-dead-code` and at the **back** on `workflow-housekeep`.
+| `workflow-` | Multi-phase process (git, refactor, PR, spec-TDD) |
 
 **Documented unprefixed exceptions** (do not rename without a dedicated
 migration):

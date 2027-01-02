@@ -13,11 +13,11 @@ The short version is in the [README](../README.md#-install). This page has every
 
 ## Install a profile
 
-The full pack is 167 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick the wrong one. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
+The full pack is 162 skills. Your agent reads a one-line description of each skill in every session, and a longer list makes it more likely to pick the wrong one. So a first install gets the `core` profile. A computer that already has more of the pack keeps getting all of it. To choose yourself, name a profile:
 
 ```bash
 npx @kensaurus/skills@latest --list-profiles           # show the profiles
-npx @kensaurus/skills@latest --auto --profile core     # the 32 skills of the daily loop
+npx @kensaurus/skills@latest --auto --profile core     # the 27 skills of the daily loop
 npx @kensaurus/skills@latest --auto --profile web,mobile   # core plus two more sets
 npx @kensaurus/skills@latest --auto --profile all      # every skill
 npx @kensaurus/skills@latest --recommend "fix flaky tests; speed up the landing page"   # smallest set for your jobs, no writes
@@ -324,7 +324,7 @@ That is how Gemini CLI works: activating a skill asks for consent and grants the
 <details>
 <summary><b>A skill does not trigger</b></summary>
 
-Skills are matched against what you say. Name the skill to force it, for example *"use `audit-security` on this repo"*, or call it directly: `/audit-security` in Claude Code and Cursor, `$audit-security` in Codex. Trigger phrases for every skill: [docs/CATALOG.md](CATALOG.md).
+Skills are matched against what you say. Name the skill to force it, for example *"use `audit-performance` on this repo"*, or call it directly: `/audit-performance` in Claude Code and Cursor, `$audit-performance` in Codex. Trigger phrases for every skill: [docs/CATALOG.md](CATALOG.md).
 
 </details>
 

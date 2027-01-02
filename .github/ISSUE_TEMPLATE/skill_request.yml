@@ -70,6 +70,6 @@ body:
     attributes:
       label: Related existing skills
       description: Which existing skills does this complement or overlap with?
-      placeholder: e.g. audit-performance, workflow-housekeep
+      placeholder: e.g. audit-performance, workflow-refactor
     validations:
       required: false

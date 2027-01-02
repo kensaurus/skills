@@ -28,7 +28,7 @@ API spec, shared E2E suite, shared CSS theme, hosted API at
 
 > **RealWorld is a demo spec, not a production bar.** It omits rate limiting,
 > observability, caching, CI/CD, secrets, and deployment. Report *feature/
-> pattern parity*, then delegate hardening to `audit-security`,
+> pattern parity*, then delegate hardening to `plan-security-audit`,
 > `plan-security-audit`, `plan-perf-audit`, `plan-rls-audit`, and
 > `full-stack-ship-discipline`.
 
@@ -80,7 +80,7 @@ spec, yes or no, and does that matter for this app? Then state the mode and why:
 | Not a web app, no HTTP API, no auth/resources (CLI, library, static site, pure ML) | **Bow out** |
 
 **If you bow out, say so plainly** and recommend the fitting skills instead
-(`audit-security`, `audit-performance`, `plan-perf-audit`, `audit-code-quality`,
+(`audit-performance`, `plan-perf-audit`, `audit-code-quality`,
 `audit-fe-api`). Do not force a RealWorld comparison onto a repo it does not fit.
 
 ### 0c. Record the discovery
@@ -216,7 +216,7 @@ parity means production-ready:
 
 | Concern RealWorld omits | Route to |
 |---|---|
-| AuthN/AuthZ hardening, secrets, injection, OWASP | `audit-security`, `plan-security-audit` |
+| AuthN/AuthZ hardening, secrets, injection, OWASP | `plan-security-audit` |
 | Row-level security / access control (Supabase) | `plan-rls-audit` |
 | Performance, Core Web Vitals, query cost | `plan-perf-audit`, `audit-performance`, `backend-db-performance` |
 | FE↔BE contract drift and runtime errors | `audit-fe-api`, `debug-fe-be-integration` |
@@ -255,11 +255,11 @@ parity means production-ready:
 | Auth header | `Token <jwt>` | `Bearer <jwt>` | ... |
 
 ### Production gaps (NOT covered by RealWorld — separate hardening)
-- Security → `audit-security` · Perf → `plan-perf-audit` · RLS → `plan-rls-audit` · ...
+- Security → `plan-security-audit` · Perf → `plan-perf-audit` · RLS → `plan-rls-audit` · ...
 
 ### Recommended order
 1. [Critical conformance/parity gaps] → complete-everything / workflow-fix-and-ship
-2. [Production hardening] → audit-security → plan-perf-audit → ...
+2. [Production hardening] → `plan-security-audit` → plan-perf-audit → ...
 ```
 
 **Forbidden:** claiming production-readiness from RealWorld parity alone;
@@ -281,7 +281,7 @@ silently skipping a layer (FE, BE, or DB).
 
 - `audit-fe-api` — FE↔BE contract detail once endpoints are inventoried
 - `debug-fe-be-integration` — reactive debugging of contract mismatches
-- `audit-security` / `plan-security-audit` — the security depth RealWorld omits
+- `plan-security-audit` — the security depth RealWorld omits
 - `plan-rls-audit` — Supabase access control
 - `plan-perf-audit` / `audit-performance` — the performance depth RealWorld omits
 - `test-unit` / `test-playwright` — write the coverage this audit finds missing

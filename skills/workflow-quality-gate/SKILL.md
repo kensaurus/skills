@@ -1,13 +1,12 @@
 ---
 name: workflow-quality-gate
 description: >
-  Pre-release quality gate across red-team, security, bundle size,
-  performance, and unit tests. Use when "is this ready to ship?", "quality
-  gate", or "pre-release checklist". Working tree to a PR →
-  workflow-release-prep.
+  Release go or no-go: run the app as a stranger, as another user and with
+  bad input, then give one verdict with the blockers. Use when "is this ready to ship?", "quality
+  gate", or "pre-release checklist".
 license: MIT
 metadata:
-  chain: "test-red-team audit-security audit-bundle-size audit-performance test-unit"
+  chain: "test-red-team audit-bundle-size audit-performance test-unit"
 effort: high
 ---
 
@@ -31,8 +30,8 @@ is advice, unless users would be harmed.
 6. **Will you know?** Who sees an error in production, and how soon.
 7. **What it claims:** price, privacy and feature texts match what it does.
 
-Deeper, when this turns something up: `test-red-team`, `audit-security`,
-`audit-performance`, `audit-bundle-size`, `test-unit`.
+Deeper, when this turns something up: `test-red-team`, `audit-performance`,
+`audit-bundle-size`, `test-unit`.
 
 No-go: someone can read, change or lose what is not theirs, the main job fails, or money
 is wrong. Go with conditions: a serious fault with an owner and a date. Else go.

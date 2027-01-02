@@ -26,7 +26,7 @@
     {
       "name": "kenji",
       "source": ".",
-      "description": "For people who code with Claude Code. 167 agent skills, 63 slash commands, 6 subagents. Install: /plugin install kenji@kenji",
+      "description": "For people who code with Claude Code. 162 agent skills, 59 slash commands, 6 subagents. Install: /plugin install kenji@kenji",
       "homepage": "https://github.com/kensaurus/skills#readme",
       "repository": "https://github.com/kensaurus/skills",
       "license": "MIT",

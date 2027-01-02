@@ -17,6 +17,6 @@ Run the **`housekeep-files`** skill on the folders named in the argument
    the storage added.
 
 Copies only. Nothing is moved or deleted; retiring the originals is a
-later, human-run step. Repository cleanup stays on `workflow-housekeep`.
+later, human-run step. Cleaning up a repository is a separate job.
 
 The full playbook lives in the **`housekeep-files`** skill.

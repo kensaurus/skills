@@ -21,7 +21,7 @@ reasonable, no single diff is wrong, and after forty sessions the
 layering is gone.** A rule in AGENTS.md is advisory. A dependency-cruiser
 rule in the aggregator gate is physics.
 
-Neighbors: `housekeep-gates`, `docs-adr`, `enhance-agent-guardrails`.
+Neighbors: `housekeep-gates`, `enhance-agent-guardrails`.
 
 ## How to reason
 
@@ -81,7 +81,7 @@ Core rules, each mapped to the confirmed model:
   modules (cross-ref `plan-rls-audit` / `plan-secrets-audit`), UI
   importing the DB layer directly, production importing test utilities,
   anything importing generated internals.
-- No orphans: modules nothing reaches (feeds `workflow-housekeep`).
+- No orphans: modules nothing reaches (input for a clean-up).
 - Dependency hygiene: no `devDependencies` from shipped code;
   deprecated internals marked un-importable so migration ratchets.
 
@@ -121,7 +121,7 @@ repo on fixing them all.
 - Write the ten-line model + "how to fix a boundary violation" into
   agent rules *referencing the mechanical check* — the rule text
   explains, the gate enforces.
-- Record the architecture decision as an ADR (`docs-adr`) so a future
+- Record the architecture decision as an ADR in `docs/adr/` so a future
   session knows the layering was chosen, by whom, and why the rejected
   alternative lost. If the owner has not confirmed the model, write
   Status: Proposed and say so in the ADR. If the repo has no ADR folder, put
@@ -136,7 +136,7 @@ repo on fixing them all.
 - [ ] Existing violations grandfathered into a shrink-only baseline; burndown filed worst-first
 - [ ] Check in the aggregator gate + local hooks with one shared command
 - [ ] Graph visualization generated into docs with its refresh command
-- [ ] Agent rules updated to state the model and point at the gate; decision recorded via `docs-adr`
+- [ ] Agent rules updated to state the model and point at the gate; decision recorded in an ADR
 - [ ] Deliberate-violation probe: a test import that breaks each rule class fails CI
 
 ## Self-critique before claiming done  [LOW freedom — do not skip]
@@ -144,7 +144,7 @@ repo on fixing them all.
 1. Model confirmed: or you stopped; you did not invent a layering
 2. Baseline shrink-only: new violations fail; no silent growth
 3. Probe per rule class: a test import failed the check, and every rule the docs state has a probe
-4. Right owner: pattern advice → `audit-backend-architecture`; why → `docs-adr`
+4. Right owner: pattern advice → `audit-backend-architecture`; why → a decision record
 5. Aggregator wired: `housekeep-gates`
 
 ## Output format

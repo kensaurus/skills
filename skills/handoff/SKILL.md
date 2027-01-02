@@ -38,7 +38,7 @@ effort: low
 - Ladder honest: no upgraded verification claim
 - No secrets: keys/tokens/PII redacted
 - Pointers not copies: ADRs and plans referenced by path
-- Right owner: permanent decisions → `docs-adr`, not this file
+- Right owner: permanent decisions → a decision record, not this file
 
 Write a handoff document summarizing the current conversation so a fresh agent
 can continue the work. Save it as `~/handoffs/<repo>-<YYYY-MM-DD>-<topic>.md`
@@ -70,5 +70,5 @@ path. Do not save it in the OS temporary directory or the current workspace.
    `verification-before-completion`: implemented → scoped verified → repository
    green → PR green → deployed verified. Never upgrade a claim in a handoff.
 4. Permanent decisions (stack, layering, rejected alternatives) belong in
-   `docs-adr`, not in the handoff. Point at `docs/adr/INDEX.md` if it exists;
+   a decision record, not in the handoff. Point at `docs/adr/INDEX.md` if it exists;
    do not re-copy those records here.

@@ -3,8 +3,7 @@ name: workflow-git-commit
 description: >
   Create one conventional commit from an already-scoped change: stage the
   named files or hunks, write the message, commit, never push. Use when
-  "commit these files" or "write a commit message". Whole tree to a PR →
-  workflow-release-prep.
+  "commit these files" or "write a commit message".
 license: MIT
 effort: low
 ---
@@ -54,7 +53,7 @@ Copy this checklist and tick items as you go:
 - No surprise: a request for a message left the index and history unchanged
 - One concern: mixed feat+fix was split or refused
 - Conventional: type + imperative subject, no trailing period
-- Right owner: whole dirty tree → `workflow-release-prep`; push/PR → `workflow-pr`
+- Right owner: push/PR → `workflow-pr`
 
 ## Commit Format
 

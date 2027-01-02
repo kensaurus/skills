@@ -19,7 +19,6 @@ You don't have to type the skill name. Just describe the task in plain language.
 | "build a feature", "implement this", "add X end-to-end", "ship a new capability" | `workflow-build-feature` |
 | "fix this bug and ship it", "patch this and close the ticket", "fix and deploy" | `workflow-fix-and-ship` |
 | "is this ready to ship?", "quality gate", "pre-release checklist", "ship-readiness" | `workflow-quality-gate` |
-| "prepare this for a PR", "get my working tree merge-ready", "release prep this branch", "review everything uncommitted and open a PR" | `workflow-release-prep` |
 | "prepare for launch", "launch week", "everything before going live", "pre-launch sweep" | `workflow-launch-ready` |
 | "fix our mobile UI/UX", "native pass to a PR", "feel native and ship" | `workflow-mobile-native-uiux` |
 | "go to market", "grow users", "increase traffic and visibility", "market this repo", "get this in front of users" | `workflow-gtm` |
@@ -65,7 +64,6 @@ You don't have to type the skill name. Just describe the task in plain language.
 | "audit backend architecture", "which pattern should I use", "is my backend production-grade", "am I over-engineering", "sync vs event-driven", "cache-aside/CQRS/saga/db-per-service", "microservices resilience review" | `audit-backend-architecture` |
 | "enforce module boundaries", "stop spaghetti imports", "add architecture rules", "agents keep importing across features" | `enhance-arch-boundaries` |
 | "audit payment system", "payment gateway audit", "double charge / idempotency", "double-entry ledger", "reconciliation / settlement", "webhook signature / 3DS / SCA", "PCI DSS", "is my payment flow safe" | `audit-payment-system` |
-| "audit security", "check for vulnerabilities", "OWASP", "security review" | `audit-security` |
 | "audit our auth", "check middleware protection", "is getSession safe", "route gate coverage" | `audit-auth-flows` |
 | "audit design system", "check token compliance", "design consistency" | `audit-uiux-design-system` |
 | "UX audit", "usability review", "heuristic evaluation", "UX quality" | `audit-ux` |
@@ -92,7 +90,6 @@ You don't have to type the skill name. Just describe the task in plain language.
 
 | Say this in chat | Skill |
 |:-----------------|:------|
-| "debug this error", "fix this bug", "something isn't working" | `debug-error` |
 | "API error", "4xx/5xx", "frontend-backend mismatch", "request is wrong" | `debug-fe-be-integration` |
 | "check Sentry", "fix Sentry errors", "triage errors", "production errors" | `debug-sentry-monitor` |
 
@@ -145,7 +142,6 @@ You don't have to type the skill name. Just describe the task in plain language.
 | "Capacitor app secure", "WebView security", "secure storage tokens", "cleartext traffic", "allowNavigation", "OTA update safe" | `plan-capacitor-hardening` |
 | "find dead buttons", "stub checker", "fake components", "unwired handlers", "dead links", "buttons that do nothing", "stub audit" | `plan-stub-checker` |
 | "docs drift", "sync docs with code", "stale README", "onboarding docs broken", "phantom docs" | `plan-docs-sync` |
-| "record this decision", "set up ADRs", "why did we choose X", "the agent keeps suggesting Y again" | `docs-adr` |
 | "performance audit plan", "perf burndown", "measure before optimize", "plan performance improvements" | `plan-perf-audit` |
 | "security audit plan", "OWASP audit", "hardening plan", "security burndown" | `plan-security-audit` |
 | "test coverage plan", "traceability matrix", "fake-green tests", "what's not tested" | `plan-test-coverage` |
@@ -270,10 +266,8 @@ Highest-impact combo: `test-exploratory` → `workflow-feedback-to-closure` → 
 | "commit my changes", "write a commit message" | `workflow-git-commit` |
 | "resolve the conflicts", "fix this merge", "the rebase is stuck" | `workflow-merge-conflicts` |
 | `/handoff` (user-invoked only) — compact the session into a handoff doc | `handoff` |
-| "clean up the repo", "update README", "update dependencies", "delete the log files" | `workflow-housekeep` |
 | "I'm new to this repo", "orient me", "explain this codebase", "catch me up" | `workflow-onboard` |
 | "run agents in parallel", "best-of-N", "compare approaches", "multi-model" | `workflow-parallel-agents` |
 | "create a PR", "write pull request", "manage PR review", "merge PR" | `workflow-pr` |
-| "prepare this for a PR", "get my working tree merge-ready", "release prep this branch" | `workflow-release-prep` |
 | "refactor this", "clean up code", "reduce duplication", "improve readability" | `workflow-refactor` |
 | "build this properly", "spec first", "TDD", "stop vibe-coding" | `workflow-spec-tdd` |

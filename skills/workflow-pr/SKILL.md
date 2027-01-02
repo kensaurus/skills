@@ -3,8 +3,7 @@ name: workflow-pr
 description: >
   Manage an existing PR lifecycle — review, bot feedback, conflicts,
   merge. Use when opening a PR from an already-committed branch,
-  addressing review, or merging. Uncommitted working tree to
-  merge-ready → workflow-release-prep.
+  addressing review, or merging.
 license: MIT
 ---
 
@@ -15,9 +14,8 @@ poll loop, and merge-only-if-asked `[LOW freedom — run exactly]`.
 
 Full checklist for an already-committed branch or an open PR.
 
-Uncommitted / staged / untracked working tree that still needs review,
-commit, and a merge-ready PR is **`workflow-release-prep`**. This skill
-does not own that sequence.
+Work that is not committed yet: review it and commit it first
+(`workflow-git-commit`), on a branch. Then start here.
 
 Neighbors: `workflow-build-feature`, `workflow-fix-and-ship`, `workflow-mobile-native-uiux`.
 
@@ -37,16 +35,16 @@ Neighbors: `workflow-build-feature`, `workflow-fix-and-ship`, `workflow-mobile-n
 
 ## Self-critique before reporting
 
-- Already committed: dirty tree was routed to `workflow-release-prep`
+- Already committed: nothing that belongs to this PR is still uncommitted
 - Both gates: never treat `mergeable: true` as approval
 - Merge gated: no merge unless the user explicitly asked
-- Right owner: uncommitted pile → `workflow-release-prep`; keep-green loop after open → `babysit`
+- Right owner: uncommitted work → `workflow-git-commit`; keep-green loop after open → `babysit`
 
 ## Invocation boundary
 
 - **Standalone:** open or manage the PR. Merge only when the user explicitly
   asked to merge.
-- **Called by `workflow-release-prep`:** open the PR and return its URL.
+- **Called by another skill:** open the PR and return its URL.
   `babysit` owns the green loop if the host has it; otherwise run Phase 2 here.
   The caller stops before merge.
 

@@ -23,4 +23,4 @@ In brief:
 The full playbook lives in the **`research`** skill.
 
 Related: `workflow-onboard` for first-contact orientation, `plan-*` for
-audit-only burndowns, `docs-adr` once a decision is made.
+audit-only burndowns, a decision record once a decision is made.

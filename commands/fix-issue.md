@@ -7,7 +7,7 @@ argument-hint: "[issue number or url]"
 
 > Fetch a GitHub issue, find the relevant code, implement the fix, verify, and open a PR.
 
-Diagnosis follows **`debug-error`**. The ship loop follows **`workflow-fix-and-ship`** (reproduce before the first edit, a regression check, then `workflow-pr`). This command adds the GitHub issue fetch and the closing PR. It does not replace either skill.
+Find the cause before you fix anything. The ship loop follows **`workflow-fix-and-ship`** (reproduce before the first edit, a regression check, then `workflow-pr`). This command adds the GitHub issue fetch and the closing PR. It does not replace that skill.
 
 Issue: the argument after `/fix-issue` (number or URL).
 
@@ -41,7 +41,7 @@ Search for the component, route, or error text named in the issue. Read the surr
 
 Run the project's real checks, discovered from `package.json`, the Makefile, or CI. Names like `typecheck`, `lint`, `test`, and `build` are examples, not a required script list. Do not invent `npm run test:unit` when that script is absent.
 
-If the fix touches a UI flow, verify that path the way a user would. A production error also goes through `debug-error` (Sentry context when Sentry is connected).
+If the fix touches a UI flow, verify that path the way a user would. For a production error, read its Sentry event first when Sentry is connected.
 
 ### 5 — Commit, push, and open the PR
 

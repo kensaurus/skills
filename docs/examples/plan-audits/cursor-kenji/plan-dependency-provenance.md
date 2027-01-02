@@ -49,7 +49,7 @@ _Registry metadata resolved via npm registry API knowledge; no packages were ins
 ## Phased burndown
 
 - **Phase 1 — Verify/remove suspect packages** → none required (no suspect deps found)
-- **Phase 2 — Lock & pin** → `workflow-housekeep`
+- **Phase 2 — Lock & pin** → one package at a time, tests after each
   - D1: document zero-dep policy OR add lockfile when first devDependency added
   - D2: pin MCP template package versions
 - **Phase 3 — License & advisories** → wire `npm audit` when deps exist; SBOM optional for npm publish

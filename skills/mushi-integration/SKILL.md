@@ -257,7 +257,7 @@ Leave out the table when no stage ran.
 | 6. PDCA improve | `pdca-runner` → `qa_stories (source=pdca)` | … | |
 
 All six passed → Mushi is fully operational end-to-end.  
-Any ❌ → the relevant edge function failed. Run the mushi MCP `diagnose_setup` tool for targeted diagnosis when the Mushi MCP server is connected. Without that server, run `mushi doctor` and follow `debug-error` on the failing edge function.
+Any ❌ → the relevant edge function failed. Run the mushi MCP `diagnose_setup` tool for targeted diagnosis when the Mushi MCP server is connected. Without that server, run `mushi doctor` and find the cause in the failing edge function.
 
 This pack does not bundle the Mushi server. If it is missing, give the user the line for their editor; both sign in through the browser, with no key to paste:
 

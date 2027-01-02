@@ -66,7 +66,7 @@ Tools your project installs itself, such as `vitest`, `eslint` and `expo`, are c
 
 ## Commands
 
-There are 63 slash commands. Claude Code and Cursor get all of them. Codex and Gemini get the portable ones in `commands-portable/`.
+There are 59 slash commands. Claude Code and Cursor get all of them. Codex and Gemini get the portable ones in `commands-portable/`.
 
 | Command | When | What |
 |:--------|:-----|:-----|
@@ -77,8 +77,8 @@ There are 63 slash commands. Claude Code and Cursor get all of them. Codex and G
 | `/feedback-to-closure` | Reports, QA, Sentry | Dedupe into tickets, fix, verify in production |
 | `/plan-mode` | Before coding | Research + approved plan (`/plan` is the host mode switch) |
 | `/commit` · `/pr` · `/fix-issue [#]` | Git flow | Lint and commit · push and open PR · issue to fix to PR |
-| `/debug-issue` · `/review-code` · `/test` | Quality | Runtime evidence · review · route to the matching test skill |
-| `/research` · `/readme` · `/refactor` · `/update-deps` | Maintenance | Doc research · README sync · modular split · safe dep updates |
+| `/review-code` · `/test` | Quality | Review · route to the matching test skill |
+| `/research` · `/readme` · `/refactor` | Maintenance | Doc research · README sync · modular split |
 | `/uiux` · `/readability` · `/responsive-audit` · `/instant-nav` | UI | Design system · reading load · breakpoints · instant navigation |
 | `/deadcode` | Unused files, exports, deps | Knip baseline, then delete by category behind a shrink-only ratchet |
 | `/gtm` · `/gtm-weekly` · `/launch-kit` | Growth | GTM plan and loop · weekly review · launch copy from verified claims |
@@ -150,9 +150,9 @@ source ~/skills/shell-aliases/cursor-helpers.sh
 
 ```
 skills/
-├── skills/             # 167 Agent Skills (SKILL.md each)
+├── skills/             # 162 Agent Skills (SKILL.md each)
 ├── skills-cursor/      # Cursor's built-in skills, ported for Claude Code
-├── commands/           # 63 slash commands
+├── commands/           # 59 slash commands
 ├── commands-portable/  # commands ported to Codex and Gemini
 ├── agents/             # 6 subagents
 ├── hooks/              # Stop hook, Claude Code Notification hook and status line

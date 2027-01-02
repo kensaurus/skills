@@ -16,7 +16,7 @@ resolve-only-after-verify `[LOW freedom — run exactly]`.
 
 Triage, fix, and audit Sentry on any project via the `sentry` MCP. Auto-detects config.
 
-Neighbors: `debug-error`, `backend-error-handling`, `backend-observability`.
+Neighbors: `backend-error-handling`, `backend-observability`.
 
 ## How to reason
 
@@ -246,7 +246,7 @@ The fixes for each kind of noise, with the config for each, are in [references/n
 
 ### Code Bug / Data Bug Fixes
 
-1. Before editing, build the red loop from `debug-error` Phase 1: a failing test or script that reproduces the event's stack and data. Run it and keep its red output.
+1. Before editing, build a red loop: a failing test or script that reproduces the event's stack and data. Run it and keep its red output.
 2. Fix at the root cause layer identified in Step 4e, then re-run the same command and see it pass.
 3. Make invalid state unrepresentable where possible.
 4. Follow project conventions (read README files, existing patterns).

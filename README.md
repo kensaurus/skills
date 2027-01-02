@@ -74,7 +74,7 @@ Type `/kenji` in front, as in the install table. Without it, your agent decides 
 | "Grill me before I build this" | [`workflow-grilling`](skills/workflow-grilling/SKILL.md) | One question at a time, then a list of what you decided |
 | "Build this feature" | [`workflow-build-feature`](skills/workflow-build-feature/SKILL.md) | A short spec, tests, the code, a browser check, and a pull request |
 | "I'm new to this repo, orient me" | [`workflow-onboard`](skills/workflow-onboard/SKILL.md) | A short tour of the codebase |
-| "Check my app for security problems" | [`audit-security`](skills/audit-security/SKILL.md) | Findings with the file and line, and fixes |
+| "Plan the security fixes for my app" | [`plan-security-audit`](skills/plan-security-audit/SKILL.md) | Findings by severity and a plan to approve |
 | "This looks stretched on desktop" | [`audit-responsive`](skills/audit-responsive/SKILL.md) | The layout checked and fixed at each screen size |
 | "Complete everything in this plan" | [`complete-everything`](skills/complete-everything/SKILL.md) | Every item closed, and a second agent that checks the result |
 
@@ -115,7 +115,7 @@ The first two rows ran in Cursor with a Grok model, one run each way. [How we te
 
 <img src="https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/skill-anatomy.png" width="100%" alt="What is written in a skill, in five rows. When to use it: fix this bug, it is broken; this one line is all your agent reads until the job comes up. The steps, in order: make the bug happen, find the cause, fix it, test it again. What to prove: the bug is gone and the checks were run again after the last change. When to stop and ask: before it touches your live site, real users' data, money or keys. What to tell you: what changed, what was checked, and what was not.">
 
-Besides the 167 skills there are 63 slash commands, 6 subagents, rules, and settings for connecting tools such as Supabase. The skills come from React, Next.js and Supabase projects; most work on any stack. [Reference →](docs/REFERENCE.md)
+Besides the 167 skills there are 59 slash commands, 6 subagents, rules, and settings for connecting tools such as Supabase. The skills come from React, Next.js and Supabase projects; most work on any stack. [Reference →](docs/REFERENCE.md)
 
 ### Skill sets
 
@@ -123,13 +123,13 @@ Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @
 
 | Profile | Skills | Installed, with `core` | What it covers |
 |:--------|-------:|----------------------:|:---------------|
-| `core` | 32 | 32 | Orient, grill, build, fix, review, test, ship. Part of every profile. |
-| `web` | 50 | 79 | Design, polish, and audit web front ends |
-| `backend` | 36 | 67 | APIs, databases, auth, resilience, LLM features |
-| `mobile` | 19 | 51 | React Native, Capacitor, emulators, store readiness |
-| `growth` | 24 | 56 | Go to market, onboarding, SEO, pricing, launch copy |
-| `maintain` | 29 | 61 | CI gates, dead code, docs sync, agent setup, pack authoring |
-| `all` | 167 | 167 | Everything |
+| `core` | 27 | 27 | Orient, grill, build, fix, review, test, ship. Part of every profile. |
+| `web` | 50 | 74 | Design, polish, and audit web front ends |
+| `backend` | 36 | 62 | APIs, databases, auth, resilience, LLM features |
+| `mobile` | 19 | 46 | React Native, Capacitor, emulators, store readiness |
+| `growth` | 24 | 51 | Go to market, onboarding, SEO, pricing, launch copy |
+| `maintain` | 29 | 56 | CI gates, dead code, docs sync, agent setup, pack authoring |
+| `all` | 162 | 162 | Everything |
 
 <details>
 <summary><b>Skill families, with counts</b></summary>
@@ -140,19 +140,19 @@ Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @
 
 | Family | Count | In one sentence |
 |:-------|------:|:----------------|
-| [Audit — inspect; some then fix](docs/SKILLS.md#audit--inspect-some-then-fix-34) | **34** | Check the codebase: security, UX, analytics, IAP, the skill pack |
+| [Audit — inspect; some then fix](docs/SKILLS.md#audit--inspect-some-then-fix-33) | **33** | Check the codebase: security, UX, analytics, IAP, the skill pack |
 | [Plan — audit first, change only after you approve](docs/SKILLS.md#plan--audit-first-change-only-after-you-approve-23) | **23** | Write a fix plan you approve before any code changes |
 | [Enhance — improve what already exists](docs/SKILLS.md#enhance--improve-what-already-exists-25) | **25** | Polish UI, forms, motion, SEO, PWA, email deliverability |
 | [Design — build something new](docs/SKILLS.md#design--build-something-new-11) | **11** | Create new UI, APIs, emails, themes from scratch |
 | [Backend — server & data patterns](docs/SKILLS.md#backend--server--data-patterns-5) | **5** | Auth, caching, queues, realtime, observability |
 | [Mobile — React Native / Capacitor](docs/SKILLS.md#mobile--react-native--capacitor-5) | **5** | RN screens, emulators, Capacitor, App Store prep |
 | [Data — charts & pipelines](docs/SKILLS.md#data--charts--pipelines-2) | **2** | Charts, dashboards, ETL / cron jobs |
-| [Docs — write it down clearly](docs/SKILLS.md#docs--write-it-down-clearly-6) | **6** | READMEs, PRDs, RFCs with a reader-first voice |
+| [Docs — write it down clearly](docs/SKILLS.md#docs--write-it-down-clearly-5) | **5** | READMEs, PRDs, RFCs with a reader-first voice |
 | [Housekeeping — consolidate or clear one drifted register](docs/SKILLS.md#housekeeping--consolidate-or-clear-one-drifted-register-5) | **5** | Consolidate one drifted register (gates, backlog, design tokens, dead code) |
-| [Workflows — multi-step recipes](docs/SKILLS.md#workflows--multi-step-recipes-22) | **22** | End-to-end recipes (build, fix, ship, green the repo) |
+| [Workflows — multi-step recipes](docs/SKILLS.md#workflows--multi-step-recipes-20) | **20** | End-to-end recipes (build, fix, ship, green the repo) |
 | [Test & QA — prove it works](docs/SKILLS.md#test--qa--prove-it-works-8) | **8** | Unit, Playwright, visual regression, load, red-team |
 | [Deploy — ship & verify](docs/SKILLS.md#deploy--ship--verify-2) | **2** | npm release + post-deploy smoke tests |
-| [Debug — find & fix what's broken](docs/SKILLS.md#debug--find--fix-whats-broken-3) | **3** | Errors, Sentry, frontend-backend mismatches |
+| [Debug — find & fix what's broken](docs/SKILLS.md#debug--find--fix-whats-broken-2) | **2** | Errors, Sentry, frontend-backend mismatches |
 | [Iterate — close the loop after launch](docs/SKILLS.md#iterate--close-the-loop-after-launch-3) | **3** | Post-launch feedback loops and agent-harness iteration |
 | [Mushi Mushi — bug triage helpers](docs/SKILLS.md#mushi-mushi--bug-triage-helpers-2) | **2** | Integrate the Mushi Mushi bug-report pipeline |
 | [Protocols — session guardrails](docs/SKILLS.md#protocols--session-guardrails-1) | **1** | Keep browser automation from freezing |
@@ -160,9 +160,9 @@ Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @
 | [Third-party (upstream-maintained)](docs/SKILLS.md#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
 | [Core & cross-cutting](docs/SKILLS.md#core--cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
 | [Cursor IDE skills](docs/SKILLS.md#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **179** | [Every skill, one line each](docs/SKILLS.md) |
+| **Total** | **174** | [Every skill, one line each](docs/SKILLS.md) |
 
-_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **179 skills.** The full list is [docs/SKILLS.md](docs/SKILLS.md); trigger phrases are in [docs/CATALOG.md](docs/CATALOG.md)._
+_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **174 skills.** The full list is [docs/SKILLS.md](docs/SKILLS.md); trigger phrases are in [docs/CATALOG.md](docs/CATALOG.md)._
 
 <!-- SKILL-INDEX:END -->
 
@@ -173,21 +173,21 @@ _Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. **179 skil
 <details>
 <summary><b>How do skills trigger? How do I force one?</b></summary>
 
-You talk normally. The agent matches your words against each skill's `description`. To force one, name it: *"use `audit-security` on this repo"*. Full trigger list: [docs/CATALOG.md](docs/CATALOG.md).
+You talk normally. The agent matches your words against each skill's `description`. To force one, name it: *"use `audit-performance` on this repo"*. Full trigger list: [docs/CATALOG.md](docs/CATALOG.md).
 
 </details>
 
 <details>
 <summary><b>What is the difference between <code>audit-*</code> and <code>plan-*</code>?</b></summary>
 
-`audit-*` skills report findings and stop, unless the skill says it fixes what it finds (`audit-responsive`, `audit-code-quality`, `audit-performance`, `audit-security`, `audit-i18n`, `audit-bundle-size`, `audit-agent-speed`). `plan-*` skills only write a `plan-{name}.md` burndown, and you approve each phase before any code changes. See [docs/PLAN-LOOPS.md](docs/PLAN-LOOPS.md).
+`audit-*` skills report findings and stop, unless the skill says it fixes what it finds (`audit-responsive`, `audit-code-quality`, `audit-performance`, `audit-i18n`, `audit-bundle-size`, `audit-agent-speed`). `plan-*` skills only write a `plan-{name}.md` burndown, and you approve each phase before any code changes. See [docs/PLAN-LOOPS.md](docs/PLAN-LOOPS.md).
 
 </details>
 
 <details>
 <summary><b>How many skills, and where do the counts come from?</b></summary>
 
-**167** agent skills in `skills/` plus **12** Cursor-specific skills in `skills-cursor/` (**179** total). Cursor, Codex, Gemini, and the skills CLI get the first set. Claude Code gets the second one only when you ask, with `--with-cursor-skills`. Every count in this README comes from the filesystem: `npm run check:skills` fails CI when a number here drifts, and `npm run fix:skills` rewrites it. The family table is generated by `npm run gen:skill-index`.
+**162** agent skills in `skills/` plus **12** Cursor-specific skills in `skills-cursor/` (**174** total). Cursor, Codex, Gemini, and the skills CLI get the first set. Claude Code gets the second one only when you ask, with `--with-cursor-skills`. Every count in this README comes from the filesystem: `npm run check:skills` fails CI when a number here drifts, and `npm run fix:skills` rewrites it. The family table is generated by `npm run gen:skill-index`.
 
 </details>
 
@@ -208,14 +208,14 @@ Copy `mcp/mcp.json.template` to `~/.cursor/mcp.json` and set the environment var
 <details>
 <summary><b>Why not put the steps in my own rules file?</b></summary>
 
-A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 167 of them.
+A rules file loads into every session, so it has to stay short. A skill loads only when its job comes up, so the pack can hold 162 of them.
 
 </details>
 
 <details>
 <summary><b>What are the known gaps?</b></summary>
 
-- `debug-error` and `workflow-onboard` rarely load from a plain request: the agent does the job itself. To be sure of the skill, type `/kenji` and the job ([known misses](evals/README.md#known-misses)).
+- `workflow-onboard` rarely loads from a plain request: the agent does the job itself. To be sure of the skill, type `/kenji` and the job ([known misses](evals/README.md#known-misses)).
 - The pack is not on the Cursor Marketplace. We applied on 2026-09-09 and are waiting for review.
 - The Claude chat app can't install the full pack. It can install the [starter](docs/START-WITHOUT-A-TERMINAL.md).
 

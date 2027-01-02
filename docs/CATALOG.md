@@ -33,7 +33,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 ---
 
-## Skills (167)
+## Skills (162)
 
 ### Enhance
 
@@ -144,7 +144,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `housekeep-design`
 **Triggers:** "clean up the design system now", "migrate to one button", "resolve token conflicts", "housekeep-design"
-**What it does:** Consolidates a design system that has drifted across many sessions/devs into one source of truth. Detects competing tokens, duplicate components, naming drift, mixed icon libraries, and arbitrary values; reconciles each conflict to a best-of-both canonical form; migrates all usages via mechanical codemod; and installs lint guardrails so drift can't recur. Establishes a 3-layer W3C token taxonomy. The execution arm of `plan-uiux-unification`; the design counterpart of `workflow-housekeep`.
+**What it does:** Consolidates a design system that has drifted across many sessions/devs into one source of truth. Detects competing tokens, duplicate components, naming drift, mixed icon libraries, and arbitrary values; reconciles each conflict to a best-of-both canonical form; migrates all usages via mechanical codemod; and installs lint guardrails so drift can't recur. Establishes a 3-layer W3C token taxonomy. The execution arm of `plan-uiux-unification`;
 **Related:** `plan-uiux-unification`, `audit-uiux-design-system`, `enhance-agent-guardrails`, `burndown-full`, `enhance-motion`, `design-system`, `housekeep-gates`
 
 #### `housekeep-gates`
@@ -155,17 +155,17 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `housekeep-dead-code`
 **Triggers:** "delete the dead code", "remove unused files", "remove unused exports", "wire up Knip", "clean up dead code", "/deadcode"
 **What it does:** Apply-now execution arm of `plan-dead-code`. Deletes per the approved keep/kill list one category per commit — files (`--fix-type files --allow-remove-files`, pre-reviewed list only, JSON-diffed before the fix) → exports/types → unused-locals cascade (piped `eslint … -f json | remove-unused-vars`, then re-run Knip) → dependencies → residue → assets → suppressions — with typecheck, tests, and build between each, and a bisect-the-batch rule on red. Then installs the ratchet: `knip` script, CI job pinned at `--max-issues <today>` (lowered only), wired into the one aggregator gate. Duplication is measured and ratcheted but handed to `workflow-refactor`. Names every way a count can drop without code leaving — `ignore*`, `--exclude`, `--no-exit-code`, a `rules: warn` downgrade — and refuses all of them, plus commenting-out, deleting a skipped test, and any `DROP` without a human-named target.
-**Related:** `plan-dead-code`, `housekeep-gates`, `workflow-refactor`, `workflow-housekeep`, `burndown-full`, `db-migrator`, `plan-data-integrity`, `workflow-green-repo`
+**Related:** `plan-dead-code`, `housekeep-gates`, `workflow-refactor`, `burndown-full`, `db-migrator`, `plan-data-integrity`, `workflow-green-repo`
 
 #### `housekeep-files`
 **Triggers:** "organize my Downloads", "sort my company folders", "file my receipts", "tidy my Drive", "/housekeep-files"
 **What it does:** Apply-now organizer for a drifted document tree (Downloads, a synced drive, receipts in three places). Offers a layout (root per owner / one root with owners inside / PARA-lite), writes a `plan.tsv`, then runs bundled PowerShell and bash twins through inventory (SHA-256 of every source) → dry run → apply → verify. Copies only when the destination is absent, hashes the copy, refuses to copy keys, credentials, media over the cap, or installers (cataloged in place instead), prefixes vague filenames as `{entity}_{area}_{date}_{doc-type}__{original}`, and writes a visible `_ai-catalog.jsonl` + `_SEARCH.md` at each owner root. `verify` re-checks every source path and size, re-hashes every copy, recounts untouched media folders, and exits non-zero on the first miss. No delete, move, or `robocopy /MIR` anywhere.
-**Related:** `workflow-housekeep`, `housekeep-backlog`, `plan-secrets-audit`, `plan-data-integrity`
+**Related:** `housekeep-backlog`, `plan-secrets-audit`, `plan-data-integrity`
 
 #### `housekeep-backlog`
 **Triggers:** "what's left behind", "inventory TODOs", "consolidate the backlog", "parked work register", "living BACKLOG.md", "/housekeep-backlog"
-**What it does:** Apply-now collector for parked work. Scans unfinished plan/burndown docs, deferred phases, TODO/FIXME/HACK markers, skipped tests, open audit findings, commented-out blocks, and unfinished feature flags; dedups so one real piece of work is one `BL-` row; writes a living `docs/BACKLOG.md` that regenerates and diffs (new / done / newly-stale). Inventories only — high-priority items hand off to `complete-everything` / `burndown-full`. The `docs-adr` pattern applied to parked work.
-**Related:** `complete-everything`, `burndown-full`, `docs-adr`, `plan-stub-checker`, `workflow-feature-flag`, `workflow-housekeep`, `workflow-release-prep`, `enhance-agent-guardrails`, `audit-doctrine`
+**What it does:** Apply-now collector for parked work. Scans unfinished plan/burndown docs, deferred phases, TODO/FIXME/HACK markers, skipped tests, open audit findings, commented-out blocks, and unfinished feature flags; dedups so one real piece of work is one `BL-` row; writes a living `docs/BACKLOG.md` that regenerates and diffs (new / done / newly-stale). Inventories only — high-priority items hand off to `complete-everything` / `burndown-full`.
+**Related:** `complete-everything`, `burndown-full`, `plan-stub-checker`, `workflow-feature-flag`, `enhance-agent-guardrails`, `audit-doctrine`
 
 #### `enhance-web-forms`
 **Triggers:** "improve this form", "form validation", "accessible form", "multi-step form", "form error handling", "the form UX is bad", "enhance-web-forms"
@@ -175,12 +175,12 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `enhance-agent-guardrails`
 **Triggers:** "set up guardrails", "stop vibe-coding regressions", "add pre-commit security checks", "protect the repo from AI mistakes", "add CI security gates", "governance for AI code", "enhance-agent-guardrails"
 **What it does:** Installs guardrails-as-code so AI/vibe-coding can't keep reintroducing the same problem classes (leaked secrets, injection, off-system styles, untested code, vulnerable deps, destructive ops). Audits existing protection, then sets up agent policy files (`.cursor/rules` + `AGENTS.md`), a pre-commit hook (secret scan + SAST + lint/typecheck), a CI gate that treats agent output as untrusted, and lint-as-policy rules. Verifies the guards actually block a planted bad pattern; flags merge-blocking CI changes for human review.
-**Related:** `audit-gate-logic`, `housekeep-gates`, `test-mutation`, `docs-adr`, `audit-security`, `plan-security-audit`, `plan-secrets-audit`, `plan-dependency-provenance`, `plan-data-integrity`, `housekeep-design`
+**Related:** `audit-gate-logic`, `housekeep-gates`, `test-mutation`, `plan-security-audit`, `plan-secrets-audit`, `plan-dependency-provenance`, `plan-data-integrity`, `housekeep-design`
 
 #### `enhance-arch-boundaries`
 **Triggers:** "enforce module boundaries", "stop spaghetti imports", "agents keep importing across features", "add architecture rules", "dependency-cruiser", "/arch-boundaries"
-**What it does:** Converts intended architecture into CI-enforced fitness functions (dependency-cruiser / eslint-boundaries): layer direction, feature isolation via public surfaces, no cycles, forbidden edges (client → server-only / service-role). Recovers the model from the repo and confirms it — does not invent one. Grandfathers existing violations into a shrink-only baseline. Wires into the `housekeep-gates` aggregator. Records the model via `docs-adr`. `audit-backend-architecture` advises; this enforces.
-**Related:** `audit-backend-architecture`, `housekeep-gates`, `docs-adr`, `enhance-agent-guardrails`, `plan-rls-audit`, `plan-secrets-audit`, `audit-doctrine`
+**What it does:** Converts intended architecture into CI-enforced fitness functions (dependency-cruiser / eslint-boundaries): layer direction, feature isolation via public surfaces, no cycles, forbidden edges (client → server-only / service-role). Recovers the model from the repo and confirms it — does not invent one. Grandfathers existing violations into a shrink-only baseline. Wires into the `housekeep-gates` aggregator. `audit-backend-architecture` advises; this enforces.
+**Related:** `audit-backend-architecture`, `housekeep-gates`, `enhance-agent-guardrails`, `plan-rls-audit`, `plan-secrets-audit`, `audit-doctrine`
 
 #### `enhance-skill-prompts`
 **Triggers:** "enhance this skill's prompts", "upgrade skill authoring", "apply the prompt playbook", "degrees of freedom", "worked example", T1–T8
@@ -223,8 +223,8 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `docs-domain-modeling` *(adapted from mattpocock/skills, MIT)*
 **Triggers:** "pin down terminology", "ubiquitous language", "glossary", "the agent uses the wrong words"
-**What it does:** Actively build and sharpen the project's domain model: a `CONTEXT.md` glossary and ubiquitous language. Challenges conflicting terms, sharpens fuzzy language, stress-tests boundaries with concrete scenarios, and cross-references claims against the code. Repo decision-memory system → `docs-adr`.
-**Related:** `workflow-grilling`, `design-prd`, `docs-coauthor`, `docs-adr`
+**What it does:** Actively build and sharpen the project's domain model: a `CONTEXT.md` glossary and ubiquitous language. Challenges conflicting terms, sharpens fuzzy language, stress-tests boundaries with concrete scenarios, and cross-references claims against the code.
+**Related:** `workflow-grilling`, `design-prd`, `docs-coauthor`
 
 #### `plan-uiux-unification`
 **Triggers:** "UI/UX unification plan", "design system audit plan", "UI burndown", "unify the design system", "plan UI overhaul", "design system consolidation", "IA audit before redesign", "audit UI without fixing", "UI/UX unification"
@@ -254,7 +254,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `plan-secrets-audit`
 **Triggers:** "hardcoded secrets", "did I commit a key", "secret scan", "rotate keys", "are my API keys exposed", "is my .env safe"
 **What it does:** Credential scan + **rotate vs relocate** judgment (git-history permanence trap). Classifies anon vs service_role, NEXT_PUBLIC_ leaks, Vercel/AWS env. Emits `plan-secrets-audit.md` — **no rotation until approved**.
-**Related:** `plan-rls-audit`, `create-hook`, `audit-security`
+**Related:** `plan-rls-audit`, `create-hook`
 
 #### `plan-data-integrity`
 **Triggers:** "is my migration safe", "could I lose data", "agent might delete prod", "destructive operations", "safe schema changes"
@@ -269,7 +269,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `plan-dependency-provenance`
 **Triggers:** "check my dependencies", "slopsquatting", "is this package real", "supply chain audit", "license check", "SBOM", "did the AI hallucinate a package"
 **What it does:** Supply-chain audit — existence/slopsquatting (CSA 2026 ~20% hallucinated deps), lockfile integrity, license/provenance, transitive bloat. Provenance table + `plan-dependency-provenance.md` — **never install suspect packages to verify**.
-**Related:** `plan-secrets-audit`, `create-hook`, `workflow-housekeep`, `/update-deps`
+**Related:** `plan-secrets-audit`, `create-hook`
 
 #### `plan-llm-cost-guardrails`
 **Triggers:** "cap my AI costs", "LLM bill could blow up", "token budget", "runaway agent loop", "per-user AI limits", "drain my API quota"
@@ -329,12 +329,12 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `plan-security-audit`
 **Triggers:** "security audit plan", "OWASP audit plan", "hardening plan", "plan security fixes", "security burndown"
 **What it does:** OWASP Top 10 + Supabase-first hardening burndown. Plan only — no patches, no destructive testing. App-layer auth flows → `audit-auth-flows`. Table RLS → `plan-rls-audit`. Key rotation → `plan-secrets-audit`. App LLM attacks → `audit-llm-security`.
-**Related:** `audit-security`, `audit-auth-flows`, `plan-rls-audit`, `plan-secrets-audit`, `test-red-team`
+**Related:** `audit-auth-flows`, `plan-rls-audit`, `plan-secrets-audit`, `test-red-team`
 
 #### `plan-docs-sync`
 **Triggers:** "docs drift", "sync docs with code", "audit documentation", "stale README", "onboarding docs broken", "doc sync plan", "phantom docs", "docs out of date"
 **What it does:** Audit docs vs actual code behavior. Drift taxonomy (stale/missing/phantom/contradictory/onboarding-breaking/inline-rot/API-contract). Code-as-source-of-truth; onboarding-drift check vs `.env.example` + CLI `--help`. Docs-as-code guardrails. **Plan only — no rewrites until approved.** Never aspirational or invented behavior.
-**Related:** `docs-writer`, `workflow-housekeep`, `plan-stub-checker`, `docs-adr`
+**Related:** `docs-writer`, `plan-stub-checker`
 
 #### `plan-test-coverage`
 **Triggers:** "test coverage plan", "coverage audit", "traceability matrix", "fake-green tests", "uncovered user stories", "plan tests for critical flows", "what's not tested"
@@ -398,7 +398,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `backend-observability`
 **Triggers:** "add logging", "instrument this", "why can't I debug prod", "no observability", "correlate the error to the trace", "redact PII from logs", "set up alerts/SLOs", wiring Sentry / Langfuse / structured logs
 **What it does:** Build-time observability — shared request/trace ID across every log line, Sentry scope, and Langfuse trace. Structured logging, PII redaction, OTel-conventional span design, LLM trace capture, symptom-based alerts/SLOs. Vendor-neutral.
-**Related:** `debug-sentry-monitor`, `plan-error-handling`, `audit-langfuse-llm`, `debug-error`
+**Related:** `debug-sentry-monitor`, `plan-error-handling`, `audit-langfuse-llm`
 
 #### `data-pipeline`
 **Triggers:** "build an ingestion pipeline", "sync X into Y", "nightly aggregation", "process this queue", "backfill", "this cron double-counts", "dedupe", "the numbers are wrong after a retry"
@@ -422,12 +422,12 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `audit-code-review`
 **Triggers:** "code review", "review this PR", "review this code", "review changes"
 **What it does:** Thorough code review — correctness, security, performance, a11y, maintainability. Uses Sentry MCP for production error context, Firecrawl for current best practices. Bulk mechanical-transform semantics → `audit-codemod-safety`.
-**Related:** `audit-code-quality`, `workflow-pr`, `workflow-release-prep`, `audit-codemod-safety`
+**Related:** `audit-code-quality`, `workflow-pr`, `audit-codemod-safety`
 
 #### `audit-cicd`
 **Triggers:** "CI/CD cost", "GitHub Actions bill", "Actions minutes", "runner cost", "workflow cost", "CI is expensive", "slow CI", "audit my workflows", "artifact/cache storage", "reduce Actions spend"
 **What it does:** Audits GitHub Actions workflows for cost, speed, and safety via the `gh` CLI (live billing, run volume, runner types, artifact/cache storage). Flags double-billing triggers, missing concurrency, macOS/large runners on push, missing path filters, doomed jobs, and long artifact retention — then proposes fixes (concurrency, dispatch-gated runners, retention limits, caching, storage cleanup) that never delete tests or break deploys. Includes account-level backstops (retention default, spending budget). Gate *logic* (bypass, ratchet gaming, required-but-not) → `audit-gate-logic`.
-**Related:** `audit-gate-logic`, `audit-security`, `deploy-verify`, `workflow-pr`, `create-hook`, `audit-infra-cost`
+**Related:** `audit-gate-logic`, `deploy-verify`, `workflow-pr`, `create-hook`, `audit-infra-cost`
 
 #### `audit-gate-logic`
 **Triggers:** "can our CI gates be bypassed", "audit the quality-gate logic", "is our coverage ratchet sound", "why did a regression pass CI", "check for conflicting workflows", "is this required check actually required", "/gate-logic"
@@ -437,7 +437,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `audit-doctrine`
 **Triggers:** "is this lint rule wrong", "the ratchet banned a legitimate pattern", "audit our guardrail doctrine", "appease the regex", "does this rule match Stripe/Docusaurus", "/doctrine"
 **What it does:** Read-only audit of custom lint/ratchet *content* — not whether the gate can be bypassed. Judges each axis against the governance contract: named remedy, reachable sanctioned token, teaching failure output, agreement with Tier-D practice (Stripe / Linear / GitHub / Docusaurus; burden of proof on the rule), exceptions expire and baselines only shrink. Classifies correctness vs taste; taste rules need a remedy and token or they generate restyle-to-appease-the-regex. Remedy-coverage stated as N of M; un-remedied axes → `housekeep-backlog`. Enforcement/bypass stays on `audit-gate-logic`.
-**Related:** `audit-gate-logic`, `housekeep-gates`, `housekeep-design`, `housekeep-backlog`, `docs-adr`, `enhance-arch-boundaries`
+**Related:** `audit-gate-logic`, `housekeep-gates`, `housekeep-design`, `housekeep-backlog`, `enhance-arch-boundaries`
 
 #### `audit-codemod-safety`
 **Triggers:** "did this codemod break anything", "audit this bulk refactor", "verify the migration mod", "check the mass find-replace", "jscodeshift / ts-morph / ast-grep audit", "/codemod-safety"
@@ -449,15 +449,10 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 **What it does:** Audit-and-fix runtime performance (Core Web Vitals, loading priority, long tasks). JS payload → `audit-bundle-size`. Instant navigations (implement) → `enhance-web-instant-nav`. Concurrent breaking point → `test-load`. Timeouts/retries → `audit-resilience`.
 **Related:** `audit-bundle-size`, `enhance-web-instant-nav`, `test-load`, `audit-resilience`, `backend-db-performance`
 
-#### `audit-security`
-**Triggers:** "review security", "check vulnerabilities", "OWASP", "security headers"
-**What it does:** Static OWASP review of app code (injection, headers, deps). May fix inline. Session / route×gate / getSession → `audit-auth-flows`. Plan-only burndown → `plan-security-audit`. Table RLS → `plan-rls-audit`. Key rotation → `plan-secrets-audit`. LLM attacks → `audit-llm-security`.
-**Related:** `audit-auth-flows`, `plan-security-audit`, `plan-rls-audit`, `plan-secrets-audit`, `audit-llm-security`
-
 #### `audit-auth-flows`
 **Triggers:** "audit our auth", "check middleware protection", "is getSession safe", "route gate coverage", "CVE-2025-29927", "/auth-flows"
 **What it does:** Read-only app-layer auth audit. Centerpiece is the route×gate matrix (every protected route/API/action → the gate that actually covers it, server-side verified). Middleware is not a security boundary — sole-gate is a finding even after CVE-2025-29927 is patched (official Vercel postmortem). Supabase `getSession()` for server-side authz is critical (`getUser()` is the network-verified call). Session lifecycle, refresh-token reuse detection (default 10s; do not widen), OAuth/PKCE, IDOR/admin gates. Live probes non-prod only. Data-layer half → `plan-rls-audit`.
-**Related:** `audit-security`, `plan-rls-audit`, `plan-secrets-audit`, `plan-security-audit`, `backend-patterns`, `test-exploratory`
+**Related:** `plan-rls-audit`, `plan-secrets-audit`, `plan-security-audit`, `backend-patterns`, `test-exploratory`
 
 #### `audit-accessibility`
 **Triggers:** "accessible", "WCAG", "ADA", "a11y", "screen reader", "disability"
@@ -467,7 +462,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `audit-db-schema`
 **Triggers:** "schema review", "database audit", "naming conventions", "migration check", "index audit", "constraint check"
 **What it does:** Audit database schema for consistency, validation, and industry standards. Auto-detects database type, ORM, migration tool. Uses Supabase MCP for live inspection, Firecrawl for best practices, Context7 for ORM docs.
-**Related:** `backend-db-performance`, `audit-security`
+**Related:** `backend-db-performance`
 
 #### `audit-fe-api`
 **Triggers:** "API audit", "frontend API", "API mismatch", "request optimization", "API contract", "network requests"
@@ -481,8 +476,8 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `audit-realworld`
 **Triggers:** "audit against realworld", "compare my app to realworld", "conduit conformance", "is my full-stack app complete", "full-stack gap check", "what's missing to reach production"
-**What it does:** Audits a full-stack app against the RealWorld ("Conduit") reference — its formal API spec, shared Bruno/Hurl E2E suite, and closest-stack reference implementation. Auto-detects strict spec conformance (repo is a RealWorld build) vs benchmarking the repo's own domain against RealWorld's production-relevant patterns, and bows out on non-CRUD/non-web repos. Read-only: produces a prioritized Implemented/Partial/Missing/Diverges gap report across FE/BE/data, then delegates real production hardening to `audit-security` / `plan-*`. RealWorld is a completeness/pattern reference, not a production bar.
-**Related:** `audit-fe-api`, `debug-fe-be-integration`, `audit-ux-journeys`, `audit-security`, `plan-perf-audit`, `plan-rls-audit`, `complete-everything`, `full-stack-ship-discipline`
+**What it does:** Audits a full-stack app against the RealWorld ("Conduit") reference — its formal API spec, shared Bruno/Hurl E2E suite, and closest-stack reference implementation. Auto-detects strict spec conformance (repo is a RealWorld build) vs benchmarking the repo's own domain against RealWorld's production-relevant patterns, and bows out on non-CRUD/non-web repos. Read-only: produces a prioritized Implemented/Partial/Missing/Diverges gap report across FE/BE/data, then delegates real production hardening to `plan-*`. RealWorld is a completeness/pattern reference, not a production bar.
+**Related:** `audit-fe-api`, `debug-fe-be-integration`, `audit-ux-journeys`, `plan-perf-audit`, `plan-rls-audit`, `complete-everything`, `full-stack-ship-discipline`
 
 #### `audit-resilience`
 **Triggers:** "is this production-ready", "resilience audit", "will this survive real traffic", "audit retries/timeouts/idempotency", "reliability review", "the 80% problem"
@@ -492,12 +487,12 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `audit-backend-architecture`
 **Triggers:** "audit backend architecture", "which pattern should I use", "is my backend production-grade", "am I over-engineering", "sync vs event-driven", "cache-aside/CQRS/saga/db-per-service", "microservices resilience review", "lift the backend to production"
 **What it does:** Read-only audit **and decision advisor** for backend/distributed-systems architecture. Topology-gated so a serverless/monolith and a Kubernetes fleet each see only relevant findings. **Two lenses:** (1) *conformance* — marks each pattern Implemented/Partial/Missing/N-A with `file:line`; (2) *fit/decision* — following "start simple, earn every pattern" (modular-monolith-first), recommends which to **adopt now / adopt-when-[trigger] / defer as premature**, with a maturity ladder + symptom→pattern table, flagging over-engineering and the **distributed-monolith** anti-pattern just as loudly as real gaps. Covers communication style (sync request/response vs async event-driven, per interaction), cache-aside, database-per-service, API gateway, BFF / API composition / GraphQL federation, circuit breaker, bulkhead, backpressure/load-shedding, outbox + CDC, saga (compensation + saga-pivot), CQRS + event sourcing, hexagonal / ports-and-adapters, anti-corruption layer, strangler-fig, sidecar / service mesh (incl. ambient/sidecarless), cell-based, zero-trust/mTLS, distributed tracing + SLOs, and contract testing. Defers per-call runtime resilience to `audit-resilience` (no overlap); delegates fixes to `backend-patterns` (see its `references/architecture-patterns.md`).
-**Related:** `audit-resilience`, `backend-patterns`, `design-api`, `audit-security`, `backend-observability`, `audit-db-schema`, `workflow-refactor`, `complete-everything`, `enhance-arch-boundaries`
+**Related:** `audit-resilience`, `backend-patterns`, `design-api`, `backend-observability`, `audit-db-schema`, `workflow-refactor`, `complete-everything`, `enhance-arch-boundaries`
 
 #### `audit-payment-system`
 **Triggers:** "audit payment system", "payment gateway audit", "double charge / idempotency", "double-entry ledger", "reconciliation / settlement", "webhook signature / 3DS / SCA", "PCI DSS", "is my payment flow safe", "audit-payment-system"
 **What it does:** Read-only audit for payment/money-movement systems — the code that fails differently from normal CRUD (a retried charge is a double-charge, a lost ledger write is vanished money, a logged PAN is PCI liability, an unverified webhook is a spoofed "payment succeeded"). **Scope-gated (P0 merchant integrator / P1 platform-marketplace / P2 gateway-PSP-fintech)** so a simple Stripe-Checkout site and an in-house ledger each see only relevant findings — never flags "no double-entry ledger" on a shop that offloads it to Stripe. Checks the 2026 pillars (idempotency + double-entry ledger + reconciliation, with PCI DSS v4.0.1 as the floor and webhooks as source of truth) across seven groups: **A** money-movement correctness (idempotency on every mutation + DB unique constraint, dedup, payment state machine / no double-capture, integer minor units, multi-currency+FX); **B** ledger & data integrity (double-entry balanced/sum-zero, append-only immutable, derived balance snapshots, auditability, date partitioning); **C** async & webhooks (sync-auth vs async-everything, HMAC verify, event-id dedup + 200-then-process, atomic state+ledger+outbox, pull-based recovery for stuck payments, refund/dispute/payout saga); **D** reconciliation & settlement (daily 3-way match ledger↔PSP↔bank, break report, discrepancy handling, halt-on-unreconciled brake); **E** fraud/risk/SCA (velocity/geo/device + rules/ML score, 3DS2/SCA + exemptions, fraud-service fail policy, chargeback/VAMP monitoring, AML); **F** PCI/compliance (never store/log PAN or CVV, tokens-only, key rotation, access audit); **G** resilience (PSP/bank timeout + breaker, bulkhead, partial-write safety, graceful degradation). When the PSP is Stripe and the Stripe MCP is connected (it is not bundled in this pack), uses it for version-anchored provider checks; otherwise `/research` against Stripe's official docs. Every finding cites `file:line`; no severity below Critical for a double-charge, lost-money, or PAN-exposure gap. Read-only and payment code is a STOP-and-confirm surface — findings feed a human-reviewed remediation, not an unattended edit.
-**Related:** `audit-resilience`, `audit-security`, `audit-db-schema`, `audit-backend-architecture`, `plan-data-integrity`, `plan-secrets-audit`, `backend-patterns`, `data-pipeline`, `audit-monetization-iap`, `complete-everything`
+**Related:** `audit-resilience`, `audit-db-schema`, `audit-backend-architecture`, `plan-data-integrity`, `plan-secrets-audit`, `backend-patterns`, `data-pipeline`, `audit-monetization-iap`, `complete-everything`
 
 #### `audit-langfuse-llm`
 **Triggers:** "audit LLM quality", "check Langfuse", "audit prompts", "check AI quality", "LLM PDCA", "audit AI costs", "check traces", "audit eval scores", "check hallucination"
@@ -507,12 +502,12 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `audit-llm-security`
 **Triggers:** "audit LLM security", "prompt injection", "jailbreak my chatbot", "is my AI safe", "OWASP LLM"
 **What it does:** Read-only OWASP LLM Top 10 audit of *app-facing* AI features — injection, disclosure, supply chain, poisoning, unsafe output, excessive agency, system-prompt leak, RAG/embedding, misinformation, unbounded consumption. Quality/evals → `audit-langfuse-llm`. Coding-agent policy → `enhance-agent-guardrails`.
-**Related:** `audit-langfuse-llm`, `plan-llm-cost-guardrails`, `plan-input-validation`, `enhance-agent-guardrails`, `test-red-team`, `audit-security`
+**Related:** `audit-langfuse-llm`, `plan-llm-cost-guardrails`, `plan-input-validation`, `enhance-agent-guardrails`, `test-red-team`
 
 #### `audit-multitenancy`
 **Triggers:** "tenant isolation", "multi-tenant audit", "can one customer see another's data", "SaaS data leak between accounts"
 **What it does:** Read-only audit of tenant isolation in application code: the tenant resolved once from the token or host (Supabase `app_metadata`, never `user_metadata`), every query scoped and raw SQL flagged, cache, file and search keys prefixed with the tenant, jobs that carry and check the tenant, offboarding, per-tenant rate limits and metering. Each finding cites `file:line`; ends with a JSON findings block. Database RLS and policies → `plan-rls-audit`.
-**Related:** `plan-rls-audit`, `audit-auth-flows`, `audit-security`, `audit-llm-security`, `plan-llm-cost-guardrails`, `audit-db-schema`
+**Related:** `plan-rls-audit`, `audit-auth-flows`, `audit-llm-security`, `plan-llm-cost-guardrails`, `audit-db-schema`
 
 #### `audit-agent-safety` (you start it)
 **Triggers:** `/audit-agent-safety`, "are my skills safe", "find malware in my skills", "check this skill before I install it"
@@ -588,20 +583,15 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 ### Debug
 
-#### `debug-error`
-**Triggers:** "debug", "error", "bug", "broken", "not working", "exception", "crash", "investigate"
-**What it does:** Diagnoses one error with hypotheses and runtime evidence: reproduce → isolate → root cause → fix → verify → prevent. FE↔BE contract failures, Sentry operations, and full bug-to-PR lifecycles have dedicated skills.
-**Related:** `debug-fe-be-integration`, `debug-sentry-monitor`, `workflow-fix-and-ship`
-
 #### `debug-fe-be-integration`
 **Triggers:** "API error", "4xx error", "5xx error", "validation error", "integration issue", "backend error", "FE-BE mismatch"
 **What it does:** Traces client requests, server logs, validation, auth, and responses to diagnose and fix frontend↔backend contract failures on both sides.
-**Related:** `audit-fe-api`, `debug-error`
+**Related:** `audit-fe-api`
 
 #### `debug-sentry-monitor`
 **Triggers:** "check Sentry", "fix Sentry errors", "triage errors", "production errors", "monitoring", "error tracking", "run sentry check"
 **What it does:** Monitor, triage, fix, and enhance Sentry error monitoring. Auto-detects org, project, framework, config. Seer AI root cause analysis, code fixes, noise filters, monitoring architecture audit.
-**Related:** `debug-error`, `workflow-fix-and-ship`, `deploy-verify`, `backend-observability`, `plan-error-handling`
+**Related:** `workflow-fix-and-ship`, `deploy-verify`, `backend-observability`, `plan-error-handling`
 
 ---
 
@@ -635,7 +625,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `test-red-team`
 **Triggers:** "red team this app", "attack my app", "break it", "find all the defects", "adversarial test", "pre-launch hardening", "pentest the app", "full app QA", "security + perf + UX sweep", "try to break it"
 **What it does:** Adversarial full-app sweep driven by a **feature-first coverage matrix**: each feature decomposed to surfaces, sub-pages, components, and states, attacked across 4 dimensions — UI/UX, data pipeline, security (OWASP Top 10 + MASVS), and performance. Drives playwright-cli (web), Playwright Android WebView attach (Capacitor), or adb tap-walk (native chrome). Cross-references Sentry + Supabase + Firecrawl. Produces a severity-ranked defect list with repro evidence and a launch-readiness verdict.
-**Related:** `test-playwright`, `test-qa`, `test-exploratory`, `audit-security`, `iterate-post-launch`, `audit-llm-security`, `test-load`
+**Related:** `test-playwright`, `test-qa`, `test-exploratory`, `iterate-post-launch`, `audit-llm-security`, `test-load`
 
 #### `test-visual-regression`
 **Triggers:** "add visual regression tests", "catch UI regressions", "screenshot testing"
@@ -726,13 +716,13 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 
 #### `workflow-git-commit`
 **Triggers:** "commit my changes", "write a commit message", "conventional commit"
-**What it does:** Deliberately stages named files/hunks and creates one conventional commit for an already-scoped change; never pushes. Working-tree → merge-ready PR is `workflow-release-prep`.
-**Related:** `workflow-pr`, `workflow-release-prep`
+**What it does:** Deliberately stages named files/hunks and creates one conventional commit for an already-scoped change; never pushes.
+**Related:** `workflow-pr`
 
 #### `workflow-pr`
 **Triggers:** "create PR", "pull request", "merge PR", "PR review", "PR checks", "merge criteria"
-**What it does:** PR lifecycle for an already-committed branch or an open PR — validations, template, bot feedback, merge criteria. Uncommitted working tree reviewed-then-opened as a merge-ready PR is `workflow-release-prep`.
-**Related:** `workflow-git-commit`, `audit-code-review`, `workflow-release-prep`
+**What it does:** PR lifecycle for an already-committed branch or an open PR — validations, template, bot feedback, merge criteria. Commit first (`workflow-git-commit`).
+**Related:** `workflow-git-commit`, `audit-code-review`
 
 #### `burndown-full`
 **Triggers:** "finish the burndown", "it stopped halfway", "apply this everywhere", "complete the refactor across all files", "make sure nothing was missed", "ran out of steam", "half-migrated repo", "/burndown-full"
@@ -742,7 +732,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `research`
 **Triggers:** "/research", "look up current docs", "what does the industry recommend", "research this before we implement", "current best practices"
 **What it does:** Repo-first, version-matched research before a non-trivial change. Reads the current implementation, fetches official docs (Context7 when connected), searches the web when the docs do not answer, then writes a gap analysis and a file-mapped plan. Asked for research only, it stops there; asked for the change too, it makes the change in the same turn.
-**Related:** `workflow-onboard`, `plan-*`, `docs-adr`, `complete-everything`
+**Related:** `workflow-onboard`, `plan-*`, `complete-everything`
 
 #### `complete-everything`
 **Triggers:** "complete everything", "don't defer", "fix out of scope too", "finish the whole plan", "close every TODO", "finish all follow-ups", "no deferrals", "/complete-everything"
@@ -752,7 +742,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `workflow-green-repo`
 **Triggers:** "make the repo green", "get CI passing", "fix all the failing tests", "clear the typecheck errors", "zero lint errors", "make the build pass", "clean up the baseline", "/green-repo"
 **What it does:** Drive an entire repository to a verified-green baseline — typecheck, lint, tests, and build all passing from a clean run — when fixing pre-existing debt is explicitly authorized. Discovers the real gate commands, captures the baseline, enumerates every failure into `.cursor/green-repo-state.md`, fixes root causes in batches (never skip/`.only`/`@ts-ignore`/blanket-snapshot to force green), and proves green with a fresh from-scratch run. Distinct from `complete-everything` (one plan's scope) and `burndown-full` (one searchable pattern).
-**Related:** `complete-everything`, `burndown-full`, `audit-gate-logic`, `verification-before-completion`, `completion-judge`, `debug-error`
+**Related:** `complete-everything`, `burndown-full`, `audit-gate-logic`, `verification-before-completion`, `completion-judge`
 
 #### `workflow-feedback-to-closure`
 **Triggers:** "triage this feedback", "turn these reports into tickets", "process the bug backlog", "handle these review comments", "close the loop on QA findings", "manage incoming issues", "/feedback-to-closure"
@@ -762,17 +752,12 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `workflow-environment-ready`
 **Triggers:** "set up the environment", "is this ready to run", "before we start the big task", "preflight the repo", "why won't the tests run", start of any long/autonomous run
 **What it does:** Prove the working environment is actually runnable before a long or autonomous task, so a multi-hour run doesn't fail at the finish line on a missing tool, dependency, service, or credential. Detects the stack, verifies runtimes and reproducible installs, confirms required services are reachable and every `.env.example` variable is present (names only — never printing secrets), and confirms each verification command executes. Emits a READY / READY WITH NOTES / BLOCKED verdict.
-**Related:** `workflow-green-repo`, `complete-everything`, `burndown-full`, `workflow-onboard`, `debug-error`
+**Related:** `workflow-green-repo`, `complete-everything`, `burndown-full`, `workflow-onboard`
 
 #### `iterate-agent-harness`
 **Triggers:** "the agent stopped early again", "it said done but wasn't", "it gamed the test", "improve the skills so this doesn't recur", "add a guard for this", "close the loop on that failure"
 **What it does:** Turn an agent's own failure — premature stop, false "done", reward-hacked check, missed file, broken handoff — into a durable improvement to the harness (skills, rules, hooks, subagents, verification scripts) plus a regression check that would have caught it. Classifies the failure mode, locates the harness gap, adds a guard that fails before the fix, makes the smallest durable fix, validates, and records the lesson. Operates on this toolkit itself.
 **Related:** `verification-before-completion`, `completion-judge`, `complete-everything`, `burndown-full`, `create-skill`, `create-rule`, `create-hook`, `meta-skill-creator`
-
-#### `workflow-housekeep`
-**Triggers:** "housekeep", "clean up repo", "update README", "update dependencies", "fix vulnerabilities", "remove dead code", "tidy up", "repo maintenance", "spring clean", "declutter"
-**What it does:** Full-cycle repository maintenance: README sync, dead file cleanup (logs, screenshots, deprecated code), dependency updates (audit, classify, update with research), config/script/env audit.
-**Related:** `workflow-refactor`, `docs-writer`, `audit-code-review`, `housekeep-backlog`, `housekeep-design`
 
 #### `workflow-parallel-agents`
 **Triggers:** "run agents in parallel", "parallel worktrees", "multi-model", "best-of-N", "compare approaches"
@@ -802,7 +787,7 @@ Every skill carries a **family** (the prefix) and belongs to a **lifecycle stage
 #### `handoff` *(adapted from mattpocock/skills, MIT; user-invoked via `/handoff`)*
 **Triggers:** `/handoff` only — `disable-model-invocation: true`, so it costs zero always-on context
 **What it does:** Compact the current conversation into a handoff document (state, ordered next steps, suggested skills, gotchas) saved in `~/handoffs`, with secrets redacted, artifacts referenced by path instead of copied, and verification claims held to the `verification-before-completion` ladder.
-**Related:** `verification-before-completion`, `workflow-parallel-agents`, `docs-adr`
+**Related:** `verification-before-completion`, `workflow-parallel-agents`
 
 ---
 
@@ -818,27 +803,21 @@ Orchestrator skills that sequence multiple individual skills into a tracked, pha
 
 #### `workflow-fix-and-ship`
 **Triggers:** "fix this bug and ship it", "patch this and close the ticket", "fix this Sentry issue", "bug report from user", "fix and deploy", "triage and fix"
-**What it does:** Complete bug-fix lifecycle: triage Sentry/logs → reproduce locally → root cause (`debug-error`) → surgical fix + regression test → smoke test (`test-playwright`) → PR (`workflow-pr`) → optional post-deploy smoke (`deploy-verify`) → resolve Sentry issue. Leaves evidence at every step.
-**Chain:** `debug-error` → `test-playwright` → `workflow-pr` → `deploy-verify`
-**Related:** `debug-error`, `debug-sentry-monitor`, `test-playwright`, `workflow-pr`, `deploy-verify`, `workflow-feedback-to-closure`
+**What it does:** Complete bug-fix lifecycle: triage Sentry/logs → reproduce locally → root cause → surgical fix + regression test → smoke test (`test-playwright`) → PR (`workflow-pr`) → optional post-deploy smoke (`deploy-verify`) → resolve Sentry issue. Leaves evidence at every step.
+**Chain:** `test-playwright` → `workflow-pr` → `deploy-verify`
+**Related:** `debug-sentry-monitor`, `test-playwright`, `workflow-pr`, `deploy-verify`, `workflow-feedback-to-closure`
 
 #### `workflow-quality-gate`
 **Triggers:** "is this ready to ship?", "quality gate", "pre-release checklist", "what do I need to fix before launch?", "ship-readiness check", "run the quality gate"
-**What it does:** Pre-release go/no-go. Optional live identity probe (`test-exploratory`) then: adversarial red team (`test-red-team`) → static security review (`audit-security`) → bundle size (`audit-bundle-size`) → Core Web Vitals (`audit-performance`) → unit test coverage (`test-unit`). Produces a single GO / NO-GO / GO WITH CONDITIONS verdict with a ranked defect list. Does not commit or open a PR — that is `workflow-release-prep`.
-**Chain:** (`test-exploratory`) → `test-red-team` → `audit-security` → `audit-bundle-size` → `audit-performance` → `test-unit`
-**Related:** `test-exploratory`, `test-red-team`, `audit-security`, `audit-bundle-size`, `audit-performance`, `test-unit`, `audit-gate-logic`, `workflow-release-prep`
-
-#### `workflow-release-prep`
-**Triggers:** "prepare this for a PR", "get my working tree merge-ready", "release prep this branch", "review everything uncommitted and open a PR", "/release-prep"
-**What it does:** Capstone for one developer's dirty tree. Snapshots uncommitted + staged + untracked + unpushed as one release unit, reviews via `audit-code-review` plus a release lens (coherence, debug residue, accidental inclusions, migration/flag safety), self-critiques (complete / clean / coherent / tested / safe), splits via `split-to-prs` if needed, commits via `workflow-git-commit`, opens the PR via `workflow-pr`, and hands to `babysit` until merge-ready. Refuses to run on main. **Does not merge.** Product launch sweep stays on `workflow-launch-ready`.
-**Chain:** snapshot → `audit-code-review` → (`split-to-prs`) → `workflow-git-commit` → `workflow-pr` → `babysit`
-**Related:** `audit-code-review`, `workflow-git-commit`, `workflow-pr`, `workflow-quality-gate`, `workflow-launch-ready`, `housekeep-backlog`, `docs-adr`, `split-to-prs`, `babysit`
+**What it does:** Pre-release go/no-go. Optional live identity probe (`test-exploratory`) then: adversarial red team (`test-red-team`) → static security review → bundle size (`audit-bundle-size`) → Core Web Vitals (`audit-performance`) → unit test coverage (`test-unit`). Produces a single GO / NO-GO / GO WITH CONDITIONS verdict with a ranked defect list. Does not commit or open a PR.
+**Chain:** (`test-exploratory`) → `test-red-team` → `audit-bundle-size` → `audit-performance` → `test-unit`
+**Related:** `test-exploratory`, `test-red-team`, `audit-bundle-size`, `audit-performance`, `test-unit`, `audit-gate-logic`
 
 #### `workflow-launch-ready`
 **Triggers:** "prepare for launch", "launch week", "everything before going live", "is the app launch-ready?", "pre-launch sweep", "ship it to the world", "launch prep"
-**What it does:** Full launch preparation sweep. Sequences: SEO (`enhance-web-seo`) → PWA (`enhance-pwa`) → bundle (`audit-bundle-size`) → i18n (`audit-i18n`) → quality gate (`workflow-quality-gate`) → deploy smoke (`deploy-verify`) → day-1 iteration (`iterate-post-launch`). Produces a launch checklist with go/no-go verdict. Local dirty-tree PR prep is `workflow-release-prep`.
+**What it does:** Full launch preparation sweep. Sequences: SEO (`enhance-web-seo`) → PWA (`enhance-pwa`) → bundle (`audit-bundle-size`) → i18n (`audit-i18n`) → quality gate (`workflow-quality-gate`) → deploy smoke (`deploy-verify`) → day-1 iteration (`iterate-post-launch`). Produces a launch checklist with go/no-go verdict. Opening a pull request is `workflow-pr`.
 **Chain:** `enhance-web-seo` → `enhance-pwa` → `audit-bundle-size` → `audit-i18n` → `workflow-quality-gate` → `deploy-verify` → `iterate-post-launch`
-**Related:** `workflow-quality-gate`, `iterate-post-launch`, `deploy-verify`, `workflow-release-prep`
+**Related:** `workflow-quality-gate`, `iterate-post-launch`, `deploy-verify`
 
 #### `workflow-mobile-native-uiux`
 **Triggers:** "fix our mobile UI/UX", "fix our mobile UI/UX end to end", "native pass to a PR", "feel native and ship", "make the app feel native and ship it"
@@ -869,17 +848,12 @@ Orchestrator skills that sequence multiple individual skills into a tracked, pha
 #### `docs-writer`
 **Triggers:** "write documentation", "README", "API docs", "document this", "create docs", "architecture docs"
 **What it does:** Writes developer-facing README content, API references, code comments, changelog entries, and architecture docs. Visual README makeovers and docs/code drift plans have dedicated owners.
-**Related:** `docs-coauthor`, `design-prd`, `docs-adr`, `enhance-readme`, `plan-docs-sync`
-
-#### `docs-adr`
-**Triggers:** "record this decision", "set up ADRs", "why did we choose X", "the agent keeps suggesting Y again", "/adr"
-**What it does:** Lightweight Architecture Decision Records as agent-readable memory — `docs/adr/` + INDEX.md, one page each, **Rejected alternatives** required, supersede-not-edit. Agent rules load the index and forbid silent contradiction of Accepted ADRs. Backfill the decisions every new agent tries to "fix" first. Complements `plan-docs-sync` (what the code is) and `/handoff` (session state).
-**Related:** `plan-docs-sync`, `handoff`, `docs-writer`, `docs-coauthor`, `enhance-arch-boundaries`, `enhance-agent-guardrails`, `workflow-housekeep`, `housekeep-backlog`
+**Related:** `docs-coauthor`, `design-prd`, `enhance-readme`, `plan-docs-sync`
 
 #### `docs-coauthor`
 **Triggers:** "write a doc", "draft proposal", "help me document", "create spec", "design document", "PRD", "RFC"
-**What it does:** Three-stage workflow: Context Gathering (questions, info dump), Refinement & Structure (brainstorm, curate, draft per section), Reader Testing (predict questions, verify answers, fix gaps). Repo decision-memory system → `docs-adr`.
-**Related:** `docs-writer`, `design-prd`, `docs-adr`
+**What it does:** Three-stage workflow: Context Gathering (questions, info dump), Refinement & Structure (brainstorm, curate, draft per section), Reader Testing (predict questions, verify answers, fix gaps).
+**Related:** `docs-writer`, `design-prd`
 
 ---
 
@@ -913,7 +887,7 @@ On Claude Code each agent's frontmatter `effort:` sets its depth; `completion-ju
 
 ---
 
-## Commands (63)
+## Commands (59)
 
 Commands fall into two groups: **standalone** (full playbook in the file) and **pointer** (thin slash entry delegating to a skill).
 
@@ -922,7 +896,7 @@ Commands fall into two groups: **standalone** (full playbook in the file) and **
 | Command | File | Quick Reference |
 |---------|------|-----------------|
 | `/plan-mode` | `plan-mode.md` | Research, clarify, and approve a plan before coding (renamed from `/plan`; host `/plan` enters Plan mode) |
-| `/fix-issue` | `fix-issue.md` | Fetch GitHub issue → `debug-error` / `workflow-fix-and-ship` → PR |
+| `/fix-issue` | `fix-issue.md` | Fetch GitHub issue → `workflow-fix-and-ship` → PR |
 | `/mcp-guide` | `mcp-guide.md` | Essential MCP set plus playwright-cli (renamed from `/mcp`; host `/mcp` manages servers) |
 
 ### Pointer (delegates to skill)
@@ -936,9 +910,7 @@ Commands fall into two groups: **standalone** (full playbook in the file) and **
 | `/ship-and-observe` | `workflow-ship-and-observe` | Deploy, verify the live revision, observe the stability window, roll back if needed |
 | `/feedback-to-closure` | `workflow-feedback-to-closure` | Feedback → deduped durable tickets → fix → production-verified closure |
 | `/commit` | `workflow-git-commit` | One conventional commit from an already-scoped change; no push |
-| `/debug-issue` | `debug-error` | Hypothesis, then runtime evidence (renamed from `/debug`; host `/debug` is the bundled debugger) |
 | `/pr` | `workflow-pr` | Validate and open/manage PR from an already-committed branch |
-| `/release-prep` | `workflow-release-prep` | Dirty working tree → reviewed, merge-ready PR — do not merge |
 | `/readme` | `enhance-readme`, `docs-writer` | Visual showcase + content sync |
 | `/refactor` | `workflow-refactor` | Analyze → split → extract → verify behavior |
 | `/review-code` | `audit-code-review` | Agent review + manual checklist (renamed from `/review` to avoid Claude Code's built-in `/review`) |
@@ -955,7 +927,6 @@ Commands fall into two groups: **standalone** (full playbook in the file) and **
 | `/housekeep-backlog` | `housekeep-backlog` | Living BACKLOG.md of parked work — inventory, do not implement |
 | `/test-mutation` | `test-mutation` | Mutation testing — do tests actually assert? |
 | `/arch-boundaries` | `enhance-arch-boundaries` | Mechanically-enforced architecture boundaries |
-| `/adr` | `docs-adr` | Architecture Decision Records as agent-readable memory |
 | `/auth-flows` | `audit-auth-flows` | App-layer auth — route×gate, getSession vs getUser, middleware-as-only-gate |
 | `/uiux-plan` | `plan-uiux-unification` | Full UI/UX unification plan (audit only, no fixes) |
 | `/grill-me` | `workflow-grilling` | One-question-at-a-time interview to align before building |
@@ -986,7 +957,6 @@ Commands fall into two groups: **standalone** (full playbook in the file) and **
 | `/security-plan` | `plan-security-audit` | Security/OWASP hardening plan (no fixes; RLS → `/rls-plan`) |
 | `/docs-plan` | `plan-docs-sync` | Docs drift audit + sync plan (no rewrites) |
 | `/test-plan` | `plan-test-coverage` | User-story test coverage audit + plan (no tests written) |
-| `/update-deps` | `workflow-housekeep` (Phase 3) | Audit and update dependencies safely |
 
 ---
 
@@ -1029,11 +999,11 @@ workflow-build-feature
   └─ workflow-spec-tdd → test-unit → test-playwright → workflow-pr
 
 workflow-fix-and-ship
-  └─ debug-error → test-playwright → workflow-pr → deploy-verify
+  └─ test-playwright → workflow-pr → deploy-verify
 
 workflow-quality-gate
   └─ (optional live probe) test-exploratory
-     → test-red-team → audit-security → audit-bundle-size → audit-performance → test-unit
+     → test-red-team → audit-bundle-size → audit-performance → test-unit
 
 test-exploratory → workflow-feedback-to-closure → test-playwright
   └─ guest+authed wander → durable tickets → lock the worst bugs
@@ -1071,7 +1041,7 @@ workflow-feedback-to-closure
 Optional pre-gate: `test-exploratory` → `workflow-quality-gate` (wander first; red-team still owns the hostile matrix).
 
 #### Full Feature Build (manual)
-`workflow-spec-tdd` → `backend-patterns` + `design-api` + `backend-error-handling` + `audit-security`
+`workflow-spec-tdd` → `backend-patterns` + `design-api` + `backend-error-handling`
 
 #### Six-Skill Plan Loop (audit → approve → execute)
 
@@ -1082,7 +1052,7 @@ plan-uiux-unification → plan-antislop (optional) → plan-stub-checker → pla
   → plan-perf-audit ∥ plan-security-audit → plan-docs-sync
 ```
 
-After approval: `enhance-web-ux`, `docs-writer`, `audit-i18n`, `debug-fe-be-integration`, `test-unit`, `audit-performance`, `audit-security`, `docs-writer`, `test-playwright`
+After approval: `enhance-web-ux`, `docs-writer`, `audit-i18n`, `debug-fe-be-integration`, `test-unit`, `audit-performance`, `docs-writer`, `test-playwright`
 
 #### Anti-Slop / Authenticity Pass
 `plan-antislop` → user approval per phase → `docs-writer` / `audit-i18n` (copy) → `enhance-web-ui` (visual) → `enhance-web-ux` (IA) → `test-playwright` → re-run `plan-antislop`
@@ -1157,7 +1127,7 @@ After approval: `backend-patterns`, `db-migrator`, `backend-observability`, prov
 `audit-gate-logic` (does the gate stop what it claims) × `audit-cicd` (is the pipeline cheap/fast/safe to run)
 
 #### Doctrine vs enforcement
-`audit-doctrine` (is the rule *right*) × `audit-gate-logic` (is it enforced) → `housekeep-gates` (consolidate) / `housekeep-backlog` (un-remedied axes). Token SSOT → `housekeep-design`. Divergence → `docs-adr`.
+`audit-doctrine` (is the rule *right*) × `audit-gate-logic` (is it enforced) → `housekeep-gates` (consolidate) / `housekeep-backlog` (un-remedied axes). Token SSOT → `housekeep-design`. Divergence → a decision record.
 
 #### Accreted gates → one aggregator
 `audit-gate-logic` (Phase 2.5 archaeology) → `housekeep-gates` (consolidate, delete losers, prove)
@@ -1166,13 +1136,13 @@ After approval: `backend-patterns`, `db-migrator`, `backend-observability`, prov
 `plan-test-coverage` (lock behavior first) → `plan-dead-code` (config, baseline, keep/kill) → `housekeep-dead-code` (delete by category, install `--max-issues`) → `housekeep-gates` (one aggregator). Duplication → `workflow-refactor`. Schema drops → `plan-data-integrity` / `db-migrator`.
 
 #### Parked work → living register → execute
-`housekeep-backlog` (inventory + diff) → `complete-everything` / `burndown-full` (one plan or one mechanical change). Decisions → `docs-adr`. Flag debt → `workflow-feature-flag`.
+`housekeep-backlog` (inventory + diff) → `complete-everything` / `burndown-full` (one plan or one mechanical change). Decisions → a decision record. Flag debt → `workflow-feature-flag`.
 
 #### Pre-release trio
-`housekeep-backlog` (what's not done) → `workflow-release-prep` (what's done, onto a merge-ready PR) → `docs-adr` (decisions along the way)
+`housekeep-backlog` (what's not done) → `workflow-pr` (what's done, in a pull request)
 
 #### Anti-entropy stack
-`audit-gate-logic` / `housekeep-gates` (soundness) → `test-mutation` (assertion strength) → `enhance-arch-boundaries` (structure) → `docs-adr` (memory)
+`audit-gate-logic` / `housekeep-gates` (soundness) → `test-mutation` (assertion strength) → `enhance-arch-boundaries` (structure)
 
 #### Auth defense in depth
 `audit-auth-flows` (app layer: route×gate, session, getSession) → `plan-rls-audit` (data layer) → `plan-secrets-audit` (keys)
@@ -1187,7 +1157,7 @@ After approval: `backend-patterns`, `db-migrator`, `backend-observability`, prov
 `enhance-capacitor-ui` → `enhance-web-ui` → `enhance-web-ux`
 
 #### Repo Maintenance
-`workflow-housekeep` → `docs-writer` + `workflow-refactor` + `audit-code-review`
+`docs-writer` + `workflow-refactor` + `audit-code-review`
 
 #### Third-Party UI Pipeline
 `thirdparty-ui-ux-pro-max` (design system) → implement → `thirdparty-emil-design-eng` (motion) → `thirdparty-web-interface-guidelines` (Vercel compliance) → `/commit`
@@ -1228,7 +1198,7 @@ These extend Cursor itself — stored in `~/.cursor/skills-cursor/`.
 
 | Skill | What it does |
 |:------|:-------------|
-| `babysit` | Keep an already-open PR merge-ready — comments, conflicts, CI. Do not merge. Dirty tree → `workflow-release-prep` |
+| `babysit` | Keep an already-open PR merge-ready — comments, conflicts, CI. Do not merge. |
 | `canvas` | Live React canvas beside chat — rich data visualizations, interactive tools |
 | `create-hook` | Create Cursor hooks — scripts/prompts for before/after agent events |
 | `create-rule` | Create `.cursor/rules/` files for persistent AI guidance |
@@ -1236,7 +1206,7 @@ These extend Cursor itself — stored in `~/.cursor/skills-cursor/`.
 | `create-subagent` | Create custom subagents in `.cursor/agents/` |
 | `migrate-to-skills` | Convert rules/commands to Skills format |
 | `shell` | Direct shell execution without interpretation |
-| `split-to-prs` | Slice one pile into reviewable PRs. Whole dirty tree to one merge-ready PR → `workflow-release-prep` |
+| `split-to-prs` | Slice one pile into reviewable PRs. |
 | `statusline` | Configure CLI status line — model, context, git info |
 | `update-cli-config` | Modify CLI settings — permissions, sandbox, vim mode |
 | `update-cursor-settings` | Modify Cursor/VSCode `settings.json` |

@@ -745,7 +745,7 @@ function foreignFiles(p, e) {
 
 /** Copy these files of `p` to ~/.kenji/kept. Returns where they are. */
 const setAsideNow = [];
-function setAside(p, rels) {
+function setAside(p, rels, { quiet = false } = {}) {
   if (!rels.length) return null;
   let to = keptPath(p);
   for (let n = 2; lstatOrNull(to); n++) to = `${keptPath(p)}.${n}`;
@@ -754,7 +754,7 @@ function setAside(p, rels) {
     // The text, also when `p` is a link: the write goes through it.
     cpSync(realpathSync(inside(p, rel)), inside(to, rel));
   }
-  setAsideNow.push(p);
+  if (!quiet) setAsideNow.push(p);
   return to;
 }
 
@@ -834,13 +834,18 @@ function forgetItem(p) {
 }
 
 /** Remove an item that carries one of this pack's names. What is not this
- *  pack's is recorded and copied first, like one that an install replaces. */
-function takeOut(p) {
+ *  pack's is recorded and copied first, like one that an install replaces.
+ *  `keepAll`: also copy what is this pack's, for an item that has no successor. */
+function takeOut(p, { keepAll = false } = {}) {
   const src = [`skills/${basename(p)}`, `skills-cursor/${basename(p)}`].map((x) => resolve(__dir, x)).find((x) => existsSync(x));
   track(p, 'item', { src });
   keepOriginal(p);
   const link = lstatOrNull(p)?.isSymbolicLink();
-  if (!link) setAside(p, foreignFiles(p, ledger?.paths[resolve(p)]));
+  if (!link) {
+    const e = ledger?.paths[resolve(p)];
+    if (keepAll && !e?.kept) setAside(p, walkOwn(p).files, { quiet: true });
+    else setAside(p, foreignFiles(p, e));
+  }
   rmSync(p, link ? { force: true } : { recursive: true, force: true });
   forgetItem(p);
 }
@@ -971,6 +976,29 @@ function pruneRenamedSkills(skillsDest, label) {
       continue;
     }
     takeOut(stale);
+  }
+}
+
+/** Left the pack in 3.0.0: each lost two blind comparisons with the plain model
+ *  and won none (ADR-0030, docs/PROOF.md). An update moves the user's copy to
+ *  ~/.kenji/kept, edits included. */
+const RETIRED = {
+  skills: ['audit-security', 'debug-error', 'docs-adr', 'workflow-housekeep', 'workflow-release-prep'],
+  commands: ['adr.md', 'debug-issue.md', 'release-prep.md', 'update-deps.md'],
+};
+
+const retiredNow = new Set();
+function pruneRetired(dest, group, label) {
+  if (skillName || (onlyGroups && !onlyGroups.has(group)) || !dest) return;
+  const record = ledger ?? readLedger(); // a preview has only read it
+  for (const name of RETIRED[group]) {
+    const stale = join(dest, name);
+    if (!lstatOrNull(stale)) continue;
+    // The name alone does not make it this pack's.
+    if (!record?.paths[resolve(stale)] && !underAny(resolve(stale), record?.older ?? [])) continue;
+    if (isDryRun) { console.log(`  [dry-run] move ${label} ${group.slice(0, -1)} ${basename(name, '.md')}, which left this pack, to ${KEPT_ROOT}`); continue; }
+    takeOut(stale, { keepAll: true });
+    retiredNow.add(group === 'skills' ? name : `/${basename(name, '.md')}`);
   }
 }
 
@@ -2398,6 +2426,7 @@ function installSharedAgentsSkills() {
   if (!isDryRun) { trackParents(agentsSkillsDir); mkdirSync(agentsSkillsDir, { recursive: true }); }
   for (const it of items) place(it.itemSrc, join(agentsSkillsDir, it.outName), it.isDir);
   pruneRenamedSkills(agentsSkillsDir, 'Agents');
+  pruneRetired(agentsSkillsDir, 'skills', 'Agents');
   pruneOutsideProfile(agentsSkillsDir, 'Agents');
   if (cursorMirrorRuns) removeCursorBuiltinCopies(agentsSkillsDir, 'Agents');
   const verbed = isDryRun ? `[dry-run] would ${useLink ? 'link' : 'copy'}` : `✓ ${useLink ? 'linked' : 'copied'}`;
@@ -2757,8 +2786,8 @@ if (has('uninstall')) {
       return existsSync(d) ? readdirSync(d).filter((n) => filter(join(d, n), n)) : [];
     };
     const isFile = (full) => statSync(full).isFile();
-    const skills = new Set([...packSkillNames(), ...Object.keys(renamedSkillMap())]);
-    const commands = new Set([...names('commands', (f, n) => isFile(f) && n.endsWith('.md')), ...Object.keys(RENAMED_COMMANDS).map((n) => n.endsWith('.md') ? n : `${n}.md`)]);
+    const skills = new Set([...packSkillNames(), ...Object.keys(renamedSkillMap()), ...RETIRED.skills]);
+    const commands = new Set([...names('commands', (f, n) => isFile(f) && n.endsWith('.md')), ...Object.keys(RENAMED_COMMANDS).map((n) => n.endsWith('.md') ? n : `${n}.md`), ...RETIRED.commands]);
     const agents = new Set(names('agents', (f, n) => isFile(f) && n.endsWith('.md')));
     const rules = new Set();
     for (const n of [...names('rules', (f) => isFile(f)), ...Object.keys(RENAMED_RULES)]) { rules.add(n); rules.add(n.replace(/\.mdc$/, '.md')); }
@@ -3058,9 +3087,11 @@ if (wantCursor) {
     assertNoCursorBuiltins(cursorSkills);
   }
   pruneRenamedSkills(join(cursorBase, 'skills'), 'Cursor');
+  pruneRetired(join(cursorBase, 'skills'), 'skills', 'Cursor');
   pruneOutsideProfile(join(cursorBase, 'skills'), 'Cursor');
   pruneRenamedRules(join(cursorBase, 'rules'), 'Cursor');
   pruneStaleCommands(join(cursorBase, 'commands'), 'Cursor');
+  pruneRetired(join(cursorBase, 'commands'), 'commands', 'Cursor');
   pruneCommandsOutsideProfile(join(cursorBase, 'commands'), 'Cursor');
   const hookStatus = part.hooks.has('cursor') ? installCursorCompletionHook() : 'skipped';
 
@@ -3087,9 +3118,11 @@ if (wantClaude) {
   const clean = isClean ? backupAndWipe(claudeBase, part.rules.has('claude') ? [] : ['rules']) : null;
   const counts = installDirs(claudeBase, { tool: 'claude', renameMdc: true, skipShadowedCommands: true });
   pruneRenamedSkills(join(claudeBase, 'skills'), 'Claude');
+  pruneRetired(join(claudeBase, 'skills'), 'skills', 'Claude');
   pruneOutsideProfile(join(claudeBase, 'skills'), 'Claude');
   pruneRenamedRules(join(claudeBase, 'rules'), 'Claude', { renameMdc: true });
   pruneStaleCommands(join(claudeBase, 'commands'), 'Claude');
+  pruneRetired(join(claudeBase, 'commands'), 'commands', 'Claude');
   pruneCommandsOutsideProfile(join(claudeBase, 'commands'), 'Claude');
   const claudeSettings = installClaudeSettings();
   const hookStatus = claudeSettings.status;
@@ -3171,6 +3204,7 @@ if (wantAntigravity && skillsSelected) {
   if (!isDryRun) { trackParents(antigravitySkillsDir); mkdirSync(antigravitySkillsDir, { recursive: true }); }
   for (const it of items) place(it.itemSrc, join(antigravitySkillsDir, it.outName), it.isDir);
   pruneRenamedSkills(antigravitySkillsDir, 'Antigravity');
+  pruneRetired(antigravitySkillsDir, 'skills', 'Antigravity');
   pruneOutsideProfile(antigravitySkillsDir, 'Antigravity');
   const verbed = isDryRun ? `[dry-run] would ${useLink ? 'link' : 'copy'}` : `✓ ${useLink ? 'linked' : 'copied'}`;
   console.log(`  ${verbed} ${items.length} skill(s); other folders there are left alone`);
@@ -3203,6 +3237,9 @@ if (keptNow.length) {
   if (own.length < keptNow.length) console.log(`  What an older release had installed was replaced; ${keptNow.length - own.length} item(s) that differed are kept in ${KEPT_ROOT}.`);
 }
 
+if (retiredNow.size) {
+  console.log(`\n  ${retiredNow.size} item(s) left this pack, because your agent did the job as well or better without them: ${[...retiredNow].join(', ')}. Ask for the job in plain words instead. Your copies are in ${KEPT_ROOT}.`);
+}
 if (setAsideNow.length) {
   console.log(`\n  [!] ${setAsideNow.length} item(s) held text this pack did not write, or came from a release that did not record it: ${setAsideNow.slice(0, 5).map((k) => basename(k)).join(', ')}${setAsideNow.length > 5 ? ', …' : ''}. Copies of what was replaced are in ${KEPT_ROOT}.`);
 }

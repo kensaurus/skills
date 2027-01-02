@@ -96,8 +96,7 @@ deliverable:
 2. Untested branch: no test reaches the mutated logic despite
    file-level coverage. Fix: add the case (hand to `plan-test-coverage`).
 3. Dead / vestigial code: the mutant survives because the code has
-   no observable effect. Fix: delete the code, not add a test
-   (`workflow-housekeep`).
+   no observable effect. Fix: delete the code, not add a test.
 4. Equivalent mutant: the mutation does not change behavior (e.g.
    `<` vs `<=` on a boundary that cannot occur). No test can kill it;
    mark ignored with a comment. Expect a small percentage; a large one

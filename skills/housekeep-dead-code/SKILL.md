@@ -3,8 +3,7 @@ name: housekeep-dead-code
 description: >
   Remove dead code one category at a time, typecheck and tests between, bisect
   on red. Adds a Knip ratchet only if asked. Use when "delete the dead code" or
-  "wire up Knip". Audit first → plan-dead-code. README/deps →
-  workflow-housekeep.
+  "wire up Knip". Audit first → plan-dead-code.
 license: MIT
 ---
 

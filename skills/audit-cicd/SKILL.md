@@ -214,4 +214,4 @@ Leave out empty sections and count tables. No measured spend: leave the money fi
 - `audit-gate-logic` — does the gate actually stop what it claims (bypass / ratchet)
 - `audit-infra-cost` — hosting / DB / egress (not Actions minutes)
 - `test-visual-regression` — screenshot CI artifact retention
-- `audit-security` / `deploy-verify` / `workflow-pr` / `create-hook`
+- `deploy-verify` / `workflow-pr` / `create-hook`
