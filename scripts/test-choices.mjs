@@ -213,6 +213,26 @@ const cases = {
       expect(ok(dir, ["--claude"]).includes("left this pack") && !existsSync(at), `still there after the ${time} update`);
     }
   },
+  "a skill the user had before the pack, put back after the update, stays"() {
+    const at = ".claude/skills/debug-error/SKILL.md";
+    const dir = home({ ...claude, [at]: "mine, from before\n" });
+    ok(dir, ["--claude"]);
+    // As 2.24.1 left it: its own skill there, the user's in the record.
+    const ledgerAt = join(dir, ".kenji/install-ledger.json");
+    const ledger = JSON.parse(readFileSync(ledgerAt, "utf8"));
+    const keepAt = join(dir, ".kenji/kept/before/debug-error");
+    mkdirSync(keepAt, { recursive: true });
+    writeFileSync(join(keepAt, "SKILL.md"), "mine, from before\n");
+    writeFileSync(join(dir, at), "from 2.24.1\n");
+    ledger.paths[join(dir, ".claude/skills/debug-error")] = { kind: "item", existed: true, kept: true, keepAt, files: { "SKILL.md": "a hash" } };
+    writeFileSync(ledgerAt, JSON.stringify(ledger));
+    expect(ok(dir, ["--claude"]).includes("left this pack"), "the pack's copy was not taken out");
+    for (const time of ["first", "second"]) {
+      mkdirSync(dirname(join(dir, at)), { recursive: true });
+      writeFileSync(join(dir, at), "mine, from before\n");
+      expect(!ok(dir, ["--claude"]).includes("left this pack") && text(dir, at) === "mine, from before\n", `taken out at the ${time} update`);
+    }
+  },
   "text below rules that have no end mark stays in AGENTS.md"() {
     const mark = "<!-- End of the kenji rules. Text outside this block is yours. -->\n";
     const at = ".codex/AGENTS.md";

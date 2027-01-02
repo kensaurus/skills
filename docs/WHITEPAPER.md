@@ -33,7 +33,7 @@ So a skill has to beat a strong rival: the same agent, with no instructions at a
 
 **The plain agent is already good at ordinary jobs.** On the hidden checks the two sides were usually equal. The judge then preferred the shorter answer that did only what was asked.
 
-**Most losses came from extra work.** A decision record with made-up conditions for reviewing it. A long report where a short answer was asked for. A checklist file left in the project.
+**Most losses came from extra work.** A decision record with made-up conditions for reviewing it. A long report where a short answer was enough. A checklist file left in the project.
 
 **The most thorough skill was not the best one.** `complete-everything` passed 16 of 16 checks. So did plain Claude Code, in about half the time and for about half the money.
 

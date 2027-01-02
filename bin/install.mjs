@@ -996,7 +996,9 @@ function pruneRetired(dest, group, label) {
     const stale = join(dest, name);
     if (!lstatOrNull(stale)) continue;
     // The name alone does not make it this pack's.
-    const recorded = Boolean(record.paths[resolve(stale)]);
+    // An entry that only holds what the user had there before is no install.
+    const e = record.paths[resolve(stale)];
+    const recorded = Boolean(e) && !((e.kept || e.linkTo) && e.files && !Object.keys(e.files).length);
     if (!recorded && !underAny(resolve(stale), record.older)) continue;
     // Once only: a copy the user put back is theirs. One that is on record again
     // came from an older release of this pack, so it goes again.
