@@ -7,7 +7,7 @@ The short version is in the [README](../README.md#-install). This page has every
 | Choose how many skills you get | [Install a profile](#install-a-profile) |
 | See what works in your agent, and where the files go | [Which agents are supported](#which-agents-are-supported) |
 | Know what changes on your computer before you run it | [What the installer writes](#what-the-installer-writes) |
-| Leave out the hooks, the status line or the rules | [The Stop hook](#the-stop-hook), [Notifications](#notifications-and-the-status-line), [Stack-specific parts](#the-stack-specific-parts-and-how-to-skip-them) |
+| Decide about the rules and the helper scripts | [The two questions](#the-two-questions) |
 | Check an install, update it or remove it | [Verify, update, uninstall](#verify-update-uninstall) |
 | Fix something that went wrong | [Troubleshooting](#troubleshooting) |
 
@@ -31,17 +31,30 @@ A profile installs every skill its workflows need, and a slash command only when
 
 A profile install is a merge: skills you installed earlier stay. Add `--prune` to remove this pack's skills that are outside the profile. It removes by folder name and first copies each removed folder to `.kenji-pruned/<timestamp>/` beside the skills folder, so an edit you made in place is not lost. Folders this pack does not ship are never touched. Commands that only point at skills outside the profile are skipped, and `--prune` removes the ones an earlier install left. The lists live in [`profiles.json`](../profiles.json).
 
-> **Note:** the default install also adds a **Stop hook** to Claude Code and Cursor: a small script that runs when the agent tries to stop. It does nothing until you start a `complete-everything` or `burndown-full` run. For Claude Code it also adds a desktop **Notification hook**, a **status line** (only if you have none) and a skill-listing budget. To skip the hooks and the status line, add `--only skills,commands,agents,rules`. Details: [The Stop hook](#the-stop-hook) and [Notifications and the status line](#notifications-and-the-status-line).
+## The two questions
+
+Skills, commands and subagents do nothing until you or your agent call them. Two other parts work on their own, so the installer asks about each of them first:
+
+| It asks about | What it is | We recommend |
+|:--|:--|:--|
+| **Rules** | Short instructions the agent reads in every session, in all your projects, about 2,200 tokens in Claude Code. They tell it to test its work before it says "done", and to ask before it changes a live site or its data. A project's own instructions win over them. | Yes |
+| **Helpers** | Small scripts that run on your computer and send nothing anywhere: a [stop check](#the-stop-hook) for Claude Code and Cursor, and for Claude Code [desktop alerts and a status line](#notifications-and-the-status-line). | Yes |
+
+- **We recommend yes, and not everyone agrees.** When we had three AI agents play new users, all three advised against recommending the rules, because they change every project and we have no test that shows a gain. You can try without them and add them later.
+- **Answer without being asked:** `--with-rules` or `--no-rules`, `--with-extras` or `--no-extras`. `--yes` takes the recommended answers.
+- **Nobody to ask?** In a script, in CI or when an agent runs the installer, both parts are left out, and the last lines say how to add them.
+- **An update asks nothing that you have answered.** What you have is updated. A no stays a no.
+- **Changed your mind?** `npx @kensaurus/skills@latest --uninstall --only rules` or `--uninstall --only hooks,statusline` removes one part and leaves the rest.
 
 ## Which agents are supported
 
 | Agent | Install with | Skills | Slash commands | Subagents | Rules | Stop hook |
 |:------|:-------------|:-------|:---------------|:----------|:------|:----------|
-| **Claude Code** | `--claude` | `~/.claude/skills/` | `~/.claude/commands/` | `~/.claude/agents/` | `~/.claude/rules/` (`.md`) | yes, plus a Notification hook and a status line, in `~/.claude/settings.json` |
-| **Cursor (Grok Build)** | bare command or `--cursor` | `~/.agents/skills/` (see below) | `~/.cursor/commands/` | `~/.cursor/agents/` | `~/.cursor/rules/` (`.mdc`; see below) | yes, in `~/.cursor/hooks.json` |
-| **Codex CLI** | `--codex` | `~/.agents/skills/` | no; type `$` or `/skills` to pick a skill (see below) | no | merged into `~/.codex/AGENTS.md` | not yet: Codex has Stop hooks, but the pack does not register one until it is tested there |
+| **Claude Code** | `--claude` | `~/.claude/skills/` | `~/.claude/commands/` | `~/.claude/agents/` | if you say yes: `~/.claude/rules/` (`.md`) | if you say yes, with a Notification hook and a status line, in `~/.claude/settings.json` |
+| **Cursor (Grok Build)** | bare command or `--cursor` | `~/.agents/skills/` (see below) | `~/.cursor/commands/` | `~/.cursor/agents/` | if you say yes: `~/.cursor/rules/` (`.mdc`; see below) | if you say yes, in `~/.cursor/hooks.json` |
+| **Codex CLI** | `--codex` | `~/.agents/skills/` | no; type `$` or `/skills` to pick a skill (see below) | no | if you say yes: two rules in `~/.codex/AGENTS.md` | not yet: Codex has Stop hooks, but the pack does not register one until it is tested there |
 | **Antigravity CLI** | `--antigravity` | `~/.gemini/config/skills/` | each skill is a `/name` command | no | no | no |
-| **Gemini CLI** | `--gemini` | `~/.agents/skills/` | portable commands in `~/.gemini/commands/` | no | merged into `~/.gemini/GEMINI.md` | no |
+| **Gemini CLI** | `--gemini` | `~/.agents/skills/` | portable commands in `~/.gemini/commands/` | no | if you say yes: two rules in `~/.gemini/GEMINI.md` | no |
 | **Any agent that reads `SKILL.md`** | `npx skills add kensaurus/skills` | that agent's skills folder | no | no | no | no |
 
 **Why those folders.** Open the part for your agent. Most link to that agent's own documentation.
@@ -113,13 +126,13 @@ The installer is one Node script, [`bin/install.mjs`](../bin/install.mjs). It ha
 | `~/.cursor/skills/<name>/` | Only with `--no-agents-mirror`. Otherwise an install moves this pack's folders out of it (backed up); a link left by `--link` is unlinked and what it points to stays | Your own skills there stay, `--clean` included. |
 | `~/.cursor/commands/`, `~/.claude/commands/` | Slash commands (`.md`). Claude Code does not get a command whose name is also a skill, because the skill wins there. | Same-named files are overwritten. |
 | `~/.cursor/agents/`, `~/.claude/agents/` | Subagent definitions | Same-named files are overwritten. |
-| `~/.cursor/rules/`, `~/.claude/rules/` | Global rules (`.mdc` for Cursor, `.md` for Claude Code) | Same-named files are overwritten. |
-| `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` | Global rules merged into one file | The old file is copied to `<file>.bak-<timestamp>` first. An unchanged file is not rewritten. |
+| `~/.cursor/rules/`, `~/.claude/rules/` | Only if you say yes: global rules (`.mdc` for Cursor, `.md` for Claude Code) | Same-named files are overwritten. |
+| `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` | Only if you say yes: two rules, between two marker lines | Your own text stays as it is, and the block goes under it. The old file is copied to `<file>.bak-<timestamp>` first. An unchanged file is not rewritten. |
 | `~/.gemini/commands/*.toml` | `plan-mode`, `research`, `fix-issue` | Backed up like `GEMINI.md`. |
 | `~/.codex/prompts/*.md` | The same three, only with `--codex-prompts` | Backed up like `AGENTS.md`. |
 | `~/.gemini/config/skills/<name>/` | Skills for Antigravity CLI, only with `--antigravity` or when `--auto` finds `~/.gemini/config` | Same-named files are overwritten. Your other skills stay. |
-| `~/.claude/kenji-hooks/`, `~/.cursor/kenji-hooks/` | `completion-gate.mjs`, the Stop hook script; for Claude Code also `notify.mjs` and `statusline.mjs` | Overwritten. |
-| `~/.claude/settings.json`, `~/.cursor/hooks.json` | One Stop hook entry. For Claude Code also one Notification hook entry, `statusLine` (only if you have none) and `skillListingBudgetFraction` (only if unset) | Merged in one write. Your other settings and hooks are kept. A backup is written when the file changes. If the file is not valid JSON, the merge is skipped with a warning. |
+| `~/.claude/kenji-hooks/`, `~/.cursor/kenji-hooks/` | Only if you say yes: `completion-gate.mjs`, the Stop hook script; for Claude Code also `notify.mjs` and `statusline.mjs` | Overwritten. |
+| `~/.claude/settings.json`, `~/.cursor/hooks.json` | Only if you say yes: one Stop hook entry, and for Claude Code one Notification hook entry and `statusLine` (only if you have none). Always for Claude Code: `skillListingBudgetFraction`, if it is unset and you did not name a profile | Merged in one write. Your other settings and hooks are kept. A backup is written when the file changes. If the file is not valid JSON, the merge is skipped with a warning. |
 | `~/.cursor/mcp.json` | MCP server template | Written only if missing. Never overwritten. |
 | `~/.kenji/` | The install record, and `kept/`: copies of your own items that had the same name as this pack's | `--uninstall` puts the copies back and removes them. |
 
@@ -135,6 +148,8 @@ npx @kensaurus/skills@latest                   # Cursor only (the default)
 npx @kensaurus/skills@latest --auto            # every tool found under ~ (falls back to Cursor)
 npx @kensaurus/skills@latest --all             # Cursor + Claude Code + Codex CLI + Gemini CLI
 npx @kensaurus/skills@latest --claude --codex  # pick targets; combine freely
+npx @kensaurus/skills@latest --with-rules --no-extras    # answer the two questions in advance
+npx @kensaurus/skills@latest --claude --with-cursor-skills   # also the 12 skills written for Cursor
 npx @kensaurus/skills@latest --only skills,commands      # subset of: skills, commands, agents, rules, hooks, statusline
 npx @kensaurus/skills@latest --skill audit-ux  # one skill
 npx @kensaurus/skills@latest --profile core    # only some profiles' skills (core is always included)
@@ -143,7 +158,7 @@ npx @kensaurus/skills@latest --list-profiles   # show the profiles and exit
 npx @kensaurus/skills@latest --recommend "<job>; <job>"   # smallest profile set for your jobs, no writes
 npx @kensaurus/skills@latest --antigravity     # skills for Antigravity CLI (~/.gemini/config/skills)
 npx @kensaurus/skills@latest --codex --codex-prompts  # also write prompts, for Codex CLI before 0.117.0
-npx @kensaurus/skills@latest --dry-run         # preview, no writes
+npx @kensaurus/skills@latest --dry-run         # short preview, no writes; add --verbose for every path
 npx @kensaurus/skills@latest --verify          # read-only: files match, hooks registered (add the same target flags)
 npx @kensaurus/skills@latest --clean           # delete skills/commands/agents/rules folders first, yours too (backed up)
 npx @kensaurus/skills@latest --restore [stamp] # put a --clean backup back (latest if no stamp)
@@ -158,10 +173,10 @@ From a clone, `./install.sh` with no arguments installs for Cursor and Claude Co
 
 ### The Stop hook
 
-The completion gate, [`hooks/completion-gate.mjs`](../hooks/completion-gate.mjs), is registered as a Stop hook in Claude Code and Cursor. It reads the open workspace for `.cursor/complete-everything-state.md` or `.cursor/burndown-state.md`. Those files exist only during a `complete-everything` or `burndown-full` run. If neither file exists, or the checklist was last updated more than a day ago, the hook exits without doing anything. Otherwise it sends the agent back to the unfinished items instead of letting it stop. After three follow-ups with no item closed, it gives up. Each run has a 5-second timeout and does not block the agent if it fails.
+The completion gate, [`hooks/completion-gate.mjs`](../hooks/completion-gate.mjs), is registered as a Stop hook in Claude Code and Cursor. It reads the open workspace for `.cursor/complete-everything-state.md` or `.cursor/burndown-state.md`. Those files exist only during a `complete-everything` or `burndown-full` run. It acts only on a checklist that this session wrote or asked for, so a file that came with a repository does nothing. If there is none, or it was last updated more than a day ago, the hook exits without doing anything. Otherwise it sends the agent back to the unfinished items instead of letting it stop. After three follow-ups with no item closed, it gives up. Each run has a 5-second timeout and does not block the agent if it fails.
 
-- **Skip it at install time:** `npx @kensaurus/skills@latest --all --only skills,commands,agents,rules`. Any `--only` also skips the `mcp.json` template.
-- **Remove it later:** delete the entry whose command contains `kenji-hooks/completion-gate.mjs` from `hooks.Stop` in `~/.claude/settings.json` and from `hooks.stop` in `~/.cursor/hooks.json`. Then delete `~/.claude/kenji-hooks/` and `~/.cursor/kenji-hooks/`. A later install without `--only` adds it back.
+- **Skip it:** answer no to the helpers, or add `--no-extras`.
+- **Remove it later:** `npx @kensaurus/skills@latest --uninstall --only hooks,statusline`. Updates then leave it out.
 
 ### Notifications and the status line
 
@@ -170,8 +185,8 @@ Claude Code only. These are merged into `~/.claude/settings.json` in the same si
 - **Desktop notifications.** [`hooks/notify.mjs`](../hooks/notify.mjs) is registered as a `Notification` hook for `permission_prompt` (a tool call has waited about six seconds for approval), `idle_prompt` (Claude finished about a minute ago and you have not typed), `agent_needs_input` and `agent_completed` (background sessions). It calls `notify-send` on Linux, `osascript` on macOS and a WinRT toast on Windows, spawns no shell, and always exits 0. If the notifier is missing, nothing happens. Source: [hooks reference](https://code.claude.com/docs/en/hooks).
 - **Status line.** [`hooks/statusline.mjs`](../hooks/statusline.mjs) shows model and effort level, folder, branch, context used, session cost, five-hour usage and session name. The context percentage counts toward the auto-compact point, the same number `/context` shows, since Claude Code 2.1.336. The effort is the session's level: a skill's own `effort:` does not show there. It is set only when you have no `statusLine`; your own is never replaced. It runs no commands: the branch is read from `.git/HEAD`, so large repos do not slow it down. Source: [status line docs](https://code.claude.com/docs/en/statusline).
 - **Skill-listing budget.** Claude Code shows the model a listing of your skills against 1% of the context window and, over budget, keeps only the names of the least-used ones. The limit grows with the window: about 30,000 characters on a 1M-token session and 6,000 on a 200K one. A full install of this pack goes over, so `skillListingBudgetFraction` is set to `0.03` when it is unset. A value you set is kept. A `--profile` install leaves the setting alone: `core` is about 7,800 characters, which fits a 1M session and goes over on a 200K one. The installer prints the listing size against the budget in force. Source: [skills docs](https://code.claude.com/docs/en/skills).
-- **Skip them:** `--only skills,commands,agents,rules` installs no hooks and no status line. `--only hooks` installs the Stop and Notification hooks without the status line; `--only statusline` installs only the status line. The budget rides with the `skills` group, because that is what fills the listing.
-- **Remove them later:** in `~/.claude/settings.json`, delete the `hooks.Notification` entry whose command contains `kenji-hooks/notify.mjs`, the `statusLine` key if its command contains `kenji-hooks/statusline.mjs`, and `skillListingBudgetFraction`. A later install without `--only` adds them back. With the notification entry gone, `--verify` warns that desktop alerts are off and still passes.
+- **Skip them:** answer no to the helpers, or add `--no-extras`. `--only hooks` installs the Stop and Notification hooks without the status line; `--only statusline` installs only the status line. The budget rides with the `skills` group, because that is what fills the listing.
+- **Remove them later:** `npx @kensaurus/skills@latest --uninstall --only hooks,statusline`. To remove one of them, delete its entry in `~/.claude/settings.json`: the `hooks.Notification` entry whose command contains `kenji-hooks/notify.mjs`, or the `statusLine` key. With the notification entry gone, `--verify` warns that desktop alerts are off and still passes.
 
 ### The stack-specific parts, and how to skip them
 
@@ -179,14 +194,14 @@ These skills and rules were written on React, Next.js, and Supabase projects. He
 
 | Piece | What it assumes | Loads when |
 |:------|:----------------|:-----------|
-| `rules/senior-engineer.mdc` | Next.js + React + Supabase defaults: TanStack Query, Zustand, Zod, RLS on every table | Claude Code: only with files under `app/`, `supabase/`, or `next.config.*` open (its `paths:` field). Cursor: when the agent judges its description relevant. Codex and Gemini: every session, because it is merged into `AGENTS.md` / `GEMINI.md`. |
+| `rules/senior-engineer.mdc` | Next.js + React + Supabase defaults: TanStack Query, Zustand, Zod, RLS on every table | Claude Code: only with files under `app/`, `supabase/`, or `next.config.*` open (its `paths:` field). Cursor: when the agent judges its description relevant. Codex and Gemini do not get it. |
 | `rules/full-stack-ship-discipline.mdc` | Deploy schema with the feature, and to a live backend only when you asked to ship or said yes; uses Supabase as the worked example | Claude Code, Codex, Gemini: every session (no `paths:` field). Cursor: when the agent judges its description relevant. |
 | `rules/project-starter/`, `rules/native-rn-monorepo/` | Per-project rule sets for Next.js/Supabase and React Native | Never installed. Copy them into a project yourself. |
 | Skills such as `plan-rls-audit`, `backend-realtime`, `mushi-*` | The tool in their name or description | Only when your request matches |
 
-The other global rules (`verification-before-completion`, `approved-plan-execution`, `shell-first-search`, `skill-workflows`) do not depend on a stack.
+The other global rules (`verification-before-completion`, `approved-plan-execution`, `skill-workflows`, and for Cursor `shell-first-search`) do not depend on a stack. Codex and Gemini get only `full-stack-ship-discipline` and `verification-before-completion`.
 
-To install without the global rules: `npx @kensaurus/skills@latest --all --only skills,commands,agents`. This also skips the Stop hook, the Notification hook, the status line, and the MCP template. To drop a single rule, delete its file after installing. A later install without `--only` puts it back.
+To leave out the global rules, answer no or add `--no-rules`. To drop a single rule, delete its file; the next update puts it back.
 
 ## Verify, update, uninstall
 

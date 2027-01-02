@@ -30,7 +30,7 @@
 
 You need [Node.js](https://nodejs.org) 18 or newer.
 
-**1. Look first.** This lists every file it would write, and changes nothing:
+**1. Look first.** This says what it would add, and changes nothing:
 
 ```bash
 npx @kensaurus/skills@latest --claude --dry-run
@@ -56,9 +56,9 @@ npx @kensaurus/skills@latest --claude --dry-run
 
 **Good to know**
 
-- **You get the 32 everyday skills first.** Claude Code also gets 12 small ones, such as `babysit` and `canvas`, that Cursor already has. Add `--profile all` for all 167, or [pick a set](#skill-sets). A profile is a named set of skills.
+- **You get the 32 everyday skills first.** Add `--profile all` for all 167, or [pick a set](#skill-sets). A profile is a named set of skills.
 - **Your own files stay.** Only files with the same name are replaced, and a copy of yours is kept.
-- **Claude Code gets three extras,** written to its settings file, so they work in every project: [a stop check](docs/INSTALL.md#the-stop-hook), [desktop alerts, and a status line if you have none](docs/INSTALL.md#notifications-and-the-status-line). To leave those out, add `--only skills,commands,agents,rules`.
+- **It asks you two things:** whether to add [the rules](docs/INSTALL.md#the-two-questions), which your agent reads in every project, and [the helpers](docs/INSTALL.md#the-two-questions), small scripts such as desktop alerts. We recommend yes. The skills work without both.
 - **To remove it,** run `npx @kensaurus/skills@latest --uninstall`. It lists what goes, asks first, and puts back the files you had.
 
 [Every option, update and uninstall →](docs/INSTALL.md)
@@ -120,8 +120,6 @@ Besides the 167 skills there are 63 slash commands, 6 subagents, rules, and sett
 ### Skill sets
 
 Add `--profile` and a name, for example `--profile web,mobile`. Not sure? `npx @kensaurus/skills@latest --recommend "fix flaky tests; speed up the landing page"` names a skill for each job, and writes nothing.
-
-Claude Code gets 12 more with every set.
 
 | Profile | Skills | Installed, with `core` | What it covers |
 |:--------|-------:|----------------------:|:---------------|

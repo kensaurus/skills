@@ -36,7 +36,7 @@ The 23 `plan-*` skills audit first and wait for your approval. See [docs/PLAN-LO
 - **Rules** are standing instructions the agent loads.
 - **MCP templates** pin exact server versions against [package-hallucination attacks](https://labs.cloudsecurityalliance.org/research/csa-research-note-slopsquatting-ai-supply-chain-20260419-csa/).
 
-`skills-cursor/` holds Cursor's own built-in skills, ported so Claude Code can use them. The installer gives them to Claude Code only, because Cursor already ships them. Every skill follows the [Agent Skills spec](https://agentskills.io/specification), and `npm test` checks all of them on every change.
+`skills-cursor/` holds Cursor's own built-in skills, ported so Claude Code can use them. The installer adds them for Claude Code only when you ask with `--with-cursor-skills`, because several do nothing outside Cursor. Every skill follows the [Agent Skills spec](https://agentskills.io/specification), and `npm test` checks all of them on every change.
 
 ## What the skills can ask your agent to run
 
