@@ -183,9 +183,9 @@ Claude Code と Cursor には、エージェントが止まろうとしたとき
 
 増えます。量は選べます。
 
-エージェントは毎回、インストール済みスキルの説明文を1行ずつ読み込みます。全部入れると約39,000文字です。本文は、そのスキルが動くときだけ読み込まれます。
+エージェントは毎回、インストール済みスキルの説明文を1行ずつ読み込みます。全部入れると約37,000文字です。本文は、そのスキルが動くときだけ読み込まれます。
 
-減らすにはプロファイルを指定します。`core` は毎日の流れに必要な約30個だけで、説明文は全体の5分の1以下です。
+減らすにはプロファイルを指定します。`core` は毎日の流れに必要な26個だけで、説明文は全体の5分の1以下です。
 
 ![npx @kensaurus/skills@latest --list-profiles の出力。core、web、backend、mobile、growth、maintain、all の7つ。](https://raw.githubusercontent.com/kensaurus/skills/main/docs/screenshots/capture-profiles.gif)
 
