@@ -183,9 +183,9 @@ You write the job in your own words. It picks one skill and runs it. If two fit,
 
 It costs some, and you choose how much.
 
-The agent reads a one-line description of every installed skill in each session. For the full pack that is about 39,000 characters. A skill's body loads only when the skill runs.
+The agent reads a one-line description of every installed skill in each session. For the full pack that is about 37,000 characters. A skill's body loads only when the skill runs.
 
-To pay less, install a profile. `core` is 32 skills for the daily loop, with a listing of about 7,800 characters.
+To pay less, install a profile. `core` is 26 skills for the daily loop, with a listing of about 5,800 characters.
 
 ![Output of npx @kensaurus/skills@latest --list-profiles: core, web, backend, mobile, growth, maintain, and all.](../screenshots/capture-profiles.gif)
 

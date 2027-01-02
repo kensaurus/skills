@@ -11,7 +11,7 @@ Where kenji is published and how users find it.
 
 | Channel | Command |
 |---------|---------|
-| **npm** (full pack) | `npx @kensaurus/skills@latest --all` |
+| **npm** (full pack) | `npx @kensaurus/skills@latest --all --profile all` |
 | **skills.sh** (skills only) | `npx skills add kensaurus/skills` |
 | **Clone (four tools)** | `git clone https://github.com/kensaurus/skills.git && cd skills && node bin/install.mjs --all` |
 | **Clone (Cursor + Claude)** | `git clone https://github.com/kensaurus/skills.git && cd skills && ./install.sh` |
@@ -27,7 +27,7 @@ For people without a terminal: the `kenji-starter` plugin in the same marketplac
 
 | Directory | URL | Status |
 |-----------|-----|--------|
-| **npm** | https://www.npmjs.com/package/@kensaurus/skills | **Live** — 2.0.0 published 2026-10-01 by the maintainer (no provenance for this release; configure the trusted publisher so CI publishes with provenance from 2.0.1) |
+| **npm** | https://www.npmjs.com/package/@kensaurus/skills | **Live** — 3.0.0 published 2027-01-02, with provenance. CI stages each release and the maintainer approves it |
 | **npm (old name)** | https://www.npmjs.com/package/@kensaurus/cursor-kenji | **Fully deprecated.** All 56 versions carry the deprecation message; the final 1.41.0 forwards the `cursor-kenji` command to `kenji`, and its README, `repository` and `homepage` point here (registry checked 2026-11-17). It still shows about 270 downloads a week, mostly two pinned old versions (1.31.0, 1.30.0); npm's own guide treats under 50 a day as noise. Nothing further is required |
 | **GitHub** | https://github.com/kensaurus/skills | Source of truth. Renamed from `cursor-kenji` on 2026-10-01; old URLs redirect |
 | **Cursor Marketplace** | https://cursor.com/marketplace | **Not listed.** Publisher application submitted 2026-09-09 (awaiting Cursor review) |

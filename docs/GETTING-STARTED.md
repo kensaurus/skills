@@ -194,7 +194,7 @@ npx @kensaurus/skills@latest --verify --auto
 
 Use the same options you installed with, for example `--claude --profile core`.
 
-The installer merge-overwrites same-name files, hash-checks them, and checks that the completion gate is registered. Extra personal skills are left alone.
+The installer merge-overwrites same-name files, hash-checks them, and, if you added the helpers, checks that the stop check is registered. Extra personal skills are left alone.
 
 Skills-only refresh: `npx skills add kensaurus/skills` (does not update slash commands).
 
@@ -221,7 +221,7 @@ Any current one. The skills do not depend on a model. In Claude Code the default
 Yes. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 **Does this work with Claude, Codex, or Gemini?**
-Yes. `npx @kensaurus/skills@latest --all` installs the full pack for Cursor and Claude Code. Codex CLI and Gemini CLI get the skills (in `~/.agents/skills`, the user skills folder both read), and, if you say yes, two rules under your own text in `AGENTS.md` / `GEMINI.md`. Gemini CLI also gets a few portable commands. Which agent gets what: [README](INSTALL.md#which-agents-are-supported). Skills-only: `npx skills add kensaurus/skills`. Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Both hosts read the same skill text. On Claude Code each skill's `effort:` key sets how hard it thinks (audits and plans high, implementation at the session default); other hosts ignore that key and run at the model you pick. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
+Yes. `npx @kensaurus/skills@latest --all` installs for Cursor, Claude Code, Codex CLI and Gemini CLI. A first install gets the 26 everyday skills; add `--profile all` for all 161. Cursor and Claude Code also get the slash commands and subagents. Codex CLI and Gemini CLI get the skills (in `~/.agents/skills`, the user skills folder both read), and, if you say yes, two rules under your own text in `AGENTS.md` / `GEMINI.md`. Gemini CLI also gets a few portable commands. Which agent gets what: [README](INSTALL.md#which-agents-are-supported). Skills-only: `npx skills add kensaurus/skills`. Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Both hosts read the same skill text. On Claude Code each skill's `effort:` key sets how hard it thinks (audits and plans high, implementation at the session default); other hosts ignore that key and run at the model you pick. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
 
 **Is it free?**
 Yes, MIT licensed.

@@ -6,6 +6,12 @@ All notable additions and changes to kenji (`kensaurus/skills`, named `cursor-ke
 
 ## [Unreleased]
 
+### Fixed
+
+- **The guides match what the installer does.** `--all` means all four agents; all 161 skills need
+  `--profile all`. `--verify` passes when you left the rules or helpers out. `--verbose` shows the
+  size of the skill list, and the sizes given are the current ones.
+
 ## [3.0.0] — 2027-01-02
 
 We tested 25 everyday skills against plain Claude Code. The plain agent won 33 of 49 comparisons.
