@@ -12,6 +12,6 @@ eslint-boundaries rules, grandfather existing violations into a
 shrink-only baseline, and wire the check into the aggregator gate.
 
 Advisory pattern choice stays on `audit-backend-architecture`. Record
-the model via `docs-adr`.
+the model in a decision record (`docs/adr/`).
 
 The full playbook lives in the **`enhance-arch-boundaries`** skill.

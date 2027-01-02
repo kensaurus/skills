@@ -21,7 +21,7 @@ tokens or row data into the report.
 
 Neighbors: the database side (RLS on tenant tables, policies, tenant keys) is
 `plan-rls-audit` or a catalog check; sign-in and sessions are
-`audit-auth-flows`; classic OWASP is `audit-security`; vector and RAG leaks
+`audit-auth-flows`; classic OWASP is `plan-security-audit`; vector and RAG leaks
 beyond T3 are `audit-llm-security`.
 
 Do not fire for a single-user app (every row belongs to one user and nothing
@@ -271,7 +271,6 @@ A clean audit returns `"findings": []` and lists what was checked.
 
 - `plan-rls-audit`: RLS and policies on the tenant tables
 - `audit-auth-flows`: sign-in, sessions and tokens
-- `audit-security`: classic OWASP web
 - `audit-llm-security`: vector stores and RAG
 - `plan-llm-cost-guardrails`: spend caps per tenant
 - `audit-db-schema`: keys and indexes on the tenant column

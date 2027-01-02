@@ -7,7 +7,7 @@ description: >
   workflow-feedback-to-closure.
 license: MIT
 metadata:
-  chain: "debug-error test-playwright workflow-pr"
+  chain: "test-playwright workflow-pr"
 ---
 
 # workflow-fix-and-ship — Bug Fix Lifecycle
@@ -47,7 +47,7 @@ Neighbors: `workflow-build-feature`, `debug-sentry-monitor`, `workflow-spec-tdd`
 
 ```
 1. TRIAGE     → pull Sentry + logs, reproduce locally
-2. ROOT CAUSE → debug-error (isolate, identify, understand)
+2. ROOT CAUSE → isolate, identify, understand
 3. FIX        → surgical change, matching tests
 4. VERIFY     → test-playwright (confirm fix, catch regressions)
 5. PR         → workflow-pr
@@ -83,9 +83,10 @@ If you cannot run commands yourself, still write the exact reproduce step (comma
 
 ---
 
-## Phase 2: Root cause (read debug-error)  [HIGH freedom]
+## Phase 2: Root cause  [HIGH freedom]
 
-> Load the `debug-error` skill now and follow it.
+Follow the failing value back to where it first goes wrong. Change one thing at a
+time, and keep a guess apart from what you saw. Then look for the same mistake nearby.
 
 Required output: one-sentence root cause statement — "The bug is X because Y."
 

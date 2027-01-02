@@ -43,7 +43,7 @@ complaint.
 
 Recognizing a library, tool, or product name is not knowing its current state. Search the name as written and fetch the installed version's docs even when you think you already know the answer — that is the whole point of this skill.
 
-Neighbors: `docs-adr`, `workflow-onboard`, `complete-everything`.
+Neighbors: `workflow-onboard`.
 
 ## How to reason
 
@@ -296,8 +296,8 @@ Map every research finding to specific, actionable code changes.
 - If the request, done to the letter, breaks one of them, meet its goal another
   way and say so in one line.
 - A few files: make the edits now and run the repo's own checks.
-- Several parts, a deploy, or "complete everything": load `complete-everything`
-  and give it this plan as the closure set.
+- Several parts or a deploy: work through the plan part by part, and check each
+  part before the next.
 - Close with what changed, the source each choice rests on, and every check
   that did not run, by name.
 

@@ -6,7 +6,7 @@ For people who have never used an agent skill. You don't need to be a programmer
 
 An AI coding agent is a program that can read and change the files of an app when you ask it to. Claude Code and Cursor are two of them. Ask one to "fix the login page", and it decides by itself how careful to be: it may test the fix, or it may not.
 
-A **skill** is a recipe for that agent. Somebody has written down what to check first, what to do in which order, what to test, and when to stop and ask you. **kenji skills** is a pack of 167 recipes, and `/kenji` finds the right one for you.
+A **skill** is a recipe for that agent. Somebody has written down what to check first, what to do in which order, what to test, and when to stop and ask you. **kenji skills** is a pack of 161 recipes, and `/kenji` finds the right one for you.
 
 **kensaurus** is the small company that makes it, and **kenji** is the pack. That is why you install `@kensaurus/skills` and then type `/kenji`.
 
@@ -54,9 +54,9 @@ You need one of these: [Claude Code](https://code.claude.com), [Cursor](https://
 npx @kensaurus/skills@latest --auto
 ```
 
-That finds the agents on your machine and installs the skills for each one, then checks every copied file and that the stop check is registered. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills@latest --verify --auto`.
+That finds the agents on your machine and installs the skills for each one. It asks whether to add two parts that work on their own, the rules and the helper scripts ([what they are](INSTALL.md#the-two-questions)). We recommend yes, and the skills work without them. Then it checks every copied file. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills@latest --verify --auto`.
 
-**Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 167 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
+**Want more?** A first install gets `core`, the 26 skills that cover the daily loop. The full pack is 161 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
 
 **Skills only** (no `/commands` — Vercel skills CLI, current project by default):
 
@@ -151,7 +151,7 @@ build the feature from those decisions
 
 `workflow-build-feature` takes over: spec → failing test → code → smoke test → PR.
 
-When you ask it to finish a whole plan (`complete everything`), a gate checks the moment the agent tries to stop. This is real output from that gate; only the `agent` line was added:
+When one change has to reach every file (`/burndown-full`), the optional stop check looks at the checklist each time the agent tries to stop. This is real output from that gate; only the `agent` line was added:
 
 <img src="screenshots/capture-gate.svg" width="100%" alt="Animated capture of real output. The state file has two open items and the agent says it is done. The Stop hook returns decision: block and lists the two items. Once both are checked, the hook returns an empty object and the agent may stop.">
 
@@ -176,11 +176,10 @@ You can also describe the task directly. A few phrases that do a lot of work:
 | `build a feature: user notifications` | Spec → TDD → implement → smoke → PR |
 | `fix this Sentry error and ship it` | Triage → reproduce → fix → verify → PR |
 | `is this ready to ship?` | Adversarial test + security + bundle + perf |
-| `prepare this for a PR` | Review dirty tree → commit → push → open PR (does not merge) |
 | `monkey-test as guest and logged-in, ticket every real bug, then lock a Playwright pass on the worst ones` | Wander twice → tickets → lock the worst bugs |
 | `grill me about this plan` | One question at a time until you're aligned |
-| `audit my app's security` | OWASP-style findings with file:line |
-| `complete everything` | Close the plan — no parked leftovers |
+| `make a security plan for my app` | Findings by severity and a plan to approve |
+| `it stopped halfway, apply this everywhere` | One change, in every file that needs it |
 
 Full phrase list → [TRIGGER-CHEATSHEET.md](TRIGGER-CHEATSHEET.md). Plan loops (approve before edits) → [PLAN-LOOPS.md](PLAN-LOOPS.md).
 
@@ -207,12 +206,10 @@ Skills-only refresh: `npx skills add kensaurus/skills` (does not update slash co
 No, for most skills. Skills that talk to Sentry, Supabase, or Langfuse tell you when they need API keys.
 
 **Will this slow my agent down or cost more?**
-A little, and you control it. A skill's full text loads only when it runs. What rides in every request is a one-line description of each installed skill: about 39,000 characters for the full pack. A profile install (`--profile core`) is a small fraction of that. `/kenji` and `/handoff` are not in that listing at all. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
+Yes, while a skill runs. In our tests a job with a skill cost about 1.6 to 2.3 times as much as the same job without one. The rest of the time only a one-line description of each installed skill rides along: about 37,000 characters for the full pack, a small part of that for the 26 everyday skills. In Claude Code, type `/usage` to see how much of your use came from each skill. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
 
 **Does it actually help?**
-We test it. The same request goes to the agent with the pack and without it, and a judge model grades each reply. Most cases pass with or without the pack, because current models already handle them. Where they differ, the results are in the README, three runs per case. Every skill is also short enough to stay whole after Claude Code compacts a long session. Details and the real output: [Proof, not promises](PROOF.md).
-
-<img src="screenshots/capture-evals.svg" width="100%" alt="Animated capture of real output from claude plugin eval. The debugging case scores 0.00 without the pack, with judge votes FAIL FAIL FAIL, and 1.00 with it, with PASS PASS PASS. The auth audit and the direct-coding case score 1.00 both ways.">
+Less often than you might hope. In January 2027 we gave Claude Code the same small jobs with and without each of 25 everyday skills. The plain agent won more often. We rewrote the weakest skills, tested them again on new jobs, and removed the six that lost twice. Every result is in [Proof](PROOF.md).
 
 **Can I remove skills I don't need?**
 Yes. `npx @kensaurus/skills@latest --auto --profile core --prune` keeps the core set and removes the rest of this pack's skills, after copying them to a `.kenji-pruned/` backup folder. It removes by folder name, so a skill of yours with a name this pack does not ship is never touched.
@@ -224,7 +221,7 @@ Any current one. The skills do not depend on a model. In Claude Code the default
 Yes. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 **Does this work with Claude, Codex, or Gemini?**
-Yes. `npx @kensaurus/skills@latest --all` installs the full pack for Cursor and Claude Code. Codex CLI and Gemini CLI get the skills (in `~/.agents/skills`, the user skills folder both read), and the rules merged into `AGENTS.md` / `GEMINI.md`. Gemini CLI also gets a few portable commands. Which agent gets what: [README](INSTALL.md#which-agents-are-supported). Skills-only: `npx skills add kensaurus/skills`. Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Both hosts read the same skill text. On Claude Code each skill's `effort:` key sets how hard it thinks (audits and plans high, implementation at the session default); other hosts ignore that key and run at the model you pick. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
+Yes. `npx @kensaurus/skills@latest --all` installs the full pack for Cursor and Claude Code. Codex CLI and Gemini CLI get the skills (in `~/.agents/skills`, the user skills folder both read), and, if you say yes, two rules under your own text in `AGENTS.md` / `GEMINI.md`. Gemini CLI also gets a few portable commands. Which agent gets what: [README](INSTALL.md#which-agents-are-supported). Skills-only: `npx skills add kensaurus/skills`. Claude Code plugin: `/plugin marketplace add kensaurus/skills`. Both hosts read the same skill text. On Claude Code each skill's `effort:` key sets how hard it thinks (audits and plans high, implementation at the session default); other hosts ignore that key and run at the model you pick. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
 
 **Is it free?**
 Yes, MIT licensed.

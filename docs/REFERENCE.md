@@ -13,7 +13,7 @@ Every playbook follows the same five steps. It assesses before it changes anythi
 | **Orient** | `workflow-onboard`, `/research` | A decision log |
 | **Assess** | `audit-*`, `plan-*`, `/grill-me` | A failing test, or a plan you approve |
 | **Change** | `design-*`, `enhance-*`, `backend-*`, `housekeep-*` | A diff you can read in one sitting |
-| **Prove** | `test-*`, `complete-everything`, `completion-judge` | Evidence, not a claim |
+| **Prove** | `test-*`, `completion-judge` | Evidence, not a claim |
 | **Ship** | `workflow-ship-and-observe`, `deploy-*`, `debug-*` | A release that stayed up |
 
 Each rung of the ladder also carries one experience check, so the work keeps the user's flow in view. The codes are in [EXPERIENCE-LENSES.md](EXPERIENCE-LENSES.md).
@@ -36,49 +36,48 @@ The 23 `plan-*` skills audit first and wait for your approval. See [docs/PLAN-LO
 - **Rules** are standing instructions the agent loads.
 - **MCP templates** pin exact server versions against [package-hallucination attacks](https://labs.cloudsecurityalliance.org/research/csa-research-note-slopsquatting-ai-supply-chain-20260419-csa/).
 
-`skills-cursor/` holds Cursor's own built-in skills, ported so Claude Code can use them. The installer gives them to Claude Code only, because Cursor already ships them. Every skill follows the [Agent Skills spec](https://agentskills.io/specification), and `npm test` checks all of them on every change.
+`skills-cursor/` holds Cursor's own built-in skills, ported so Claude Code can use them. The installer adds them for Claude Code only when you ask with `--with-cursor-skills`, because several do nothing outside Cursor. Every skill follows the [Agent Skills spec](https://agentskills.io/specification), and `npm test` checks all of them on every change.
 
 ## What the skills can ask your agent to run
 
 The skills are text, so they run nothing by themselves. Your agent runs what they ask for, under its own permission settings. Beyond reading and editing your repo and running its own scripts, skills and subagents can ask it to do the following. The number is how many of them mention it.
 
 <!-- ACTIONS:START (npm run fix:launchers writes this list) -->
-- push commits with `git push` (3)
-- open and update pull requests with the GitHub CLI (`gh`) (6)
+- push commits with `git push` (2)
+- open and update pull requests with the GitHub CLI (`gh`) (5)
 - publish packages with `npm publish` (2)
-- install, update or audit dependencies (npm, pip, cargo, go, bundler) (20)
-- download and run npm tools with `npx`, each at a fixed version (`@capgo/capgo-sec`, `@langfuse/cli`, `@lhci/cli`, `@modelcontextprotocol/inspector`, `@next/codemod`, `@playwright/cli`, `bundle-phobia-cli`, `jscpd`, `knip`, `lighthouse`, `npm-check-updates`, `remove-unused-vars`, `serve`, `shadcn`, `source-map-explorer`) (32)
+- install, update or audit dependencies (npm, pip, cargo, go, bundler) (18)
+- download and run npm tools with `npx`, each at a fixed version (`@capgo/capgo-sec`, `@langfuse/cli`, `@lhci/cli`, `@modelcontextprotocol/inspector`, `@next/codemod`, `@playwright/cli`, `bundle-phobia-cli`, `jscpd`, `knip`, `lighthouse`, `remove-unused-vars`, `serve`, `shadcn`, `source-map-explorer`) (31)
 - drive a real browser with `playwright-cli`, and keep its sign-ins in a profile folder under your home folder (33)
 - control an Android device or emulator with `adb` (7)
-- send requests to your app or site with `curl` (8)
+- send requests to your app or site with `curl` (7)
 - send test attacks (injection, access-control and login probes) to an app you own or are authorized to test (2)
 - query or change a Supabase project, through its MCP server if you connected it or the `supabase` CLI (17)
-- read Sentry issues, through its MCP server if you connected it (18)
+- read Sentry issues, through its MCP server if you connected it (13)
 - use a Langfuse project: read its traces, scores and prompts, and create prompt versions (2)
-- read `.env` files: which variables exist, and test sign-ins kept there (41)
+- read `.env` files: which variables exist, and test sign-ins kept there (37)
 - check a live deployment, and roll it back if it fails (16)
-- look up current docs (web search and fetch, or the Context7 and Firecrawl MCP servers if you connected them) (23)
+- look up current docs (web search and fetch, or the Context7 and Firecrawl MCP servers if you connected them) (21)
 - save a summary of the current conversation in a `handoffs` folder in your home directory, when you ask for a handoff (1)
-- write progress files in the repo (`.cursor/*-state.md`) (14)
+- write progress files in the repo (`.cursor/*-state.md`) (11)
 <!-- ACTIONS:END -->
 
 Tools your project installs itself, such as `vitest`, `eslint` and `expo`, are called with `npx --no`, which never downloads them.
 
 ## Commands
 
-There are 63 slash commands. Claude Code and Cursor get all of them. Codex and Gemini get the portable ones in `commands-portable/`.
+There are 58 slash commands. Claude Code and Cursor get all of them. Codex and Gemini get the portable ones in `commands-portable/`.
 
 | Command | When | What |
 |:--------|:-----|:-----|
 | `/burndown-full` | A refactor stopped early | Drive the plan to 100% repo coverage with a verification gate |
-| `/complete-everything` | A plan marked done with deferrals | Close planned, parked, and discovered work; run the test ladder |
 | `/green-repo` | Whole-repo debt cleanup | Drive typecheck, lint, test, and build to green |
 | `/ship-and-observe` | Deploy to production | Verify the live revision, watch the window, roll back if needed |
 | `/feedback-to-closure` | Reports, QA, Sentry | Dedupe into tickets, fix, verify in production |
 | `/plan-mode` | Before coding | Research + approved plan (`/plan` is the host mode switch) |
 | `/commit` · `/pr` · `/fix-issue [#]` | Git flow | Lint and commit · push and open PR · issue to fix to PR |
-| `/debug-issue` · `/review-code` · `/test` | Quality | Runtime evidence · review · route to the matching test skill |
-| `/research` · `/readme` · `/refactor` · `/update-deps` | Maintenance | Doc research · README sync · modular split · safe dep updates |
+| `/review-code` · `/test` | Quality | Review · route to the matching test skill |
+| `/research` · `/readme` · `/refactor` | Maintenance | Doc research · README sync · modular split |
 | `/uiux` · `/readability` · `/responsive-audit` · `/instant-nav` | UI | Design system · reading load · breakpoints · instant navigation |
 | `/deadcode` | Unused files, exports, deps | Knip baseline, then delete by category behind a shrink-only ratchet |
 | `/gtm` · `/gtm-weekly` · `/launch-kit` | Growth | GTM plan and loop · weekly review · launch copy from verified claims |
@@ -150,9 +149,9 @@ source ~/skills/shell-aliases/cursor-helpers.sh
 
 ```
 skills/
-├── skills/             # 167 Agent Skills (SKILL.md each)
+├── skills/             # 161 Agent Skills (SKILL.md each)
 ├── skills-cursor/      # Cursor's built-in skills, ported for Claude Code
-├── commands/           # 63 slash commands
+├── commands/           # 58 slash commands
 ├── commands-portable/  # commands ported to Codex and Gemini
 ├── agents/             # 6 subagents
 ├── hooks/              # Stop hook, Claude Code Notification hook and status line

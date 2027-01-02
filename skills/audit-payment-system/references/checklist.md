@@ -112,7 +112,7 @@ strings across boundaries — never floats. Run only the groups in scope for the
 - **Detect:** `rg -n -i "audit|event.?source|history|append|access.?log|who|actor" -g '*.{ts,js,py,go,sql}' .`
 - **Good:** every state change emits an immutable event; reads/writes of payment data are attributable.
 - **Red flag:** no history table; no access logging on payment/PII reads.
-- **Fix via:** `backend-observability`, `audit-security`.
+- **Fix via:** `backend-observability`.
 
 ### B5 — Schema for scale
 - **What:** time-partitioned transaction/ledger tables (manageable rows/day); indexes for recon queries.
@@ -141,7 +141,7 @@ strings across boundaries — never floats. Run only the groups in scope for the
   ```
 - **Good:** every webhook route verifies the signature with the raw body and a constant-time compare.
 - **Red flag:** webhook handler parses/acts on the body with no verification; signature compared with `==`.
-- **Fix via:** `audit-security`.
+- **Fix via:** `plan-security-audit`.
 
 ### C3 — Event-id dedup + 200-then-process
 - **What:** processed event ids are recorded; the endpoint acks **200 immediately** then processes async.
@@ -250,7 +250,7 @@ strings across boundaries — never floats. Run only the groups in scope for the
   ```
 - **Good:** raw card data never reaches your servers (hosted fields / Elements); only tokens stored/logged.
 - **Red flag (Critical):** any PAN/CVV in code, DB columns, or logs. CVV storage is flatly prohibited.
-- **Fix via:** `audit-security`.
+- **Fix via:** `plan-security-audit`.
 
 ### F2 — Tokenization
 - **Detect:** `rg -n -i "token|payment_method|setup_intent|hosted.?field|elements|vault" -g '*.{ts,js,py,go}' .`
@@ -262,13 +262,13 @@ strings across boundaries — never floats. Run only the groups in scope for the
 - **Detect:** `rg -n -i "sk_live|sk_test|api.?key|secret|whsec_|signing.?secret|rotate" -g '*.{ts,js,py,go,env,yml,yaml}' .`
 - **Good:** keys in a secret manager, rotated; webhook signing secret not in code.
 - **Red flag (Critical):** live secret keys committed; no rotation.
-- **Fix via:** `audit-security`, `plan-secrets-audit`.
+- **Fix via:** `plan-secrets-audit`.
 
 ### F4 — Access audit
 - **Detect:** `rg -n -i "audit.?log|access.?log|who|actor|user_id.*read|trace" -g '*.{ts,js,py,go}' . | rg -i "payment|transaction|card|ledger"`
 - **Good:** every read/write of payment/PII data is attributable.
 - **Red flag:** no access trail on payment data.
-- **Fix via:** `audit-security`, `backend-observability`.
+- **Fix via:** `backend-observability`.
 
 ---
 
@@ -285,7 +285,7 @@ strings across boundaries — never floats. Run only the groups in scope for the
 | Concern | Owner skill |
 |---|---|
 | Per-call timeout/retry/backoff/breaker/idempotency-key mechanics | `audit-resilience` |
-| PAN/CVV handling, webhook auth, secrets, key rotation, access logging, injection | `audit-security` |
+| PAN/CVV handling, webhook auth, secrets, key rotation, access logging, injection | `plan-security-audit` |
 | Ledger schema, money types, append-only constraints, partitioning | `audit-db-schema` |
 | Outbox/saga/breaker *structure* & topology fit | `audit-backend-architecture` |
 | Append-only/immutability & destructive-op safety | `plan-data-integrity` |

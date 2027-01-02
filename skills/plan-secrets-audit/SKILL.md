@@ -185,7 +185,7 @@ Add a pre-commit secret scanner (`create-hook`) so this can't regress.
 - Security spine: credentials layer (**this skill**); cross-hand to
   `plan-rls-audit` for anon-key safety.
 - `create-hook`: pre-commit secret-scanning hook as regression guard.
-- **Execution:** provider dashboards, Vercel/AWS env, `audit-security`.
+- **Execution:** provider dashboards, Vercel/AWS env, `plan-security-audit`.
 - **Verify:** re-scan working tree + history; confirm rotated keys are dead.
 
 > Plan at high effort. Execute after approval at the default effort under `approved-plan-execution.mdc` (no reward hacking, no feature deletion). Rotation is irreversible-ish — the plan says *which* keys; the rule constrains *how* and *in what order*.

@@ -3,8 +3,7 @@ name: workflow-launch-ready
 description: >
   Launch-preparation sweep for a new app or major release. Use when "prepare
   for launch", "launch week", "everything before going live", "is the app
-  launch-ready?", or "pre-launch sweep". Working tree to a PR →
-  workflow-release-prep.
+  launch-ready?", or "pre-launch sweep".
 license: MIT
 metadata:
   chain: "enhance-web-seo enhance-pwa audit-bundle-size audit-i18n workflow-quality-gate deploy-verify iterate-post-launch"
@@ -18,7 +17,7 @@ order and quality-gate NO-GO block `[LOW freedom — run exactly]`.
 The pre-launch sequence. Run once, get the complete picture across SEO, PWA,
 performance, quality, and post-launch monitoring.
 
-Local dirty-tree → merge-ready PR is **`workflow-release-prep`**, not this.
+A local dirty tree that needs a pull request is `workflow-pr`, not this.
 
 Copy this checklist and tick items as you go:
 
@@ -44,14 +43,14 @@ Copy this checklist and tick items as you go:
 > **Scope:** first public launch of a Next.js + Supabase app; single locale; PWA wanted.
 > **Sweep:** SEO + PWA + bundle + quality-gate; skip i18n with a note.
 > **Verdict:** NOT READY — quality-gate NO-GO on missing RLS on `profiles`.
-> **Handoff:** fix RLS, re-run Gate 2, then `deploy-verify`; do not treat this as `workflow-release-prep`.
+> **Handoff:** fix RLS, re-run Gate 2, then `deploy-verify`; do not treat this as opening a pull request.
 
 ## Self-critique before reporting
 
 - Not a PR-prep: local dirty tree was not routed here
 - Skips named: PWA/i18n skipped only when inapplicable, in the table
 - NO-GO blocks launch: quality-gate NO-GO is NOT READY, not "with conditions"
-- Right owner: merge-ready PR → `workflow-release-prep`; npm package → `deploy-npm`
+- Right owner: merge-ready PR → `workflow-pr`; npm package → `deploy-npm`
 
 ---
 
@@ -62,7 +61,7 @@ Copy this checklist and tick items as you go:
 2. PWA          → enhance-pwa        (manifest, service worker, offline, install)
 3. BUNDLE       → audit-bundle-size  (first-load JS ≤ 200 KB goal)
 4. i18n         → audit-i18n         (if multi-locale: natural copy, no hardcoded strings)
-5. QUALITY GATE → workflow-quality-gate (red-team + security + perf + unit tests)
+5. QUALITY GATE → workflow-quality-gate (run it as a stranger and as another user, one verdict)
 6. DEPLOY       → deploy-verify      (post-deploy smoke after the release)
 7. ITERATE      → iterate-post-launch (close loop on day-1 production signals)
 ```
@@ -134,8 +133,8 @@ locales, correct date/number/currency formatting.
 
 > Load the `workflow-quality-gate` skill now and follow it.
 
-This step runs test-red-team, audit-security, audit-performance, and test-unit
-internally. A NO-GO verdict from this step blocks launch.
+This step runs the app as a stranger and as another user, and points to
+test-red-team, audit-performance and test-unit where needed. A NO-GO verdict from this step blocks launch.
 
 Then check the privacy, terms, price and feature claims against the code and the
 changelog. Say whether the main flow has ever worked against the real service.

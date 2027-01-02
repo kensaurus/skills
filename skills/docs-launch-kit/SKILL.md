@@ -33,7 +33,7 @@ Do **not** fire for "write the changelog" alone → `docs-writer`.
 ## Worked example
 
 > **Angle:** "Coding agents call it done when it compiles", not "145 skills".
-> **Evidence:** `complete-everything` state file + `completion-judge` agent exist
+> **Evidence:** `burndown-full` checklist file + `completion-judge` agent exist
 > in `skills/`; 3.6k npm downloads from `npm view`; no star count claimed.
 > **Format:** Show HN title states the mechanism; the first comment says what it
 > does not do. PH tagline ≤60 chars. The r/cursor post leads with the failure.

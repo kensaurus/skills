@@ -1,6 +1,6 @@
 # Every skill, in plain English
 
-_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. Do not edit by hand. **179 skills.**_
+_Generated from each skill's `SKILL.md` by `npm run gen:skill-index`. Do not edit by hand. **173 skills.**_
 
 You do not memorize names. Describe the job in chat and the matching skill runs. Exact trigger phrases are in [CATALOG.md](CATALOG.md); the prefix and stage table is in [CATALOG.md — Skill Taxonomy](CATALOG.md#skill-taxonomy).
 
@@ -10,29 +10,29 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 
 | Family | Count | In one sentence |
 |:-------|------:|:----------------|
-| [Audit — inspect; some then fix](#audit--inspect-some-then-fix-34) | **34** | Check the codebase: security, UX, analytics, IAP, the skill pack |
+| [Audit — inspect; some then fix](#audit--inspect-some-then-fix-33) | **33** | Check the codebase: security, UX, analytics, IAP, the skill pack |
 | [Plan — audit first, change only after you approve](#plan--audit-first-change-only-after-you-approve-23) | **23** | Write a fix plan you approve before any code changes |
 | [Enhance — improve what already exists](#enhance--improve-what-already-exists-25) | **25** | Polish UI, forms, motion, SEO, PWA, email deliverability |
 | [Design — build something new](#design--build-something-new-11) | **11** | Create new UI, APIs, emails, themes from scratch |
 | [Backend — server & data patterns](#backend--server--data-patterns-5) | **5** | Auth, caching, queues, realtime, observability |
 | [Mobile — React Native / Capacitor](#mobile--react-native--capacitor-5) | **5** | RN screens, emulators, Capacitor, App Store prep |
 | [Data — charts & pipelines](#data--charts--pipelines-2) | **2** | Charts, dashboards, ETL / cron jobs |
-| [Docs — write it down clearly](#docs--write-it-down-clearly-6) | **6** | READMEs, PRDs, RFCs with a reader-first voice |
+| [Docs — write it down clearly](#docs--write-it-down-clearly-5) | **5** | READMEs, PRDs, RFCs with a reader-first voice |
 | [Housekeeping — consolidate or clear one drifted register](#housekeeping--consolidate-or-clear-one-drifted-register-5) | **5** | Consolidate one drifted register (gates, backlog, design tokens, dead code) |
-| [Workflows — multi-step recipes](#workflows--multi-step-recipes-22) | **22** | End-to-end recipes (build, fix, ship, green the repo) |
+| [Workflows — multi-step recipes](#workflows--multi-step-recipes-20) | **20** | End-to-end recipes (build, fix, ship, green the repo) |
 | [Test & QA — prove it works](#test--qa--prove-it-works-8) | **8** | Unit, Playwright, visual regression, load, red-team |
 | [Deploy — ship & verify](#deploy--ship--verify-2) | **2** | npm release + post-deploy smoke tests |
-| [Debug — find & fix what's broken](#debug--find--fix-whats-broken-3) | **3** | Errors, Sentry, frontend-backend mismatches |
+| [Debug — find & fix what's broken](#debug--find--fix-whats-broken-2) | **2** | Errors, Sentry, frontend-backend mismatches |
 | [Iterate — close the loop after launch](#iterate--close-the-loop-after-launch-3) | **3** | Post-launch feedback loops and agent-harness iteration |
 | [Mushi Mushi — bug triage helpers](#mushi-mushi--bug-triage-helpers-2) | **2** | Integrate the Mushi Mushi bug-report pipeline |
 | [Protocols — session guardrails](#protocols--session-guardrails-1) | **1** | Keep browser automation from freezing |
 | [Authoring — build skills & MCP](#authoring--build-skills--mcp-2) | **2** | Author new skills or MCP servers |
 | [Third-party (upstream-maintained)](#third-party-upstream-maintained-3) | **3** | Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG) |
-| [Core & cross-cutting](#core--cross-cutting-5) | **5** | Close everything, burndown, research, handoff |
+| [Core & cross-cutting](#core--cross-cutting-4) | **4** | Burndown, research, handoff, `/kenji` |
 | [Cursor IDE skills](#cursor-ide-skills-12) | **12** | Canvas, hooks, rules, PR splitter, CLI helpers |
-| **Total** | **179** |  |
+| **Total** | **173** | 161 in the pack and 12 only for Cursor.  |
 
-### Audit — inspect; some then fix (34)
+### Audit — inspect; some then fix (33)
 
 | Skill | What it does |
 |:------|:-------------|
@@ -64,7 +64,6 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `audit-registry-listing` | Audit where a repo is found: README first screen, npm/PyPI metadata, GitHub topics, social preview, plugin manifests |
 | `audit-resilience` | Read-only production-resilience audit: timeouts, bounded retries, circuit breakers, idempotency, rate limits, graceful degradation, PII in… |
 | `audit-responsive` | Audit and fix layouts at every breakpoint; desktop is not a wide phone |
-| `audit-security` | Audit and fix app code against OWASP (injection, headers, dependencies) |
 | `audit-skill-conflicts` | Audit a skill pack for contradictory directives, overlapping triggers, stale cross-refs and context bloat |
 | `audit-ui-states` | Audit unhappy-path UI states (empty, loading, error, offline, permission, overflow) and plan fixes |
 | `audit-uiux-design-system` | Audit visual-system coherence: tokens, component variants, color, type, spacing, dark mode |
@@ -172,11 +171,10 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `data-pipeline` | Wire ETL, ingestion, cron, and queue jobs with idempotency, atomic writes, data contracts, and dead-letters |
 | `data-visualization` | Build interactive, accessible charts and dashboards with Recharts, D3, or Victory |
 
-### Docs — write it down clearly (6)
+### Docs — write it down clearly (5)
 
 | Skill | What it does |
 |:------|:-------------|
-| `docs-adr` | Create and maintain lightweight Architecture Decision Records as agent-readable decision memory: what was decided, why, and what was… |
 | `docs-coauthor` | Co-author structured documents (specs, PRDs, RFCs, proposals) in three stages: gather context, draft, reader-test |
 | `docs-comparison-pages` | Write honest "X vs Y", "alternatives to X", and "migrate from X" pages from verified facts, each unique and dated for review |
 | `docs-domain-modeling` | Build a project's domain model: a CONTEXT.md glossary and ubiquitous language |
@@ -193,7 +191,7 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `housekeep-files` | Copy-not-move organizer for document trees: hash inventory, dry run, labeled copies, a catalog, every source verified |
 | `housekeep-gates` | Consolidate accreted CI gates, ratchets, and hooks into one required aggregator check |
 
-### Workflows — multi-step recipes (22)
+### Workflows — multi-step recipes (20)
 
 | Skill | What it does |
 |:------|:-------------|
@@ -207,16 +205,14 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `workflow-green-repo` | Drive a repository to a green baseline — typecheck, lint, tests, and build passing from a clean checkout — when fixing is authorized |
 | `workflow-grilling` | Interview the user about a plan, decision, or idea one question at a time until you agree |
 | `workflow-gtm` | Take a shipped repo to market: plan-gtm audit and interview, approval, then measure, message, activate, get found, launch, and a weekly loop |
-| `workflow-housekeep` | Repo maintenance: sync the README, remove dead artifacts, update dependencies safely |
 | `workflow-launch-ready` | Launch-preparation sweep for a new app or major release |
 | `workflow-merge-conflicts` | Resolve an in-progress merge or rebase conflict by tracing each side back to its intent |
 | `workflow-mobile-native-uiux` | Full native UI/UX run on a Capacitor, Expo, or RN app: plumbing, native feel, a11y, device QA, PR |
 | `workflow-onboard` | First-contact orientation for an unfamiliar codebase |
 | `workflow-parallel-agents` | Run multiple agents in parallel via git worktrees, cloud agents, or multi-model comparison |
 | `workflow-pr` | Manage an existing PR lifecycle — review, bot feedback, conflicts, merge |
-| `workflow-quality-gate` | Pre-release quality gate across red-team, security, bundle size, performance, and unit tests |
+| `workflow-quality-gate` | Release go or no-go: run the app as a stranger, as another user and with bad input, then give one verdict with the blockers |
 | `workflow-refactor` | Scoped, behavior-preserving refactor: map dependencies, change structure, run affected tests |
-| `workflow-release-prep` | Take the local working tree to a merge-ready PR against main: review, split if needed, commit, push, open the PR, drive CI green; never… |
 | `workflow-ship-and-observe` | Take merged, green code to a verified, monitored production release |
 | `workflow-spec-tdd` | A spec → plan → TDD loop before writing a line |
 
@@ -240,11 +236,10 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `deploy-npm` | Release an npm package: version, CHANGELOG, publish, verify — `/deploy-npm` only |
 | `deploy-verify` | Post-deploy smoke test across browser, Sentry, Supabase, Langfuse, and the public web |
 
-### Debug — find & fix what's broken (3)
+### Debug — find & fix what's broken (2)
 
 | Skill | What it does |
 |:------|:-------------|
-| `debug-error` | Diagnose one bug with hypotheses and runtime evidence before fixing |
 | `debug-fe-be-integration` | Diagnose frontend↔backend contract failures by tracing one request end to end |
 | `debug-sentry-monitor` | Operate Sentry: triage and fix unresolved issues, cut noise, audit instrumentation, monitor after deploy |
 
@@ -284,12 +279,11 @@ Skills marked `/name only` are user-invoked rituals; `reference only` skills are
 | `thirdparty-ui-ux-pro-max` | Third-party skill — searchable style catalog, palettes, typography, and UX guidelines via Python scripts |
 | `thirdparty-web-interface-guidelines` | Third-party skill — Vercel Web Interface Guidelines compliance (focus, forms, animation, copy) |
 
-### Core & cross-cutting (5)
+### Core & cross-cutting (4)
 
 | Skill | What it does |
 |:------|:-------------|
 | `burndown-full` | Drive a planned mechanical change to 100% repo coverage after a run stopped early |
-| `complete-everything` | Closure mode for one approved plan: finish every open item and connected deferral, verify each acceptance criterion, require… |
 | `handoff` | Compact the current conversation into a handoff document for a fresh agent: state, next steps, suggested skills, gotchas, saved to… — `/handoff` only |
 | `kenji` | Pick and start the right kenji skill from a plain request — `/kenji` only |
 | `research` | Research current practice in official docs and on the web before a non-trivial change: gap analysis and a file-mapped plan, then the change… |

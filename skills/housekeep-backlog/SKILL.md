@@ -16,13 +16,13 @@ Classification, dedup, priority `[HIGH freedom]`.
 Apply-now for the **register only**. You do not implement backlog items
 here. Every `plan-*` skill *creates* parked work; this is the collector.
 **The failure mode is not making the inventory — it goes stale within a
-month and nobody can tell if debt is shrinking.** So this is `docs-adr`
-for parked work: regenerate, diff against the last run, keep stable IDs.
+month and nobody can tell if debt is shrinking.** So this is a register
+of parked work: regenerate, diff against the last run, keep stable IDs.
 
 Prefer `docs/BACKLOG.md`. Use a root `BACKLOG.md` only if the host already
 has one.
 
-Neighbors: `complete-everything`, `burndown-full`, `docs-adr`, `plan-stub-checker`, `workflow-feature-flag`, `workflow-housekeep`, `workflow-release-prep`, `enhance-agent-guardrails`.
+Neighbors: `burndown-full`, `plan-stub-checker`, `workflow-feature-flag`, `enhance-agent-guardrails`.
 
 ## How to reason (every candidate)
 
@@ -63,7 +63,7 @@ The scans are independent and their raw output is long: run them in one read-onl
 - Plan/burndown docs: `docs/`, `plans/`, `plan-*.md`,
   `.cursor/*-state.md`: unchecked `- [ ]`, "Phase N", "out of scope", "Not scheduled", "Still open", "Deferred", "Parked", every ADR whose status is Proposed,
   MATCH/DONE leftovers
-- Closure deferrals: `complete-everything` / `burndown-full` /
+- Closure deferrals: `burndown-full` /
   `completion-judge` recorded as deferred, blocked, or out-of-scope
 - Disabled tests: `.skip` / `.todo` / `xit` / `xdescribe` /
   `@Ignore` / `pytest.mark.skip`
@@ -103,9 +103,9 @@ that row.
 ## Phase 5 — Keep it alive
 
 Re-run diffs: gone markers → closed; new markers → new `BL-`; unchanged
-rows keep ID and history. A scheduled pass fits `workflow-housekeep`.
-High-priority items hand off to `complete-everything` / `burndown-full`.
-Flag debt → `workflow-feature-flag`. Decisions-needed → `docs-adr`.
+rows keep ID and history. A scheduled pass fits a regular repo clean-up.
+High-priority items hand off to `burndown-full`.
+Flag debt → `workflow-feature-flag`. Decisions-needed → a decision record.
 
 ## Self-critique before writing  [LOW freedom — do not skip]
 
@@ -132,5 +132,5 @@ Flag debt → `workflow-feature-flag`. Decisions-needed → `docs-adr`.
 2. BACKLOG.md: index + Recently closed
 3. Newly discovered: the left-behind catch
 4. Verify-done / stale: await confirmation
-5. Handoffs: high → `complete-everything` / `burndown-full`; flags →
-   `workflow-feature-flag`; decisions → `docs-adr`
+5. Handoffs: high → `burndown-full`; flags →
+   `workflow-feature-flag`; decisions → a decision record

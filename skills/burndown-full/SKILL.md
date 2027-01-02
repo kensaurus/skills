@@ -3,8 +3,7 @@ name: burndown-full
 description: >
   Drive a planned mechanical change to 100% repo coverage after a run stopped
   early. Use when "finish the burndown", "it stopped halfway", "apply this
-  everywhere", or "half-migrated". One plan plus deferrals →
-  complete-everything.
+  everywhere", or "half-migrated".
 ---
 
 # Burndown Full
@@ -31,7 +30,7 @@ from-scratch re-search and the zero-hit gate `[LOW freedom — run exactly]`.
 - Fresh search: done is zero hits from scratch, not memory
 - Plan is not the boundary: extras were appended, not ignored
 - No skip: tests/stories/re-exports burned down too
-- Right owner: one approved plan + deferrals → `complete-everything`; inventory → `housekeep-backlog`
+- Right owner: inventory → `housekeep-backlog`
 
 ## What problem this solves
 

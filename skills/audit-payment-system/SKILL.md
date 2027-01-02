@@ -21,7 +21,7 @@ STOP-and-confirm surface — findings feed a human-reviewed remediation run at
 high effort with a fresh-context reviewer (brief it with the objective, this
 report plus the diff as its sources, a read-only boundary, and a condensed
 per-finding verdict as its output). Delegations: per-call resilience → **`audit-resilience`**;
-PCI/secrets/authz → **`audit-security`**; ledger schema → **`audit-db-schema`**;
+PCI/secrets/authz → `plan-security-audit`; ledger schema → **`audit-db-schema`**;
 outbox/saga *structure* → **`audit-backend-architecture`**; append-only
 integrity → **`plan-data-integrity`**; Stripe integration → the Stripe plugin
 skills. This skill owns *payment-domain correctness*.
@@ -155,7 +155,7 @@ Full matrix (control | bites in prod if missing | fix via): [references/matrix.m
 Rules:
 - Evidence or it didn't happen: every verdict cites `file:line` or "searched, none found".
 - N/A rows: one line in total, with the tier as the reason.
-- No double-counting: link per-call resilience to `audit-resilience`, PCI to `audit-security`.
+- No double-counting: link per-call resilience to `audit-resilience`, PCI to `plan-security-audit`.
 - No PoCs: do not write replay, spoof, or card-testing procedures.
 
 ---
@@ -184,7 +184,6 @@ remediation is human-reviewed, runs at high effort, and keeps the `approved-plan
 
 ## Related
 - `audit-resilience` — per-call idempotency keys, timeouts, retry+backoff+jitter, circuit breaker, cancellation
-- `audit-security` — PCI/PAN handling, webhook auth, secrets, key rotation, injection, access logging
 - `audit-db-schema` — double-entry ledger schema, append-only constraints, money types, partitioning
 - `audit-backend-architecture` — outbox/saga/breaker *structure* and topology fit (this skill checks payment *correctness* on top)
 - `plan-data-integrity` — append-only/immutability guarantees and destructive-op safety
@@ -193,7 +192,6 @@ remediation is human-reviewed, runs at high effort, and keeps the `approved-plan
 - `data-pipeline` — reconciliation/settlement ingestion jobs
 - the Stripe plugin skills (`stripe-best-practices`, `connect-recommend`, `upgrade-stripe`) — Stripe-specific integration
 - `audit-monetization-iap` — StoreKit / Play Billing / RevenueCat (not Stripe/web)
-- `complete-everything` — close audited gaps to done with verification (human-reviewed for payment code)
 
 ## Further reading
 

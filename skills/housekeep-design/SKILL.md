@@ -209,5 +209,4 @@ Leave `.cursor/housekeep-design-state.md` as an audit trail unless asked to dele
 - `enhance-agent-guardrails` — deeper guardrail install (hooks, CI gates)
 - `burndown-full` — mechanical repo-wide coverage for the usage migration
 - `enhance-motion` — consolidate motion incoherence as part of the same pass
-- `workflow-housekeep` — the file/dependency counterpart (dead files, README, deps)
 - `design-system` — authoring conventions for the canonical components

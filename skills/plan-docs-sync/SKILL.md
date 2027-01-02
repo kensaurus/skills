@@ -3,7 +3,6 @@ name: plan-docs-sync
 description: >
   Plan-only audit of documentation against actual code behavior. Use when
   "docs drift", "audit documentation", "stale README", or "docs out of date".
-  Decisions/ADRs → docs-adr.
 license: MIT
 effort: high
 ---
@@ -19,7 +18,7 @@ is high. Stay **plan-only**. No rewrites until approved.
 plan corrections. README, CONTRIBUTING, setup/onboarding, API docs, JSDoc/docstrings,
 architecture notes, `.env.example`, CLI `--help`, changelogs. **Audit & plan only.**
 
-Neighbors: `docs-writer`, `workflow-housekeep`, `plan-stub-checker`.
+Neighbors: `docs-writer`, `plan-stub-checker`.
 
 **Loop position:** run **last** in the six-skill plan loop.
 
@@ -101,7 +100,7 @@ Per drift: before/after correction + "what's still accurate here". **Plan only �
 1. evidenced-not-assumed: every drift is doc claim + code path:line (or `[NEEDS VERIFICATION]`)
 2. plan-only: no rewrites; deletions are proposals
 3. phase justified: factual drift before wording polish
-4. right-owner: why-we-chose-X → `docs-adr`; stubs/dead UI → `plan-stub-checker`
+4. right-owner: why-we-chose-X → a decision record; stubs/dead UI → `plan-stub-checker`
 5. no-false-safety: never document invented or aspirational behavior
 
 ---

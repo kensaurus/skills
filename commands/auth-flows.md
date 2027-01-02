@@ -13,7 +13,7 @@ authorization, and treat middleware-as-the-only-gate as a finding even
 after CVE-2025-29927 is patched.
 
 **Read-only — do not patch.** Data-layer RLS stays on `plan-rls-audit`.
-OWASP checklist / inline fixes stay on `audit-security`. Live probes
+A general OWASP check is a separate job. Live probes
 are non-prod only.
 
 The full playbook lives in the **`audit-auth-flows`** skill.

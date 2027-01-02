@@ -48,7 +48,7 @@ access control was present but **logically inverted** — authenticated users bl
 anonymous users granted everything.
 
 This skill is the **audit-and-plan** half of fixing that. Execution is handed to
-`backend-patterns` / `db-migrator` / `audit-security` after you approve each phase.
+`backend-patterns` / `db-migrator` after you approve each phase.
 
 ---
 
@@ -218,7 +218,7 @@ _Audit-only. No SQL runs until each phase is approved._
 - **Phase 1 — Stop active exposure** → `db-migrator` / `backend-patterns` — R1, R2…
 - **Phase 2 — Enforce ownership** → `db-migrator` — H-tier items
 - **Phase 3 — Correctness & perf** → `backend-db-performance` — auth.uid() traps
-- **Phase 4 — Adjacent gates** → `audit-security` — storage, realtime
+- **Phase 4 — Adjacent gates** → `plan-security-audit` — storage, realtime
 
 ## Execution handoff
 Approve a phase to run it. Re-run `plan-rls-audit` after to confirm closure, and
@@ -235,7 +235,7 @@ cross-check with Supabase's security advisor.
 - `plan-secrets-audit`: any exposed `service_role` key found here hands
   straight over (rotation, not relocation).
 - **Execution:** `db-migrator`, `backend-patterns`, `backend-db-performance`,
-  `audit-security`.
+  `plan-security-audit`.
 - **Verify:** Supabase security advisor + a second `plan-rls-audit` pass.
 
 > Plan at high effort. Execute after approval at the default effort under `approved-plan-execution.mdc` (no reward hacking, no feature deletion). The plan says *which* tables are exposed; the rule constrains *how* the migration is allowed to touch them.

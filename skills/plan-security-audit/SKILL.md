@@ -21,7 +21,7 @@ No patches or destructive testing.
 mapped to OWASP Top 10, then remediation plan. **Audit & plan only — no code changes, no
 destructive testing.**
 
-Neighbors: `audit-security`, `test-red-team`, `audit-db-schema`.
+Neighbors: `test-red-team`, `audit-db-schema`.
 
 **Loop:** see `docs/PLAN-LOOPS.md` — after `plan-test-coverage`, parallel with `plan-perf-audit`, before `plan-docs-sync`
 

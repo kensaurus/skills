@@ -50,7 +50,7 @@ item for Phase 5, not a conclusion.
 > **Finding row:** `/api/orders/[id]` | edge+route | critical | matcher
 > excludes /api; no `getUser()` in handler | probe P5-a got 200 logged out.
 
-Neighbors: `audit-security`, `plan-security-audit`, `plan-secrets-audit`, `plan-privacy-compliance`, `backend-patterns`, `test-exploratory`.
+Neighbors: `plan-security-audit`, `plan-secrets-audit`, `plan-privacy-compliance`, `backend-patterns`, `test-exploratory`.
 
 ---
 

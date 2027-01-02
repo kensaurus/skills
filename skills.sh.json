@@ -9,7 +9,6 @@
         "kenji",
         "workflow-onboard",
         "workflow-green-repo",
-        "complete-everything",
         "workflow-build-feature"
       ]
     },
@@ -45,7 +44,6 @@
         "audit-registry-listing",
         "audit-resilience",
         "audit-responsive",
-        "audit-security",
         "audit-skill-conflicts",
         "audit-ui-states",
         "audit-uiux-design-system",
@@ -164,7 +162,6 @@
       "title": "Docs",
       "description": "Write it down clearly.",
       "skills": [
-        "docs-adr",
         "docs-coauthor",
         "docs-comparison-pages",
         "docs-domain-modeling",
@@ -195,7 +192,6 @@
         "workflow-git-commit",
         "workflow-grilling",
         "workflow-gtm",
-        "workflow-housekeep",
         "workflow-launch-ready",
         "workflow-merge-conflicts",
         "workflow-mobile-native-uiux",
@@ -203,7 +199,6 @@
         "workflow-pr",
         "workflow-quality-gate",
         "workflow-refactor",
-        "workflow-release-prep",
         "workflow-ship-and-observe",
         "workflow-spec-tdd"
       ]
@@ -234,7 +229,6 @@
       "title": "Debug",
       "description": "Find and fix what is broken.",
       "skills": [
-        "debug-error",
         "debug-fe-be-integration",
         "debug-sentry-monitor"
       ]

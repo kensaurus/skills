@@ -130,7 +130,7 @@ load it and work through the applicable rows.
 
 | # | Pattern | Tier | This audit checks (structural) | Fix via |
 |---|---|---|---|---|
-| 1 | **API gateway** | T1+ | Auth, rate-limit, CORS, transform, logging, monitoring, caching enforced in **one** edge layer, not per-route copy-paste | `backend-patterns`, `audit-security` |
+| 1 | **API gateway** | T1+ | Auth, rate-limit, CORS, transform, logging, monitoring, caching enforced in **one** edge layer, not per-route copy-paste | `backend-patterns` |
 | 2 | **BFF / API composition** | T1+ | Per-client shaping vs. one general API; over/under-fetch; who owns aggregation; federation at 5+ teams | `backend-patterns`, `design-api` |
 | 3 | **Circuit breaker** | T1+ | A breaker exists around downstream calls (presence/architecture only) | `audit-resilience` → `backend-patterns` |
 | 4 | **Bulkhead** | T2+ | Per-dependency resource pools; one slow dep can't exhaust shared pool | `backend-patterns` |
@@ -141,9 +141,9 @@ load it and work through the applicable rows.
 | 9 | **Hexagonal / ports-and-adapters** | T1+ | Domain logic isolated from framework/IO behind ports; adapters swappable; testable without infra | `workflow-refactor`, `backend-patterns` |
 | 10 | **Anti-corruption layer** | T2+ | 3rd-party/legacy models translated at the boundary, not leaked into the domain | `backend-patterns` |
 | 11 | **Strangler-fig migration** | any (if legacy) | Incremental replacement behind a façade vs. big-bang rewrite | `workflow-refactor` |
-| 12 | **Sidecar / service mesh** | T3 | mTLS, retries, L7 policy via mesh; prefer **ambient/sidecarless** for net-new; not hand-rolled per service | `backend-patterns`, `audit-security` |
+| 12 | **Sidecar / service mesh** | T3 | mTLS, retries, L7 policy via mesh; prefer **ambient/sidecarless** for net-new; not hand-rolled per service | `backend-patterns` |
 | 13 | **Cell-based architecture** | T3 (scale) | Blast-radius isolation, shared-nothing cells, cell-scoped routing/identity | `backend-patterns` |
-| 14 | **Zero-trust / mTLS / service identity** | T2+ | Service-to-service auth, no implicit trust inside the network | `audit-security` |
+| 14 | **Zero-trust / mTLS / service identity** | T2+ | Service-to-service auth, no implicit trust inside the network | `plan-security-audit` |
 | 15 | **Distributed tracing + SLOs** | T1+ | OpenTelemetry trace/correlation IDs across hops; RED/USE metrics; SLOs/error budgets | `backend-observability` |
 | 16 | **Contract alignment** | T1+ | Client and server agree on fields, limits and error codes; consumer-driven contract tests (Pact/OpenAPI) from T2 | `test-unit`, `audit-fe-api` |
 
@@ -239,9 +239,7 @@ recommending a service split that yields a **distributed monolith** (shared DB +
 - `audit-resilience` — per-call runtime resilience (timeouts, retry+backoff+jitter, idempotency keys, cancellation, PII); this audit defers those to it
 - `backend-patterns` — implement the architecture: gateway, BFF, outbox, saga, bulkhead, hexagonal (see its `references/architecture-patterns.md`)
 - `design-api` — API contract, versioning, error shapes, pagination
-- `audit-security` — auth, CORS, rate-limit-as-abuse-control, mTLS/zero-trust, injection
 - `backend-observability` — tracing, correlation IDs, RED/USE metrics, SLOs, PII redaction
 - `audit-db-schema` — the data-model side of CQRS / event sourcing / outbox tables / db-per-service
 - `backend-db-performance` — cache-aside, query optimization, read replicas for hot paths
 - `workflow-refactor` — hexagonal restructure and strangler-fig migration; modular-monolith boundaries
-- `complete-everything` — close the audited gaps to done with verification

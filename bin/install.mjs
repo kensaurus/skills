@@ -169,6 +169,7 @@ const BOOLEAN_FLAGS = [
   'help', 'h', 'auto', 'cursor', 'claude', 'codex', 'codex-prompts', 'gemini', 'antigravity', 'all',
   'clean', 'mirror', 'force', 'no-backup', 'prune', 'list-profiles', 'link', 'dry-run', 'verify',
   'uninstall', 'yes', 'verbose', 'quiet', 'q', 'no-agents-mirror',
+  'with-rules', 'no-rules', 'with-extras', 'no-extras', 'with-cursor-skills',
 ];
 const VALUE_FLAGS = ['only', 'skill', 'profile', 'recommend'];     // need a value
 const OPTIONAL_VALUE_FLAGS = ['restore', 'typecheck-hook'];        // may take one
@@ -268,8 +269,20 @@ Flags:
   --all               Target all four supported tools in one run.
   --clean, --mirror   Wipe managed dirs first so target paths exactly mirror this repo.
   --no-backup         Skip the timestamped backup taken before a --clean wipe.
+  --with-rules, --no-rules
+                      Add or leave out the working rules. They load in every chat.
+  --with-extras, --no-extras
+                      Add or leave out the scripts that run by themselves: a check
+                      before the agent stops, a desktop notice, a status line.
+                      Without these flags the installer asks on a terminal. With
+                      nobody to ask, it leaves both out and prints the command
+                      that adds them. Your answer is kept for updates.
+  --with-cursor-skills
+                      With --claude: also add the skills written for Cursor.
   --only <csv>        Limit to a subset of: skills, commands, agents, rules, hooks,
-                      statusline (Claude Code only).
+                      statusline (Claude Code only). Naming rules, hooks or
+                      statusline here counts as a yes. With --uninstall: rules,
+                      or hooks,statusline, to remove only that part.
   --skill <name>      Install a single skill (implies --only skills). Wins over --profile.
   --profile <csv>     Install only the named profiles' skills from skills/, plus core.
                       Names come from profiles.json; all installs everything.
@@ -310,8 +323,9 @@ Flags:
                       those agents. Installs before 2.11.0 have no record, so
                       it goes by name and content. Text it did not write is
                       copied to ~/.kenji/kept before it is removed.
-  --yes               Apply --uninstall without asking.
-  --verbose           With --uninstall, list every path in the plan. With an install,
+  --yes               Do not ask: an install takes the recommended answers (rules
+                      and extras yes), and --uninstall goes ahead.
+  --verbose           With --uninstall or --dry-run, list every path. With an install,
                       also show how much room the skill names take in Claude Code.
   --quiet             Suppress install logs (errors still print).
   --no-agents-mirror  Write nothing to ~/.agents/skills: Cursor's skills go to
@@ -324,8 +338,8 @@ What gets installed (Cursor):
   ~/.cursor/skills/       ← only with --no-agents-mirror; older pack copies are moved out
   ~/.cursor/commands/     ← slash commands
   ~/.cursor/agents/       ← subagent definitions
-  ~/.cursor/rules/        ← project rules starter pack
-  ~/.cursor/hooks.json    ← merged completion stop hook (preserves existing hooks)
+  ~/.cursor/rules/        ← working rules, if you say yes
+  ~/.cursor/hooks.json    ← completion stop hook, if you say yes (your hooks are kept)
   ~/.cursor/mcp.json      ← MCP server template (only if missing; never overwritten)
 
 What gets installed (Claude Code, with --claude or --all):
@@ -333,10 +347,12 @@ What gets installed (Claude Code, with --claude or --all):
   ~/.claude/commands/     ← custom slash commands (a name that is also a skill is
                             skipped: Claude Code lets the skill win)
   ~/.claude/agents/       ← subagent definitions
-  ~/.claude/rules/        ← rules (.mdc installed as .md)
-  ~/.claude/kenji-hooks/  ← completion-gate.mjs, notify.mjs, statusline.mjs
-  ~/.claude/settings.json ← merged: completion Stop hook, desktop Notification hook,
-                            statusLine (only if you have none), and
+  ~/.claude/rules/        ← working rules, if you say yes
+  ~/.claude/kenji-hooks/  ← if you say yes to the extras: completion-gate.mjs,
+                            notify.mjs, statusline.mjs
+  ~/.claude/settings.json ← merged, with the extras: completion Stop hook, desktop
+                            Notification hook, statusLine (only if you have none);
+                            always:
                             skillListingBudgetFraction (only if unset, and not
                             set with --profile: a smaller listing fits the
                             default). Your other settings and hooks are kept.
@@ -344,11 +360,12 @@ What gets installed (Claude Code, with --claude or --all):
 What gets installed (Codex CLI / Gemini CLI, with --codex, --gemini or --all):
   ~/.agents/skills/       ← skills: the user skills directory both tools read
                             (one shared copy; same set as the Cursor mirror)
-  ~/.codex/AGENTS.md      ← rules merged into one context file (auto-loaded)
+  ~/.codex/AGENTS.md      ← two rules, in a marked block under your own text, if
+                            you say yes
   ~/.codex/prompts/       ← only with --codex-prompts: portable commands as custom
                             prompts. Codex CLI removed custom prompts in 0.117.0
                             and uses the skills instead. Existing files are kept.
-  ~/.gemini/GEMINI.md     ← rules merged into one context file (auto-loaded)
+  ~/.gemini/GEMINI.md     ← the same block, if you say yes
   ~/.gemini/commands/     ← portable commands as TOML commands
   Subagents are not written for these tools.
   Existing AGENTS.md/GEMINI.md is backed up (.bak-<stamp>) before an update.
@@ -606,6 +623,22 @@ function startLedger() {
 }
 
 const isGeneratedRules = (buf) => /^<!-- Generated by (cursor-)?kenji/.test(buf.toString('utf8'));
+/** This pack's rules, alone in a file or under the user's own text. */
+const hasRulesBlock = (buf) => /<!-- Generated by (cursor-)?kenji/.test(buf.toString('utf8'));
+const RULES_END = '<!-- End of the kenji rules. Text outside this block is yours. -->';
+/** The user's own part of an AGENTS.md or GEMINI.md that holds this pack's
+ *  rules. `whole` is false for a file that has the start mark and no end mark. */
+function splitRules(text) {
+  const start = /<!-- Generated by (?:cursor-)?kenji/.exec(text);
+  if (!start) return { ours: false, own: text, whole: true };
+  const end = text.indexOf(RULES_END, start.index);
+  // Only the blank lines the installer put there go, as many as are left.
+  const own = text.slice(0, start.index).replace(/(?:\r?\n){1,2}$/, '');
+  if (end === -1) return { ours: true, own, whole: false };
+  const after = text.slice(end + RULES_END.length).replace(/^\r?\n/, '');
+  const gap = own && after && !/\n$/.test(own) ? '\n' : '';
+  return { ours: true, own: own + gap + after, whole: true };
+}
 
 /** `src`: what an 'item' is copied from, kept only while the copy is pending. */
 function track(p, kind, { backupOf, edited, src } = {}) {
@@ -626,7 +659,7 @@ function track(p, kind, { backupOf, edited, src } = {}) {
       if (!gone && (!known.pending || known.existed || onlyFromPack(key, known))) return;
     } else {
       const cur = known.pending && kind === 'merged' && existsSync(key) ? readFileSync(key) : null;
-      if (!cur || sha(cur) === known.wrote || isGeneratedRules(cur)) return;
+      if (!cur || sha(cur) === known.wrote || hasRulesBlock(cur)) return;
     }
   }
   const entry = { kind, existed: false };
@@ -712,7 +745,7 @@ function foreignFiles(p, e) {
 
 /** Copy these files of `p` to ~/.kenji/kept. Returns where they are. */
 const setAsideNow = [];
-function setAside(p, rels) {
+function setAside(p, rels, { quiet = false } = {}) {
   if (!rels.length) return null;
   let to = keptPath(p);
   for (let n = 2; lstatOrNull(to); n++) to = `${keptPath(p)}.${n}`;
@@ -721,7 +754,7 @@ function setAside(p, rels) {
     // The text, also when `p` is a link: the write goes through it.
     cpSync(realpathSync(inside(p, rel)), inside(to, rel));
   }
-  setAsideNow.push(p);
+  if (!quiet) setAsideNow.push(p);
   return to;
 }
 
@@ -801,13 +834,18 @@ function forgetItem(p) {
 }
 
 /** Remove an item that carries one of this pack's names. What is not this
- *  pack's is recorded and copied first, like one that an install replaces. */
-function takeOut(p) {
+ *  pack's is recorded and copied first, like one that an install replaces.
+ *  `keepAll`: also copy what is this pack's, for an item that has no successor. */
+function takeOut(p, { keepAll = false } = {}) {
   const src = [`skills/${basename(p)}`, `skills-cursor/${basename(p)}`].map((x) => resolve(__dir, x)).find((x) => existsSync(x));
   track(p, 'item', { src });
   keepOriginal(p);
   const link = lstatOrNull(p)?.isSymbolicLink();
-  if (!link) setAside(p, foreignFiles(p, ledger?.paths[resolve(p)]));
+  if (!link) {
+    const e = ledger?.paths[resolve(p)];
+    if (keepAll && !e?.kept) setAside(p, walkOwn(p).files, { quiet: true });
+    else setAside(p, foreignFiles(p, e));
+  }
   rmSync(p, link ? { force: true } : { recursive: true, force: true });
   forgetItem(p);
 }
@@ -941,6 +979,38 @@ function pruneRenamedSkills(skillsDest, label) {
   }
 }
 
+/** Left the pack in 3.0.0: each lost two blind comparisons with the plain model
+ *  and won none (ADR-0030, docs/PROOF.md). An update moves the user's copy to
+ *  ~/.kenji/kept, edits included. */
+const RETIRED = {
+  skills: ['audit-security', 'complete-everything', 'debug-error', 'docs-adr', 'workflow-housekeep', 'workflow-release-prep'],
+  commands: ['adr.md', 'complete-everything.md', 'debug-issue.md', 'release-prep.md', 'update-deps.md'],
+};
+
+const retiredNow = new Set();
+function pruneRetired(dest, group, label) {
+  if (skillName || (onlyGroups && !onlyGroups.has(group)) || !dest) return;
+  // A preview has no record of its own: it reads the one there is.
+  const record = ledger ?? readLedger() ?? { paths: {}, older: olderInstallBases() };
+  for (const name of RETIRED[group]) {
+    const stale = join(dest, name);
+    if (!lstatOrNull(stale)) continue;
+    // The name alone does not make it this pack's.
+    // An entry that only holds what the user had there before is no install.
+    const e = record.paths[resolve(stale)];
+    const recorded = Boolean(e) && !((e.kept || e.linkTo) && e.files && !Object.keys(e.files).length);
+    if (!recorded && !underAny(resolve(stale), record.older)) continue;
+    // Once only: a copy the user put back is theirs. One that is on record again
+    // came from an older release of this pack, so it goes again.
+    if (!recorded && record.retired?.includes(resolve(stale))) continue;
+    if (isDryRun) { console.log(`  [dry-run] move ${label} ${group.slice(0, -1)} ${basename(name, '.md')}, which left this pack, to ${KEPT_ROOT}`); continue; }
+    takeOut(stale, { keepAll: true });
+    ledger.retired = union(ledger.retired, [resolve(stale)]);
+    flushLedger();
+    retiredNow.add(group === 'skills' ? name : `/${basename(name, '.md')}`);
+  }
+}
+
 /** Old rule file → new rule file. Pruned in ~/.cursor/rules (.mdc) and
  *  ~/.claude/rules (.md) on merge installs, mirroring RENAMED_SKILLS. */
 const RENAMED_RULES = {
@@ -957,6 +1027,16 @@ function pruneRenamedRules(rulesDest, label, { renameMdc = false } = {}) {
     setAside(stale, foreignFiles(stale, ledger?.paths[resolve(stale)]));
     rmSync(stale, { force: true });
     forgetItem(stale);
+  }
+  // Rules that stopped going to Claude Code (ADR-0030).
+  if (renameMdc && part.rules.has('claude')) {
+    for (const name of CLAUDE_RULES_EXCLUDE) {
+      const stale = join(rulesDest, name.replace(/\.mdc$/, '.md'));
+      const mine = ledger?.paths[resolve(stale)];
+      if (!mine || !existsSync(stale)) continue;
+      if (isDryRun) { console.log(`  [dry-run] remove ${label} rule ${basename(stale)}: it is for Cursor`); continue; }
+      takeOut(stale);
+    }
   }
   // Per-project rule bundles that older installers copied into the global rules
   // dir, where their always/glob rules fire in every project. Only files this
@@ -1291,6 +1371,173 @@ if (wantPrune && !doPrune && !isVerifyOnly) {
   console.log('  --prune does nothing here: it needs --profile with a profile other than all, and the skills group.');
 }
 
+// ---- two parts the user decides about (ADR-0030) ----------------------------
+// The rules are read in every session and the extras run scripts, so neither
+// goes in without a yes: an answer, a flag, or an install that has them
+// already. Skills, commands and subagents do nothing until they are used.
+const PARTS = { rules: ['rules'], extras: ['hooks', 'statusline'] };
+const PART_TOOLS = { rules: ['cursor', 'claude', 'codex', 'gemini'], extras: ['cursor', 'claude'] };
+const TOOL_NAMES = { cursor: 'Cursor', claude: 'Claude Code', codex: 'Codex CLI', gemini: 'Gemini CLI' };
+/** Group → tools it is installed for in this run. */
+const part = { rules: new Set(), hooks: new Set(), statusline: new Set() };
+/** What to tell the user about each part: tool lists by what was decided. */
+const partNote = { rules: {}, extras: {} };
+// Cursor's search tools, and a fallback for when they hang: of no use here.
+const CLAUDE_RULES_EXCLUDE = new Set(['shell-first-search.mdc']);
+
+const ruleNames = () => readdirSync(resolve(__dir, 'rules')).filter((n) => n.endsWith('.mdc'));
+function noteChoice(into, name, tool, value) {
+  into.choices ??= {};
+  into.choices[name] ??= {};
+  if (value) into.choices[name][tool] = value;
+  else delete into.choices[name][tool];
+}
+
+/** Is this group already installed for the tool, by this pack? */
+function hasGroup(group, tool, saved) {
+  const base = { cursor: cursorBase, claude: claudeBase, codex: codexBase, gemini: geminiBase }[tool];
+  const text = (p) => { try { return readFileSync(p, 'utf8'); } catch { return ''; } };
+  if (group === 'rules') {
+    if (tool === 'codex' || tool === 'gemini') return hasRulesBlock(text(join(base, tool === 'codex' ? 'AGENTS.md' : 'GEMINI.md')));
+    const there = ruleNames().map((n) => join(base, 'rules', tool === 'claude' ? n.replace(/\.mdc$/, '.md') : n)).filter((p) => existsSync(p));
+    // One file may share a name by chance; two are this pack's.
+    return there.length > 1 || there.some((p) => saved?.paths[resolve(p)]);
+  }
+  const config = text(join(base, tool === 'claude' ? 'settings.json' : 'hooks.json'));
+  const script = (name) => existsSync(join(base, HOOK_DIR, name));
+  if (group === 'statusline') return tool === 'claude' && (MANAGED_STATUSLINE.test(config) || script('statusline.mjs'));
+  return MANAGED_GATE.test(config) || MANAGED_NOTIFY.test(config) || script('completion-gate.mjs') || existsSync(join(base, LEGACY_HOOK_DIR));
+}
+
+/** Roughly what the rules cost in every session, for the tool that reads most. */
+function rulesTokens(tools) {
+  const size = (n) => statSync(resolve(__dir, 'rules', n)).size;
+  const front = (n) => readFileSync(resolve(__dir, 'rules', n), 'utf8').split('\n---')[0];
+  const read = {
+    cursor: () => ruleNames().filter((n) => /alwaysApply: true/.test(front(n))),
+    claude: () => ruleNames().filter((n) => !CLAUDE_RULES_EXCLUDE.has(n) && !/^paths:/m.test(front(n))),
+    codex: () => ruleNames().filter((n) => !RULES_EXCLUDE.has(n)),
+  };
+  read.gemini = read.codex;
+  const most = Math.max(...tools.map((t) => read[t]().reduce((sum, n) => sum + size(n), 0)));
+  return tokenText(most);
+}
+
+/** Claude Code itself counts 3 characters a token for current models (ADR-0010). */
+const tokenText = (chars) => `about ${(Math.ceil(chars / 300) * 100).toLocaleString('en-US')} tokens`;
+
+/** What the one-line descriptions of the chosen skills add to each session. */
+function descriptionTokens() {
+  const fronts = agentsSkillItems().map((it) => [it.outName, readFileSync(join(it.itemSrc, 'SKILL.md'), 'utf8').replace(/\r\n/g, '\n').split('\n---')[0]]);
+  const length = ([name, front]) => name.length + (/^description:([\s\S]*?)(?=\n[\w-]+:|$(?![\s\S]))/m.exec(front)?.[1].replace(/\s+/g, ' ').length ?? 0) + 4;
+  return tokenText(fronts.filter(([, front]) => !/^disable-model-invocation:\s*true/m.test(front)).reduce((sum, f) => sum + length(f), 0));
+}
+
+const listText = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
+const toolText = (tools) => listText(tools.map((t) => TOOL_NAMES[t]));
+const PART_TEXT = {
+  rules: (tools) => [
+    `Rules for ${toolText(tools)}: short instructions the agent reads in every session (${rulesTokens(tools)}).`,
+    'They tell it to test its work before it says "done", and to ask before it changes a live site or its data.',
+    'They apply in all your projects. A project’s own instructions win over them.',
+  ],
+  extras: (tools) => (tools.includes('claude')
+    ? [
+      `Helpers for ${toolText(tools)}: small scripts that run on this computer. They send nothing anywhere.`,
+      'Stop check: keeps the agent working until its checklist is done, only while it runs /burndown-full.',
+      'Desktop alerts: tell you when Claude Code needs an answer. Status line: shows model, cost and usage.',
+    ]
+    : [
+      'Stop check for Cursor: a small script that runs on this computer and sends nothing anywhere.',
+      'It keeps the agent working until its checklist is done, only while it runs /burndown-full.',
+    ]),
+};
+const PART_FLAG = { rules: 'rules', extras: 'extras' };
+const PART_REMOVE = { rules: '--uninstall --only rules', extras: '--uninstall --only hooks,statusline' };
+
+async function chooseParts() {
+  const saved = readLedger();
+  const person = process.env.KENJI_TEST_TTY === '1' || Boolean(process.stdin.isTTY && process.stdout.isTTY && !process.env.CI);
+  const canAsk = person && !has('quiet', 'q') && !isDryRun && !isVerifyOnly;
+  const questions = [];
+  for (const [name, groups] of Object.entries(PARTS)) {
+    const note = partNote[name];
+    const put = (key, tool) => (note[key] ??= []).push(tool);
+    for (const tool of PART_TOOLS[name].filter((t) => targets.has(t))) {
+      const mine = groups.filter((g) => g !== 'statusline' || tool === 'claude');
+      const add = (list) => { for (const g of list) part[g].add(tool); };
+      if (onlyGroups) {
+        const named = mine.filter((g) => onlyGroups.has(g));
+        add(named);
+        if (named.length) put('named', tool);
+        continue;
+      }
+      const present = mine.filter((g) => hasGroup(g, tool, saved));
+      if (has(`no-${name}`)) { put(present.length ? 'left' : 'no', tool); continue; }
+      if (has(`with-${name}`)) { add(mine); put('yes', tool); continue; }
+      if (saved?.choices?.[name]?.[tool] === 'no') { put(present.length ? 'left' : 'before', tool); continue; }
+      if (present.length) { add(present); put('updated', tool); continue; }
+      // A check asks nothing, so a yes there adds nothing to look for.
+      if (has('yes') && !isVerifyOnly) { add(mine); put('yes', tool); continue; }
+      put('open', tool);
+    }
+    if (note.open && canAsk) questions.push(name);
+  }
+  if (!questions.length) return;
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  const lines = rl[Symbol.asyncIterator]();
+  console.log(`\n${questions.length === 1 ? 'One part is' : 'Two parts are'} your choice. You can add or remove ${questions.length === 1 ? 'it' : 'them'} later.`);
+  for (const name of questions) {
+    const tools = partNote[name].open;
+    console.log(`\n${PART_TEXT[name](tools).join('\n')}`);
+    let yes;
+    while (yes === undefined) {
+      process.stdout.write(`Add ${name === 'rules' ? 'the rules' : tools.includes('claude') ? 'the helpers' : 'the stop check'}? Recommended: yes. [Y/n] `);
+      const { value, done } = await lines.next();
+      if (done) {
+        console.log('\nStopped. Nothing was installed or changed.');
+        process.exit(1);
+      }
+      const answer = value.trim().toLowerCase();
+      if (['', 'y', 'yes'].includes(answer)) yes = true;
+      else if (['n', 'no'].includes(answer)) yes = false;
+      else console.log('Please type y or n.');
+    }
+    if (yes) for (const tool of tools) for (const g of PARTS[name]) if (g !== 'statusline' || tool === 'claude') part[g].add(tool);
+    partNote[name][yes ? 'yes' : 'no'] = [...(partNote[name][yes ? 'yes' : 'no'] ?? []), ...tools];
+    delete partNote[name].open;
+  }
+  rl.close();
+  console.log('');
+}
+
+/** Remember a no, so an update does not ask again, and forget it after a yes. */
+function saveChoices() {
+  if (!ledger) return;
+  for (const name of Object.keys(PARTS)) {
+    for (const tool of [...(partNote[name].no ?? []), ...(partNote[name].left ?? [])]) noteChoice(ledger, name, tool, 'no');
+    for (const tool of [...(partNote[name].yes ?? []), ...(partNote[name].named ?? [])]) noteChoice(ledger, name, tool, null);
+  }
+}
+
+/** One line per part for the end of a run. */
+function partLines() {
+  const lines = [];
+  const run = 'npx @kensaurus/skills@latest';
+  const flagsOf = (tools) => tools.map((t) => ` --${t}`).join('');
+  const what = (name, tools) => (name === 'rules' ? 'The rules' : tools.includes('claude') ? 'The stop check, desktop alerts and status line' : 'The stop check');
+  for (const name of Object.keys(PARTS)) {
+    const n = partNote[name];
+    const remove = `Remove: ${run} ${PART_REMOVE[name]}`;
+    if (n.updated) lines.push(`${what(name, n.updated)} from your earlier install ${isDryRun ? 'would be' : 'were'} updated for ${toolText(n.updated)}. ${remove}`);
+    if (n.yes && !isDryRun) lines.push(`${what(name, n.yes)}: on for ${toolText(n.yes)}. ${remove}`);
+    if (n.left) lines.push(`${what(name, n.left)} from an earlier install are still on for ${toolText(n.left)}. You said no to them, so they were not updated. ${remove}`);
+    if (n.open && !isDryRun) lines.push(`Left out, because this run could not ask you. ${PART_TEXT[name](n.open)[0]}\n  Recommended. Add: ${run}${flagsOf(n.open)} --with-${PART_FLAG[name]}`);
+    if (n.no || n.before) lines.push(`${what(name, n.no ?? n.before)}: not installed for ${toolText([...(n.no ?? []), ...(n.before ?? [])])}, as you chose. Add: ${run}${flagsOf([...(n.no ?? []), ...(n.before ?? [])])} --with-${PART_FLAG[name]}`);
+  }
+  return lines;
+}
+
 /** Directory names in skills/: the only skills a profile filters or prunes. */
 let packSkillDirCache = null;
 function packSkillDirNames() {
@@ -1454,10 +1701,11 @@ const shadowedCommandNames = () => (shadowedCommandCache ??= new Set(
   dualSkillCommandNames().filter((n) => !profileSkills || !packSkillDirNames().has(n) || profileSkills.has(n)),
 ));
 
-function listInstallItems({ renameMdc = false, skipCursorBuiltins = false, skipShadowedCommands = false, skipSkills = false } = {}) {
+function listInstallItems({ tool = null, renameMdc = false, skipCursorBuiltins = false, skipShadowedCommands = false, skipSkills = false } = {}) {
   const items = [];
   for (const { src, dest } of DIRS) {
     if (skipSkills && dest === 'skills') continue;
+    if (dest === 'rules' && !part.rules.has(tool)) continue;
     const srcPath = resolve(__dir, src);
     if (!existsSync(srcPath)) continue;
     for (const item of readdirSync(srcPath)) {
@@ -1471,6 +1719,8 @@ function listInstallItems({ renameMdc = false, skipCursorBuiltins = false, skipS
       ) {
         continue;
       }
+      if (src === 'skills-cursor' && tool === 'claude' && item !== skillName && !useLink && !cursorPortWanted(item)) continue;
+      if (dest === 'rules' && tool === 'claude' && CLAUDE_RULES_EXCLUDE.has(item)) continue;
       const itemSrc = join(srcPath, item);
       const isDir = statSync(itemSrc).isDirectory();
       if (profileSkills) {
@@ -1489,6 +1739,28 @@ function listInstallItems({ renameMdc = false, skipCursorBuiltins = false, skipS
   }
   return items;
 }
+
+/** Cursor's own twelve skills go to Claude Code only when asked for, or when an
+ *  earlier release put them there, so an update never leaves an old copy. */
+let cursorPorts = null;
+function cursorPortWanted(name) {
+  if (has('with-cursor-skills')) return true;
+  if (!cursorPorts) {
+    const saved = readLedger();
+    const dir = join(claudeBase, 'skills');
+    const older = !saved && olderInstallBases().includes(resolve(claudeBase));
+    cursorPorts = new Set([...CURSOR_MANAGED_BUILTIN_SKILLS].filter((n) => existsSync(join(dir, n)) && (older || saved?.paths[resolve(join(dir, n))])));
+  }
+  return cursorPorts.has(name);
+}
+
+/** What the install puts at one tool, for the messages. */
+function countItems(items) {
+  const n = (dest) => items.filter((it) => it.dest === dest).length;
+  return { skills: n('skills'), commands: n('commands'), agents: n('agents'), rules: n('rules') };
+}
+const countText = (c) => [[c.skills, 'skill'], [c.commands, 'command'], [c.agents, 'subagent']]
+  .filter(([n]) => n).map(([n, word]) => `${n} ${word}${n === 1 ? '' : 's'}`).join(', ');
 
 function recordVerify(src, dest, label) {
   const match = treesMatch(src, dest);
@@ -1665,16 +1937,17 @@ function checkClaudeHookRegistration() {
 
 // Same condition as the install: hooks are written unless --only leaves them out.
 function checkHookRegistration() {
-  if (onlyGroups && !onlyGroups.has('hooks')) return false;
-  if (wantCursor) checkCursorHookRegistration();
-  if (wantClaude) checkClaudeHookRegistration();
-  return wantCursor || wantClaude;
+  if (part.hooks.has('cursor')) checkCursorHookRegistration();
+  if (part.hooks.has('claude')) checkClaudeHookRegistration();
+  return part.hooks.size > 0;
 }
 
 // ---- placement helper (copy or symlink) ------------------------------------
 let linkFallbacks = 0;
+/** One path of a preview. There are hundreds, so they need --verbose. */
+function dryPath(line) { if (has('verbose')) console.log(`  [dry-run] ${line}`); }
 function place(src, dest, isDir) {
-  if (isDryRun) { console.log(`  [dry-run] ${useLink ? 'link' : 'copy'} ${src} → ${dest}`); return; }
+  if (isDryRun) { dryPath(`${useLink ? 'link' : 'copy'} ${src} → ${dest}`); return; }
   track(dest, 'item', { src });
   keepOriginal(dest);
   const e = ledger?.paths[resolve(dest)];
@@ -1762,7 +2035,7 @@ function installDirs(base, opts = {}) {
     place(it.itemSrc, join(destPath, it.outName), it.isDir);
     if (it.isDir) copiedDirs++; else copiedFiles++;
   }
-  return { copiedDirs, copiedFiles };
+  return { copiedDirs, copiedFiles, counts: countItems(listInstallItems(opts)) };
 }
 
 // ============================================================================
@@ -1771,7 +2044,7 @@ function installDirs(base, opts = {}) {
 // Gemini's user-tier alias, which wins over ~/.gemini/skills). Each also reads
 // one global context file. So we map:
 //   skills/            → ~/.agents/skills (one shared copy, installSharedAgentsSkills)
-//   rules/ (minus the skill-routing index) → one merged Markdown file
+//   rules/ (minus the ones for another tool) → one block in the context file
 //   commands-portable/ → per-tool custom prompt/command files
 // Subagents are not written: neither tool loads this pack's agent format.
 // ============================================================================
@@ -1787,15 +2060,12 @@ function detectTools() {
   return found;
 }
 
-// Rules merged into the global context file. The skill-routing index is
-// excluded — it points at skills these tools cannot load (would be dead text).
-const RULES_EXCLUDE = new Set(['skill-workflows.mdc']);
-const RULES_ORDER = [
-  'senior-engineer.mdc',
-  'full-stack-ship-discipline.mdc',
-  'approved-plan-execution.mdc', // renamed from composer-2.5-execution.mdc
-  'shell-first-search.mdc',      // was .md; now agent-requested in Cursor too
-];
+// Rules merged into the global context file. Everything in it is read in every
+// session, so what Cursor and Claude Code load only for some files stays out:
+// the Next.js + Supabase defaults and the rules for running a plan. So do the
+// routing index and the note about Cursor's search tools (ADR-0030).
+const RULES_EXCLUDE = new Set(['skill-workflows.mdc', 'senior-engineer.mdc', 'approved-plan-execution.mdc', 'shell-first-search.mdc']);
+const RULES_ORDER = ['full-stack-ship-discipline.mdc', 'verification-before-completion.mdc'];
 
 // Strip a leading `--- ... ---` YAML frontmatter block, returning the body.
 function stripFrontmatter(text) {
@@ -1837,14 +2107,51 @@ function buildMergedRules(toolLabel, loadPath) {
       const ia = RULES_ORDER.indexOf(a); const ib = RULES_ORDER.indexOf(b);
       return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b);
     });
+  // No at-sign in this block: Gemini CLI reads "@name" as a file to import.
   const header = `<!-- Generated by kenji — https://github.com/kensaurus/skills
-     Merged from rules/. The skill-routing index is omitted; skills install to ~/.agents/skills.
      Applies to: ${toolLabel} — loaded automatically from ${loadPath}.
-     Regenerate: npx @kensaurus/skills@latest --auto -->\n\n`;
+     An update replaces this block. To remove it, run the kenji installer with: --uninstall --only rules -->\n\n`;
   const body = files
     .map((f) => stripFrontmatter(readFileSync(join(rulesDir, f), 'utf8')).trim())
     .join('\n\n---\n\n');
-  return header + body + '\n';
+  return header + body + '\n\n' + RULES_END + '\n';
+}
+
+/** What the user wrote under rules that have no end mark (releases before 3.0.0,
+ *  or the mark was deleted). The record holds the hash of what was written, so the
+ *  text after the part with that hash is theirs. null: no part has it. */
+function textUnderRules(now, wrote) {
+  const all = now.replace(/\r\n/g, '\n');
+  for (const text of new Set([all, all.slice(all.search(/<!-- Generated by (?:cursor-)?kenji/))])) {
+    if (sha(`${text}\n`) === wrote) return '';
+    for (let at = text.indexOf('\n') + 1; at > 0; at = text.indexOf('\n', at) + 1) {
+      const part = text.slice(0, at);
+      if (sha(part) === wrote || sha(`${part}${RULES_END}\n`) === wrote) return text.slice(at).replace(/^\n+/, '');
+    }
+  }
+  return null;
+}
+/** Context files where the user's text could not be told from the old rules. */
+const unsureText = new Set();
+
+/** The whole context file: the user's own text first, then the rules. An older
+ *  release put the rules in place of the user's text; its copy is in the ledger. */
+function contextFileText(spec, rules) {
+  const dest = join(spec.base, spec.rulesFile);
+  const now = existsSync(dest) ? readFileSync(dest, 'utf8') : '';
+  const { ours, whole, own: above } = splitRules(now);
+  let own = above;
+  if (!own && isGeneratedRules(now)) {
+    const original = readLedger()?.paths[resolve(dest)]?.original;
+    const before = original != null ? Buffer.from(original, 'base64') : null;
+    if (before && !hasRulesBlock(before)) own = before.toString('utf8');
+  }
+  if (ours && !whole) {
+    const under = textUnderRules(now, readLedger()?.paths[resolve(dest)]?.wrote);
+    if (under) own = own ? `${own.replace(/\n*$/, '')}\n\n${under}` : under;
+    if (under === null) unsureText.add(dest);
+  }
+  return own ? `${own}\n\n${rules}` : rules;
 }
 
 // Load the tool-agnostic portable commands (single source of truth).
@@ -1877,7 +2184,7 @@ function toGeminiToml({ name, description, body }) {
 // --uninstall restores what was there. kind 'item' is a file named after one
 // of this pack's own (a ported command): --uninstall removes it.
 function writeManagedFile(destPath, content, kind = 'merged') {
-  if (isDryRun) { console.log(`  [dry-run] write ${destPath}`); return 'dry-run'; }
+  if (isDryRun) { dryPath(`write ${destPath}`); return 'dry-run'; }
   trackParents(dirname(destPath));
   mkdirSync(dirname(destPath), { recursive: true });
   track(destPath, kind);
@@ -1889,7 +2196,7 @@ function writeManagedFile(destPath, content, kind = 'merged') {
   const e = ledger?.paths[resolve(destPath)];
   const cur = status === 'updated' ? readFileSync(destPath) : null;
   const edited = Boolean(cur) && !destPath.endsWith('.json') && Boolean(e?.wrote) && sha(cur) !== e.wrote && !(e.original != null && cur.equals(Buffer.from(e.original, 'base64')));
-  if (edited && noBackup) setAside(destPath, ['']);
+  if (noBackup && (edited || (cur && unsureText.has(destPath)))) setAside(destPath, ['']);
   if (status === 'updated' && !noBackup) {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     const bak = `${destPath}.bak-${stamp}`;
@@ -1928,7 +2235,7 @@ function installCursorCompletionHook() {
   if (!existsSync(sourceScript)) return 'source-missing';
 
   if (isDryRun) {
-    console.log(`  [dry-run] ${sourceScript} → ${destScript}`);
+    dryPath(`${sourceScript} → ${destScript}`);
   } else {
     trackParents(hookDir);
     mkdirSync(hookDir, { recursive: true });
@@ -1983,8 +2290,8 @@ function installCursorCompletionHook() {
 // Managed entries are replaced idempotently on upgrades. User hooks in other
 // groups, a user's own status line and a budget the user chose are kept.
 function installClaudeSettings() {
-  const doHooks = !onlyGroups || onlyGroups.has('hooks');
-  const doStatusLine = !onlyGroups || onlyGroups.has('statusline');
+  const doHooks = part.hooks.has('claude');
+  const doStatusLine = part.statusline.has('claude');
   // A profile's smaller listing fits the default budget, so it is not raised.
   const doBudget = !skillName && !profileSkills && (!onlyGroups || onlyGroups.has('skills'));
   const out = { status: 'skipped', gate: 'skipped', notify: 'skipped', statusLine: 'skipped', budget: 'skipped' };
@@ -2000,7 +2307,7 @@ function installClaudeSettings() {
     if (!existsSync(src)) { out.status = 'source-missing'; return out; }
     const dest = join(hookDir, name);
     if (isDryRun) {
-      console.log(`  [dry-run] ${src} → ${dest}`);
+      dryPath(`${src} → ${dest}`);
     } else {
       trackParents(hookDir);
       mkdirSync(hookDir, { recursive: true });
@@ -2072,7 +2379,7 @@ function installContextTool(spec) {
   const { label, base, rulesFile, rulesLoadPath, commandsDir, commandExt, render, writeCommands = true } = spec;
   // Skills for these tools go to the shared ~/.agents/skills (see
   // installSharedAgentsSkills); this writes the context file and commands.
-  const doRules = !onlyGroups || onlyGroups.has('rules');
+  const doRules = part.rules.has(spec === CODEX_SPEC ? 'codex' : 'gemini');
   const doCommands = writeCommands && (!onlyGroups || onlyGroups.has('commands')) && !skillName;
   if (!doRules && !doCommands) return;
   console.log(`\n${isDryRun ? '[dry-run] ' : ''}${label} → ${base}`);
@@ -2080,7 +2387,7 @@ function installContextTool(spec) {
   let rulesStatus = 'skipped';
   if (doRules) {
     const text = buildMergedRules(label, rulesLoadPath);
-    rulesStatus = writeManagedFile(join(base, rulesFile), text);
+    rulesStatus = writeManagedFile(join(base, rulesFile), contextFileText(spec, text));
     // Codex reads AGENTS.md files up to project_doc_max_bytes in total, 32 KiB
     // by default (learn.chatgpt.com/docs/agent-configuration/agents-md, read
     // 2026-12-21), and a repo's own AGENTS.md shares that budget.
@@ -2102,18 +2409,19 @@ function installContextTool(spec) {
     if (doRules) parts.push(`${rulesFile} ${rulesStatus}`);
     if (doCommands) parts.push(`${cmdCount} command(s) → ${commandsDir}/`);
     console.log(`  ✓ ${parts.join(', ')}`);
+    if (unsureText.has(join(base, rulesFile))) console.log(`  [!] The old rules in ${rulesFile} had no end mark. If you wrote anything below them, it is now only in the copy ${noBackup ? `under ${KEPT_ROOT}` : `${rulesFile}.bak-… beside it`}. Move it back from there.`);
   }
 }
 
 function verifyContextTool(spec) {
   const { label, base, rulesFile, rulesLoadPath, commandsDir, commandExt, render, writeCommands = true } = spec;
-  const doRules = !onlyGroups || onlyGroups.has('rules');
+  const doRules = part.rules.has(spec === CODEX_SPEC ? 'codex' : 'gemini');
   const doCommands = writeCommands && (!onlyGroups || onlyGroups.has('commands')) && !skillName;
   if (doRules) {
     const dest = join(base, rulesFile);
     const expected = buildMergedRules(label, rulesLoadPath);
     if (!existsSync(dest)) verifyFailures.push(`${label} ${rulesFile}: missing destination`);
-    else if (readFileSync(dest, 'utf8') !== expected) verifyFailures.push(`${label} ${rulesFile}: content hash mismatch`);
+    else if (!readFileSync(dest, 'utf8').replace(/\r\n/g, '\n').includes(expected.trimEnd())) verifyFailures.push(`${label} ${rulesFile}: content hash mismatch`);
   }
   if (doCommands) {
     for (const cmd of portableCommands()) {
@@ -2162,6 +2470,7 @@ function installSharedAgentsSkills() {
   if (!isDryRun) { trackParents(agentsSkillsDir); mkdirSync(agentsSkillsDir, { recursive: true }); }
   for (const it of items) place(it.itemSrc, join(agentsSkillsDir, it.outName), it.isDir);
   pruneRenamedSkills(agentsSkillsDir, 'Agents');
+  pruneRetired(agentsSkillsDir, 'skills', 'Agents');
   pruneOutsideProfile(agentsSkillsDir, 'Agents');
   if (cursorMirrorRuns) removeCursorBuiltinCopies(agentsSkillsDir, 'Agents');
   const verbed = isDryRun ? `[dry-run] would ${useLink ? 'link' : 'copy'}` : `✓ ${useLink ? 'linked' : 'copied'}`;
@@ -2280,6 +2589,13 @@ if ((wantCodex || wantGemini) && skillsSelected && noAgentsMirror) {
 if (has('uninstall')) {
   const everything = !has('all') && !has('auto') && explicitTargets.length === 0;
   const chosen = everything ? new Set(['cursor', 'claude', 'codex', 'gemini', 'antigravity']) : targets;
+  // --only takes out one of the two optional parts and leaves the rest.
+  const partOnly = onlyGroups;
+  const notParts = [...(partOnly ?? [])].filter((g) => !['rules', 'hooks', 'statusline'].includes(g));
+  if (notParts.length || skillName) {
+    console.error(`✗ --uninstall --only takes rules, hooks and statusline, not ${skillName ? '--skill' : notParts.join(', ')}. Nothing was changed.`);
+    process.exit(1);
+  }
   if (!isDryRun) takeLock();
   if (ledgerDamaged()) {
     console.error(`✗ The install record ${LEDGER_PATH} cannot be read, so nothing says which files are yours. Nothing was changed.`);
@@ -2301,7 +2617,18 @@ if (has('uninstall')) {
   // ~/.agents/skills serves Cursor's mirror, Codex and Gemini: clear it only
   // when every one of those that is installed is being uninstalled.
   const sharedOk = ['cursor', 'codex', 'gemini'].filter((t) => installed.has(t)).every((t) => chosen.has(t));
+  const inPart = (at) => {
+    if (!partOnly) return true;
+    const p = at.replace(/\.bak-[\w-]+$/, ''); // a backup goes with its file
+    const rulesFile = [CODEX_SPEC, GEMINI_SPEC].some((x) => p === resolve(join(x.base, x.rulesFile)));
+    if (partOnly.has('rules') && (rulesFile || [cursorBase, claudeBase].some((b) => dirname(p) === resolve(join(b, 'rules'))))) return true;
+    const scripts = [HOOK_DIR, LEGACY_HOOK_DIR];
+    if (scripts.includes(basename(p))) return partOnly.has('hooks') && partOnly.has('statusline');
+    if (scripts.includes(basename(dirname(p)))) return partOnly.has(basename(p) === 'statusline.mjs' ? 'statusline' : 'hooks');
+    return (partOnly.has('hooks') || partOnly.has('statusline')) && [join(claudeBase, 'settings.json'), join(cursorBase, 'hooks.json')].some((x) => resolve(x) === p);
+  };
   const selected = (p) => {
+    if (!inPart(resolve(p))) return false;
     const o = ownerOf(p);
     if (o === 'agents') return sharedOk;
     return o ? chosen.has(o) : everything;
@@ -2323,7 +2650,7 @@ if (has('uninstall')) {
       .map((g) => (nested ? { ...g, hooks: (Array.isArray(g?.hooks) ? g.hooks : []).filter((h) => !managed.test(String(h?.command ?? ''))) } : g))
       .filter((g) => (nested ? g.hooks.length > 0 : !managed.test(String(g?.command ?? ''))));
     if (p === claudeSettingsPath) {
-      if (out.hooks && typeof out.hooks === 'object') {
+      if (out.hooks && typeof out.hooks === 'object' && (!partOnly || partOnly.has('hooks'))) {
         for (const [event, managed] of [['Stop', MANAGED_GATE], ['Notification', MANAGED_NOTIFY]]) {
           if (!(event in out.hooks)) continue;
           out.hooks[event] = prune(out.hooks[event], managed, true);
@@ -2331,10 +2658,10 @@ if (has('uninstall')) {
         }
         if (!Object.keys(out.hooks).length && !(before && 'hooks' in before)) delete out.hooks;
       }
-      if (out.statusLine && MANAGED_STATUSLINE.test(String(out.statusLine.command ?? ''))) delete out.statusLine;
-      if (out.skillListingBudgetFraction === CLAUDE_SKILL_BUDGET && !(before && 'skillListingBudgetFraction' in before)) delete out.skillListingBudgetFraction;
+      if ((!partOnly || partOnly.has('statusline')) && out.statusLine && MANAGED_STATUSLINE.test(String(out.statusLine.command ?? ''))) delete out.statusLine;
+      if (!partOnly && out.skillListingBudgetFraction === CLAUDE_SKILL_BUDGET && !(before && 'skillListingBudgetFraction' in before)) delete out.skillListingBudgetFraction;
     }
-    if (p === cursorHooksPath && out.hooks && typeof out.hooks === 'object') {
+    if (p === cursorHooksPath && out.hooks && typeof out.hooks === 'object' && (!partOnly || partOnly.has('hooks'))) {
       if ('stop' in out.hooks) {
         out.hooks.stop = prune(out.hooks.stop, MANAGED_GATE, false);
         if (!out.hooks.stop.length && !had((b) => b.hooks, 'stop')) delete out.hooks.stop;
@@ -2366,6 +2693,11 @@ if (has('uninstall')) {
       if (orig?.equals(cur) && before === undefined) return { path: p, op: 'restore', bytes: orig, why: 'as it was before the install' };
       if (json === undefined) return { path: p, op: 'keep', why: 'not valid JSON, so left alone' };
       const clean = stripOurs(p, json, before);
+      if (partOnly) {
+        if (same(clean, json)) return { path: p, op: 'leave' };
+        if (!e.existed && !Object.keys(clean).length) return { path: p, op: 'remove', why: 'only this pack’s entries were in it' };
+        return { path: p, op: 'write', part: true, bytes: JSON.stringify(clean, null, 2) + '\n', why: 'only the entries of the part you remove' };
+      }
       if (before !== undefined && same(clean, stripOurs(p, before, before))) {
         const target = stripOurs(p, before, undefined);
         return same(target, before)
@@ -2375,6 +2707,12 @@ if (has('uninstall')) {
       if (!e.existed && clean && typeof clean === 'object' && !Object.keys(clean).length) return { path: p, op: 'remove', why: 'only this pack’s entries were in it' };
       if (same(clean, json)) return { path: p, op: 'keep', why: 'none of this pack’s entries are in it' };
       return { path: p, op: 'write', bytes: JSON.stringify(clean, null, 2) + '\n', why: 'this pack’s entries taken out; you changed the file since the first install' };
+    }
+    const block = splitRules(cur.toString('utf8'));
+    if (block.ours && block.whole && block.own) {
+      return orig?.toString('utf8') === block.own
+        ? { path: p, op: 'restore', bytes: orig, why: 'as it was before the install' }
+        : { path: p, op: 'write', bytes: block.own, why: 'this pack’s rules taken out; your text stays' };
     }
     // An older release's rules file: its text is not known here, so if it differs
     // from today's, whatever was added to it may be the user's.
@@ -2492,8 +2830,8 @@ if (has('uninstall')) {
       return existsSync(d) ? readdirSync(d).filter((n) => filter(join(d, n), n)) : [];
     };
     const isFile = (full) => statSync(full).isFile();
-    const skills = new Set([...packSkillNames(), ...Object.keys(renamedSkillMap())]);
-    const commands = new Set([...names('commands', (f, n) => isFile(f) && n.endsWith('.md')), ...Object.keys(RENAMED_COMMANDS).map((n) => n.endsWith('.md') ? n : `${n}.md`)]);
+    const skills = new Set([...packSkillNames(), ...Object.keys(renamedSkillMap()), ...RETIRED.skills]);
+    const commands = new Set([...names('commands', (f, n) => isFile(f) && n.endsWith('.md')), ...Object.keys(RENAMED_COMMANDS).map((n) => n.endsWith('.md') ? n : `${n}.md`), ...RETIRED.commands]);
     const agents = new Set(names('agents', (f, n) => isFile(f) && n.endsWith('.md')));
     const rules = new Set();
     for (const n of [...names('rules', (f) => isFile(f)), ...Object.keys(RENAMED_RULES)]) { rules.add(n); rules.add(n.replace(/\.mdc$/, '.md')); }
@@ -2529,17 +2867,20 @@ if (has('uninstall')) {
     }
     const mcpDest = join(cursorBase, 'mcp.json');
     const mcpTemplate = resolve(__dir, 'mcp', 'mcp.json.template');
-    if (exists(mcpDest) && selected(mcpDest) && existsSync(mcpTemplate) && fileHash(mcpDest) === fileHash(mcpTemplate)) plan.push({ path: mcpDest, op: 'remove', why: 'the unedited template' });
+    if (!partOnly && exists(mcpDest) && selected(mcpDest) && existsSync(mcpTemplate) && fileHash(mcpDest) === fileHash(mcpTemplate)) plan.push({ path: mcpDest, op: 'remove', why: 'the unedited template' });
     for (const spec of [CODEX_SPEC, GEMINI_SPEC]) {
       const rulesPath = join(spec.base, spec.rulesFile);
-      if (exists(rulesPath) && selected(rulesPath) && isGeneratedRules(readFileSync(rulesPath))) plan.push({ path: rulesPath, op: 'remove', why: 'it holds this pack’s rules', aside: pureRules(rulesPath, readFileSync(rulesPath)) ? undefined : rulesPath });
-      for (const cmd of portableCommands()) add(join(spec.base, spec.commandsDir, `${cmd.name}${spec.commandExt}`), (p) => readFileSync(p, 'utf8') === spec.render(cmd));
+      const block = exists(rulesPath) && selected(rulesPath) ? splitRules(readFileSync(rulesPath, 'utf8')) : null;
+      if (block?.ours && block.whole && block.own) plan.push({ path: rulesPath, op: 'write', bytes: block.own, why: 'this pack’s rules taken out; your text stays' });
+      else if (block && isGeneratedRules(readFileSync(rulesPath))) plan.push({ path: rulesPath, op: 'remove', why: 'it holds this pack’s rules', aside: pureRules(rulesPath, readFileSync(rulesPath)) ? undefined : rulesPath });
+      if (!partOnly) for (const cmd of portableCommands()) add(join(spec.base, spec.commandsDir, `${cmd.name}${spec.commandExt}`), (p) => readFileSync(p, 'utf8') === spec.render(cmd));
     }
   }
 
   const removals = plan.filter((s) => s.op === 'remove' || s.op === 'strip');
-  const label = everything ? 'every agent' : [...chosen].join(', ');
-  console.log(`kenji uninstall (${label})${saved ? '' : ' — no install ledger (installed before 2.11.0): removing this pack’s files by name'}`);
+  const label = `${partOnly ? `${[...partOnly].join(' and ')}, ` : ''}${everything ? 'every agent' : [...chosen].join(', ')}`;
+  const byName = !saved && plan.some((s) => s.op !== 'forget');
+  console.log(`kenji uninstall (${label})${byName ? ' — there is no install record (releases before 2.11.0 wrote none), so this goes by file name' : ''}`);
   const verbose = has('verbose');
   const show = (steps, verb) => {
     const list = verbose ? steps : steps.slice(0, 8);
@@ -2559,7 +2900,8 @@ if (has('uninstall')) {
   }
   const work = plan.filter((s) => ['remove', 'strip', 'restore', 'putback', 'write'].includes(s.op));
   if (!work.length) {
-    console.log('Nothing of this pack’s was found to remove.');
+    console.log(partOnly ? 'Not installed, so there is nothing to remove.' : 'Nothing of this pack is installed here, so there is nothing to remove.');
+    if (!saved) process.exit(0);
   }
   if (isDryRun) { console.log('[dry-run] Nothing changed. Run without --dry-run to apply.'); process.exit(0); }
   if (work.length && !has('yes')) {
@@ -2643,9 +2985,16 @@ if (has('uninstall')) {
   }
 
   if (saved) {
-    for (const p of done) delete saved.paths[p];
-    saved.targets = (saved.targets ?? []).filter((t) => !chosen.has(t));
-    clearUnfinished(saved, chosen);
+    for (const s of plan) if (done.has(s.path) && !s.part) delete saved.paths[s.path];
+    if (partOnly) {
+      // An update does not bring back what the user took out.
+      for (const [name, groups] of Object.entries(PARTS)) {
+        if (groups.every((g) => partOnly.has(g))) for (const t of PART_TOOLS[name]) if (chosen.has(t) && installed.has(t)) noteChoice(saved, name, t, 'no');
+      }
+    } else {
+      saved.targets = (saved.targets ?? []).filter((t) => !chosen.has(t));
+      clearUnfinished(saved, chosen);
+    }
     if (Object.keys(saved.paths).length) writeAtomic(LEDGER_PATH, JSON.stringify(saved, null, 2) + '\n');
     else {
       for (const p of [LEDGER_PATH, LEDGER_PATH + TMP_SUFFIX]) rmSync(p, { force: true });
@@ -2658,9 +3007,12 @@ if (has('uninstall')) {
   const edited = plan.filter((s) => s.op === 'write').length;
   const kept = plan.filter((s) => s.op === 'keep').length;
   console.log(`✓ Removed ${removals.length} item(s) and ${removedDirs} empty folder(s); restored ${restored} file(s); edited ${edited}.${kept ? ` Kept ${kept} you changed (listed above).` : ''}`);
-  if (!everything) console.log('Other agents keep their install. Run --uninstall alone to remove it everywhere.');
+  if (partOnly) console.log('The rest of the install stays. An update will not add this part again; --with-rules or --with-extras does.');
+  else if (!everything) console.log('Other agents keep their install. Run --uninstall alone to remove it everywhere.');
   process.exit(0);
 }
+
+await chooseParts();
 
 if (isVerifyOnly) {
   if (ledgerDamaged()) verifyFailures.push(`the install record ${LEDGER_PATH} cannot be read; run the install again to start a new one`);
@@ -2672,7 +3024,7 @@ if (isVerifyOnly) {
     }
   }
   if (wantCursor) {
-    verifyTarget(cursorBase, { skipCursorBuiltins: true, skipSkills: cursorMirrorRuns }, 'Cursor');
+    verifyTarget(cursorBase, { tool: 'cursor', skipCursorBuiltins: true, skipSkills: cursorMirrorRuns }, 'Cursor');
     if (cursorMirrorRuns && !sameFolder(join(cursorBase, 'skills'), agentsSkillsDir)) {
       const left = [...packSkillNames()].filter((n) => (!skillName || n === skillName) && existsSync(join(cursorBase, 'skills', n)));
       if (left.length) verifyWarnings.push(`${join(cursorBase, 'skills')} still holds ${left.length} pack skill(s), the layout before 2.18.0 or a --no-agents-mirror install, so Cursor may list them twice. Run the install again without --no-agents-mirror to move them out.`);
@@ -2685,17 +3037,17 @@ if (isVerifyOnly) {
       }
       assertNoCursorBuiltins(agentsSkillsDest);
     }
-    if (!onlyGroups || onlyGroups.has('hooks')) {
+    if (part.hooks.has('cursor')) {
       const hookSrc = resolve(__dir, 'hooks', 'completion-gate.mjs');
       const hookDest = join(cursorBase, HOOK_DIR, 'completion-gate.mjs');
       if (existsSync(hookSrc)) recordVerify(hookSrc, hookDest, 'Cursor completion-gate.mjs');
     }
   }
   if (wantClaude) {
-    verifyTarget(claudeBase, { renameMdc: true, skipShadowedCommands: true }, 'Claude');
+    verifyTarget(claudeBase, { tool: 'claude', renameMdc: true, skipShadowedCommands: true }, 'Claude');
     const hookScripts = [];
-    if (!onlyGroups || onlyGroups.has('hooks')) hookScripts.push('completion-gate.mjs', 'notify.mjs');
-    if (!onlyGroups || onlyGroups.has('statusline')) hookScripts.push('statusline.mjs');
+    if (part.hooks.has('claude')) hookScripts.push('completion-gate.mjs', 'notify.mjs');
+    if (part.statusline.has('claude')) hookScripts.push('statusline.mjs');
     for (const name of hookScripts) {
       const hookSrc = resolve(__dir, 'hooks', name);
       const hookDest = join(claudeBase, HOOK_DIR, name);
@@ -2716,6 +3068,14 @@ if (isVerifyOnly) {
   const hooksChecked = checkHookRegistration();
   failIfUnverified('install verify');
   console.log(`✓ install verify passed — every packaged file matches the destination${hooksChecked ? ' and the hooks are registered' : ''}.`);
+  if (!onlyGroups) {
+    for (const [name, label] of [['rules', 'Rules'], ['extras', 'Stop check, alerts and status line']]) {
+      const stale = partNote[name].left ?? [];
+      if (stale.length) console.log(`  ${label}: on for ${toolText(stale)} although you said no to them, so not checked. Remove: npx @kensaurus/skills@latest ${PART_REMOVE[name]}`);
+      const off = PART_TOOLS[name].filter((t) => targets.has(t) && !stale.includes(t) && !PARTS[name].some((g) => part[g].has(t)));
+      if (off.length) console.log(`  ${label}: not installed for ${toolText(off)}, so not checked. They are your choice.`);
+    }
+  }
   process.exit(0);
 }
 
@@ -2723,7 +3083,7 @@ if (isVerifyOnly) {
 // too (a dotfiles folder, another agent), so that is the user's to decide.
 if (isClean) {
   const linked = [wantCursor && cursorBase, wantClaude && claudeBase].filter(Boolean)
-    .flatMap((base) => managedDests.filter((d) => !(base === cursorBase && cursorMirrorRuns && d === 'skills')).map((d) => join(base, d)))
+    .flatMap((base) => managedDests.filter((d) => !(base === cursorBase && cursorMirrorRuns && d === 'skills') && !(d === 'rules' && !part.rules.has(base === cursorBase ? 'cursor' : 'claude'))).map((d) => join(base, d)))
     .filter((p) => lstatOrNull(p)?.isSymbolicLink());
   if (linked.length) {
     for (const p of linked) console.error(`✗ --clean: ${p} is a link to ${readlinkSync(p)}. Nothing was changed.`);
@@ -2739,7 +3099,7 @@ if (wantCursor) {
   // --clean wipes the folders this pack fills. With the pack in ~/.agents/skills
   // (ADR-0023), ~/.cursor/skills holds only the user's own skills, so it stays;
   // in ~/.agents/skills only the pack's folders go, each copied aside first.
-  const clean = isClean ? backupAndWipe(cursorBase, cursorMirrorRuns ? ['skills'] : []) : null;
+  const clean = isClean ? backupAndWipe(cursorBase, [cursorMirrorRuns && 'skills', !part.rules.has('cursor') && 'rules'].filter(Boolean)) : null;
   if (isClean && cursorMirrorRuns) {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     for (const name of packSkillNames()) {
@@ -2747,7 +3107,7 @@ if (wantCursor) {
       const p = join(agentsSkillsDir, name);
       const st = lstatOrNull(p);
       if (!st) continue;
-      if (isDryRun) { console.log(`  [dry-run] wipe   ${p}`); continue; }
+      if (isDryRun) { dryPath(`wipe   ${p}`); continue; }
       startLedger();
       if (!noBackup && !st.isSymbolicLink()) {
         // Outside .kenji-backups on purpose: --restore replaces whole folders
@@ -2759,9 +3119,10 @@ if (wantCursor) {
       takeOut(p);
     }
   }
-  const counts = installDirs(cursorBase, { skipCursorBuiltins: true, skipSkills: cursorMirrorRuns });
+  const counts = installDirs(cursorBase, { tool: 'cursor', skipCursorBuiltins: true, skipSkills: cursorMirrorRuns });
   if (cursorMirrorRuns) {
     counts.copiedDirs += installSharedAgentsSkills();
+    counts.counts.skills = agentsSkillItems().length;
     moveCursorSkillsOut();
   }
   if (!skillName && !isDryRun) {
@@ -2770,14 +3131,13 @@ if (wantCursor) {
     assertNoCursorBuiltins(cursorSkills);
   }
   pruneRenamedSkills(join(cursorBase, 'skills'), 'Cursor');
+  pruneRetired(join(cursorBase, 'skills'), 'skills', 'Cursor');
   pruneOutsideProfile(join(cursorBase, 'skills'), 'Cursor');
   pruneRenamedRules(join(cursorBase, 'rules'), 'Cursor');
   pruneStaleCommands(join(cursorBase, 'commands'), 'Cursor');
+  pruneRetired(join(cursorBase, 'commands'), 'commands', 'Cursor');
   pruneCommandsOutsideProfile(join(cursorBase, 'commands'), 'Cursor');
-  const hookStatus =
-    !onlyGroups || onlyGroups.has('hooks')
-      ? installCursorCompletionHook()
-      : 'skipped';
+  const hookStatus = part.hooks.has('cursor') ? installCursorCompletionHook() : 'skipped';
 
   if (skillName && counts.copiedDirs + counts.copiedFiles === 0) {
     console.error(`✗ Skill '${skillName}' not found in skills/ or skills-cursor/.`);
@@ -2799,12 +3159,14 @@ if (wantCursor) {
 
 // ---- Claude Code -----------------------------------------------------------
 if (wantClaude) {
-  const clean = isClean ? backupAndWipe(claudeBase) : null;
-  const counts = installDirs(claudeBase, { renameMdc: true, skipShadowedCommands: true });
+  const clean = isClean ? backupAndWipe(claudeBase, part.rules.has('claude') ? [] : ['rules']) : null;
+  const counts = installDirs(claudeBase, { tool: 'claude', renameMdc: true, skipShadowedCommands: true });
   pruneRenamedSkills(join(claudeBase, 'skills'), 'Claude');
+  pruneRetired(join(claudeBase, 'skills'), 'skills', 'Claude');
   pruneOutsideProfile(join(claudeBase, 'skills'), 'Claude');
   pruneRenamedRules(join(claudeBase, 'rules'), 'Claude', { renameMdc: true });
   pruneStaleCommands(join(claudeBase, 'commands'), 'Claude');
+  pruneRetired(join(claudeBase, 'commands'), 'commands', 'Claude');
   pruneCommandsOutsideProfile(join(claudeBase, 'commands'), 'Claude');
   const claudeSettings = installClaudeSettings();
   const hookStatus = claudeSettings.status;
@@ -2886,6 +3248,7 @@ if (wantAntigravity && skillsSelected) {
   if (!isDryRun) { trackParents(antigravitySkillsDir); mkdirSync(antigravitySkillsDir, { recursive: true }); }
   for (const it of items) place(it.itemSrc, join(antigravitySkillsDir, it.outName), it.isDir);
   pruneRenamedSkills(antigravitySkillsDir, 'Antigravity');
+  pruneRetired(antigravitySkillsDir, 'skills', 'Antigravity');
   pruneOutsideProfile(antigravitySkillsDir, 'Antigravity');
   const verbed = isDryRun ? `[dry-run] would ${useLink ? 'link' : 'copy'}` : `✓ ${useLink ? 'linked' : 'copied'}`;
   console.log(`  ${verbed} ${items.length} skill(s); other folders there are left alone`);
@@ -2906,6 +3269,7 @@ const verb = useLink ? 'linked' : 'copied';
 // The ledger is saved before the check can exit: the files are on disk either
 // way, and --uninstall can only remove what the ledger records.
 if (!isDryRun) {
+  saveChoices();
   finishLedger();
   checkHookRegistration();
   failIfUnverified('post-install verify');
@@ -2917,33 +3281,58 @@ if (keptNow.length) {
   if (own.length < keptNow.length) console.log(`  What an older release had installed was replaced; ${keptNow.length - own.length} item(s) that differed are kept in ${KEPT_ROOT}.`);
 }
 
+if (retiredNow.size) {
+  console.log(`\n  ${retiredNow.size} item(s) left this pack, because your agent did the job as well or better without them: ${[...retiredNow].join(', ')}. Ask for the job in plain words instead. Your copies are in ${KEPT_ROOT}.`);
+}
 if (setAsideNow.length) {
   console.log(`\n  [!] ${setAsideNow.length} item(s) held text this pack did not write, or came from a release that did not record it: ${setAsideNow.slice(0, 5).map((k) => basename(k)).join(', ')}${setAsideNow.length > 5 ? ', …' : ''}. Copies of what was replaced are in ${KEPT_ROOT}.`);
 }
 
 if (isDryRun) {
+  console.log('\nPreview. Nothing was changed.');
   for (const r of results) {
-    console.log(
-      `\n[dry-run] ${r.target} (${mode})` +
-      (r.clean ? ` — would back up + wipe ${r.clean.wiped} managed dir(s)` : '') +
-      `\n[dry-run] Would ${useLink ? 'link' : 'copy'} ${r.copiedDirs} directories and ${r.copiedFiles} files to ${r.base}` +
-      (r.mcpInstalled ? ' (plus mcp.json template)' : '')
-    );
+    const tool = r.target === 'Cursor' ? 'cursor' : 'claude';
+    const own = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+    console.log(`\n${r.target} (${mode}) would get:`);
+    if (r.clean) console.log(`  first ${own(r.clean.wiped, 'folder')} backed up and emptied (--clean)`);
+    if (countText(r.counts)) console.log(`  ${countText(r.counts)}, in ${r.base}${r.target === 'Cursor' && cursorMirrorRuns && r.counts.skills ? ` (the skills in ${agentsSkillsDir})` : ''}.`);
+    if (r.counts.skills) console.log(`  Your agent reads one line about each skill in every session, ${descriptionTokens()} in all, and the rest only when it is used.`);
+    if (r.counts.rules) console.log(`  ${own(r.counts.rules, 'rule file')} in ${join(r.base, 'rules')}, read in your sessions`);
+    const s = r.claudeSettings;
+    const edits = [
+      part.hooks.has(tool) && (tool === 'claude' ? 'hooks.Stop (stop check) and hooks.Notification (desktop alerts)' : 'hooks.stop (stop check)'),
+      s?.statusLine === 'installed' && 'statusLine',
+      s?.budget === 'installed' && `skillListingBudgetFraction ${CLAUDE_SKILL_BUDGET}, so every skill keeps its description`,
+    ].filter(Boolean);
+    if (edits.length) console.log(`  in ${join(r.base, tool === 'claude' ? 'settings.json' : 'hooks.json')}: ${edits.join('; ')}. Your own entries stay.`);
+    else console.log(`  no change to ${join(r.base, tool === 'claude' ? 'settings.json' : 'hooks.json')}`);
+    if (r.mcpInstalled) console.log(`  a template at ${join(r.base, 'mcp.json')}, because there is none yet`);
   }
-  console.log('Run without --dry-run to apply.');
+  for (const [tool, spec] of [['codex', CODEX_SPEC], ['gemini', GEMINI_SPEC]]) {
+    if (part.rules.has(tool)) console.log(`\n${TOOL_NAMES[tool]} would get the rules as a marked block in ${join(spec.base, spec.rulesFile)}. Your own text there stays.`);
+  }
+  for (const p of unsureText) console.log(`  [!] The old rules in ${p} have no end mark, so text you wrote below them can’t be told apart. The install copies the whole file to ${basename(p)}.bak-<time> first.`);
+  const open = Object.keys(PARTS).filter((name) => partNote[name].open);
+  if (open.length) {
+    console.log('\nYour choice. The install asks you in a terminal; anywhere else it leaves these out:');
+    for (const name of open) console.log(`  ${PART_TEXT[name](partNote[name].open).join('\n  ')}\n  Recommended: yes. --with-${PART_FLAG[name]} adds it, --no-${PART_FLAG[name]} leaves it out.\n`);
+  }
+  const lines = partLines();
+  if (lines.length) console.log(`\n${lines.join('\n')}`);
+  console.log(`\nRun the same command without --dry-run to install.${has('verbose') ? '' : ' Add --verbose to list every file.'} Take it out again: npx @kensaurus/skills@latest --uninstall`);
 } else {
   for (const r of results) {
     if (r.clean && r.clean.backupRoot && !noBackup && r.clean.wiped > 0) {
       console.log(`✓ Backed up previous ${r.base}/{${managedDests.join(',')}} → ${r.clean.backupRoot}`);
     }
-    console.log(`\n✓ kenji is installed for ${r.target}: ${r.copiedDirs} folders and ${r.copiedFiles} files ${verb} to ${r.base}${has('verbose') ? ` (${mode})` : ''}`);
+    console.log(`\n✓ kenji is installed for ${r.target}: ${countText(r.counts) || 'the parts you named'} ${verb} to ${r.base}${has('verbose') ? ` (${mode})` : ''}`);
     if (r.target === 'Cursor' && cursorMirrorRuns) {
       console.log(`✓ Cursor reads the skills from ${agentsSkillsDir}, the folder Grok Build's Agents Window and Terminal UI share.`);
     }
     if (r.mcpInstalled) console.log(`✓ MCP template written to ${join(r.base, 'mcp.json')} — edit it to add your API keys.`);
     if (r.hookStatus && !r.hookStatus.startsWith('skip') && (!r.claudeSettings || r.claudeSettings.gate === 'installed')) {
       const where = r.target === 'Cursor' ? 'hooks.json' : 'settings.json';
-      console.log(`✓ Stop check is in ${join(r.base, where)}. It does nothing until you say "complete everything"; then it sends the agent back to work until its checklist is done, or after three tries with no progress.`);
+      console.log(`✓ Stop check is in ${join(r.base, where)}. It does nothing until you run /burndown-full; then it sends the agent back to work until its checklist is done, or after three tries with no progress.`);
     }
     if (r.claudeSettings) {
       const s = r.claudeSettings;
@@ -2954,6 +3343,8 @@ if (isDryRun) {
       if (s.budget === 'installed') console.log(`✓ skillListingBudgetFraction set to ${CLAUDE_SKILL_BUDGET} in ${settingsPath} so every skill keeps its description.`);
     }
   }
+  const choices = partLines();
+  if (choices.length) console.log(`\n${choices.join('\n')}`);
   if (linkFallbacks) console.log(`  (note: ${linkFallbacks} file(s) copied instead of linked — symlinks need elevated rights on this OS)`);
   // Only Cursor shows both a skill and a same-name command; Claude Code lets
   // the skill win, so the installer skips those command files there.

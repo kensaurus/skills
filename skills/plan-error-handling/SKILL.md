@@ -55,7 +55,7 @@ Trigger phrases: *"errors don't reach Sentry"*, *"it fails silently"*, *"empty
 catch blocks"*, *"add error handling"*, *"why can't I debug prod"*, *"check my
 Langfuse traces"*, *"my LLM costs are a mystery"*, *"pre-launch observability"*.
 
-Do **not** fire for: a specific firing incident (`debug-error`,
+Do **not** fire for: a specific firing incident (find its cause first,
 `debug-sentry-monitor`), or security gaps (`plan-rls-audit`,
 `plan-security-audit`). This is the *coverage* audit, not incident response.
 

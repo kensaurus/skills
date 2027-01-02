@@ -14,5 +14,4 @@ message-writing playbook lives in **`workflow-git-commit`**.
 Use `/commit` when the files or hunks are already scoped and you need one
 commit. It does not widen staging, push, or open a PR.
 
-Related: `workflow-release-prep` for a whole dirty tree through merge-ready
-PR; `workflow-pr` for an already-committed branch or open PR.
+Related: `workflow-pr` for the branch or pull request that follows.

@@ -83,6 +83,6 @@ A prod incident is only debuggable if you can pivot **error ↔ trace ↔ log �
 ## Composes with
 - Sentry plugin (`sentry-sdk-setup`, `sentry-setup-ai-monitoring`, `sentry-create-alert`, `sentry-otel-exporter-setup`) — SDK + alert wiring.
 - Langfuse plugin (`langfuse`) + `audit-langfuse-llm` — LLM trace capture + quality audit.
-- `debug-sentry-monitor` / `debug-error` — post-hoc triage of what this instrumentation surfaces.
+- `debug-sentry-monitor` — post-hoc triage of what this instrumentation surfaces.
 - `data-pipeline` — per-run pipeline metrics use these same correlation + logging rules.
 - `workflow-spec-tdd` — make "observable" part of the spec's "done when", not an afterthought.

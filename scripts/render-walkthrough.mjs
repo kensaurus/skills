@@ -42,25 +42,25 @@ const framesAt = process.argv.indexOf("--frames");
 const framesDir = framesAt === -1 ? null : process.argv[framesAt + 1];
 
 const SCENES = {
-  // hooks/completion-gate.mjs --host=claude, run 2026-11-17 against a state
-  // file with two open items, then again with every item checked.
+  // hooks/completion-gate.mjs --host=claude, run 2027-01-02 against a
+  // checklist with two open items, then again with every item checked.
   gate: {
     title: "The completion gate",
     lines: [
-      ["cmd", "cat .cursor/complete-everything-state.md", 1.2],
-      ["out", "- [x] Invite link API", 0.3],
-      ["out", "- [x] Failing test written first", 0.3],
-      ["out", "- [ ] Error message for an expired link", 0.3],
-      ["out", "- [ ] Re-run typecheck, lint and tests after the last edit", 1.4],
+      ["cmd", "cat .cursor/burndown-state.md", 1.2],
+      ["out", "- [x] src/cart/Pay.tsx: OldButton", 0.3],
+      ["out", "- [x] src/home/Hero.tsx: OldButton", 0.3],
+      ["out", "- [ ] src/home/Hero.test.tsx: OldButton", 0.3],
+      ["out", "- [ ] src/index.ts: re-export of OldButton", 1.4],
       ["gap", "", 0.2],
-      ["claim", "All done. The feature is complete.", 1.6],
+      ["claim", "All done. OldButton is gone.", 1.6],
       ["gap", "", 0.2],
       ["cmd", "node completion-gate.mjs --host=claude    (the Stop hook)", 1.0],
       ["stop", "decision: block", 0.6],
       ["stop", "Completion gate: 2 actionable checklist items remain", 0.3],
       ["stop", "(follow-up 1 of 3 while nothing closes).", 0.6],
-      ["out", "- Error message for an expired link", 0.3],
-      ["out", "- Re-run typecheck, lint and tests after the last edit", 0.3],
+      ["out", "- src/home/Hero.test.tsx: OldButton", 0.3],
+      ["out", "- src/index.ts: re-export of OldButton", 0.3],
       ["out", "Do not claim completion while actionable items remain.", 2.2],
       ["gap", "", 0.2],
       ["cmd", "node completion-gate.mjs --host=claude    (both items now checked)", 1.0],
@@ -79,11 +79,8 @@ const SCENES = {
       ["out", "Decide what to build before any code  workflow-grilling", 0.35],
       ["out", "Build a feature                       workflow-build-feature", 0.35],
       ["out", "Fix a bug and ship the fix            workflow-fix-and-ship", 0.35],
-      ["out", "Find out why something errors         debug-error", 0.35],
       ["out", "Get a diff or PR reviewed             audit-code-review", 0.35],
-      ["out", "Check security                        audit-security", 0.35],
       ["out", "Get every check green                 workflow-green-repo", 0.35],
-      ["out", "Finish a plan with nothing parked     complete-everything", 0.35],
       ["out", "...and 9 more", 3.2],
     ],
   },

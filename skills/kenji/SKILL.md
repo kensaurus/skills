@@ -43,7 +43,7 @@ those. Name the one that fits and tell the user to type `/<name>`.
 
 A skill that changes code after an audit (`plan-*` and most `audit-*`)
 stops for approval on its own. Do not add a second approval step in front.
-Some audits, such as `audit-security`, fix as they go. If the user asked only to
+Some audits, such as `audit-performance`, fix as they go. If the user asked only to
 check, review or report, run them report-only: no edits, findings first, then ask.
 
 ## The menu
@@ -55,21 +55,27 @@ check, review or report, run them report-only: no edits, findings first, then as
 | Look up current docs before a change | `research` | A sourced plan by file, and the change if asked |
 | Build a feature | `workflow-build-feature` | Spec, failing test, code, smoke test, PR |
 | Fix a bug and ship the fix | `workflow-fix-and-ship` | Root cause, fix with a test, PR, deploy check |
-| Find out why something errors | `debug-error` | The cause with evidence, then the fix |
 | Get a diff or PR reviewed | `audit-code-review` | Findings with file and line |
-| Check security | `audit-security` | OWASP-style findings; fixes if you ask |
+| Get a security plan to approve | `plan-security-audit` | Findings by severity and a plan; no changes |
 | Make a page look and read better | `enhance-web-ui` | One polished page: hierarchy, spacing, type |
 | Fix how a page works for users | `enhance-web-ux` | Flow and density fixes on one page |
 | Make a mobile app feel native | `enhance-mobile-native-feel` | Native tabs, sheets, haptics, motion |
 | Prove a change works in the browser | `test-playwright` | A headed test pass on this session's diff |
 | Get every check green | `workflow-green-repo` | Typecheck, lint, tests, and build passing |
-| Finish a plan with nothing parked | `complete-everything` | Every item closed and judged done |
-| Turn the working tree into a PR | `workflow-release-prep` | A merge-ready PR; it does not merge |
+| Open a pull request and get it green | `workflow-pr` | A PR with a full description; it does not merge |
 | Deploy and watch it | `workflow-ship-and-observe` | Live revision confirmed, rollback if it breaks |
 | Know if an app or package is ready to launch | `workflow-launch-ready` | A yes or no, with what blocks it |
 | Publish an npm package | `deploy-npm` (the user types `/deploy-npm`) | A version live on npm, checked |
 | Get users for a shipped product | `workflow-gtm` | A go-to-market plan, then the work |
 | Stop for today | `handoff` (the user types `/handoff`) | A handoff file for the next session |
+
+## Jobs that need no skill
+
+Do these yourself, the way you would without this pack, and say in one line that no
+skill is needed: find the cause of one error, check a small app for security holes,
+finish every item of a plan, clean up a repo, write down a decision, get the
+working tree ready for a pull request. In our blind tests the
+answer was as good or better that way, for less money.
 
 ## When the skill is not installed
 

@@ -167,7 +167,7 @@ function build() {
     protocol: "Keep browser automation from freezing",
     meta: "Author new skills or MCP servers",
     thirdparty: "Vendored upstream skills (Emil, UI/UX Pro Max, Vercel WIG)",
-    _other: "Close everything, burndown, research, handoff",
+    _other: "Burndown, research, handoff, `/kenji`",
     cursor: "Canvas, hooks, rules, PR splitter, CLI helpers",
   };
 
@@ -175,7 +175,7 @@ function build() {
     "| Family | Count | In one sentence |",
     "|:-------|------:|:----------------|",
     ...familyRows.map((row) => `| [${row.title}](docs/SKILLS.md#${slug(`${row.title} (${row.count})`)}) | **${row.count}** | ${blurbs[row.fam] || ""} |`),
-    `| **Total** | **${total}** | [Every skill, one line each](docs/SKILLS.md) |`,
+    `| **Total** | **${total}** | ${skills.length} in the pack and ${cursorSkills.length} only for Cursor. [Every skill, one line each](docs/SKILLS.md) |`,
   ].join("\n");
 
   const readmeBlock = [

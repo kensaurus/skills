@@ -58,7 +58,7 @@ jobs:
       - name: Agent safety scan (planted cases, harmless look-alikes, no secret printed)
         run: node scripts/test-agent-safety-scan.mjs
       - name: Install smoke test (files preserved, --skill works)
-        run: node scripts/test-install.mjs
+        run: node scripts/test-choices.mjs && node scripts/test-install.mjs
       - name: Uninstall round trips (byte-identical home for every target)
         run: node scripts/test-uninstall.mjs
       - name: The user's own files survive install, restore and uninstall

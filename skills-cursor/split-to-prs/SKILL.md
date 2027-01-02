@@ -2,8 +2,7 @@
 name: split-to-prs
 description: >
   Split current work into small reviewable PRs. Use when the user asks
-  to split a chat, branch, or change set. Whole dirty tree to one
-  merge-ready PR → workflow-release-prep.
+  to split a chat, branch, or change set.
 disable-model-invocation: true
 ---
 # Split to PRs

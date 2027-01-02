@@ -13,7 +13,7 @@ effort: high
 **Degree of freedom: HIGH** — resolve, classify, plan. Stay **plan-only**.
 Never install a suspect package to "check".
 
-Neighbors: `plan-security-audit`, `workflow-housekeep`, `plan-dead-code`.
+Neighbors: `plan-security-audit`, `plan-dead-code`.
 
 ## How to reason (every plan item)
 
@@ -59,15 +59,15 @@ Trigger phrases: *"check my dependencies"*, *"is this package real"*,
 check"*, *"generate an SBOM"*, *"did the AI invent a package"*, *"pre-launch /
 pre-open-source dependency audit"*.
 
-Do **not** fire for: routine version bumps (`/update-deps`), bundle-size trimming
-(`audit-bundle-size`), or general repo cleanup (`workflow-housekeep`). This skill
+Do **not** fire for: routine version bumps (no skill needed), bundle-size trimming
+(`audit-bundle-size`), or general repo cleanup. This skill
 owns *existence, integrity, provenance, and licensing* of dependencies.
 
 ---
 
 ## Why a dedicated skill
 
-`/update-deps` assumes the packages are *legitimate* and just need upgrading.
+A routine update assumes the packages are *legitimate* and just need upgrading.
 This skill asks the prior question the AI era forces: *is this package even real,
 who published it, when, and under what license?*
 
@@ -138,7 +138,7 @@ For each finding: package, issue, evidence, severity, remediation *direction*.
 1. evidenced-not-assumed: registry resolve (or "none found"), not vibe
 2. plan-only: no install/add/remove/update to "check"
 3. phase justified: squat/non-existent is Phase 1, not de-bloat
-4. right-owner: routine bumps → `/update-deps`; bundle trim → `audit-bundle-size`; unimported deps + dead source → `plan-dead-code`
+4. right-owner: routine bumps → no skill, just ask; bundle trim → `audit-bundle-size`; unimported deps + dead source → `plan-dead-code`
 5. no-false-safety: exists ≠ safe; license is a finding
 
 ---
@@ -179,7 +179,7 @@ _Audit-only. Nothing is installed, removed, or upgraded until each phase is appr
 
 ## Phased burndown
 - **Phase 1 — Verify/remove suspect packages** → manual verify + removal
-- **Phase 2 — Lock & pin** → `workflow-housekeep`
+- **Phase 2 — Lock & pin** → one package at a time, tests after each
 - **Phase 3 — License & advisories** → wire Socket.dev/Phylum/npm-audit
 - **Phase 4 — De-bloat** → remove unused/duplicate deps
 - **Gate** → `create-hook` pre-install allowlist
@@ -194,8 +194,7 @@ Approve a phase to run it. Re-scan after; add the install-time gate.
 
 - Pre-launch hardening loop: supply-chain layer alongside security spine.
 - `plan-secrets-audit`: both feed `create-hook` regression gates.
-- **Execution:** `workflow-housekeep`, `create-hook`, `/update-deps` (after verified),
-  `audit-security`.
+- **Execution:** `create-hook`, `plan-security-audit`.
 - **Verify:** re-resolve tree; confirm install-time gate is live.
 
 > Planned at high effort; executed at the default effort under the approved-plan execution rule (`approved-plan-execution.mdc`). The plan says *which* packages are suspect; the rule forbids "just installing it to see".

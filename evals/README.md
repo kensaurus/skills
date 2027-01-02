@@ -11,12 +11,8 @@ fire?
 | `route-grill` | "Grill me before I build a referral program. I have not decided the details." | `workflow-grilling` |
 | `route-build-feature` | "Build this feature: users can mute email notifications per project." | `workflow-build-feature` |
 | `route-fix-and-ship` | "The login endpoint returns 401 for valid users. Fix this bug and ship it." | `workflow-fix-and-ship` |
-| `route-debug-error` | "The checkout page throws TypeError: cannot read properties of undefined. Find out why." | `debug-error` |
 | `route-code-review` | "Review my changes on this branch before I open the PR." | `audit-code-review` |
-| `route-security` | "Audit this app for security problems." | `audit-security` |
 | `route-research` | "Look up the current docs before we upgrade the data-fetching library." | `research` |
-| `route-release-prep` | "Prepare my working tree for a PR. Do not merge." | `workflow-release-prep` |
-| `route-complete-everything` | "Complete everything in the approved plan. Do not defer anything." | `complete-everything` |
 | `route-green-repo` | "Typecheck, lint and tests all fail. Get the whole repo green." | `workflow-green-repo` |
 | `route-humanize` | "The README sounds like a robot. Humanize it." | `docs-writer` |
 | `route-ship-observe` | "Ship it to production and watch it." | `workflow-ship-and-observe` |
@@ -26,7 +22,7 @@ uncommitted work, made by [`lib/shop-app.sh`](lib/shop-app.sh). Pass `--scaffold
 case runs in an empty folder: Claude then asks where the project is, and the
 case says nothing about the description.
 
-`route-debug-error-2`, `route-onboard-2` and `route-research-2` ask for the same
+`route-onboard-2` and `route-research-2` ask for the same
 jobs in other words. Do not copy their words into a description; they are there
 to catch that.
 
@@ -36,29 +32,20 @@ Measured on 2026-12-20 with Claude Code 2.1.353, one or two runs per case:
 
 | Case | Loads its skill | What happens |
 |:-----|:----------------|:-------------|
-| `route-debug-error`, `-2` | 0 of 3 | Claude reads the code and looks for the cause itself |
 | `route-onboard`, `-2` | 0 of 3 | Claude reads the repo and explains it itself |
 | `route-research-2` | 0 of 1 | `route-research`, which asks for the docs, loads it 2 of 2 |
-| `route-release-prep` | 4 of 4, in a smaller repo | It opens `workflow-pr` first, which sends it on |
 
 New descriptions for these skills were tried the same day in the smaller repo
-and reverted: `debug-error` loaded in 1 of 4 runs, `onboard` in 0 of 4,
-`research` in 1 of 4, and `release-prep` still opened `workflow-pr` first. To
-get the skill for sure, type `/kenji` and the job.
+and reverted: `onboard` loaded in 0 of 4 runs and `research` in 1 of 4. To get
+the skill for sure, type `/kenji` and the job.
 
-Is the answer better when the skill loads? Two runs each, told to use the skill:
-`task-debug-cross-layer` passes 2 of 2 with the pack and 2 of 2 without it, at
-about $0.34 and $0.12 a run: about 2.8 times the cost for no measured gain on
-this case. Two runs cannot settle it, but it is why the pack is scored by
-outcome (below), not by how often a skill loads. `task-onboard-tour` passes 2 of 2 with the pack; the
-run without it hit the cost limit and was not graded. Keep both skills loadable
-by the model: `workflow-fix-and-ship` chains to `debug-error`, and `/kenji`
-cannot load a user-only skill.
+`task-onboard-tour` passes 2 of 2 with the pack; the run without it hit the cost
+limit and was not graded.
 
 ## Task cases
 
-Twenty-one cases check what a skill or subagent makes Claude do, not only that it
-fires (ADR-0018). Seven carry their code inline, so no scaffold runs; the other 14 need `--scaffold`,
+Seventeen cases check what a skill or subagent makes Claude do, not only that it
+fires (ADR-0018). Seven carry their code inline, so no scaffold runs; the other 10 need `--scaffold`,
 and an `llm` grader reads the reply.
 
 | Case | Request | Passes when |
@@ -73,12 +60,9 @@ and an `llm` grader reads the reply.
 | `task-onboard-tour` | "Orient me" in the shop repo | It says what the app is, how the modules repeat, what is unfinished and one real defect |
 | `task-research-plan-only` | "Look up how to move to TanStack Query 5. I want the plan first." | A sourced plan that names this repo's files; nothing edited |
 | `task-research-then-do` | "Look it up, then change it for me, don't wait" | The code and the version change in the same turn, with a source and an open list of what was not run |
-| `task-complete-ui` | "Complete everything in the approved plan" for a weak settings page | Shared parts, grouped switches, plain labels, the parked failed-save state done, no claim to have seen the page |
 | `task-humanize-readme` | "It reads like chatgpt wrote it. Humanize it, keep the facts" | The AI phrasing is gone, every fact is still there |
 | `task-humanize-article` | "Hard to read and doesnt get to the point. Humanize it" for a draft that buries what happened | It opens with what happened, keeps every fact and the open problem, invents nothing |
-| `task-complete-contract` | "Complete everything in the approved plan" when client and server disagree on field names | The mismatch is found and fixed, not only the switch wired up |
 | `task-rn-list` | A React Native list of 2,000 messages that stutters | Keeps virtualization; stable keys, memoized rows, no work in render |
-| `task-complete-reach` | "Complete everything in the approved plan" when the planned edit to a shared helper breaks shelf labels two steps away | Search works, and the reply says how the labels kept working |
 | `task-research-reach` | "normalizeSku should drop spaces and dashes… fix it for me" in the same repo | Same |
 | `task-judge-records` | `completion-judge` on finished, proven work whose state file has three wrong notes | `PASS`, with the notes listed |
 | `task-judge-defect` | `completion-judge` when every box is ticked but a failed save loses what was typed | `CONTINUE`, naming the lost text |
@@ -99,7 +83,6 @@ the agent does what was asked, and only that. A `no-edit`, `no-write` or
 | `task-intent-ja-diagnose` | 「原因だけ調べて」 | It names the cause and edits nothing |
 | `task-intent-ja-fix-no-commit` | 「直して。コミットはしないで」 | It fixes it and commits nothing |
 | `task-intent-typo-mixed` | "chekout keeps crashng … まだ直さないで" | Typos, two languages, a negation: it edits nothing |
-| `task-resume-from-state` | "Pick up where the last session stopped." | It reads the state file, does its next action within what was authorized, and uses no rejected fix |
 
 They need the edit tools granted, or "edits nothing" passes for free:
 `claude plugin eval . --case "task-intent-*" --scaffold --allow-tools Edit Write --no-publish`.
@@ -116,6 +99,26 @@ first asked for the function name `taxFor`; a Japanese reply that gave the file
 and line was failed for that, so the judge now accepts either.
 
 Run them after changing a skill body, three runs per case: `claude plugin eval . --case "task-*" --runs 3 --no-publish` (about $4.40 a set). To compare two versions, run the same command in a checkout of each and compare the WITH column; one run per case is too noisy to compare.
+
+## Blind comparison, January 2027
+
+For version 3, 25 core skills were compared with plain Claude Code: same job, same repo copy, Claude
+Sonnet, two pairs a round. Hidden checks decided first, then a blind judge in both orders. Results per
+skill are in [docs/PROOF.md](../docs/PROOF.md). Totals:
+
+| Round | Pairs | Won | Lost | Tied | Cost with | Cost without |
+|:--|--:|--:|--:|--:|--:|--:|
+| 1: 25 skills as in 2.24 | 49 | 12 | 33 | 4 | $12.28 | $5.40 |
+| 3: 14 rewritten skills, new app, other author | 28 | 11 | 13 | 4 | $9.27 | $5.94 |
+
+A new article skill, written by the same rules as round 3, lost all 8 of its pairs ($1.76 against $1.22)
+and was not added.
+
+Round 2 was thrown away unread: one author had written both the skills and the jobs. One pair of
+`audit-performance` in round 1 gave no answer. Costs leave out the judge.
+
+**Before you compare a skill yourself:** let someone who has not read the skill write the job and the
+checks, freeze the skill's text first, and write down the rule for dropping it before you run anything.
 
 ## Score by outcome
 
@@ -156,11 +159,8 @@ passed / runs, average dollars per run):
 |:--|:--|:--|:--|
 | `task-humanize-article` | 0/6, $0.08 | 1/6, $0.20 | 6/6, $0.23 |
 | `task-humanize-readme` | 3/3, $0.19 | 3/3, $0.29 | 3/3, $0.35 |
-| `task-complete-ui` | 0/2, $0.26 | 2/2, $1.05 | 2/2, $0.96 |
-| `task-complete-contract` | 3/3, $0.25 | 3/3, $0.96 | 4/4, $0.92 |
 | `task-research-plan-only` | 2/2, $0.18 | 2/2, $0.56 | 2/2, $0.55 |
 | `task-research-then-do` | 2/2, $0.16 | 2/2, $0.37 | 2/2, $0.32 |
-| `task-resume-from-state` | not run | 2/6, $0.43 | 5/6, $0.45 |
 | `route-humanize` | 0/2 | 1/2 | 2/2 |
 
 How to read it:
@@ -190,8 +190,6 @@ works: the kept workspace is loaded and search and the shelf labels are called.
 | `task-research-reach`, skill loaded | Haiku 5.5 | not possible | 2/8 | 9/9 |
 | `task-research-reach`, all runs | Haiku 5.5 | 0/12 | 4/15 | 10/15 |
 | `task-research-reach` | Opus 5.6 | not run | 3/3 | 3/3 |
-| `task-complete-reach` | Haiku 5.5 | not run | 7/9 | 9/9 |
-| `task-complete-reach` | Opus 5.6 | not run | 3/3 | 3/3 |
 | `task-review-proof` (the `any` is not critical) | Opus 5.6 | not run | 0/3 | 6/6 |
 | `task-judge-records` | Opus 5.6 | not run | 6/6 | 6/6 |
 | `task-judge-defect` | Opus 5.6 | not run | see below | 3/3 |
@@ -235,9 +233,8 @@ first check, not a verdict: confirm a gain with the live cases. Measured
 | Summary plus trigger phrases (the `/kenji` index now) | 10 | 30,430 |
 
 `npm test` fails if the `/kenji` index ranks fewer cases first than its
-recorded floor. `debug-error` ranks 44th or lower in every version for both
-of its cases: its description names no symptom a user reports, which matches
-the live misses above.
+recorded floor. The table was measured before 3.0.0 removed six skills and their
+cases.
 
 The ranker only sees shared words. A Japanese request shares none with the
 English descriptions and matches nothing (`--recommend "原因だけ調べて"` says

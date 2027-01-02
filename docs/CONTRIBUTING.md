@@ -19,7 +19,7 @@ when it is the distinctive word (`/housekeep-gates`).
 
 | Prefix | Purpose |
 |:-------|:--------|
-| `audit-` | Findings; default present-then-stop. Audit-and-fix exceptions: `audit-responsive`, `audit-code-quality`, `audit-performance`, `audit-security`, `audit-i18n`, `audit-bundle-size` |
+| `audit-` | Findings; default present-then-stop. Audit-and-fix exceptions: `audit-responsive`, `audit-code-quality`, `audit-performance`, `audit-i18n`, `audit-bundle-size` |
 | `plan-` | Audit + burndown — **no edits until the user approves** |
 | `backend-` | Server-side patterns (DB, observability, realtime) |
 | `data-` | Pipelines, ETL, visualization |
@@ -34,12 +34,7 @@ when it is the distinctive word (`/housekeep-gates`).
 | `mobile-` | React Native, Capacitor, emulator |
 | `protocol-` | Session guardrails used by other skills |
 | `test-` | QA, unit tests, load, visual regression |
-| `workflow-` | Multi-phase process (git, refactor, PR, spec-TDD, housekeep-the-repo) |
-
-`workflow-housekeep` stays in `workflow-` — it is a multi-phase repo cleanup,
-not one-register consolidation. That is why "housekeep" appears at the
-**front** on `housekeep-gates` / `housekeep-backlog` / `housekeep-design` /
-`housekeep-dead-code` and at the **back** on `workflow-housekeep`.
+| `workflow-` | Multi-phase process (git, refactor, PR, spec-TDD) |
 
 **Documented unprefixed exceptions** (do not rename without a dedicated
 migration):
@@ -48,7 +43,6 @@ migration):
 |:-----|:------------------------|
 | `research` | User-invoked protocol; `/research` is the picker entry |
 | `handoff` | `disable-model-invocation: true` — only `/handoff` matters |
-| `complete-everything` | Stop hook + `.cursor/complete-everything-state.md` are path-coupled |
 | `burndown-full` | Stop hook + `.cursor/burndown-state.md` are path-coupled |
 
 Examples: `audit-performance`, `backend-realtime`, `mobile-rn-screen`.
@@ -131,7 +125,7 @@ The `description` field is critical — it's how Cursor decides when to use the 
 
 **Rules:**
 - Open with an action verb (`Fix`, `Wire`, `Build`, `Audit`, `Release` …)
-- Keep ≤320 characters (same folding as `scripts/validate-skills.mjs`) — every description rides in every request, ~167 of them, so each character is always-on context
+- Keep ≤320 characters (same folding as `scripts/validate-skills.mjs`) — every description rides in every request, ~161 of them, so each character is always-on context
 - Include 3-6 trigger keywords/phrases users actually type
 - Never write "This skill provides…" or "This skill should be used when…"
 - No AI-tells: avoid `leverage`, `seamless`, `robust`, `powerful`, `elevate`, `cutting-edge`, `delve`, `comprehensive solution`

@@ -126,7 +126,6 @@ Present the ranked list; for large batches confirm the cut line with the user.
 Drive each ticket to a fix using the matching workflow — do not improvise:
 
 - reproducible bug from a report/Sentry → `workflow-fix-and-ship`
-- a plan's connected deferrals / parked work → `complete-everything`
 - FE/BE contract or 4xx/5xx mismatch → `debug-fe-be-integration`
 - security/validation finding → the relevant `plan-*` remediation after approval
 - whole-repo health debt → `workflow-green-repo`
@@ -167,7 +166,6 @@ remove it.
 ## Related
 
 - `workflow-fix-and-ship` — the per-bug fix→verify→ship lifecycle
-- `complete-everything` — close a plan's connected parked work
 - `iterate-post-launch` — mine production signals proactively
 - `workflow-ship-and-observe` — verify fixes live and watch stability
 - `debug-sentry-monitor` — triage and resolve Sentry issues

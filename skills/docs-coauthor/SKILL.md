@@ -3,7 +3,7 @@ name: docs-coauthor
 description: >
   Co-author structured documents (specs, PRDs, RFCs, proposals) in three
   stages: gather context, draft, reader-test. Use when writing a proposal,
-  technical spec, or similar long-form document. Decision records → docs-adr.
+  technical spec, or similar long-form document.
 license: MIT
 ---
 

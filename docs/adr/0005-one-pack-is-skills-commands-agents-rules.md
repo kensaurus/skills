@@ -1,6 +1,6 @@
 # 0005. Keep one pack: skills, commands, agents, and rules
 
-Status: Accepted            Date: 2026-09-19
+Status: Accepted; amended by ADR-0030            Date: 2026-09-19
 
 ## Context
 

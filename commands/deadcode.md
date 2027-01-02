@@ -26,7 +26,7 @@ a number.
 
 Duplication fixes stay on `workflow-refactor`. `DROP` migrations stay on
 `db-migrator` with safety judgment from `plan-data-integrity`. README,
-build artifacts, and dependency bumps stay on `workflow-housekeep`.
+build artifacts, and dependency bumps are separate jobs.
 
 The full playbooks live in the **`plan-dead-code`** and
 **`housekeep-dead-code`** skills.

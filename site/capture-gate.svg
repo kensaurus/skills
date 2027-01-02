@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 578" width="920" height="578" role="img" aria-label="The completion gate. Command: cat .cursor/complete-everything-state.md. - [x] Invite link API - [x] Failing test written first - [ ] Error message for an expired link - [ ] Re-run typecheck, lint and tests after the last edit The agent says: All done. The feature is complete. Command: node completion-gate.mjs --host=claude    (the Stop hook). decision: block Completion gate: 2 actionable checklist items remain (follow-up 1 of 3 while nothing closes). - Error message for an expired link - Re-run typecheck, lint and tests after the last edit Do not claim completion while actionable items remain. Command: node completion-gate.mjs --host=claude    (both items now checked). {}    nothing left, so the agent may stop">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 578" width="920" height="578" role="img" aria-label="The completion gate. Command: cat .cursor/burndown-state.md. - [x] src/cart/Pay.tsx: OldButton - [x] src/home/Hero.tsx: OldButton - [ ] src/home/Hero.test.tsx: OldButton - [ ] src/index.ts: re-export of OldButton The agent says: All done. OldButton is gone. Command: node completion-gate.mjs --host=claude    (the Stop hook). decision: block Completion gate: 2 actionable checklist items remain (follow-up 1 of 3 while nothing closes). - src/home/Hero.test.tsx: OldButton - src/index.ts: re-export of OldButton Do not claim completion while actionable items remain. Command: node completion-gate.mjs --host=claude    (both items now checked). {}    nothing left, so the agent may stop">
 <title>The completion gate</title>
 <style>
 text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:16px;white-space:pre}
@@ -46,20 +46,20 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
 <rect y="30" width="920" height="14" fill="#27272a"/>
 <circle cx="24" cy="22" r="6" fill="#52525b"/><circle cx="44" cy="22" r="6" fill="#52525b"/><circle cx="64" cy="22" r="6" fill="#52525b"/>
 <text class="t" x="460" y="27" text-anchor="middle">The completion gate</text>
-<text class="l0" x="28" y="76" font-weight="600"><tspan fill="#a3e635">$ </tspan><tspan fill="#f4f4f5">cat .cursor/complete-everything-state.md</tspan></text>
-<text class="l1" x="28" y="103" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- [x] Invite link API</tspan></text>
-<text class="l2" x="28" y="130" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- [x] Failing test written first</tspan></text>
-<text class="l3" x="28" y="157" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- [ ] Error message for an expired link</tspan></text>
-<text class="l4" x="28" y="184" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- [ ] Re-run typecheck, lint and tests after the last edit</tspan></text>
+<text class="l0" x="28" y="76" font-weight="600"><tspan fill="#a3e635">$ </tspan><tspan fill="#f4f4f5">cat .cursor/burndown-state.md</tspan></text>
+<text class="l1" x="28" y="103" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- [x] src/cart/Pay.tsx: OldButton</tspan></text>
+<text class="l2" x="28" y="130" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- [x] src/home/Hero.tsx: OldButton</tspan></text>
+<text class="l3" x="28" y="157" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- [ ] src/home/Hero.test.tsx: OldButton</tspan></text>
+<text class="l4" x="28" y="184" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- [ ] src/index.ts: re-export of OldButton</tspan></text>
 
-<text class="l6" x="28" y="238" font-weight="400"><tspan fill="#38bdf8">agent  </tspan><tspan fill="#bae6fd">All done. The feature is complete.</tspan></text>
+<text class="l6" x="28" y="238" font-weight="400"><tspan fill="#38bdf8">agent  </tspan><tspan fill="#bae6fd">All done. OldButton is gone.</tspan></text>
 
 <text class="l8" x="28" y="292" font-weight="600"><tspan fill="#a3e635">$ </tspan><tspan fill="#f4f4f5">node completion-gate.mjs --host=claude    (the Stop hook)</tspan></text>
 <text class="l9" x="28" y="319" font-weight="600"><tspan fill="#fbbf24">  </tspan><tspan fill="#fbbf24">decision: block</tspan></text>
 <text class="l10" x="28" y="346" font-weight="600"><tspan fill="#fbbf24">  </tspan><tspan fill="#fbbf24">Completion gate: 2 actionable checklist items remain</tspan></text>
 <text class="l11" x="28" y="373" font-weight="600"><tspan fill="#fbbf24">  </tspan><tspan fill="#fbbf24">(follow-up 1 of 3 while nothing closes).</tspan></text>
-<text class="l12" x="28" y="400" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- Error message for an expired link</tspan></text>
-<text class="l13" x="28" y="427" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- Re-run typecheck, lint and tests after the last edit</tspan></text>
+<text class="l12" x="28" y="400" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- src/home/Hero.test.tsx: OldButton</tspan></text>
+<text class="l13" x="28" y="427" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">- src/index.ts: re-export of OldButton</tspan></text>
 <text class="l14" x="28" y="454" font-weight="400"><tspan fill="#71717a">  </tspan><tspan fill="#d4d4d8">Do not claim completion while actionable items remain.</tspan></text>
 
 <text class="l16" x="28" y="508" font-weight="600"><tspan fill="#a3e635">$ </tspan><tspan fill="#f4f4f5">node completion-gate.mjs --host=claude    (both items now checked)</tspan></text>

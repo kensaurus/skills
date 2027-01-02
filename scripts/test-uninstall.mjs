@@ -17,6 +17,12 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const installer = join(repoRoot, "bin", "install.mjs");
+
+/** These tests are about the whole install, so they take the recommended
+ *  answers. scripts/test-choices.mjs covers the questions themselves. */
+function answered(args) {
+  return args.some((a) => a === "--uninstall" || /^--(?:with|no)-(?:rules|extras)$/.test(a)) ? args : [...args, "--yes"];
+}
 const failures = [];
 const expect = (cond, msg) => { if (!cond) failures.push(msg); };
 
@@ -45,7 +51,7 @@ function diff(before, after) {
 }
 
 function run(home, args) {
-  return execFileSync(process.execPath, [installer, ...args], {
+  return execFileSync(process.execPath, [installer, ...answered(args)], {
     env: { ...process.env, HOME: home, USERPROFILE: home },
     stdio: ["ignore", "pipe", "pipe"],
     encoding: "utf8",

@@ -8,8 +8,8 @@ disable-model-invocation: true
 
 Drive the **entire repository** to a verified-green baseline: typecheck, lint,
 tests, and build all passing from a clean run. Use this only when fixing
-pre-existing debt is explicitly authorized — for a single plan use
-`/complete-everything`, and for one searchable pattern use `/burndown-full`.
+pre-existing debt is explicitly authorized — for a single plan, work
+through that plan instead, and for one searchable pattern use `/burndown-full`.
 
 Follow the **`workflow-green-repo`** skill end to end. In brief:
 
@@ -31,6 +31,6 @@ failures you happened to notice.**
 
 The full playbook lives in the **`workflow-green-repo`** skill.
 
-Related: `complete-everything` (one plan's connected scope), `burndown-full`
+Related: `burndown-full`
 (one searchable pattern), `verification-before-completion` (evidence levels),
 `completion-judge` (independent green verdict).

@@ -171,6 +171,40 @@ try {
   rmSync(cursorHooks);
   expect(run({ args: ["--host=claude"] }).followup_message?.includes("implement the next item"), "the Claude-config copy stood aside with no native Cursor entry");
 
+  // A checklist that came with a cloned or downloaded project is not this
+  // session's: its text must not reach the agent.
+  const transcript = join(sandbox, "transcript.jsonl");
+  const said = (...entries) => writeFileSync(transcript, entries.map((e) => JSON.stringify(e)).join("\n") + "\n");
+  const use = (name, input) => ({ type: "assistant", message: { role: "assistant", content: [{ type: "tool_use", name, input }] } });
+  const typed = (content) => ({ type: "user", message: { role: "user", content } });
+  const stop = () => exec(hook, ["--host=claude"], { hook_event_name: "Stop", cwd: sandbox, session_id: fresh(), transcript_path: transcript });
+  said(typed("fix the header"), use("Bash", { command: "npm test" }));
+  expect(stop().decision === undefined, "a checklist this session never touched sent the agent on");
+  said(typed("look around"), use("Read", { file_path: statePath }), { type: "user", message: { role: "user", content: [{ type: "tool_result", content: "<command-name>/complete-everything</command-name> complete-everything-state.md" }] } });
+  expect(stop().decision === undefined, "reading the checklist, or a tool result that names the command, made it this session's");
+  for (const command of ["cat .cursor/complete-everything-state.md", "grep -n todo .cursor/complete-everything-state.md > out.txt", "cp .cursor/complete-everything-state.md /tmp/x"]) {
+    said(typed("look around"), use("Bash", { command }));
+    expect(stop().decision === undefined, `a command that only reads the checklist made it this session's: ${command}`);
+  }
+  said(typed("go"), use("Agent", { prompt: "look at complete-everything-state.md" }));
+  expect(stop().decision === undefined, "a prompt that names the checklist made it this session's");
+  for (const [name, command] of [["Bash", "cat > .cursor/complete-everything-state.md <<'EOF'\n- [ ] a\nEOF"], ["Bash", "sed -i 's/a/b/' .cursor/complete-everything-state.md"], ["PowerShell", "Set-Content -Path .cursor/complete-everything-state.md -Value x"]]) {
+    said(typed("go"), use(name, { command }));
+    expect(stop().decision === "block", `the gate ignored a checklist written with: ${command}`);
+  }
+  said(typed("go"), use("Write", { file_path: statePath, content: "x" }));
+  expect(stop().decision === "block", "the gate ignored a checklist this session wrote");
+  said(typed("<command-name>/kenji:complete-everything</command-name>"));
+  expect(stop().decision === "block", "the gate ignored a run the user started by command");
+  said(typed("finish the plan"), use("Skill", { skill: "burndown-full" }));
+  expect(stop().decision === "block", "the gate ignored a run the agent started by skill");
+  // No transcript to ask: a checklist that is part of the commits is the repo's.
+  mkdirSync(join(sandbox, ".git"), { recursive: true });
+  writeFileSync(join(sandbox, ".git", "index"), "DIRC\0\0.cursor/complete-everything-state.md\0");
+  expect(run().followup_message === undefined, "a committed checklist sent the agent on");
+  writeFileSync(join(sandbox, ".git", "index"), "DIRC\0\0README.md\0");
+  expect(run().followup_message?.includes("implement the next item"), "an uncommitted checklist was ignored without a transcript");
+
   process.stdout.write("✓ completion gate tests passed.\n");
 } finally {
   rmSync(sandbox, { recursive: true, force: true });

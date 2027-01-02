@@ -3,7 +3,7 @@ name: docs-domain-modeling
 description: >
   Build a project's domain model: a CONTEXT.md glossary and ubiquitous
   language. Use when pinning down terminology, or the agent "uses the wrong
-  words". Decision records (INDEX.md, rejected alternatives) → docs-adr.
+  words".
 license: MIT
 ---
 
@@ -43,7 +43,7 @@ skill can do; this skill is for **changing** the model, not consuming it.
 - Each term was checked in the schema, the code and the ADRs; every conflict is written down
 - Avoid filled: rejected synonyms are listed
 - Inline, not batched: each resolved term is in CONTEXT.md this turn
-- Right owner: INDEX.md / rejected alternatives → `docs-adr`; interview-the-user → `workflow-grilling`
+- Right owner: interview-the-user → `workflow-grilling`
 
 ## File structure  [LOW freedom — this shape]
 

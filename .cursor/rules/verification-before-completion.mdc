@@ -6,6 +6,9 @@ alwaysApply: true
 
 # Verification Before Completion
 
+Your project's own instructions (CLAUDE.md, AGENTS.md, its rules) win over this
+file wherever the two differ.
+
 Completion is a claim about observed state, not effort or confidence.
 
 - Use the repository's real verification commands (manifests, CI, project
@@ -54,9 +57,9 @@ or "stable" above the evidence.
 - The host compacts context on its own; do not wrap up early to save it.
 
 Final gate before responding: reconcile the request and plan against the
-full diff and durable task state; re-run the applicable ladder fresh; for
-approved plans, wide changes, or explicit closure mode, invoke the
-`completion-judge` subagent (`CONTINUE` returns to implementation;
-`BLOCKED` is not success). Every completion claim names its evidence — the
+full diff and durable task state; re-run the applicable ladder fresh. For
+approved plans, wide changes, or explicit closure mode, have the
+`completion-judge` subagent check it where it is installed (`CONTINUE`
+returns to implementation; `BLOCKED` is not success). Every completion claim names its evidence — the
 command and its result — or says `not run`; a hedge ("should work", "tests
 should pass") is a claim without evidence.

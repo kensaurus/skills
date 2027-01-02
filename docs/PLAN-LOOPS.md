@@ -53,14 +53,14 @@ flowchart LR
 | `plan-stub-checker` | `debug-fe-be-integration`, `workflow-fix-and-ship` |
 | `plan-test-coverage` | `test-unit`, `workflow-spec-tdd`, `test-playwright`, optional live probe `test-exploratory` |
 | `plan-perf-audit` | `audit-performance`, `audit-bundle-size`, `backend-db-performance`, `mobile-rn-performance` |
-| `plan-security-audit` | `audit-security`, `audit-db-schema` |
-| `plan-docs-sync` | `docs-writer`, `workflow-housekeep` |
-| `plan-rls-audit` | `db-migrator`, `backend-patterns`, `backend-db-performance`, `audit-security` |
+| `plan-security-audit` | `audit-auth-flows`, `audit-db-schema` |
+| `plan-docs-sync` | `docs-writer`, `enhance-readme` |
+| `plan-rls-audit` | `db-migrator`, `backend-patterns`, `backend-db-performance` |
 | `plan-error-handling` | `backend-observability`, `audit-langfuse-llm`, `debug-sentry-monitor` |
-| `plan-input-validation` | `backend-patterns`, `backend-error-handling`, `audit-security`, `audit-fe-api` |
-| `plan-secrets-audit` | provider dashboards, Vercel/AWS env, `audit-security`, `create-hook` |
+| `plan-input-validation` | `backend-patterns`, `backend-error-handling`, `audit-fe-api` |
+| `plan-secrets-audit` | provider dashboards, Vercel/AWS env, `create-hook` |
 | `plan-data-integrity` | `db-migrator`, `backend-patterns`, infra config, `create-hook`, `plan-backup-dr` |
-| `plan-dependency-provenance` | `workflow-housekeep`, `create-hook`, `/update-deps`, `audit-security` |
+| `plan-dependency-provenance` | `create-hook`, `audit-cicd` |
 | `plan-dead-code` | `housekeep-dead-code`, `workflow-refactor`, `housekeep-gates`, `db-migrator` |
 | `plan-llm-cost-guardrails` | `backend-patterns`, `audit-langfuse-llm`, `backend-observability`, `audit-llm-security` |
 | `plan-aeo-readiness` | `enhance-web-seo`, `docs-writer`, `enhance-web-landing` |

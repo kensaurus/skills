@@ -63,7 +63,7 @@ its rules to every step.**
 > **Classify:** BLOCKED (mobile nav) + COMPLETED-WITH-FRICTION (desktop cart).
 > **Severity:** Blocker for mobile nav; High for cart loss.
 > **Finding:** Checkout loses cart on refresh | con | High | observed | buy §3 |
-> High × Med | debug-error → enhance-web-ux
+> High × Med | find the cause → enhance-web-ux
 
 ---
 
@@ -209,4 +209,3 @@ alone is not a journey audit).
 - `plan-test-coverage` — same story inventory, test-coverage lens; share Phase 0 output
 - `design-prd` — where stories come from on greenfield; this skill audits them post-build
 - `test-playwright` — turn walkthroughs into regression coverage after fixes
-- `complete-everything` — close the audited gaps to done with verification

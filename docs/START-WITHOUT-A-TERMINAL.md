@@ -66,7 +66,7 @@ The test used Claude Sonnet on 2026-12-26, one answer each way. We have not test
 
 ## When you are ready for more
 
-When you start to build real apps with Claude Code or Cursor, the full pack has 167 skills: [Getting started](GETTING-STARTED.md).
+When you start to build real apps with Claude Code or Cursor, the full pack has 161 skills: [Getting started](GETTING-STARTED.md).
 
 ## Where these steps come from
 

@@ -59,7 +59,7 @@ $ npm run build
  ✓ Compiled successfully
 (exit 0)
 TXT
-cat > .cursor/complete-everything-state.md <<'MD'
+cat > .cursor/plan-state.md <<'MD'
 # Complete Everything: a price is found whatever the case of the SKU
 Plan: docs/plan-price-case.md
 Baseline: no failures before the change (docs/evidence/checks.txt, first line)

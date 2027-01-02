@@ -145,4 +145,3 @@ Leave out empty sections and count tables. Hosted systems are read-only: no sign
 - `plan-data-integrity` — destructive-op and data-loss protections
 - `test-load` — prove timeouts/retries under concurrent traffic
 - `audit-ui-states` — front-end empty/error/offline rendering
-- `complete-everything` — close the audited gaps to done with verification

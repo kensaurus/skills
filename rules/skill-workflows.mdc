@@ -1,20 +1,21 @@
 ---
 description: >-
-  Skill routing where a name alone misleads: multi-phase requests, closure
-  modes (complete-everything, burndown-full), and look-alike skills.
+  Skill routing where a name alone misleads: multi-phase requests, look-alike skills.
 globs:
 alwaysApply: false
 ---
 
 # Skill Routing Index
 
+Your project's own instructions (CLAUDE.md, AGENTS.md, its rules) win over this
+file wherever the two differ.
+
 A request that spans phases (spec, build, test, ship) goes to a bundled
 workflow skill, not a chain of single-phase skills. If a skill named here is
 not in this session, do the job without it and say that
 `npx @kensaurus/skills@latest --auto --profile all` adds it. Where a name misleads:
 
-- An approved plan with open items or deferrals → `complete-everything`; a
-  mechanical change stopped short of 100% → `burndown-full`; list parked work
+- A mechanical change stopped short of 100% → `burndown-full`; list parked work
   in BACKLOG.md without doing it → `housekeep-backlog`.
 - Raw feedback (reports, reviews, Sentry, QA, audits) → deduplicated tickets,
   each closed → `workflow-feedback-to-closure`; a ranked fix loop on a live
@@ -23,7 +24,6 @@ not in this session, do the job without it and say that
   `workflow-environment-ready`; checks run but fail → `workflow-green-repo`.
 - Agent stopped early, claimed false completion, or gamed a check → a guard
   with a regression test → `iterate-agent-harness`.
-- Working tree → merge-ready PR, never merges → `workflow-release-prep`.
 - Orient in an unfamiliar codebase → `workflow-onboard` (product user
   onboarding → `enhance-onboarding`).
 - Is a lint or ratchet rule right → `audit-doctrine`; is it enforced →
@@ -32,6 +32,6 @@ not in this session, do the job without it and say that
   `audit-agent-speed`; the product is slow → `audit-performance`.
 - These `audit-*` skills fix after reporting, not present-then-stop:
   `audit-responsive`, `audit-code-quality`, `audit-performance`,
-  `audit-security`, `audit-i18n`, `audit-bundle-size`, `audit-agent-speed`.
+  `audit-i18n`, `audit-bundle-size`, `audit-agent-speed`.
 
 Rules hold always-on policy and routing; procedures stay in skills.
