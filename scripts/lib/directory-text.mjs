@@ -82,11 +82,11 @@ const swap = (text, from, put) => {
 
 const OVERRIDES = {
   "skills/kenji/SKILL.md": (t) => {
-    t = between(t, "A few playbooks are rituals only the user can start", "A playbook that changes code after an audit", "`handoff` is a ritual only the user can start. You cannot load it. Tell the user\nto type `/handoff`.\n\n");
-    t = swap(t, "A playbook that changes code after an audit (`plan-*` and most `audit-*`)\nstops for approval on its own.", "A playbook that asks for approval before it changes code does so on its own.");
+    t = between(t, "A few skills are rituals only the user can start", "A skill that changes code after an audit", "`handoff` is a ritual only the user can start. You cannot load it. Tell the user\nto type `/handoff`.\n\n");
+    t = swap(t, "A skill that changes code after an audit (`plan-*` and most `audit-*`)\nstops for approval on its own.", "A skill that asks for approval before it changes code does so on its own.");
     // No command that installs more skills: the directory does not allow a
     // plugin to pull in instructions from outside it.
-    t = between(t, "## When the playbook is not installed", "## Worked example", "## When no playbook fits\n\nSay so plainly. Then do the job with the closest playbook here, or without one,\nand say which.\n\n");
+    t = between(t, "## When the skill is not installed", "## Worked example", "## When no skill fits\n\nSay so plainly. Then do the job with the closest skill here, or without one,\nand say which.\n\n");
     return between(t, "> **Job:**", "## Self-critique", "> **Job:** \"/kenji checkout throws an error for some people\"\n> **Match:** two fit. `debug-error` finds the cause; `workflow-fix-and-ship`\n> also fixes it and opens the PR.\n> **One question:** \"Do you want the fix shipped too? I'd start there.\"\n> **Route:** \"Running `workflow-fix-and-ship` on the checkout error. You get the\n> cause, a fix with a test, and a PR.\"\n\n");
   },
   "skills/complete-everything/SKILL.md": (t) => {

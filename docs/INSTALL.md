@@ -1,6 +1,6 @@
 # Install, update, uninstall
 
-The short version is in the [README](../README.md#-install). This page has every option, every folder the installer writes to, and how to undo it.
+The short version is in the [README](../README.md#-install). This page has every option, every folder the installer writes to, and how to undo it. You install `@kensaurus/skills`, named after the company that makes it. The pack itself is called kenji, so the command in your agent is `/kenji`.
 
 | You want to… | Go to |
 |:--|:--|

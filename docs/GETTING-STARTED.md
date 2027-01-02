@@ -8,6 +8,8 @@ An AI coding agent is a program that can read and change the files of an app whe
 
 A **skill** is a recipe for that agent. Somebody has written down what to check first, what to do in which order, what to test, and when to stop and ask you. **kenji skills** is a pack of 167 recipes, and `/kenji` finds the right one for you.
 
+**kensaurus** is the small company that makes it, and **kenji** is the pack. That is why you install `@kensaurus/skills` and then type `/kenji`.
+
 <img src="screenshots/how-it-works.gif" width="100%" alt="A short film in four steps. 1, you type /kenji the login page is broken. 2, kenji finds the written steps for that job among many, here Fix a bug. 3, your AI agent does them in order: make the bug happen, find the cause, fix it, test it again. 4, you see an example report and decide whether it goes live. A skill is a recipe for your AI agent.">
 
 | | You | Your agent |
@@ -52,7 +54,7 @@ You need one of these: [Claude Code](https://code.claude.com), [Cursor](https://
 npx @kensaurus/skills@latest --auto
 ```
 
-That finds the agents on your machine and installs the playbooks for each one, then checks every copied file and that the stop check is registered. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills@latest --verify --auto`.
+That finds the agents on your machine and installs the skills for each one, then checks every copied file and that the stop check is registered. Windows works too. To see what it would write first, add `--dry-run`. To check it again later, run `npx @kensaurus/skills@latest --verify --auto`.
 
 **Want more?** A first install gets `core`, the 32 skills that cover the daily loop. The full pack is 167 skills: `npx @kensaurus/skills@latest --auto --profile all`. You can also add `web`, `backend`, `mobile`, `growth`, or `maintain`; `--list-profiles` shows them.
 
@@ -205,7 +207,7 @@ Skills-only refresh: `npx skills add kensaurus/skills` (does not update slash co
 No, for most skills. Skills that talk to Sentry, Supabase, or Langfuse tell you when they need API keys.
 
 **Will this slow my agent down or cost more?**
-A little, and you control it. A playbook's full text loads only when it runs. What rides in every request is a one-line description of each installed skill: about 39,000 characters for the full pack. A profile install (`--profile core`) is a small fraction of that. `/kenji` and `/handoff` are not in that listing at all. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
+A little, and you control it. A skill's full text loads only when it runs. What rides in every request is a one-line description of each installed skill: about 39,000 characters for the full pack. A profile install (`--profile core`) is a small fraction of that. `/kenji` and `/handoff` are not in that listing at all. See [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md).
 
 **Does it actually help?**
 We test it. The same request goes to the agent with the pack and without it, and a judge model grades each reply. Most cases pass with or without the pack, because current models already handle them. Where they differ, the results are in the README, three runs per case. Every skill is also short enough to stay whole after Claude Code compacts a long session. Details and the real output: [Proof, not promises](PROOF.md).
@@ -216,7 +218,7 @@ We test it. The same request goes to the agent with the pack and without it, and
 Yes. `npx @kensaurus/skills@latest --auto --profile core --prune` keeps the core set and removes the rest of this pack's skills, after copying them to a `.kenji-pruned/` backup folder. It removes by folder name, so a skill of yours with a name this pack does not ship is never touched.
 
 **Which AI model should I use?**
-Any current one. The playbooks do not depend on a model. In Claude Code the default (Opus 5.5 at medium effort) suits most work; pick a stronger model or `/effort high` only for the hardest jobs. [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md) has a table.
+Any current one. The skills do not depend on a model. In Claude Code the default (Opus 5.5 at medium effort) suits most work; pick a stronger model or `/effort high` only for the hardest jobs. [MODEL-AND-EFFORT.md](MODEL-AND-EFFORT.md) has a table.
 
 **Can I add my own skills?**
 Yes. See [CONTRIBUTING.md](../CONTRIBUTING.md).
